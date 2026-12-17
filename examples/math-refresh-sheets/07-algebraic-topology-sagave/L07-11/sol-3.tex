@@ -1,0 +1,213 @@
+% ============================ Problem 15 =============================
+\solhead{O}
+\textbf{(a)} By Problem 12 and Lemma 8.15(i), each $i_m\colon\RP^{m-1}\to\RP^m$ is a homeomorphism onto a closed subset. By induction, for $m\le n$ the composite inclusion $\RP^m\to\RP^n$ is a homeomorphism onto a closed subset\why{composites of closed embeddings}. Let $F\subseteq\RP^n$ be closed in $\RP^n$. For $m\le n$, $F\cap\RP^m$ is closed in $\RP^m$, because $\RP^m$ carries the subspace topology of $\RP^n$. For $m>n$, $F$ is closed in $\RP^n$ and $\RP^n$ is closed in $\RP^m$, so $F=F\cap\RP^m$ is closed in $\RP^m$. Hence $F$ is closed in $\RP^\infty$\why{definition of the topology}, and so closed in the subspace topology on $\RP^n$. Conversely, a set closed in the subspace topology is $G\cap\RP^n$ with $G$ closed in $\RP^\infty$, and $G\cap\RP^n$ is closed in $\RP^n$ by definition. So the two topologies on $\RP^n$ agree. Now Def 9.4 holds with $X_n=\RP^n$: (i) for $n\ge1$ by Problem 12, and for $n=0$ because $\RP^0$ is a point, i.e.\ one $0$-cell attached to $X_{-1}=\emptyset$; (ii) by definition of the topology.
+\care{Def 9.4 requires the $X_n$ to be \emph{subspaces} of $X$. When one builds $X$ as a union with the weak topology, one must check that the old topology on $X_n$ is the subspace topology. Going through closed sets works because each $X_{n-1}$ is \emph{closed} in $X_n$ (Lemma 8.15(i)). For an increasing union of open, non-closed subspaces the analogous argument fails.}
+
+\textbf{(b)} $\sigma(\Delta^m)$ is quasi-compact (continuous image), and $\RP^\infty$ is Hausdorff (Lemma 9.9, $X_{-1}=\emptyset$). So $\sigma(\Delta^m)$ is compact and lies in a finite subcomplex\why{Thm 9.13}, hence in $\RP^p$ with $p$ the largest dimension of its cells. This is Cor 10.1 for this $X$.
+
+\textbf{(c)} $\RP^{n+1}$ is the $(n+1)$-skeleton, so Prop 10.12 says the inclusion induces an isomorphism $H_n(\RP^{n+1})\to H_n(\RP^\infty)$. (Its proof uses (b) to push cycles and boundaries into a finite skeleton.)
+
+\textbf{(d)} Thm 11.9 with $k=n+1>n$: $H_0(\RP^\infty)\cong\Z$; for $n\ge1$ odd, $0<n<n+1$, so $H_n\cong\Z/2$; for $n\ge2$ even, $H_n=0$.
+
+\textbf{(e)} $\cC_j(\RP^\infty)=H_j(\RP^j,\RP^{j-1})$, and $\cd_j$ is the connecting map of the triple $(\RP^j,\RP^{j-1},\RP^{j-2})$\why{Def 10.3}. These involve only skeleta of dimension $\le j$, which are the same for $\RP^\infty$ and for $\RP^k$, $k\ge j$. So in degrees $\le k$ the two cellular complexes coincide, and $\cd_j=\pm(1+(-1)^j)$: zero for $j$ odd, $\pm2$ for $j$ even. The complex is $\cdots\xrightarrow{\pm2}\Z\xrightarrow{0}\Z\xrightarrow{\pm2}\Z\xrightarrow0\Z$ (degrees $\dots,3,2,1,0$). Homology: $H_0=\Z$. For $n$ odd, $\ker\cd_n=\Z$ and $\im\cd_{n+1}=2\Z$, giving $\Z/2$. For $n\ge2$ even, $\cd_n=\pm2$ is injective, giving $0$. This agrees with (d)\why{Thm 10.7 holds for infinite CW complexes}.
+
+\block{What counts as complete}
+(a) The comparison of topologies (both inclusions of the families of closed sets) before invoking Def 9.4; (b) Hausdorff $+$ Thm 9.13; (c) the correct skeleton; (d) the case split. Common gap: (a) skipped, i.e.\ ``$\RP^\infty$ is obviously a CW complex''.
+
+\begin{remark}
+$H_*(\RP^\infty)$ has infinitely many non-zero groups although each $H_n$ is ``seen'' by a finite skeleton. This is the general pattern of Prop 10.12.
+\end{remark}
+
+% ============================ Problem 16 =============================
+\solhead{P}
+\textbf{(a)} By Lemma 10.5, $H_k(X_n,X_{n-1})\cong\bigoplus_{J_n}H_k(D^n,\partial D^n)$. For $n\ge1$, $H_k(D^n,\partial D^n)\cong\Z$ if $k=n$ and $0$ otherwise\why{Thm 4.24 for $k>0$; for $k=0$ the LES of the pair ends $H_0(\partial D^n)\to H_0(D^n)\to H_0(D^n,\partial D^n)\to0$ with the first map surjective, $D^n$ being path connected and $\partial D^n\ne\emptyset$}. For $n=0$, $H_k(D^0,\emptyset)=H_k(\ast)$, which is $\Z$ for $k=0$ and $0$ otherwise. A direct sum of zero groups is $0$, and $\bigoplus_{J_n}\Z=\Z[J_n]$.
+
+\textbf{(b)} Induction on $n-m\ge1$. For $n-m=1$: $(X_n,X_{n-1})$ with $k>n$ or $k\le n-1$, i.e.\ $k\ne n$: zero by (a). Step: let $n-m\ge2$. The triple $X_m\subseteq X_{n-1}\subseteq X_n$ gives an exact sequence
+\[H_k(X_{n-1},X_m)\to H_k(X_n,X_m)\to H_k(X_n,X_{n-1})\why{Prop 10.2}.\]
+If $k>n$ then $k>n-1$, so the left term is $0$ by induction ($(n-1)-m<n-m$), and the right term is $0$ by (a) ($k\ne n$). If $k\le m$, the left term is $0$ by induction and the right is $0$ by (a) since $k\le m<n$. Exactness at the middle then gives $H_k(X_n,X_m)=0$\why{Ex 4.5: the middle term of $0\to H\to0$ is $0$}.
+\care{Exactness at one spot gives only $\ker=\im$. ``The outer terms vanish, hence the middle one does'' is the special case $\im(0\to H)=0=\ker(H\to0)=H$. Write it once explicitly; it is used three more times in this problem.}
+
+\textbf{(c)} Take $m=-1$: $H_k(X_n)=H_k(X_n,\emptyset)=0$ for $k>n$\why{(b), $n>-1$; $C(\emptyset)=0$}. If $X=X_N$, then $H_k(X)=H_k(X_N)=0$ for $k>N$.
+
+\textbf{(d)} By Prop 10.2, $\cd_n=j_{n-1}\circ\delta_n$ with $\delta_n\colon H_n(X_n,X_{n-1})\to H_{n-1}(X_{n-1})$ the connecting map of the pair and $j_{n-1}\colon H_{n-1}(X_{n-1})\to H_{n-1}(X_{n-1},X_{n-2})$. Then $\cd_{n-1}\cd_n=j_{n-2}\circ(\delta_{n-1}\circ j_{n-1})\circ\delta_n$, and $\delta_{n-1}j_{n-1}=0$, being two consecutive maps in the LES of $(X_{n-1},X_{n-2})$\why{Cor 4.14}. So $\cd\cd=0$.
+Next, $H_n(X_{n-1})=0$\why{(c)}, so in the LES of $(X_n,X_{n-1})$
+\[0=H_n(X_{n-1})\to H_n(X_n)\xrightarrow{\ j_n\ }H_n(X_n,X_{n-1})\xrightarrow{\ \delta_n\ }H_{n-1}(X_{n-1})\]
+the map $j_n$ is injective with image $\ker\delta_n$\why{exactness}. Also $H_{n-1}(X_{n-2})=0$\why{(c)}, so $j_{n-1}$ is injective by the same argument, and $\ker\cd_n=\ker(j_{n-1}\delta_n)=\ker\delta_n$. Hence $j_n\colon H_n(X_n)\xrightarrow{\cong}\ker\cd_n$. (For $n=0$ read $X_{-1}=X_{-2}=\emptyset$: $\cd_0=0$ and $j_0$ is the identity $H_0(X_0)=H_0(X_0,\emptyset)$.)
+\care{``$\ker(j\circ\delta)=\ker\delta$'' is true \emph{because $j$ is injective}, and that injectivity is a separate exactness argument using $H_{n-1}(X_{n-2})=0$. Without it one only has $\ker\delta\subseteq\ker(j\delta)$.}
+
+\textbf{(e)} $\ker\cd_n$ is a subgroup of $\cC_n\cong\Z[J_n]$, a free abelian group, hence free\why{standard}. So $H_n(X_n)$ is free by (d). If $X=X_N$, then $H_N(X)=H_N(X_N)$ is free.
+
+\block{What counts as complete}
+(a) The case $n=0$ and $k=0$ handled; (b) a real induction with base case and the triple named; (c) the remark that relative to $\emptyset$ means absolute; (d) both injectivities proved; (e) the subgroup fact quoted. Common gap: in (d), concluding $\ker\cd_n=\ker\delta_n$ without injectivity of $j_{n-1}$.
+
+\begin{remark}
+These are the vanishing statements Lemma 10.10 and Cor 10.11 feeding Thm 10.7. The notes' proof of Thm 10.7 begins by identifying $H_n(X_n,X_{n-2})$ with $\ker\cd_n$; (d) gives the analogous statement for $H_n(X_n)$.
+\end{remark}
+
+% ============================ Problem 17 =============================
+\solhead{Q}
+\textbf{(a)} Rank--nullity for $\partial_n\colon C_n\to C_{n-1}$ gives $\dim C_n=\dim Z_n+\dim B_{n-1}$ (with $B_{-1}=0$). Also $\dim H_n=\dim Z_n-\dim B_n$ (with $B_N=0$). Hence $\dim C_n=\dim H_n+\dim B_n+\dim B_{n-1}$ and
+\[\sum_{n=0}^N(-1)^n\dim C_n=\sum_{n=0}^N(-1)^n\dim H_n+\sum_{n=0}^N(-1)^n(\dim B_n+\dim B_{n-1}).\]
+The last sum telescopes: substituting $n'=n-1$ in the second part,\[\sum_n(-1)^n\dim B_n+\sum_n(-1)^n\dim B_{n-1}=\sum_n(-1)^n\dim B_n-\sum_{n'}(-1)^{n'}\dim B_{n'}=0,\]using $B_{-1}=B_N=0$.
+
+\textbf{(b)} $X$ is finite, so $\cC(X;k)$ is bounded, and $\cC_n(X;k)\cong k[J_n]$ is a $k$-vector space of dimension $|J_n|$\why{Cor 10.6; $k[M]$ has dimension $|M|$, Def 1.10}. Its homology is $H_n(X;k)$\why{Thm 10.7}, so these are finite-dimensional and non-zero only for $n\le\dim X$. By (a), $\chi(X)=\sum(-1)^n|J_n|=\sum(-1)^n\dim\cC_n=\sum(-1)^n\dim_kH_n(X;k)$.
+\care{(a) is a statement about vector spaces. Over $\Z$ the corresponding statement is about ranks, and it needs rank additivity, which is not the same as rank--nullity. The $\Z$-rank version is also true; stating Cor 10.8 with a field $k$ just lets rank--nullity suffice.}
+
+\textbf{(c)} $S^m$, $m\ge1$, with one $0$-cell and one $m$-cell: $\chi=1+(-1)^m$. Homology: $H_0(S^m;k)\cong\rH_0(S^m;k)\oplus k=k$\why{Def 6.1 for non-empty spaces; Cor 6.5: $\rH_0(S^m;k)=0$ for $m\ge1$}, $H_m(S^m;k)\cong k$ and $H_n=0$ otherwise\why{Cor 6.5}. So $\sum(-1)^n\dim H_n=1+(-1)^m$.
+
+\textbf{(d)} Write $c_n(Y)$ for the number of $n$-cells. The $n$-cells of $A\cup B$ are those of $A$ together with those of $B$, and the cells counted twice are exactly the $n$-cells of $A\cap B$. So $c_n(A\cup B)=c_n(A)+c_n(B)-c_n(A\cap B)$\why{inclusion--exclusion for finite sets}. Take the alternating sum.
+
+\textbf{(e)} $c_n(X\times Y)=\sum_{p+q=n}|I_p||J_q|$, so
+\[\chi(X\times Y)=\sum_n(-1)^n\sum_{p+q=n}|I_p||J_q|=\sum_{p,q}(-1)^p|I_p|\,(-1)^q|J_q|=\chi(X)\chi(Y)\]
+(finite sums, $(-1)^{p+q}=(-1)^p(-1)^q$). For $T=S^1\times S^1$: $\chi(S^1)^2=0$, matching Problem 14(a). The product structure has one $0$-cell, two $1$-cells and one $2$-cell, which is exactly the square structure.
+
+\block{What counts as complete}
+The two dimension identities and the telescoping (with the boundary conventions $B_{-1}=B_N=0$); in (b), the three inputs Cor 10.6, Thm 10.7, (a); in (c), $H_0$ justified; in (d), the reason for ``$-\chi(A\cap B)$''. Common gap: in (a), mixing up $B_n$ and $B_{n-1}$, or forgetting the end terms.
+
+\begin{remark}
+(d) and (e) are the combinatorial shadows of Mayer--Vietoris and the Künneth formula. Thm 10.9 makes all of them homotopy-invariant statements.
+\end{remark}
+
+% ============================ Problem 18 =============================
+\solhead{R}
+\textbf{(a)} $\cC_0\cong\Z$, $\cC_n\cong\Z$, all other $\cC_j=0$\why{Cor 10.6}. For $n\ge2$ every differential has source or target $0$, so all differentials are $0$, and $H_0\cong H_n\cong\Z$, $H_j=0$ otherwise\why{Thm 10.7}. This agrees with Thm 4.24 and Thm 2.16.
+
+\textbf{(b)} The complex is $0\to\Z\xrightarrow{\cd_1}\Z\to0$. Any homomorphism $\Z\to\Z$ is multiplication by some $m$. Cellular $H_0=\Z/m\Z$. But $H_0(S^1)\cong\Z$, as $S^1$ is path connected\why{Thm 2.16}, so $\Z/m\Z\cong\Z$, which forces $m=0$ ($\Z/m\Z$ is finite for $m\ne0$). Hence $\cd_1=0$ and $H_1(S^1)\cong\Z$.
+\care{This is the argument the notes use in the torus example. It identifies $\cd_1$ by comparing with an independently known group. It does not compute $\cd_1$ from Thm 11.4; Problem 19(b) does that. Note that the comparison uses Thm 10.7 \emph{and} Thm 2.16, which are both theorems, so the argument is not circular.}
+
+\textbf{(c)} $\CP^k$ has one cell in each even dimension $0,\dots,2k$. So $\cC_j\cong\Z$ for $j$ even, $0\le j\le2k$, and $0$ otherwise. Every differential goes between an even and an odd degree, so its source or target is $0$, and all differentials vanish. $H_j(\CP^k)\cong\Z$ for $j$ even, $0\le j\le2k$, and $0$ otherwise (Thm 10.16).
+
+\textbf{(d)} $\cd_n\colon\cC_n\to\cC_{n-1}=0$ and $\cd_{n+1}\colon\cC_{n+1}=0\to\cC_n$ are zero. So $H_n(\cC)=\cC_n\cong\Z[J_n]$\why{Cor 10.6}, and $H_n(X)\cong\Z[J_n]$\why{Thm 10.7}. If all cells are in even dimensions, then for every $n$ either $n$ is odd and $\cC_n=0=\Z[J_n]$, or $n$ is even and there are no cells in the odd dimensions $n\pm1$. So $H_n(X)\cong\Z[J_n]$ for every $n$.
+
+\textbf{(e)} All three complexes have cells only in even dimensions. $S^2\times S^2$: cells $1,2,1$ in dimensions $0,2,4$, so $H_*=\Z,0,\Z^2,0,\Z$. $\CP^2$ and $S^2\vee S^4$: one cell in each of $0,2,4$, so $H_*=\Z,0,\Z,0,\Z$.
+
+\block{What counts as complete}
+In each case, the cellular complex written down and the reason each differential vanishes (``source or target is $0$''); in (b), the comparison argument with $\Z/m\Z\cong\Z\Rightarrow m=0$. Common gap: in (b), ``$\cd_1=0$ because the boundary of the $1$-cell is the vertex minus itself''. That is the right intuition, but it is Problem 19(b), not a definition.
+
+\begin{remark}
+$\CP^2$ and $S^2\vee S^4$ have isomorphic homology. It is a standard fact, beyond these notes (it needs cup products), that they are not homotopy equivalent. So homology does not determine homotopy type, even for simply connected finite CW complexes.
+\end{remark}
+
+% ============================ Problem 19 =============================
+\solhead{S}
+\textbf{(a)} With coordinates $(a,b)\leftrightarrow a[1]+b[-1]$, the generator of $\rH_0(S^0)$ is $g=(1,-1)$. Identity: $g\mapsto g$, degree $1$. Swap: $[1]\mapsto[-1]$, $[-1]\mapsto[1]$, so $g\mapsto(-1,1)=-g$, degree $-1$. Constant with value $1$: $g\mapsto[1]-[1]=0$, degree $0$; likewise for the constant $-1$.
+\care{On $H_0=\Z[\pi_0]$ a map acts by $[x]\mapsto[g(x)]$, extended additively (Def 1.10's $\gamma_*$, via the naturality of Thm 2.16's isomorphism). So the constant map sends $a[1]+b[-1]$ to $(a+b)[1]$, \emph{not} to $a[1]$.}
+
+\textbf{(b)} $X_0$ is the discrete set of vertices, $X_{-1}=\emptyset$, and $q\colon X_0\to X_0/\emptyset=X_0\sqcup\{\ast\}$ is the inclusion. By definition $q_\beta$ sends the vertex $\beta$ to the point $o$ of $D^0$ and every other point (other vertices and $\ast$) to the base point $\ast'$ of $D^0/\partial D^0=D^0\sqcup\{\ast'\}$. $h_0$ is a bijection $\{o,\ast'\}\to\{-1,1\}$; put $s=h_0(o)$, so $h_0(\ast')=-s$. Let $g=h_0q_\beta q\chi_\alpha|_{\{-1,1\}}$.
+\begin{itemize}
+\item Neither endpoint is $\beta$: $g\equiv-s$, constant, degree $0$.
+\item Both endpoints are $\beta$ (a loop at $\beta$): $g\equiv s$, constant, degree $0$.
+\item $\chi_\alpha(1)=\beta\ne\chi_\alpha(-1)$: $g(1)=s$, $g(-1)=-s$, so $g=\id$ if $s=1$ and $g=$ swap if $s=-1$; in both cases $\deg g=s$.
+\item $\chi_\alpha(-1)=\beta\ne\chi_\alpha(1)$: $g(-1)=s$, $g(1)=-s$, so $\deg g=-s$.
+\end{itemize}
+By Thm 11.4, $d_{\alpha\beta}=s$ if $\beta$ is the end but not the start, $-s$ if it is the start but not the end, and $0$ otherwise. This is the coefficient of $e^0_\beta$ in $s(e^0_{\chi_\alpha(1)}-e^0_{\chi_\alpha(-1)})$, which also covers loops, where the bracket is $0$. The sign $s$ depends only on $h_0$, which is chosen once for $n=1$, so it is the same for all $\alpha$. By Remark 11.6 we may take $s=1$.
+\care{Remark 11.6 allows changing the sign of the \emph{whole} differential $\cd_1$ at once, by changing $h_0$. It does \emph{not} allow choosing signs edge by edge. That freedom comes from a different source: reversing the characteristic map $\chi_\alpha$ (i.e.\ $\chi_\alpha\circ(-\id)$) replaces $e^1_\alpha$ by $-e^1_\alpha$, which is a change of basis.}
+
+\textbf{(c)} Vertices $v_1,\dots,v_k$, edges $\alpha_i$ from $v_i$ to $v_{i+1}$ (indices mod $k$), $s=1$: $\cd_1(e_{\alpha_i})=v_{i+1}-v_i$. Its image is spanned by the differences $v_{i+1}-v_i$, which span $\{\sum c_iv_i:\sum c_i=0\}$ ($v_j-v_1$ is a sum of consecutive differences). So $H_0=\Z^k/\im\cd_1\cong\Z$ via $\sum c_iv_i\mapsto\sum c_i$. Kernel: $\cd_1(\sum a_ie_{\alpha_i})=\sum_i(a_{i-1}-a_i)v_i=0$ iff all $a_i$ are equal. So $H_1=\ker\cd_1=\Z\cdot\sum_ie_{\alpha_i}\cong\Z$ (no $2$-cells). For $k=1$ the edge is a loop and $\cd_1=0$ directly.
+
+\textbf{(d)} Theta graph: $\cd_1(e_i)=y-x$ for $i=1,2,3$. Then $\cd_1(\sum a_ie_i)=(\sum a_i)(y-x)$, so $\ker\cd_1=\{\sum a_i=0\}$, with basis $e_1-e_2$, $e_2-e_3$ (spanning: $\sum a_ie_i=a_1(e_1-e_2)+(a_1+a_2)(e_2-e_3)$ when $a_3=-a_1-a_2$; independence: compare the coefficients of $e_1$ and $e_3$). So $H_1\cong\Z^2$.
+
+\textbf{(e)} No $2$-cells, so $H_1=\ker\cd_1$, which is free as a subgroup of $\Z^E$\why{standard}. $X$ is connected, i.e.\ path connected for a graph, so $H_0=\Z^V/\im\cd_1\cong\Z$\why{Thm 2.16, Thm 10.7}. From $0\to\im\cd_1\to\Z^V\to\Z\to0$, $\rank\im\cd_1=V-1$. From $0\to\ker\cd_1\to\Z^E\to\im\cd_1\to0$, $\rank\ker\cd_1=E-V+1$\why{rank additivity}.
+
+\block{What counts as complete}
+(a) The action on $H_0$ computed on the generator $(1,-1)$; (b) all four cases, the observation that $s$ is independent of $\alpha$, and Thm 11.4 cited; (c)--(d) kernel and image actually computed; (e) the two rank equations. Common gap: in (b), declaring $\cd_1(e_\alpha)=$ end $-$ start ``by definition''.
+
+\begin{remark}
+(e) gives $\chi(X)=V-E=\rank H_0-\rank H_1$, the graph case of Cor 10.8.
+\end{remark}
+
+% ============================ Problem 20 =============================
+\solhead{T}
+\textbf{(a)} $X_0=\{v\}$ is a single point, so $X_1\to X_1/X_0$ is a bijective quotient map (the relation collapsing one point identifies nothing), hence a homeomorphism\why{standard}. With $J_1=\{\beta\}$, the map $q_\beta$ (Problem 19) collapses nothing but the base point, so $q_\beta$ is the inverse of the map $D^1/\partial D^1\to X_1/X_0$ induced by $\chi$. That map is a continuous bijection (by the pushout, $\chi$ maps $\Dint^1$ bijectively onto $X_1\setminus X_0$ and $\partial D^1$ to $X_0$) from a quasi-compact space to the Hausdorff space $X_1/X_0\cong S^1$, hence a homeomorphism\why{Def 8.1(iii)}. So $q_\beta$ is a homeomorphism. So $\psi=h_1q_\beta q\colon S^1=X_1\to\partial D^2=S^1$ is a homeomorphism, defined without reference to any $2$-cell. For a $2$-cell $\alpha$, $\chi_\alpha|_{\partial D^2}=\varphi_\alpha$ (followed by $X_1\subseteq X_2$), so the map of Thm 11.4 is $\psi\circ\varphi_\alpha\colon S^1\to S^1$. Then $d_\alpha=\deg(\psi\varphi_\alpha)=\deg\psi\cdot\deg\varphi_\alpha$\why{Lemma 6.7(ii)} with $\varepsilon=\deg\psi\in\{\pm1\}$\why{Lemma 6.7(iii)}.
+
+\textbf{(b)} $\cC_2=\Z e_a\oplus\Z e_b$, $\cC_1=\Z e_c$, $\cC_0=\Z e_v$ (Cor 10.6). $\cd_2(e_a)=2\varepsilon e_c$, $\cd_2(e_b)=3\varepsilon e_c$ by (a). $\cd_1=0$ (one $0$-cell; Problem 19(b)). So the complex is
+\[0\to\Z^2\xrightarrow{(2\varepsilon\ \ 3\varepsilon)}\Z\xrightarrow{\ 0\ }\Z\to0.\]
+
+\textbf{(c)} $H_0=\Z$. $H_1=\Z/(2\Z+3\Z)=\Z/\Z=0$ (since $1=3-2$). $H_2=\ker\{(x,y)\mapsto\varepsilon(2x+3y)\}$. If $2x+3y=0$ then $3\mid x$, say $x=3t$, so $y=-2t$; hence $H_2=\Z\cdot(3e_a-2e_b)\cong\Z$. $H_n=0$ for $n\ge3$\why{Thm 10.7}. So $X$ has the homology of $S^2$.
+
+\textbf{(d)} Each is a CW complex with the same characteristic maps, so (a) applies, with the same $\psi$ and hence the same $\varepsilon$. $X_1=S^1$: $\Z,\Z$. $X_1\cup e_a$: $0\to\Z\xrightarrow{\pm2}\Z\xrightarrow0\Z$, so $H_0=\Z$, $H_1=\Z/2$, $H_2=0$ ($\pm2$ injective). $X_1\cup e_b$: $H_0=\Z$, $H_1=\Z/3$, $H_2=0$.
+\care{In (c), $H_1=\cC_1/\im\cd_2$ is the quotient by the subgroup \emph{generated} by $2$ and $3$, not by $2\cdot3$. The usual slip is to compute $\Z/2\oplus\Z/3$ ``one cell at a time''. Cellular homology is not additive over cells.}
+
+\block{What counts as complete}
+In (a), why $q$ and $q_\beta$ are homeomorphisms, why $\psi$ is independent of the $2$-cell, and Lemma 6.7 for the degree; the complex; kernel and cokernel computed with a generator. Common gap: in (a), $d_\alpha=\deg\varphi_\alpha$ ``by Thm 11.4'', without the global sign.
+
+\begin{remark}
+Two complexes with very different cells can have the same homology. Hatcher's exercise goes on to show this $X$ is even homotopy equivalent to $S^2$, which we do not prove.
+\end{remark}
+
+% ============================ Problem 21 =============================
+\solhead{U}
+\textbf{(a)} Go around $\partial[0,1]^2$ counterclockwise from $(0,0)$. The bottom edge $(0,0)\to(1,0)$ is $a$. The right edge $(1,0)\to(1,1)$ is $b$ (as $(1,t)\sim(0,t)$, run with increasing $t$). The top edge $(1,1)\to(0,1)$ consists of the points $(1-u,1)\sim(u,0)$, $u$ increasing, so it is $a$ run forwards. The left edge $(0,1)\to(0,0)$ is $b$ run backwards. Word: $aba b^{-1}$. Each letter ends at $v$ and the next starts at $v$, since all corners are $v$ (Problem 14(b)).
+
+\textbf{(b)} Exponent sums: $a$ has $2$, $b$ has $1-1=0$. By Fact W, $\cd_2(e^2)=\varepsilon(2e_a+0\cdot e_b)=2\varepsilon e_a$. With one $0$-cell, $\cd_1=0$ (Problem 19(b)).
+
+\textbf{(c)} $H_0=\Z$. $H_1=(\Z e_a\oplus\Z e_b)/\langle2e_a\rangle\cong\Z/2\oplus\Z$. $H_2=\ker\cd_2=0$, since $x\mapsto2\varepsilon xe_a$ is injective on $\Z$. $H_n=0$ for $n\ge3$\why{Thm 10.7}.
+
+\textbf{(d)} Torus: word $vwv^{-1}w^{-1}$, all exponent sums $0$, all differentials $0$, $H_*(T)=\Z,\Z^2,\Z$ (notes). $H_1(T)\cong\Z^2$ has no element of order $2$, while $H_1(K)$ does, so $H_1(T)\not\cong H_1(K)$. Homotopy equivalences induce isomorphisms on homology\why{Cor 4.19}, so $K\not\simeq T$. $\chi(K)=\chi(T)=0$ (Problem 14), so $\chi$ cannot tell them apart.
+\care{When reading a boundary word, the direction of each edge is fixed by the \emph{characteristic map} of the $1$-cell (here: $a$ from $(0,0)$ to $(1,0)$), not by the direction in which you happen to traverse the boundary. The top edge of $K$ looks like it runs ``backwards'' in the picture, but under the identification it runs forwards along $a$. Getting this wrong gives exponent sum $0$ for $a$ and the torus answer.}
+
+\block{What counts as complete}
+The word with the orientation of the top edge justified by the identification $(1-u,1)\sim(u,0)$; Fact W cited; the quotient $\Z^2/\langle(2,0)\rangle$ identified; the torsion argument in (d), with Cor 4.19. Common gap: word $aba^{-1}b^{-1}$, i.e.\ the torus.
+
+\begin{remark}
+Torsion in $H_1$ detects non-orientability for closed surfaces. That is a standard fact, which this computation illustrates but does not prove.
+\end{remark}
+
+% ============================ Problem 22 =============================
+\solhead{V}
+\textbf{(a)} $X$ has one $0$-cell, one $1$-cell $m$, one $2$-cell with word $mm^{-1}$. Exponent sum of $m$ is $0$, so $\cd_2=0$ (Fact W), and $\cd_1=0$ (one $0$-cell). All groups are $\Z$ in degrees $0,1,2$, so $H_0=H_1=H_2=\Z$ and $H_n=0$ for $n\ge3$\why{Thm 10.7}.
+
+\textbf{(b)} For $\theta\in[0,\pi]$, $[e^{i\theta}]$ runs through $c$ with increasing $\theta$: the letter $c$. For $\theta\in[\pi,2\pi]$, $e^{i\theta}=-e^{i(\theta-\pi)}\sim e^{i(\theta-\pi)}$ with $\theta-\pi\in[0,\pi]$ increasing: again the letter $c$. So the word is $cc$, with exponent sum $2$, and $\cd_2(e_\pm)=2\varepsilon e_c$\why{Fact W}. The sign is the same for $e_+$ and $e_-$. The map in Thm 11.4 depends only on $\chi_\alpha|_{\partial D^2}$ (and on $h_1$, $q_c$, $q$, which do not depend on $\alpha$), and $\chi_{e_+}|_{\partial D^2}=\chi_{e_-}|_{\partial D^2}$ is the quotient map $S^1\to Y_1$.
+\care{Fact W only fixes $\varepsilon$ up to a global sign. Whether $e_+$ and $e_-$ get the same or opposite signs depends on the characteristic maps chosen. With the given ones (both restricting to the quotient map $S^1\to Y_1$) the signs agree. If one had parametrised the southern hemisphere by $(x,y)\mapsto(x,-y,-\sqrt{\cdots})$, its attaching loop would run the other way and give $-2\varepsilon$, changing the generator of $H_2$ but not the groups.}
+
+\textbf{(c)} $\cd_1=0$ and $\cd_2(xe_++ye_-)=2\varepsilon(x+y)e_c$. $H_0=\Z$; $H_1=\Z e_c/2\Z e_c\cong\Z/2$; $H_2=\ker\cd_2=\{x+y=0\}=\Z(e_+-e_-)\cong\Z$; $H_n=0$ for $n\ge3$.
+
+\textbf{(d)} $Y_1\cup e_+$ has complex $0\to\Z\xrightarrow{2\varepsilon}\Z\xrightarrow0\Z\to0$, so $H_*=\Z,\Z/2,0$. This is Thm 11.9 for $k=2$: $H_0=\Z$, $H_1=\Z/2$ ($1$ odd, $0<1<2$), $H_2=0$ ($2=k$ even).
+
+\block{What counts as complete}
+Words with justification (especially the second half of the loop in (b)); the reason the two hemispheres give the same sign; kernel and cokernel. Common gap: in (b), $\cd_2(e_\pm)=\pm2$ with independent signs and then $H_2=0$ or $\Z$ ``depending''.
+
+\begin{remark}
+$Y$ is two copies of $\RP^2$'s $2$-cell glued along $\RP^1$. $H_2$ is generated by their difference: the ``sphere'' $e_+-e_-$ survives, while the $1$-skeleton still sees the doubling.
+\end{remark}
+
+% ============================ Problem 23 =============================
+\solhead{W}
+\textbf{(a)} $g^{-1}(v)=\{u\}$ ($g$ bijective). So the setup holds with $m=1$, and Prop 11.8 gives $\deg g=\deg g|_u$.
+
+\textbf{(b)} Def 11.7 defines $\deg f|_u$ through the map $(f|_U)_*\colon H_n(U,U\setminus u)\to H_n(V,V\setminus v)$ induced by the map of pairs $f|_U$ (a map of pairs because $f^{-1}(v)\cap U=\{u\}$ and $f(U)\subseteq V$), and through generators that depend only on $U$, $u$, $V$, $v$ and $1\in H_n(S^n)$. Nothing about the other preimage points of $f$ or $g$ enters. If $f|_U=g|_U$, these data coincide, so $\deg f|_u=\deg g|_u$.
+
+\textbf{(c)} $F(x)=N$ iff $x_0=\dots=x_{n-1}=0$ and $|x_n|=1$, so $F^{-1}(N)=\{N,S\}$ with $S=-N$. Take $U_+=\{x_n>0\}$, $U_-=\{x_n<0\}$ (disjoint, open, containing $N$ resp.\ $S$) and $V=U_+$. Then $F(U_\pm)\subseteq U_+$ ($F$ makes the last coordinate $|x_n|>0$). On $U_+$, $F=\id$; on $U_-$, $F=r$, the reflection in $x_n$. Now $\id$ and $r$ are homeomorphisms with $\id^{-1}(N)=\{N\}$, $r^{-1}(N)=\{S\}$, $\id(U_+)\subseteq V$, $r(U_-)\subseteq V$. (b) applies with $U=U_+$ for $(F,\id)$ and with $U=U_-$ for $(F,r)$, although $F^{-1}(N)=\{N,S\}$ while $\id^{-1}(N)=\{N\}$ and $r^{-1}(N)=\{S\}$. By (b) and (a): $\deg F|_N=\deg\id|_N=\deg\id=1$ and $\deg F|_S=\deg r|_S=\deg r=-1$\why{Cor 6.9}. By Prop 11.8, $\deg F=1+(-1)=0$.
+\care{(b) is what allows the passage from $F$ to the homeomorphisms $\id$ and $r$: the \emph{global} degree of $F$ and of $r$ are unrelated, but their \emph{local} degrees at $S$ coincide because $F=r$ on $U_-$. Applying (a) to $F$ directly is wrong: $F$ is not a homeomorphism.}
+
+\textbf{(d)} $F(S^n)\subseteq D_+$. Write $F=\iota\circ F'$ with $F'\colon S^n\to D_+$ and $\iota\colon D_+\hookrightarrow S^n$, both continuous. $D_+$ is contractible via $H(x,t)=\frac{(1-t)x+tN}{\|(1-t)x+tN\|}$. The denominator is non-zero: the last coordinate is $(1-t)x_n+t$, which is $>0$ for $t>0$ (as $x_n\ge0$), and for $t=0$ the vector is $x\ne0$. $H$ lands in $D_+$, $H_0=\id$, $H_1\equiv N$. So $\rH_n(D_+)=0$\why{Cor 6.3}, and $F_*=\iota_*F'_*=0$ on $\rH_n(S^n)$\why{functoriality}: $\deg F=0$, in agreement with (c).
+
+\block{What counts as complete}
+(a) via Prop 11.8 with $m=1$; (b) by inspecting Def 11.7; (c) the preimage, a valid choice of $U_\pm$, $V$ (including $F(U_\pm)\subseteq V$), and the reduction to $\id$ and $r$; (d) the contraction with the denominator checked. Common gap: computing $\deg F|_S=\deg F$ ``since $F$ is a reflection near $S$'' without (b).
+
+\begin{remark}
+This is the template for Problem 24, and for Hatcher's ``pinch-and-reflect'' maps. Near each preimage the map agrees with a homeomorphism of known degree, and the local degrees add.
+\end{remark}
+
+% ============================ Problem 24 =============================
+\solhead{X}
+\textbf{(a)} For $x\in U_1$, $\tau(x)=-x\in U_2$ and $f|_{U_2}(\tau x)=(-(-x_1),\dots,-(-x_n))=(x_1,\dots,x_n)=f|_{U_1}(x)$. Composing with $h_n$: $F|_{U_1}=F|_{U_2}\circ\tau$.
+
+\textbf{(b)} $\kappa_2\tau_*(g_1)=a_*\kappa_1(g_1)=a_*j_1(1)=j_2a_*(1)=j_2\bigl((-1)^{n+1}\cdot1\bigr)=(-1)^{n+1}j_2(1)=(-1)^{n+1}\kappa_2(g_2)$. The steps use functoriality twice, the definition of $g_1$, Cor 6.10 (with $\rH_n=H_n$ for $n\ge1$), linearity, and the definition of $g_2$. Since $\kappa_2$ is an isomorphism (excision), $\tau_*(g_1)=(-1)^{n+1}g_2$. By (a), as maps of pairs $(U_1,U_1\setminus u_1)\to(V,V\setminus v)$, $F|_{U_1}=F|_{U_2}\circ\tau$, so
+\[(\deg F|_{u_1})\cdot1=(F|_{U_1})_*g_1=(F|_{U_2})_*\tau_*g_1=(-1)^{n+1}(F|_{U_2})_*g_2=(-1)^{n+1}(\deg F|_{u_2})\cdot1,\]
+where $1$ is the generator of $H_n(V,V\setminus v)$. Hence $\deg F|_{u_1}=(-1)^{n+1}\deg F|_{u_2}$, equivalently $\deg F|_{u_2}=(-1)^{n+1}\deg F|_{u_1}$.
+\care{The notes compress this to ``since the antipodal map has degree $(-1)^{n+1}$''. The point to check is that the local generators at $u_1$ and $u_2$ are \emph{both} defined from the same $1\in H_n(S^n)$, and that the antipodal map relates the two \emph{definitions}. This is the naturality square $j_2a_*=a_*j_1$. Without it, ``$\tau$ has local degree $(-1)^{n+1}$'' has no meaning, since $\tau$ goes between two different local homology groups.}
+
+\textbf{(c)} $f|_{U_1}\colon U_1\to V'$ is a homeomorphism mapping $u_1\mapsto v'$, so it induces an isomorphism $H_n(U_1,U_1\setminus u_1)\to H_n(V',V'\setminus v')$, i.e.\ generator to $\pm$generator. For any homeomorphism $h_n$, $\deg(h_n\circ f)|_{u_1}=\pm1$. If it is $-1$, replace $h_n$ by $\rho\circ h_n$ with $\rho$ a reflection of $S^n$ (degree $-1$, Cor 6.9), as in Remark 11.6. The target data become $\rho(V)$, $\rho(v)$. The argument of (b), with $\rho$ in place of $a$ (naturality of $j$ and of excision), shows that $(\rho|_V)_*$ sends the generator of $H_n(V,V\setminus v)$ to $\deg(\rho)=-1$ times the generator of $H_n(\rho V,\rho V\setminus\rho v)$. So the local degree at $u_1$ changes sign and becomes $+1$. With $\deg F|_{u_1}=1$, (b) gives $\deg F|_{u_2}=(-1)^{n+1}$, and Prop 11.8 gives $\deg F=1+(-1)^{n+1}$. By Thm 11.4, $\cd_{n+1}=\pm(1+(-1)^{n+1})$: $\pm2$ if $n+1$ is even, $0$ if $n+1$ is odd. The cellular complex of $\RP^k$ is $\Z$ in each degree $0,\dots,k$, with $\cd_j=\pm2$ for even $j$ and $\cd_j=0$ for odd $j$ ($1\le j\le k$). The argument above gives $\cd_{n+1}$ only for $n\ge1$, i.e.\ $j\ge2$. For $j=1$: $\RP^k$ has a single $0$-cell, so $\cd_1=0$ (Problem 19(b)). The notes have the same gap.
+
+\textbf{(d)} $\RP^2$: $0\to\Z\xrightarrow{\pm2}\Z\xrightarrow0\Z\to0$, so $H_*=\Z,\Z/2,0$. $\RP^3$: $0\to\Z\xrightarrow0\Z\xrightarrow{\pm2}\Z\xrightarrow0\Z\to0$, so $H_0=\Z$, $H_1=\Z/2$, $H_2=\ker(\pm2)/\im0=0$, $H_3=\ker0=\Z$. Both agree with Thm 11.9.
+
+\textbf{(e)} $\RP^4/\RP^1$: cells in degrees $0,2,3,4$; $\cd_4=\pm2$, $\cd_3=0$, $\cd_2=0$ (quotient complex fact). $H_0=\Z$, $H_1=0$, $H_2=\Z/\im\cd_3=\Z$, $H_3=\ker\cd_3/\im\cd_4=\Z/2$, $H_4=\ker\cd_4=0$. $\RP^3/\RP^1$: cells $0,2,3$ with $\cd_3=0$, $\cd_2=0$, so $H_*=\Z,0,\Z,\Z$.
+General, $1\le m<n$: $H_0=\Z$; $H_i=0$ for $1\le i\le m$. For $i=m+1$: $H_{m+1}=\Z$ if $n=m+1$ or $m$ is odd, and $\Z/2$ if $m$ is even and $n\ge m+2$. For $m+2\le i\le n-1$: $\Z/2$ for $i$ odd, $0$ for $i$ even. If $n\ge m+2$: $H_n=\Z$ for $n$ odd, $0$ for $n$ even. $H_i=0$ for $i>n$. (Here $\cd_{m+2}=\pm(1+(-1)^{m+2})$, which is $\pm2$ iff $m$ is even.)
+
+\block{What counts as complete}
+The two naturality identities written out in (b), with the appeal to injectivity of $\kappa_2$; in (c), why $h_n$ can be adjusted, and Prop 11.8; the complexes and homology in (d)--(e), with the parity bookkeeping. Common gaps: in (b), ``the local degree at $u_2$ is the degree of the antipodal map'' without the naturality argument; in (e), forgetting that $\cd_{m+1}=0$ in the quotient.
+
+\begin{remark}
+The parity pattern $0,\pm2,0,\pm2,\dots$ of the differentials of $\RP^k$ is the source of all $2$-torsion in its homology. Over $\Z/2$ every differential becomes $0$. (That needs Thm 11.4 with coefficients, which the notes do not state.)
+\end{remark}

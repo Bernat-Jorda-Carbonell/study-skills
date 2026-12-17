@@ -1,0 +1,125 @@
+% ================= Solutions 18-25 =================
+\showprob{18}
+\begin{solution}
+\textbf{(a)} If $x_0\times y\in A$ for some $y$, then $x_0=\pi_1(x_0\times y)\in\pi_1(A)$, contrary to assumption. So $x_0\times Y\cap A=\emptyset$, i.e.\ $x_0\times Y\subset N$. $N$ is open as the complement of the closed $A$.
+
+\textbf{(b)} $Y$ compact, $N$ open $\supset x_0\times Y$: there is a neighbourhood $W$ of $x_0$ with $W\times Y\subset N$\why{Lemma 26.8}. If $x\in W\cap\pi_1(A)$, then $x=\pi_1(x\times y)$ with $x\times y\in A$; but $x\times y\in W\times Y\subset N=(X\times Y)-A$. Contradiction. So $W\cap\pi_1(A)=\emptyset$.
+
+\textbf{(c)} Each $x_0\in X-\pi_1(A)$ has a neighbourhood $W\subset X-\pi_1(A)$; so $X-\pi_1(A)$ is a union of open sets, open; $\pi_1(A)$ is closed.
+
+\textbf{(d)} $m(x\times y)=xy$ is continuous on $\R^2$\why{Thm 21.5 applied to $\pi_1,\pi_2$}, so $A=m^{-1}(\{1\})$ is closed\why{Thm 18.1}. $\pi_1(A)=\{x:\exists y,\ xy=1\}=\R-\{0\}$, not closed ($0$ is a limit point). Here $Y=\R$ is not compact.
+\care{The tube lemma needs the \emph{whole slice} $x_0\times Y$ inside $N$; that is what (a) checks, and it is exactly where ``$x_0\notin\pi_1(A)$'' is used. For each single point $x_0\times y$ you would get a basis box $U_y\times V_y$; compactness of $Y$ is what lets you intersect finitely many $U_y$ (that is the proof of Lemma 26.8).}
+\end{solution}
+\block{What counts as complete} The slice inclusion with reason, the tube lemma with its hypotheses, the disjointness argument, and the openness of the complement as a union. In (d), closedness of the hyperbola needs a reason (preimage of a closed set).
+\begin{remark}Equivalent formulation: if $Y$ is compact, $X\times Y\to X$ is a closed map for \emph{every} $X$; the converse (closed projections for every $X$ force $Y$ compact) is also true, but it is not proved here or in Munkres Ch.\,3.\end{remark}
+\clearpage
+
+\showprob{19}
+\begin{solution}
+\textbf{(a)} Let $x_0\times y_0\notin G_f$, i.e.\ $y_0\ne f(x_0)$. Choose disjoint neighbourhoods $V\ni f(x_0)$, $V'\ni y_0$\why{$Y$ Hausdorff}. $U=f^{-1}(V)$ is open\why{$f$ continuous}, so $U\times V'$ is a neighbourhood of $x_0\times y_0$. If $x\times f(x)\in U\times V'$ then $f(x)\in V\cap V'=\emptyset$; so $U\times V'\cap G_f=\emptyset$. The complement of $G_f$ is open. Only ``$Y$ Hausdorff'' was used.
+
+\textbf{(b)} $X\times(Y-V)$ is closed (product of closed sets; its complement $X\times V$ is open), so $G_f\cap(X\times(Y-V))$ is closed. $Y$ compact, so $K$ is closed\why{Problem 18}. If $x_0\in K$, then $x_0\times y\in G_f$ with $y\notin V$, i.e.\ $y=f(x_0)\notin V$: false. So $U=X-K$ is a neighbourhood of $x_0$. If $x\in U$ and $f(x)\notin V$, then $x\times f(x)\in G_f\cap(X\times(Y-V))$, so $x\in K$: contradiction. Hence $f(U)\subset V$, and $f$ is continuous\why{Thm 18.1(4)}.
+
+\textbf{(c)} $G_f=H\cup\{0\times0\}$ with $H=\{x\times y:xy=1\}$: indeed for $x\ne0$ the point $x\times(1/x)\in H$, and every point of $H$ has $x\ne0$, $y=1/x$. $H$ is closed (Problem 18(d)), $\{0\times0\}$ is closed\why{Thm 17.8}, so $G_f$ is closed. $f$ is not continuous at $0$: $(-1,1)$ is a neighbourhood of $f(0)=0$, but every neighbourhood $U$ of $0$ contains some $1/n$ with $n\ge2$, and $f(1/n)=n\notin(-1,1)$; so no $U$ has $f(U)\subset(-1,1)$\why{Thm 18.1(4)}. $Y=\R$ is not compact.
+\care{In (b) the inference ``$K$ closed'' is the compactness step, and it is not about $f$ at all -- it is the projection being closed. Make sure you show $x_0\notin K$ (uses $f(x_0)\in V$) and $f(U)\subset V$ (uses the definition of $K$); these are the two halves of Thm 18.1(4).}
+\end{solution}
+\block{What counts as complete} (a) with an explicit box disjoint from the graph and the remark that compactness was not used; (b) closedness of $X\times(Y-V)$, Problem 18 invoked, $x_0\notin K$, and $f(U)\subset V$; (c) closedness of the graph with reasons and a failure of continuity.
+\begin{remark}This is a typical ``compact Hausdorff makes it continuous'' statement: closedness of a graph is a cheap algebraic check; compactness of the target upgrades it to continuity.\end{remark}
+\clearpage
+
+\showprob{20}
+\begin{solution}
+\textbf{(a)} The metric topology is Hausdorff (§21: $B(x,\varepsilon)$, $B(y,\varepsilon)$ disjoint for $\varepsilon=d(x,y)/2$), so $A$ is closed\why{Thm 26.3}.
+
+\textbf{(b)} If $A=\emptyset$ it is bounded. Fix $x_0\in A$. The balls $B(x_0,n)$, $n\in\Z_+$, are open in $X$ and cover $A$; finitely many cover $A$\why{Lemma 26.1}, so $A\subset B(x_0,M)$ for the largest such $n=M$ (the balls are nested). For $a,a'\in A$: $d(a,a')\le d(a,x_0)+d(x_0,a')<2M$. So $A$ is bounded.
+
+\textbf{(c)} $(\R,\bar d)$, $\bar d=\min(|x-y|,1)$, has the standard topology\why{Thm 20.1}. $A=\R$ is closed (in itself) and bounded ($\bar d\le1$), but not compact\why{§26 Example 1}.
+
+\textbf{(d)} Thm 27.3 is about $\R^n$ with the euclidean (or square) metric. ``Bounded'' depends on the metric; ``compact'' only on the topology. $\bar d$ gives the same topology as the euclidean metric but different bounded sets, so ``closed and bounded'' is not a topological condition and cannot characterise compactness in general.
+\care{In (b), Lemma 26.1 lets you cover $A$ by balls open in $X$ (not in $A$). And ``finitely many nested balls cover $A$, hence one does'' should be said: that is where nestedness is used.}
+\end{solution}
+\block{What counts as complete} Hausdorffness of metric spaces stated; an explicit finite subcover and the triangle inequality for the bound; an explicit example with all three properties checked (closed, bounded, not compact) and the topology identified.
+\begin{remark}Munkres's warning after Thm 27.3 (p.\,174): ``compact = closed and bounded in a metric space'' is ``clearly ridiculous as it stands''. (c) is why.\end{remark}
+\clearpage
+
+\showprob{21}
+\begin{solution}
+\textbf{(a)} $d(x,A)=0$ $\Leftrightarrow$ for every $\varepsilon>0$, $\inf\{d(x,a)\}<\varepsilon$ $\Leftrightarrow$ for every $\varepsilon>0$ some $a\in A$ has $d(x,a)<\varepsilon$\why{inf facts} $\Leftrightarrow$ every $B(x,\varepsilon)$ meets $A$ $\Leftrightarrow$ $x\in\ol A$\why{Thm 17.5(b), balls form a basis}.
+
+\textbf{(b)} $h(a)=d(x,a)$ is continuous on $X$ (it is $d(\cdot,\{x\})$, or directly $|d(x,a)-d(x,a')|\le d(a,a')$), hence on $A$\why{Thm 18.2(d)}. $A$ compact, nonempty: $h$ attains its minimum at some $a_0$\why{Thm 27.4}. Then $d(x,a_0)\le d(x,a)$ for all $a$, so $d(x,a_0)$ is a lower bound in the set, and it belongs to the set; it is the infimum: $d(x,A)=d(x,a_0)$.
+
+\textbf{(c)} If $U=X$, every $\varepsilon$ works. Else $B=X-U$ is closed and nonempty. $k(a)=d(a,B)$ is continuous\why{§27 p.\,175}. For $a\in A$, $a\notin B=\ol B$, so $k(a)>0$\why{(a)}. By Thm 27.4, $k$ has a minimum $\varepsilon=k(a_0)>0$ on $A$. Now let $d(x,A)<\varepsilon$: there is $a\in A$ with $d(x,a)<\varepsilon\le d(a,B)$. If $x\in B$ then $d(a,B)\le d(a,x)<\varepsilon$, contradiction; so $x\in U$. Hence $U(A,\varepsilon)\subset U$.
+
+\textbf{(d)} $F(x\times y)=\frac1{1+x^2}-|y|$ is continuous\why{Thm 21.5, $|\cdot|$ continuous}, so $U=F^{-1}((0,\infty))$ is open\why{Thm 18.1}; $A\subset U$ since $F(x\times0)>0$. $A$ is closed ($=\pi_2^{-1}(\{0\})$). Given $\varepsilon>0$, choose $x$ with $\frac1{1+x^2}<\varepsilon/2$. The point $z=x\times(\varepsilon/2)$ has $d(z,A)\le d(z,x\times0)=\varepsilon/2<\varepsilon$, so $z\in U(A,\varepsilon)$, but $|\varepsilon/2|>\frac1{1+x^2}$, so $z\notin U$.
+\care{In (c), positivity of $k$ on $A$ is \emph{not} enough: an inf of positive numbers can be $0$. Compactness (via EVT) is what turns ``positive at each point'' into ``bounded below by $\varepsilon>0$''. (d) shows exactly this failing. In (b), say why the minimum value \emph{is} the infimum.}
+\end{solution}
+\block{What counts as complete} Each ``$\Leftrightarrow$'' in (a) justified; continuity of the function being minimised in (b),(c); $\varepsilon>0$ from the EVT, not from pointwise positivity; in (d), openness of $U$, closedness of $A$, and a point of $U(A,\varepsilon)-U$ for \emph{every} $\varepsilon$.
+\begin{remark}(c) is a ``uniform'' version of openness; it is the same mechanism as the Lebesgue number lemma (Problem 22), and Munkres's own proof of Lemma 27.5 uses the function $d(\cdot,X-A_i)$.\end{remark}
+\clearpage
+
+\showprob{22}
+\begin{solution}
+\textbf{(a)} ($X\neq\emptyset$, so the finite subcover below is nonempty and $\delta$ is a minimum over $n\ge1$ numbers.) $x\in A_x$ open, so $B(x,\rho)\subset A_x$ for some $\rho>0$; set $r(x)=\rho/2$. The balls $B(x,r(x))$, $x\in X$, form an open covering; $X$ compact gives $x_1,\dots,x_n$ with $X=\bigcup_iB(x_i,r(x_i))$; $\delta=\min_ir(x_i)>0$ (finite minimum of positive numbers).
+
+\textbf{(b)} Let $\diam S<\delta$; if $S=\emptyset$ any $A\in\mathcal A$ works. Pick $y\in S$ and $i$ with $y\in B(x_i,r(x_i))$. For $z\in S$: $d(z,x_i)\le d(z,y)+d(y,x_i)<\delta+r(x_i)\le2r(x_i)$. So $S\subset B(x_i,2r(x_i))\subset A_{x_i}\in\mathcal A$.
+
+\textbf{(c)} $\{\gamma^{-1}(U):U\in\mathcal U\}$ is an open covering of $[0,1]$ (continuity; $\mathcal U$ covers $Y$). $[0,1]$ is a compact metric space\why{Cor 27.2}, so it has a Lebesgue number $\delta$\why{Lemma 27.5}. Take $n$ with $1/n<\delta$. $\diam[k/n,(k+1)/n]=1/n<\delta$, so $[k/n,(k+1)/n]\subset\gamma^{-1}(U)$ for some $U$, i.e.\ $\gamma([k/n,(k+1)/n])\subset U$.
+
+\textbf{(d)} Let $f\colon X\to Y$ be continuous, $X$ compact metric, $\varepsilon>0$. $\mathcal A=\{f^{-1}(B(y,\varepsilon/2)):y\in Y\}$ is an open covering of $X$; let $\delta$ be a Lebesgue number. If $d_X(x_1,x_2)<\delta$, then $\diam\{x_1,x_2\}<\delta$, so $\{x_1,x_2\}\subset f^{-1}(B(y,\varepsilon/2))$ for some $y$, and $d_Y(f(x_1),f(x_2))\le d_Y(f(x_1),y)+d_Y(y,f(x_2))<\varepsilon$.
+
+\textbf{(e)} $\mathcal A$ covers $(0,1)$ (each $x>0$ exceeds some $1/n$). Given $\delta>0$, $S=(0,\min(\delta,1)/2)$ has diameter $<\delta$ but is not contained in any $(1/n,1)$ (it contains points $<1/n$). No Lebesgue number. $(0,1)$ is not compact.
+\care{In (a), $\delta>0$ needs the minimum to be over \emph{finitely} many radii -- this is the only use of compactness. The factor $2$ in $B(x,2r(x))$ is what absorbs the triangle inequality in (b); with $B(x,r(x))\subset A_x$ the argument fails. In (c), the cover of $[0,1]$ is by preimages, so continuity of $\gamma$ is used to make it open.}
+\end{solution}
+\block{What counts as complete} Finiteness giving $\delta>0$; the triangle-inequality estimate with strict inequality; in (c) the preimage cover and an explicit $n$; in (d) the specific covering by preimages of $\varepsilon/2$-balls; in (e) a set of small diameter for \emph{every} $\delta$.
+\begin{remark}(c) is the step used in path-lifting and van Kampen arguments: it lets you cut a path into finitely many pieces each lying in a nice open set.\end{remark}
+\clearpage
+
+\showprob{23}
+\begin{solution}
+\textbf{(a)} $N(x)=|Tx|$ is a norm on $\R^n$: homogeneity and the triangle inequality transfer by linearity of $T$; $N(x)=0\Rightarrow Tx=0\Rightarrow x=0$ by injectivity. $T$ is a bijective isometry $(\R^n,d_N)\to(V,d)$: $d(Tx,Ty)=|T(x-y)|=N(x-y)$. Hence $y\in B_N(x,r)\iff Ty\in B_{|\cdot|}(Tx,r)$, and since $T$ is surjective, $T(B_N(x,r))=B_{|\cdot|}(Tx,r)$.
+
+\textbf{(b)} Open sets are unions of balls, and $T$, $T^{-1}$ carry balls to balls by (a); so $U\subset V$ is $|\cdot|$-open iff $T^{-1}(U)$ is $N$-open. If every norm on $\R^n$ induces the euclidean topology $\mathcal E$, then for two norms $|\cdot|_1,|\cdot|_2$ on $V$ both topologies equal $\{T(W):W\in\mathcal E\}$, so they coincide.
+
+\textbf{(c)} $x=\sum x_ie_i$, so $N(x)\le\sum|x_i|N(e_i)\le\|x\|\sum N(e_i)=C\|x\|$\why{triangle, homogeneity, $|x_i|\le\|x\|$}.
+
+\textbf{(d)} $N(x)\le N(x-y)+N(y)$ and symmetrically, so $|N(x)-N(y)|\le N(x-y)\le C\|x-y\|$\why{(c)}; given $\varepsilon$, $\delta=\varepsilon/C$ works ($C>0$ as $N(e_1)>0$).
+
+\textbf{(e)} $S^{n-1}$ is closed (preimage of $\{1\}$ under the continuous $\|\cdot\|$) and bounded in $\R^n$, hence compact\why{Thm 27.3}, and nonempty ($n\ge1$). $N|_{S^{n-1}}$ is continuous\why{(d)}, so it attains a minimum $c=N(x_0)$\why{Thm 27.4}; $x_0\ne0$, so $c>0$\why{positivity}. For $x\ne0$: $N(x)=\|x\|\,N(x/\|x\|)\ge c\|x\|$; for $x=0$ trivially.
+
+\textbf{(f)} $N$-topology finer than euclidean: given $x,\varepsilon$, $\delta=c\varepsilon$: $N(y-x)<c\varepsilon\Rightarrow\|y-x\|\le N(y-x)/c<\varepsilon$, i.e.\ $B_N(x,c\varepsilon)\subset B_{\|\cdot\|}(x,\varepsilon)$\why{Lemma 20.2}. Euclidean finer than $N$-topology: $B_{\|\cdot\|}(x,\varepsilon/C)\subset B_N(x,\varepsilon)$ by (c)\why{Lemma 20.2}. So they are equal.
+\care{The lower bound (e) is the only place compactness enters, and it cannot be obtained by algebra alone. (In infinite dimensions norms need not give the same topology; the proof above breaks exactly where the unit sphere is used as a compact set.) Also note (e) needs continuity of $N$ \emph{with respect to the euclidean metric} -- that is why (d) comes first, and why it uses (c).}
+\end{solution}
+\block{What counts as complete} A real reduction in (a)--(b) (not ``wlog $V=\R^n$''); both inequalities; continuity of $N$ before applying the EVT; compactness of $S^{n-1}$ with a reason; Lemma 20.2 in both directions.
+\begin{remark}So ``the'' topology of a finite-dimensional real vector space is well defined -- used implicitly whenever one speaks of $\mathrm{GL}_n(\R)$ or a tangent space as a topological space.\end{remark}
+\clearpage
+
+\showprob{24}
+\begin{solution}
+\textbf{(a)} $U$ is open in $\Q$, so $U=W\cap\Q$ with $W$ open in $\R$\why{subspace topology}; $x\in W$, so $(x-\varepsilon,x+\varepsilon)\subset W$ for some $\varepsilon>0$; then $(x-\varepsilon,x+\varepsilon)\cap\Q\subset U$.
+
+\textbf{(b)} $C$ is compact as a subspace of $\R$\why{standard fact}, and $\R$ is Hausdorff, so $C$ is closed in $\R$\why{Thm 26.3}.
+
+\textbf{(c)} $C\supset U\supset(x-\varepsilon,x+\varepsilon)\cap\Q=:R$; $C$ closed in $\R$, so $C\supset\ol R$ (closure in $\R$)\why{monotonicity of closure}. Every $z\in[x-\varepsilon,x+\varepsilon]$ is in $\ol R$: every neighbourhood of $z$ contains an open interval around $z$, which meets $(x-\varepsilon,x+\varepsilon)$ in an open interval, which contains rationals\why{Thm 17.5(a), density}. So $C\supset[x-\varepsilon,x+\varepsilon]$, which contains irrationals; but $C\subset\Q$. Contradiction. $\Q$ is not locally compact at any point.
+
+\textbf{(d)} $\R^n$ is locally compact\why{§29 Example 2} and Hausdorff, so every open $A\subset\R^n$ is locally compact\why{Cor 29.3}. $\Q$ is neither open nor closed in $\R$ (every interval meets $\R-\Q$; $\ol\Q=\R$), so Cor 29.3 says nothing about it.
+\care{Step (b) silently switches ambient space: compactness is intrinsic (a property of $C$ with its subspace topology), so ``compact in $\Q$'' and ``compact in $\R$'' agree; but \emph{closedness} is not intrinsic ($C$ is trivially closed in itself). Thm 26.3 must be applied in $\R$, which is Hausdorff and contains the irrationals we need.}
+\end{solution}
+\block{What counts as complete} The neighbourhood written as $W\cap\Q$; the passage from $\Q$ to $\R$ explicitly justified; closedness via Thm 26.3 in $\R$; an argument that the closure of $R$ contains an irrational. In (d), both hypotheses of Cor 29.3 named.
+\begin{remark}$\Q$ is a subspace of the locally compact Hausdorff space $\R$ that is not locally compact: local compactness is not inherited by arbitrary subspaces. Cor 29.3 names the safe cases (open or closed subspaces).\end{remark}
+\clearpage
+
+\showprob{25}
+\begin{solution}
+\textbf{(a)} $\tau(t)\in S^1$: $\frac{4t^2+(t^2-1)^2}{(t^2+1)^2}=\frac{(t^2+1)^2}{(t^2+1)^2}=1$; second coordinate $\frac{t^2-1}{t^2+1}<1$, so $\tau(t)\neq N$. $\sigma(\tau(t))=\frac{2t/(t^2+1)}{1-(t^2-1)/(t^2+1)}=\frac{2t/(t^2+1)}{2/(t^2+1)}=t$. For $u\times v\in S^1-\{N\}$, $u^2=1-v^2=(1-v)(1+v)$ and $v\ne1$; with $t=u/(1-v)$: $t^2=\frac{1+v}{1-v}$, $t^2+1=\frac{2}{1-v}$, $t^2-1=\frac{2v}{1-v}$, so $\tau(t)=\frac{2u}{1-v}\cdot\frac{1-v}{2}\times v=u\times v$. Both maps are continuous (rational functions with nonvanishing denominators, Thm 21.5, 18.4; restrictions of domain/range, Thm 18.2(d),(e)), mutually inverse: $\sigma$ is a homeomorphism.
+
+\textbf{(b)} $\Phi$ maps $S^1-\{N\}$ bijectively onto $\R$ (by (a)) and $N$ to $\infty$; $Y=\R\sqcup\{\infty\}$, so $\Phi$ is bijective.
+
+\textbf{(c)} For $U$ open in $\R$ (type (1)), $\infty\notin U$, so $\Phi^{-1}(U)=\sigma^{-1}(U)$, open in $S^1-\{N\}$ (continuity of $\sigma$). $\{N\}$ is closed in $S^1$\why{Thm 17.8, $S^1$ Hausdorff}, so $S^1-\{N\}$ is open in $S^1$, and $\Phi^{-1}(U)$ is open in $S^1$\why{Lemma 16.2}.
+
+\textbf{(d)} For $C\subset\R$ compact (type (2)): $\Phi^{-1}(Y-C)=\{N\}\cup\bigl((S^1-\{N\})-\sigma^{-1}(C)\bigr)=S^1-\sigma^{-1}(C)=S^1-\tau(C)$. $\tau(C)$ is compact\why{Thm 26.5}, so closed in the Hausdorff $S^1$\why{Thm 26.3}; its complement is open.
+
+\textbf{(e)} By (c), (d), $\Phi$ is continuous (all open sets of $Y$ are of type (1) or (2)). $S^1$ is compact\why{Thm 27.3}; $Y$ is Hausdorff\why{Thm 29.1, as $\R$ is locally compact Hausdorff}. $\Phi$ is a continuous bijection, so a homeomorphism\why{Thm 26.6}. Uses: compactness of $C$ and Hausdorffness of $S^1$ in (d); Hausdorffness of $S^1$ in (c); compactness of $S^1$ and Hausdorffness of $Y$ in (e).
+\care{Proving $\Phi^{-1}$ continuous directly would mean showing $\Phi(W)$ open in $Y$ for each open $W\ni N$ in $S^1$, i.e.\ that $\R-\sigma(W-\{N\})$ is compact -- possible but it is precisely what Thm 26.6 saves. Also, in (d), $\sigma^{-1}(C)=\tau(C)$ is a set identity that uses $\tau=\sigma^{-1}$; write it.}
+\end{solution}
+\block{What counts as complete} The two composite identities in (a) (not just one); bijectivity of $\Phi$; continuity on \emph{both} types of open sets of $Y$; the Hausdorffness of $Y$ cited from Thm 29.1; and the final appeal to Thm 26.6 with both hypotheses named.
+\begin{remark}The same argument with $\sigma\colon S^n-\{N\}\to\R^n$ gives $(\R^n)^*\cong S^n$ (Lee Problem 4-12; Munkres states the case $n=2$ in §29 Example 4).\end{remark}

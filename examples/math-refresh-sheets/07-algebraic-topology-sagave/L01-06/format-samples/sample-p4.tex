@@ -1,0 +1,69 @@
+\input{preamble}
+\newcommand{\block}[1]{\par\medskip\noindent\textbf{#1.}\ }
+\newcommand{\why}[1]{\ \textsf{\small[#1]}}
+\newcommand{\care}[1]{\par\noindent\fbox{\parbox{0.97\linewidth}{\small\textbf{Rigour note.} #1}}\par}
+\begin{document}
+\begin{center}\Large Sample: Problem 4 scaffolded\end{center}
+
+\section*{Sheet version}
+
+\begin{problem}[$H_1(\R,\Q)$]
+Consider $\Q\subset\R$ with the subspace topology. Goal: $H_1(\R,\Q)$ is free abelian; find a basis and explicit $1$-chains representing it. Steps:
+\begin{enumerate}
+\item Write the part of the long exact sequence of the pair $(\R,\Q)$ around $H_1(\R,\Q)$, and conclude $H_1(\R,\Q)\cong\ker\bigl(i_*\colon H_0(\Q)\to H_0(\R)\bigr)$.
+\item Show that the path components of $\Q$ are the single points. Conclude $H_0(\Q)\cong\Z[\Q]$ and $H_0(\R)\cong\Z$.
+\item Show that under these identifications $i_*$ is the augmentation $\sum a_qq\mapsto\sum a_q$, and find a basis of its kernel.
+\item For $q,q'\in\Q$ let $\sigma_{q,q'}\colon\Delta^1\to\R$ be the affine path from $q$ to $q'$. Compute $\partial\sigma_{q,q'}$, explain why $\sigma_{q,q'}$ is a cycle in $C(\R)/C(\Q)$, and show that $\delta[\sigma_{q,q'}]$ is your basis element. Conclude.
+\end{enumerate}
+\end{problem}
+
+\block{Definitions}
+\begin{itemize}[leftmargin=*,nosep]
+\item \emph{Relative chain complex / relative homology} (Def 4.13): $C(X,X')=C(X)/C(X')$, with $C_n(X')\subseteq C_n(X)$ the chains made of simplices with image in $X'$; $H_n(X,X')=H_n(C(X,X'))$. A \emph{relative cycle} is $c\in C_n(X)$ with $\partial c\in C_{n-1}(X')$.
+\item \emph{Path component}: maximal path-connected subset; $\pi_0(X)$ is the set of path components.
+\item \emph{Boundary of a $1$-simplex} (Def 2.4): $\partial\sigma=\sigma\circ\delta_0-\sigma\circ\delta_1=\sigma(0,1)-\sigma(1,0)$: endpoint minus starting point, where $(1,0)$ is the start under $\iota\colon(1-t,t)\mapsto t$.
+\item \emph{Augmentation}: the map $\Z[M]\to\Z$, $\sum a_xx\mapsto\sum a_x$.
+\end{itemize}
+
+\block{Use}
+\begin{itemize}[leftmargin=*,nosep]
+\item Step (a): \textbf{Cor 4.14} (long exact sequence of a pair): $\cdots\to H_1(X')\to H_1(X)\to H_1(X,X')\xrightarrow{\delta}H_0(X')\xrightarrow{i_*}H_0(X)\to\cdots$. \textbf{Contractibility of $\R$} (Example 1.5: $(x,t)\mapsto(1-t)x$) + \textbf{Cor 4.19} (homotopy equivalences induce isomorphisms) + \textbf{Lemma 2.9} ($H_1(\ast)=0$). \textbf{Exactness} means: $\ker\delta=\im(H_1(\R)\to H_1(\R,\Q))$ and $\im\delta=\ker i_*$.
+\item Step (b): image of a connected space under a continuous map is connected; connected subsets of $\R$ are intervals; every interval with two points contains an irrational. \textbf{Thm 2.16}: $\psi_X\colon\Z[\pi_0(X)]\to H_0(X)$ is an isomorphism.
+\item Step (c): \textbf{naturality of $\psi$}: for $i\colon X'\to X$, $i_*\circ\psi_{X'}=\psi_X\circ\Z[\pi_0(i)]$, because $i_*$ sends the $0$-simplex $\tilde x$ to $\widetilde{i(x)}$ (this is the computation; no theorem). Basis of $\{\sum a_qq:\sum a_q=0\}$: linear algebra.
+\item Step (d): \textbf{construction of $\delta$} (before Lemma 4.9): for a relative cycle $c$, $\delta[c]=[\partial c]$ with $\partial c$ viewed in $C_0(X')$.
+\end{itemize}
+
+\block{Hints}
+(a) Which groups in the sequence vanish, and what does exactness then say about $\delta$? (b) A path in $\Q$ is a path in $\R$ landing in $\Q$. (c) For the basis: fix an enumeration $q_0,q_1,\dots$ of $\Q$ and subtract $q_0$. (d) $\partial\sigma_{q,q'}$ lies in $C_0(\Q)$ -- that is the whole point.
+
+\section*{Solution version}
+
+\begin{solution}
+\textbf{(a)} The long exact sequence of the pair (Cor 4.14) contains
+\[H_1(\R)\xrightarrow{\ j_*\ }H_1(\R,\Q)\xrightarrow{\ \delta\ }H_0(\Q)\xrightarrow{\ i_*\ }H_0(\R).\]
+$\R$ is contractible\why{Example 1.5: $H(x,t)=(1-t)x$ is a homotopy from $\id_\R$ to the constant map $0$, so $\{0\}\to\R$ is a homotopy equivalence}, hence $H_1(\R)\cong H_1(\ast)=0$\why{Cor 4.19 + Lemma 2.9}. Exactness at $H_1(\R,\Q)$ gives $\ker\delta=\im j_*=0$, so $\delta$ is injective; exactness at $H_0(\Q)$ gives $\im\delta=\ker i_*$. Therefore $\delta\colon H_1(\R,\Q)\xrightarrow{\cong}\ker i_*$.
+
+\care{``$\delta$ is injective'' needs $H_1(\R)=0$, and $H_1(\R)=0$ needs \emph{both} contractibility and homotopy invariance. Writing ``$H_1(\R)=0$ since $\R$ is contractible'' is fine only because Cor 4.19 is a theorem you may cite; it is not a tautology.}
+
+\textbf{(b)} Let $\gamma\colon[0,1]\to\Q$ be continuous. Composing with the inclusion $\Q\hookrightarrow\R$ (continuous, as $\Q$ carries the subspace topology) gives a continuous $[0,1]\to\R$; its image is connected\why{continuous image of a connected space}, hence an interval\why{connected subsets of $\R$}. An interval containing two distinct points contains an irrational number, impossible since the image lies in $\Q$. So the image is a point: every path in $\Q$ is constant, and the path components are the singletons, $\pi_0(\Q)=\Q$. Then $H_0(\Q)\cong\Z[\Q]$ and, $\R$ being path connected, $H_0(\R)\cong\Z[\{\ast\}]=\Z$\why{Thm 2.16}.
+
+\care{The step that is not free: ``subspace topology'' is used exactly once, to know that a path in $\Q$ is a path in $\R$. If $\Q$ carried, say, the discrete topology the conclusion would be the same but the argument would be different (every map from $[0,1]$ is constant); if it carried the indiscrete topology the conclusion would be false.}
+
+\textbf{(c)} For $x\in\Q$, $i_*(\tilde x)=i\circ\tilde x=\tilde x$, now viewed as a $0$-simplex of $\R$. So the square
+\[\begin{tikzcd}\Z[\Q]\ar[r,"\Z{[\pi_0(i)]}"]\ar[d,"\psi_\Q"'] & \Z[\{\ast\}]\ar[d,"\psi_\R"]\\ H_0(\Q)\ar[r,"i_*"'] & H_0(\R)\end{tikzcd}\]
+commutes\why{both ways around send $q$ to the class of the $0$-simplex at $q$ in $\R$}, and $\Z[\pi_0(i)]$ sends every $q$ to the unique element $\ast$, i.e.\ it is $\sum a_qq\mapsto(\sum a_q)\ast$, the augmentation. Hence $\ker i_*\cong\{\sum a_qq:\sum a_q=0\}$.
+
+\emph{Basis.} Enumerate $\Q=\{q_0,q_1,\dots\}$ and put $e_n=q_n-q_0$ ($n\ge1$). Spanning: if $\sum a_qq$ has $\sum a_q=0$ then $a_{q_0}=-\sum_{n\ge1}a_{q_n}$, so $\sum a_qq=\sum_{n\ge1}a_{q_n}q_n-\bigl(\sum_{n\ge1}a_{q_n}\bigr)q_0=\sum_{n\ge1}a_{q_n}e_n$. Independence: in $\sum_{n\ge1}c_ne_n$ the coefficient of $q_n$ ($n\ge1$) is $c_n$, so the sum is $0$ only if all $c_n=0$. Thus $\ker i_*$ is free with basis $\{e_n\}_{n\ge1}$.
+
+\care{Naturality of $\psi$ is \emph{not} in the notes as a numbered statement; the commuting square is a two-line computation, and it has to be written, because ``$i_*$ is obviously the augmentation'' is exactly the kind of sentence that hides a wrong identification in harder examples (compare Problem 10, where the same kind of identification carries the whole computation).}
+
+\textbf{(d)} $\sigma_{q,q'}(1-t,t)=(1-t)q+tq'$, so $\sigma_{q,q'}(1,0)=q$, $\sigma_{q,q'}(0,1)=q'$ and $\partial\sigma_{q,q'}=\tilde q'-\tilde q\in C_0(\Q)$\why{Def 2.4: $\partial\sigma=\sigma\delta_0-\sigma\delta_1$, with $\delta_0(s)=(0,s)$, $\delta_1(s)=(s,0)$ for $s=1$}. Hence $\sigma_{q,q'}$ is a relative cycle: its boundary is $0$ in $C_0(\R)/C_0(\Q)$. By the construction of $\delta$, $\delta[\sigma_{q,q'}]=[\partial\sigma_{q,q'}]=[\tilde q'-\tilde q]$, which under $\psi_\Q$ is $q'-q$. Taking $q=q_0$, $q'=q_n$ gives $\delta[\sigma_{q_0,q_n}]=e_n$. Since $\delta$ is an isomorphism onto $\ker i_*$ by (a), the classes $[\sigma_{q_0,q_n}]$, $n\ge1$, form a basis of $H_1(\R,\Q)$, which is therefore free abelian of countably infinite rank.
+\end{solution}
+
+\block{What counts as complete}
+A complete answer contains: the exact sequence with the two vanishing/identified groups named (a); an actual argument that paths in $\Q$ are constant (b) -- ``$\Q$ is totally disconnected'' without proof is a gap, because path-connectedness, not connectedness, is what $H_0$ sees; the identification of $i_*$ (c) via what $i_*$ does to $0$-simplices; both halves (spanning and independence) of the basis check; and the computation $\partial\sigma=\tilde q'-\tilde q$ with the correct sign (d). The most common incomplete answer stops after (a)--(c) with ``so $H_1(\R,\Q)\cong\ker(\text{augmentation})$, which is free'': correct but it never exhibits the relative cycles, which was asked.
+
+\begin{remark}
+Nothing used was specific to $\Q$ beyond ``totally path-disconnected and countable''. The content: a relative $1$-class of $(X,X')$ with $X$ contractible is a path between points of $X'$, and $\delta$ remembers only its endpoints.
+\end{remark}
+\end{document}

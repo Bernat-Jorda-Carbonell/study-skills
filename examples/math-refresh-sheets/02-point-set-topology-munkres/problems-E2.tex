@@ -1,0 +1,178 @@
+% ============================ PART E (second half): Problems 26-30
+
+% Source: Munkres §22 Example 1 (text example; steps (a)-(d) derived here) answers Lee Problem 3-9;
+% step (e) is Lee Exercise 3.10 (prove Lee Lemma 3.17), open case, translated: Lee Lemma 3.17 = Munkres Thm 22.1(1).
+\defprob{26}{Restricting a quotient map: saturation is needed}{Munkres §22, Example 1 (steps (a)--(d) \emph{derived here}); this answers Lee, Problem 3-9. Step (e) is Lee, Exercise 3.10 (prove Lee's Lemma 3.17) in the open case, translated: Lee's Lemma 3.17 is Munkres' Theorem 22.1(1).}
+{\Defs
+\begin{itemize}
+\DbasisR
+\DstdRR
+\DcontR
+\DsubspaceR
+\DclosedR
+\DopenmapR
+\DquotR
+\DsatR
+\end{itemize}
+\Ress
+\begin{itemize}
+\item \textbf{Subspace of a subspace} (Munkres Ex.\ 16.1, proved in Problem 5): if $A\subseteq Y\subseteq X$, the topology $A$ inherits from $Y$ equals the one it inherits from $X$.
+\item \textbf{Open rays are open} (standard). In $\R$, $(-\infty,a)$ and $(b,\infty)$ are open (each is a union of open intervals).
+\Rthmtwotwoone
+\RquotcritR
+\RpastingR
+\RthmoneeightoneR
+\RthmoneeighttwoR
+\RthmonesevenoneR
+\RthmoneseventwoR
+\RlemmaonesixtwoR
+\RarithR
+\end{itemize}}
+{Let $X=[0,1]\cup[2,3]$ and $Y=[0,2]$, both subspaces of $\R$, and $p\colon X\to Y$, $p(x)=x$ for $x\in[0,1]$, $p(x)=x-1$ for $x\in[2,3]$. Goal: $p$ is a quotient map, but its restriction to a certain \emph{open} set $U\subseteq X$ is not; then prove that saturation repairs this.
+\begin{enumerate}
+\item Show $p$ is continuous and surjective. (Check that $[0,1]$ and $[2,3]$ are closed in $X$.)
+\item Let $C$ be closed in $X$. Show $p(C)=(C\cap[0,1])\cup\bigl((C\cap[2,3])-1\bigr)$, where $E-1=\{e-1:e\in E\}$, and that this set is closed in $Y$. Conclude that $p$ is a quotient map.
+\item Let $U=[0,1)\cup[2,3]$ and $q=p|_U\colon U\to Y$. Show: $U$ is open in $X$; $q$ is continuous and surjective; $q^{-1}([1,2])=[2,3]$ is open in $U$ but $[1,2]$ is not open in $Y$. Conclude $q$ is not a quotient map.
+\item Explain why Theorem 22.1(1) does not apply to $U$: compute $p^{-1}(p(U))$.
+\item Prove Theorem 22.1(1) when $A$ is open: let $A\subseteq X$ be open and saturated for a quotient map $p\colon X\to Y$, $q=p|_A\colon A\to p(A)$. Show $q$ is continuous and surjective, and that if $V\subseteq p(A)$ has $q^{-1}(V)$ open in $A$ then $V$ is open in $p(A)$.
+\end{enumerate}}
+{(a): Theorem 17.2 (closed pieces), subspace of a subspace (Problem 5), Theorem 18.2(b),(d),(e), Theorem 21.5 ($x\mapsto x-1$), pasting lemma. (b): Theorem 17.2 (write $C=D\cap X$), Theorem 17.1, Theorem 21.5 and Theorem 18.1(3) for $\tau(x)=x+1$; quotient criterion (iii). (c): subspace topology; Theorem 18.2(d); definition of quotient map. (d): definition of saturated. (e): Theorem 18.2(d),(e); saturation; Lemma 16.2; definition of quotient map; subspace topology.}
+{(a) $[0,1]=X\cap[0,1]$ and $[0,1]$ is closed in $\R$; the overlap $[0,1]\cap[2,3]$ is empty. (b) $(C\cap[2,3])-1=\tau^{-1}(C\cap[2,3])$ with $\tau(x)=x+1$. (c) $[0,1)=X\cap(-1,1)$, $[2,3]=X\cap(\tfrac32,4)$; every open interval around $1$ contains points just below $1$. (d) Where does $p$ send $2$, and is $1\in U$? (e) Saturation gives $p^{-1}(V)\subseteq p^{-1}(p(A))=A$.}
+
+% Source: Lee Theorem 3.31 (Characterization of quotient maps), translated into Munkres' terms;
+% step (a) is Lee Theorem 3.29 = the first half of Munkres Theorem 22.2 (with g = f o p).
+\defprob{27}{The characteristic property pins down the quotient topology}{Lee, Theorem 3.31 (translated into Munkres' terms); step (a) is Lee, Theorem 3.29, which is the first half of Munkres' Theorem 22.2.}
+{\Defs
+\begin{itemize}
+\DcontR
+\DfinerR
+\DquotR
+\item \textbf{Characteristic property} (Lee, before Theorem 3.31; Munkres has no name for it). A surjective map $p\colon X\to Y$ of spaces \emph{has the characteristic property} if for every space $Z$ and every map $f\colon Y\to Z$: $f$ is continuous $\Leftrightarrow$ $f\circ p\colon X\to Z$ is continuous.
+\end{itemize}
+\Ress
+\begin{itemize}
+\Rthmtwotwotwo
+\RthmoneeighttwoR
+\item \textbf{Quotient topology is a topology} (proved in Problem 21): for a surjection $p\colon X\to Y$, $\cT_q=\{U\subseteq Y: p^{-1}(U)\text{ open in }X\}$ is a topology on $Y$, and $p\colon X\to(Y,\cT_q)$ is a quotient map.
+\item \textbf{Identity maps} (standard). $\id\colon(Y,\cT)\to(Y,\cT)$ is continuous; and $\id\colon(Y,\cT)\to(Y,\cT')$ is continuous iff $\cT'\subseteq\cT$ (because $\id^{-1}(U)=U$).
+\end{itemize}}
+{Let $X$ be a space, $Y$ a set with a topology $\cT$, and $p\colon X\to Y$ surjective. Let $\cT_q$ be the quotient topology induced by $p$. Goal: $p$ is a quotient map iff it has the characteristic property; hence $\cT_q$ is the only topology on $Y$ for which $p$ has it.
+\begin{enumerate}
+\item Assume $p$ is a quotient map. Prove the characteristic property (both implications, for arbitrary $Z$ and $f$).
+\item Assume the characteristic property. Apply it with $Z=(Y,\cT)$ and $f=\id_Y$ to show $p$ is continuous.
+\item Still assuming the property, apply it with $Z=(Y,\cT_q)$ and $f=\id\colon(Y,\cT)\to(Y,\cT_q)$. Conclude $\cT_q\subseteq\cT$.
+\item Use (b) to show $\cT\subseteq\cT_q$. Conclude $\cT=\cT_q$ and that $p$ is a quotient map.
+\item State the moral: if $\cT_1,\cT_2$ are topologies on $Y$ for which $p$ has the characteristic property, then $\cT_1=\cT_2$.
+\end{enumerate}}
+{(a): Theorem 18.2(c) for ``$\Rightarrow$''; definition of quotient map for ``$\Leftarrow$'' (this is Theorem 22.2 with $g=f\circ p$). (b): continuity of identity maps. (c): definition of $\cT_q$; identity-map fact. (d): definition of $\cT_q$; (b). (e): (a)--(d).}
+{(a) For ``$\Leftarrow$'': $(f\circ p)^{-1}(V)=p^{-1}(f^{-1}(V))$. (b) $\id_Y\circ p=p$. (c) The composite $\id\circ p$ is $p$ viewed as a map into $(Y,\cT_q)$; why is that continuous? (d) If $U\in\cT$, is $p^{-1}(U)$ open? (e) Both equal $\cT_q$.}
+
+% Source: Munkres Ex. 22.4(a),(b). Step split derived here.
+\defprob{28}{Two quotients of the plane}{Munkres, Ex.\ 22.4(a),(b).}
+{\Defs
+\begin{itemize}
+\DprodXYR
+\DcontR
+\DhomeoR
+\DsubspaceR
+\DquotR
+\Dquotsp
+\end{itemize}
+\Ress
+\begin{itemize}
+\Rcortwotwothree
+\RarithR
+\RthmoneeightfourR
+\RthmoneeighttwoR
+\item \textbf{Right inverse criterion} (proved in Problem 23(a)): if $p\colon X\to Y$ is continuous and there is a continuous $f\colon Y\to X$ with $p\circ f=\id_Y$, then $p$ is a quotient map.
+\item \textbf{Square root} (standard). $t\mapsto\sqrt t$ is continuous $[0,\infty)\to\R$ ($[0,\infty)$ with the subspace topology).
+\end{itemize}}
+{On $\R^2=\R\times\R$ consider the equivalence relations $(x_0,y_0)\sim_1(x_1,y_1)\Leftrightarrow x_0+y_0^2=x_1+y_1^2$ and $(x_0,y_0)\sim_2(x_1,y_1)\Leftrightarrow x_0^2+y_0^2=x_1^2+y_1^2$. Goal: $\R^2/{\sim_1}\cong\R$ and $\R^2/{\sim_2}\cong[0,\infty)$.
+\begin{enumerate}
+\item Let $g\colon\R^2\to\R$, $g(x,y)=x+y^2$. Show $g$ is continuous and surjective.
+\item Show that the $\sim_1$-classes are exactly the fibres $g^{-1}(\{z\})$, $z\in\R$; so $\R^2/{\sim_1}$ is the space $X^*$ of Corollary 22.3 for $g$.
+\item Show $s\colon\R\to\R^2$, $s(t)=(t,0)$, is continuous with $g\circ s=\id_\R$. Conclude $g$ is a quotient map.
+\item Conclude $\R^2/{\sim_1}\cong\R$. Describe the classes geometrically.
+\item Let $h(x,y)=x^2+y^2$. Show that $h$, viewed as a map $\R^2\to[0,\infty)$, is continuous and surjective, and that the $\sim_2$-classes are its fibres.
+\item Find a continuous $s'\colon[0,\infty)\to\R^2$ with $h\circ s'=\id_{[0,\infty)}$ and conclude $\R^2/{\sim_2}\cong[0,\infty)$.
+\end{enumerate}}
+{(a): Theorem 18.4 (projections continuous) and Theorem 21.5. (b): definitions of $\sim_1$ and fibre; surjectivity from (a). (c): Theorem 18.4, Theorem 18.2(a); right inverse criterion. (d): Corollary 22.3(a). (e): Theorem 21.5, Theorem 18.2(e). (f): square root, Theorem 18.4, Theorem 18.2(a),(e); right inverse criterion; Corollary 22.3(a).}
+{(a) $g=\pi_1+\pi_2\cdot\pi_2$; for surjectivity try points with $y=0$. (b) The class of $(x,y)$ is $\{(x',y'): g(x',y')=g(x,y)\}$. (c) Coordinates of $s$ are $\id_\R$ and the constant $0$. (d) The class $g^{-1}(\{z\})$ is the parabola $x=z-y^2$. (e) Theorem 21.5 gives continuity into $\R$; then restrict the range. (f) Try $s'(t)=(\sqrt t,0)$; the codomain of $h$ must be $[0,\infty)$, not $\R$.}
+
+% Source: Lee Example 3.26 (stated there without proof: "We will see below..."), translated into Munkres;
+% contrast (e): Munkres §18 Example 6 / Lee Example 3.18. Steps derived here; the standard analytic input in Before-you-start.
+\defprob{29}{$\R$ modulo $\Z$ is the circle}{Lee, Example 3.26 (stated there, proof deferred), translated into Munkres' terms; step (e) is Munkres §18 Example 6 / Lee Example 3.18. Steps \emph{derived here}.}
+{\Defs
+\begin{itemize}
+\DbasisR
+\DstdRR
+\DsubspaceR
+\DcontR
+\DhomeoR
+\DopenmapR
+\DquotR
+\DsatR
+\DquotspR
+\item \textbf{Circle; the map $e$.} $S^1=\{(u,v)\in\R^2: u^2+v^2=1\}$ with the subspace topology from $\R^2$. $e\colon\R\to S^1$, $e(t)=(\cos2\pi t,\sin2\pi t)$. On $\R$: $s\sim t\Leftrightarrow s-t\in\Z$.
+\end{itemize}
+\Ress
+\begin{itemize}
+\RarithR
+\RcortwotwothreeR
+\RquotcritR
+\RthmoneeightfourR
+\RthmoneeighttwoR
+\RlemmaonesixtwoR
+\RsetR
+\RcontbasisR
+\item \textbf{Trigonometry} (standard). $\cos$ and $\sin$ are continuous $\R\to\R$; $\cos^2\theta+\sin^2\theta=1$; every $(u,v)\in S^1$ equals $(\cos\theta,\sin\theta)$ for some $\theta\in\R$; $e(s)=e(t)\Leftrightarrow s-t\in\Z$.
+\item \textbf{Local inverses of $e$} (standard, from analysis; taken as given). For each $a\in\R$, $S^1-\{e(a)\}$ is open in $S^1$, and the restriction $e_a=e|_{(a,a+1)}\colon(a,a+1)\to S^1-\{e(a)\}$ is a homeomorphism ($S^1-\{e(a)\}$ with the subspace topology of $S^1$).
+\end{itemize}}
+{Goal: $\R/{\sim}\cong S^1$, by showing $e$ is a quotient map; and see that the ``obvious'' bijection $[0,1)\to S^1$ is not one.
+\begin{enumerate}
+\item Show that $e\colon\R\to S^1$ is continuous and surjective.
+\item Show that the $\sim$-classes are exactly the fibres of $e$.
+\item Let $W\subseteq\R$ be open. Show $W=\bigcup_{a\in\R}\bigl(W\cap(a,a+1)\bigr)$ and that each $e\bigl(W\cap(a,a+1)\bigr)$ is open in $S^1$. Conclude that $e$ is an open map.
+\item Conclude that $e$ is a quotient map and that $\R/{\sim}\cong S^1$.
+\item Let $e'=e|_{[0,1)}\colon[0,1)\to S^1$. It is continuous and bijective (take this from (a), (b)). Show $W'=[0,\tfrac12)$ is open in $[0,1)$ and saturated for $e'$, but $e'(W')$ is not open in $S^1$. Conclude $e'$ is not a quotient map (and not a homeomorphism).
+\end{enumerate}}
+{(a): trigonometry; Theorem 21.5 ($t\mapsto2\pi t$); Theorem 18.2(c),(e); Theorem 18.4. (b): trigonometry; definition of fibre. (c): subspace topology; local inverses of $e$ (a homeomorphism sends open sets to open sets, by the image criterion for homeomorphisms); Lemma 16.2; images commute with unions. (d): quotient criterion (iii); Corollary 22.3(a). (e): subspace topology; definition of saturated; continuity of $e$; quotient criterion (ii).}
+{(a) $e$ into $\R^2$ has coordinates $t\mapsto\cos2\pi t$, $t\mapsto\sin2\pi t$; then restrict the range. (b) The class of $t$ is $t+\Z$. (c) Each $w\in W$ lies in $(w-\tfrac12,w+\tfrac12)$; $W\cap(a,a+1)$ is open in $(a,a+1)$. (d) Two lines. (e) $e'$ is injective, so every subset of $[0,1)$ is saturated. If $e'(W')=O\cap S^1$ with $O$ open in $\R^2$, then $e^{-1}(O\cap S^1)$ is an open subset of $\R$ containing $1$; look at $1-\delta$.}
+
+% Source: Lee Problem 3-8 (line with two origins), translated into Munkres; only the non-Hausdorff part
+% (locally Euclidean / second countable are manifold notions outside Munkres Ch. 2). Steps derived here.
+\defprob{30}{The line with two origins is not Hausdorff}{Lee, Problem 3-8, translated into Munkres' terms; only the non-Hausdorff part (``locally Euclidean'' and ``second countable'' are outside Munkres Ch.~2). Steps \emph{derived here}.}
+{\Defs
+\begin{itemize}
+\DstdRR
+\DsubspaceR
+\DprodXYR
+\DcontR
+\DhomeoR
+\DopenmapR
+\DhausR
+\DquotR
+\DsatR
+\DquotspR
+\end{itemize}
+\Ress
+\begin{itemize}
+\item \textbf{Open rays are open} (standard). In $\R$, $(-\infty,a)$ and $(b,\infty)$ are open (each is a union of open intervals).
+\RthmonefiveoneR
+\RquotcritR
+\RcortwotwothreeR
+\RcontbasisR
+\RthmoneeightfourR
+\RthmoneeighttwoR
+\RarithR
+\RlemmaonethreeoneR
+\end{itemize}}
+{Let $X=(\R\times\{0\})\cup(\R\times\{1\})\subseteq\R^2$ (subspace), with $(x,0)\sim(x,1)$ for every $x\ne0$ (and each point equivalent to itself). Let $p\colon X\to X/{\sim}$ be the quotient map. Goal: $X/{\sim}$ is not Hausdorff.
+\begin{enumerate}
+\item List the equivalence classes.
+\item (Optional: not needed for the goal; it is the first step towards Lee's other parts.) Let $\sigma\colon X\to X$, $\sigma(x,y)=(x,1-y)$. Show $\sigma$ is a homeomorphism. For $W$ open in $X$, show $p^{-1}(p(W))=W\cup\sigma(W\cap X_0)$ where $X_0=X-\{(0,0),(0,1)\}$, and conclude that $p$ is an open map.
+\item Let $U_0,U_1$ be neighbourhoods of $p(0,0)$ and $p(0,1)$ in $X/{\sim}$. Show there is $\varepsilon>0$ with $(-\varepsilon,\varepsilon)\times\{0\}\subseteq p^{-1}(U_0)$ and $(-\varepsilon,\varepsilon)\times\{1\}\subseteq p^{-1}(U_1)$. Conclude $U_0\cap U_1\ne\emptyset$ and that $X/{\sim}$ is not Hausdorff.
+\item Deduce from Corollary 22.3(b): there is no continuous surjection from $X$ onto a Hausdorff space whose fibres are exactly these classes.
+\end{enumerate}}
+{(a): definition of $\sim$. (b): Theorem 18.4, Theorem 21.5, Theorem 18.2(d),(e) for $\sigma$; definition of saturated set; homeomorphisms send open sets to open sets; definition of quotient map. (c): continuity of $p$; subspace topology; Lemma 13.1; Theorem 15.1 with the basis of open intervals of $\R$ (so open sets of $\R^2$ contain open rectangles around each of their points); definition of Hausdorff. (d): Corollary 22.3(b).}
+{(a) Treat points with $x\ne0$ and the two points with $x=0$ separately. (b) $\sigma\circ\sigma=\id_X$; a point $z\in X_0$ has class $\{z,\sigma(z)\}$. $X_0=X\cap\bigl((\R-\{0\})\times\R\bigr)$. (c) $p^{-1}(U_0)=X\cap O$ with $O$ open in $\R^2$ containing $(0,0)$; $O$ contains a basis element $(a,b)\times(c,d)\ni(0,0)$. Then use $x=\varepsilon/2$. (d) Contrapositive of Corollary 22.3(b).}

@@ -1,0 +1,918 @@
+% problems.tex -- statements, Before-you-start blocks, Use, Hints.
+% Primary source: Aluffi, Algebra: Chapter 0. Pool: Dummit & Foote, Abstract Algebra (3rd ed.).
+% Numbering "III.5.14" = Aluffi Chapter III, item 5.14.
+% Each problem n defines: n-title, n-src, n-bys, n-stmt, n-use, n-hint.
+
+%======================================================================
+% PART A. Modules, submodules, quotients, Hom
+%======================================================================
+
+%---------------------------------------------------------------------- 1
+% Provenance: Aluffi Ex III.5.3; Example III.5.9 (cf. D&F 10.2 Ex 1); Prop III.6.2 (injectivity part).
+\defprob{1-title}{Module axioms; kernels and images}
+\defprob{1-src}{Aluffi Ex.~III.5.3 and Example III.5.9; (e) is part of Prop.~III.6.2}
+\defprob{1-bys}{%
+\textbf{Definitions.}
+\begin{itemize}
+\item \emph{Ring}: $R$ has an associative multiplication with identity $1$, and $(R,+)$ is an abelian group; multiplication distributes over $+$. Aluffi's rings always have $1$.
+\item \emph{Left $R$-module} (Def.~III.5.2): an abelian group $(M,+)$ with a map $R\times M\to M$, $(r,m)\mapsto rm$, such that for all $r,s\in R$, $m,n\in M$:
+ $r(m+n)=rm+rn$; \ $(r+s)m=rm+sm$; \ $(rs)m=r(sm)$; \ $1m=m$.
+ ``Module'' means left module throughout (Aluffi's convention).
+\item \emph{Homomorphism of $R$-modules} (\S III.5.2): a function $\varphi\colon M\to N$ with $\varphi(m_1+m_2)=\varphi(m_1)+\varphi(m_2)$ and $\varphi(rm)=r\varphi(m)$ for all $m_1,m_2,m\in M$, $r\in R$. The set of these is $\Hom_R(M,N)$ (Aluffi: $\Hom_{R\text{-Mod}}(M,N)$).
+\item \emph{Submodule} (\S III.5.3): a subgroup $N\subseteq M$ such that $rn\in N$ for all $r\in R$, $n\in N$.
+\item \emph{Kernel and image}: $\ker\varphi=\{m\in M:\varphi(m)=0\}$, $\im\varphi=\{\varphi(m):m\in M\}$.
+\end{itemize}
+\textbf{Results.}
+\begin{itemize}
+\item \emph{Cancellation} (standard): in an abelian group, $x+x=x$ implies $x=0$ (add $-x$).
+\item \emph{Subgroup criterion} (standard): a subset $H$ of an abelian group is a subgroup iff $H\neq\emptyset$ and $x-y\in H$ for all $x,y\in H$.
+\item \emph{Additive maps} (standard): if $\varphi$ is additive then $\varphi(0)=0$ and $\varphi(-m)=-\varphi(m)$. In particular, for fixed $r$ the map $m\mapsto rm$ is additive (first axiom), so $r\cdot0_M=0_M$.
+\end{itemize}}
+\defprob{1-stmt}{%
+Let $M$ be an $R$-module and $\varphi\colon M\to N$ a homomorphism of $R$-modules. Goal: the first consequences of the axioms.
+\begin{enumerate}
+\item Prove $0_R\cdot m=0_M$ for all $m\in M$.
+\item Prove $(-1)m=-m$ for all $m\in M$. Deduce $(-r)m=-(rm)$.
+\item Prove that $\ker\varphi$ is a submodule of $M$.
+\item Prove that $\im\varphi$ is a submodule of $N$.
+\item Prove: $\varphi$ is injective $\iff$ $\ker\varphi=\{0\}$.
+\end{enumerate}}
+\defprob{1-use}{(a) axiom $(r+s)m=rm+sm$ with $r=s=0$; cancellation. (b) axiom $(r+s)m=rm+sm$ with $r=1$, $s=-1$; (a); axiom $1m=m$; axiom $(rs)m=r(sm)$. (c),(d) subgroup criterion; additivity; $\varphi(rm)=r\varphi(m)$. (e) additive maps send $0$ to $0$.}
+\defprob{1-hint}{(a) Expand $(0+0)m$ in two ways. (b) Compute $m+(-1)m$ using $1m=m$. (c) Take $x,y\in\ker\varphi$, $r\in R$; compute $\varphi(x-y)$ and $\varphi(rx)$. (d) Elements of $\im\varphi$ are $\varphi(x)$; write $\varphi(x)-\varphi(y)$ and $r\varphi(x)$ as values of $\varphi$. (e) For ``$\Leftarrow$'': if $\varphi(x)=\varphi(y)$, look at $x-y$.}
+
+%---------------------------------------------------------------------- 2
+% Provenance: Aluffi Claim III.5.11 ("left to the reader") and Thm III.5.14 ("easy compatibility checks").
+\defprob{2-title}{Quotient modules and their universal property}
+\defprob{2-src}{Aluffi Claim III.5.11 and Thm.~III.5.14 (both left to the reader)}
+\defprob{2-bys}{%
+\textbf{Definitions.}
+\begin{itemize}
+\item Module, homomorphism, submodule, kernel: as in Problem 1 (full statements: Problem 1).
+\item \emph{Quotient group} (standard, Aluffi \S II.8): for a subgroup $N$ of an abelian group $M$, $M/N$ is the set of cosets $m+N$; $m+N=m'+N\iff m-m'\in N$; addition $(m+N)+(m'+N):=(m+m')+N$ is well defined and makes $M/N$ an abelian group with zero $0+N=N$; $\pi\colon M\to M/N$, $\pi(m)=m+N$, is a surjective group homomorphism with $\ker\pi=N$.
+\item \emph{Well defined}: a rule that defines $f(x)$ by choosing a representative of $x$ is well defined if the result does not depend on the representative chosen.
+\item \emph{Quotient module} (Claim III.5.11): for a submodule $N\subseteq M$, $M/N$ with $r(m+N):=rm+N$.
+\end{itemize}
+\textbf{Results.}
+\begin{itemize}
+\item Problem 1(a),(b): $0m=0$, $(-1)m=-m$, hence $r(m-m')=rm-rm'$; subgroup criterion (full statements: Problem 1).
+\item \textbf{Claim III.5.11.} For every submodule $N$, the prescription $r(m+N):=rm+N$ defines an $R$-module structure on $M/N$. (You prove this.)
+\item \textbf{Thm.~III.5.14} (universal property of the quotient). Let $N$ be a submodule of $M$. For every $R$-module homomorphism $\varphi\colon M\to P$ with $N\subseteq\ker\varphi$ there is a unique $R$-module homomorphism $\tilde\varphi\colon M/N\to P$ with $\tilde\varphi\circ\pi=\varphi$. (You prove this.)
+\end{itemize}}
+\defprob{2-stmt}{%
+Let $N$ be a submodule of the $R$-module $M$. Goal: prove Claim III.5.11 and Thm.~III.5.14.
+\begin{enumerate}
+\item Show that $r(m+N):=rm+N$ is well defined.
+\item Verify the four module axioms for $M/N$ (one line each).
+\item Show that $\pi\colon M\to M/N$ is an $R$-module homomorphism, surjective, with $\ker\pi=N$.
+\item Let $\varphi\colon M\to P$ be a homomorphism with $N\subseteq\ker\varphi$. Show that $\tilde\varphi(m+N):=\varphi(m)$ is well defined and is an $R$-module homomorphism with $\tilde\varphi\circ\pi=\varphi$.
+\item Show uniqueness of $\tilde\varphi$, and show: $\tilde\varphi$ is injective $\iff$ $N=\ker\varphi$.
+\end{enumerate}}
+\defprob{2-use}{(a) coset equality criterion; $N$ closed under the $R$-action. (b) the axioms in $M$, applied to representatives. (c) definitions; quotient-group facts. (d) coset criterion and $N\subseteq\ker\varphi$. (e) surjectivity of $\pi$; Problem 1(e).}
+\defprob{2-hint}{(a) If $m+N=m'+N$, write $m-m'=n\in N$ and compute $rm-rm'$. (b) E.g.\ $(rs)(m+N)=(rs)m+N=r(sm)+N=r(s(m+N))$. (d) If $m+N=m'+N$ then $m-m'\in N\subseteq\ker\varphi$. (e) Two maps that agree after composing with a \emph{surjective} $\pi$ agree everywhere. For injectivity, compute $\ker\tilde\varphi$: it is $\{m+N: m\in\ker\varphi\}$.}
+
+%---------------------------------------------------------------------- 3
+% Provenance: Aluffi Thm III.5.15, Cor III.5.16 (stated as "assignments" in \S III.5.4), Ex III.5.12.
+\defprob{3-title}{Canonical decomposition and the first isomorphism theorem}
+\defprob{3-src}{Aluffi Ex.~III.5.12; Thm.~III.5.15 and Cor.~III.5.16 (stated as assignments in \S III.5.4)}
+\defprob{3-bys}{%
+\textbf{Definitions.}
+\begin{itemize}
+\item Module, homomorphism, submodule, $\ker$, $\im$: Problem 1 (full statements: Problem 1).
+\item Quotient module $M/N$, projection $\pi$, ``well defined'': Problem 2 (full statements: Problem 2).
+\item \emph{Isomorphism} of $R$-modules: a homomorphism $\varphi\colon M\to N$ for which there is a homomorphism $\psi\colon N\to M$ with $\psi\varphi=\id_M$, $\varphi\psi=\id_N$.
+\end{itemize}
+\textbf{Results.}
+\begin{itemize}
+\item Thm.~III.5.14: $\varphi\colon M\to P$ with $N\subseteq\ker\varphi$ factors uniquely as $\tilde\varphi\circ\pi$, $\tilde\varphi(m+N)=\varphi(m)$ (full statement: Problem 2).
+\item \textbf{Ex.~III.5.12.} If a homomorphism of $R$-modules is bijective, its set-theoretic inverse is a homomorphism of $R$-modules; so bijective homomorphisms are isomorphisms. (You prove this.)
+\item \textbf{Thm.~III.5.15} (canonical decomposition). Every homomorphism $\varphi\colon M\to M'$ factors as $M\overset{\pi}{\onto}M/\ker\varphi\xrightarrow[\cong]{\tilde\varphi}\im\varphi\overset{\iota}{\into}M'$, where $\tilde\varphi$ is induced by $\varphi$ as in Thm.~III.5.14 and $\iota$ is the inclusion.
+\item \textbf{Cor.~III.5.16} (first isomorphism theorem). If $\varphi\colon M\to M'$ is a surjective homomorphism then $M'\cong M/\ker\varphi$.
+\end{itemize}}
+\defprob{3-stmt}{%
+Let $\varphi\colon M\to M'$ be a homomorphism of $R$-modules. Goal: prove Ex.~III.5.12, Thm.~III.5.15 and Cor.~III.5.16.
+\begin{enumerate}
+\item Prove Ex.~III.5.12: if $\varphi$ is bijective, $\varphi^{-1}$ is additive and $R$-linear.
+\item Show that $\varphi$, viewed as a map $\varphi'\colon M\to\im\varphi$, is a homomorphism, and that Thm.~III.5.14 gives a homomorphism $\tilde\varphi\colon M/\ker\varphi\to\im\varphi$ with $\tilde\varphi(m+\ker\varphi)=\varphi(m)$.
+\item Show $\tilde\varphi$ is injective.
+\item Show $\tilde\varphi$ is surjective; conclude with (a) that $\tilde\varphi$ is an isomorphism.
+\item Check $\varphi=\iota\circ\tilde\varphi\circ\pi$, and deduce Cor.~III.5.16.
+\end{enumerate}}
+\defprob{3-use}{(a) bijectivity; definition of homomorphism. (b) Problem 1(d) ($\im\varphi$ is a submodule); Thm.~III.5.14 with $N=\ker\varphi$. (c) Problem 2(e) or a direct kernel computation. (d) definition of $\im\varphi$; (a). (e) evaluate on $m$; if $\varphi$ is onto, $\im\varphi=M'$.}
+\defprob{3-hint}{(a) For $y_1,y_2\in M'$ put $x_i=\varphi^{-1}(y_i)$; apply $\varphi$ to $x_1+x_2$ and to $rx_1$, then apply $\varphi^{-1}$. (c) $\tilde\varphi(m+\ker\varphi)=0$ means $\varphi(m)=0$. (d) Every element of $\im\varphi$ is some $\varphi(m)$. (e) Follow $m$ around: $m\mapsto m+\ker\varphi\mapsto\varphi(m)\mapsto\varphi(m)$.}
+
+%---------------------------------------------------------------------- 4
+% Provenance: Aluffi Ex III.5.14 = Prop III.5.18.
+\defprob{4-title}{Second isomorphism theorem}
+\defprob{4-src}{Aluffi Ex.~III.5.14 (= Prop.~III.5.18)}
+\defprob{4-bys}{%
+\textbf{Definitions.}
+\begin{itemize}
+\item Module, submodule, homomorphism, $\ker$: Problem 1 (full statements: Problem 1). Quotient module: Problem 2 (full statement: Problem 2).
+\item \emph{Sum and intersection} of submodules $N,P\subseteq M$: $N+P=\{n+p:n\in N,p\in P\}$, $N\cap P$.
+\end{itemize}
+\textbf{Results.}
+\begin{itemize}
+\item Subgroup criterion: Problem 1 (full statement: Problem 1).
+\item Cor.~III.5.16: a surjective homomorphism $f\colon A\to B$ induces $A/\ker f\cong B$, $a+\ker f\mapsto f(a)$ (full statement: Problem 3).
+\item \textbf{Prop.~III.5.18} (second isomorphism theorem). Let $N,P$ be submodules of $M$. Then $N+P$ is a submodule of $M$, $N\cap P$ is a submodule of $P$, and $(N+P)/N\cong P/(N\cap P)$. (You prove this.)
+\end{itemize}}
+\defprob{4-stmt}{%
+Let $N,P$ be submodules of $M$. Goal: prove Prop.~III.5.18.
+\begin{enumerate}
+\item Show $N+P$ is a submodule of $M$ containing $N$ (so $(N+P)/N$ makes sense) and $N\cap P$ is a submodule of $P$.
+\item Define $f\colon P\to(N+P)/N$ by $f(p)=p+N$. Show $f$ is a homomorphism.
+\item Show $f$ is surjective.
+\item Show $\ker f=N\cap P$.
+\item Conclude $(N+P)/N\cong P/(N\cap P)$ and write the isomorphism and its inverse explicitly on cosets.
+\end{enumerate}}
+\defprob{4-use}{(a) subgroup criterion; closure of $N$, $P$ under $R$. (b) $f=\pi\circ(\text{inclusion }P\into N+P)$, composite of homomorphisms. (c) coset criterion. (d) $p+N=N\iff p\in N$. (e) Cor.~III.5.16.}
+\defprob{4-hint}{(a) $(n+p)-(n'+p')=(n-n')+(p-p')$ and $r(n+p)=rn+rp$. (c) A general element of $(N+P)/N$ is $(n+p)+N$; compare with $p+N$. (e) The inverse sends $(n+p)+N$ to $p+(N\cap P)$; say why this is well defined (it is the inverse of a bijection, or check directly).}
+
+%---------------------------------------------------------------------- 5
+% Provenance: Aluffi Prop III.5.17 (stated as an assignment in \S III.5.4).
+\defprob{5-title}{Third isomorphism theorem}
+\defprob{5-src}{Aluffi Prop.~III.5.17 (stated as an assignment in \S III.5.4)}
+\defprob{5-bys}{%
+\textbf{Definitions.}
+\begin{itemize}
+\item Module, submodule, homomorphism, $\im$: Problem 1. Quotient module, projection $\pi$, well defined: Problem 2 (full statements there).
+\item For a submodule $P\supseteq N$ of $M$: $P/N:=\{p+N:p\in P\}=\pi(P)\subseteq M/N$.
+\end{itemize}
+\textbf{Results.}
+\begin{itemize}
+\item Problem 1(d): the image of a submodule under a homomorphism is a submodule (the same proof as for $\im\varphi$, applied to $\varphi|_P$).
+\item Thm.~III.5.14: $\varphi\colon M\to Q$ with $N\subseteq\ker\varphi$ factors uniquely through $M/N$, $\tilde\varphi(m+N)=\varphi(m)$ (full statement: Problem 2).
+\item Cor.~III.5.16: surjective $g\colon A\to B$ gives $A/\ker g\cong B$ (full statement: Problem 3).
+\item \textbf{Prop.~III.5.17} (third isomorphism theorem). If $N\subseteq P$ are submodules of $M$, then $P/N$ is a submodule of $M/N$ and $(M/N)/(P/N)\cong M/P$. (You prove this.)
+\end{itemize}}
+\defprob{5-stmt}{%
+Let $N\subseteq P\subseteq M$ be submodules. Goal: prove Prop.~III.5.17.
+\begin{enumerate}
+\item Show $P/N$ is a submodule of $M/N$.
+\item Show that $g\colon M/N\to M/P$, $g(m+N)=m+P$, is a well-defined homomorphism. Say exactly where $N\subseteq P$ is used.
+\item Show $g$ is surjective.
+\item Show $\ker g=P/N$. (Both inclusions; one of them needs care.)
+\item Conclude.
+\end{enumerate}}
+\defprob{5-use}{(a) Problem 1(d) for $\pi|_P$. (b) Thm.~III.5.14 applied to $\pi_P\colon M\to M/P$ and the submodule $N$. (c) $\pi_P$ is surjective. (d) coset criterion. (e) Cor.~III.5.16.}
+\defprob{5-hint}{(b) $\ker\pi_P=P\supseteq N$. (d) If $g(m+N)=0$ then $m\in P$, so $m+N\in P/N$. Conversely an element of $P/N$ is $p+N$ with $p\in P$. Careful: an element $m+N$ may lie in $P/N$ with the representative $m$ not obviously in $P$; why is $m\in P$ anyway? (Use $N\subseteq P$.)}
+
+%---------------------------------------------------------------------- 6
+% Provenance: Aluffi Ex III.6.17 (both bullets); cf. D&F 10.2 Ex 4, 6 (translated: D&F's A_n = Aluffi-style N[I]).
+\defprob{6-title}{Homomorphisms out of a cyclic module}
+\defprob{6-src}{Aluffi Ex.~III.6.17 (cf.\ D\&F \S10.2 Ex.~4, 6, translated)}
+\defprob{6-bys}{%
+\textbf{Definitions.}
+\begin{itemize}
+\item Module, homomorphism, submodule: Problem 1. Quotient module $R/I$ (here $R$ is a module over itself, Example III.5.6, and an ideal $I$ is a submodule, Example III.5.8): Problem 2 (full statements there).
+\item For an ideal $I$ of $R$ and an $R$-module $N$: $N[I]:=\{n\in N: an=0\text{ for all }a\in I\}$.
+\item \emph{$\Hom_R(M,N)$ as a module} (\S III.5.2): it is an abelian group under $(\varphi+\psi)(m)=\varphi(m)+\psi(m)$; if $R$ is commutative, $(r\varphi)(m):=r\varphi(m)$ makes it an $R$-module.
+\end{itemize}
+\textbf{Results.}
+\begin{itemize}
+\item Subgroup criterion and Problem 1(a),(b): $0m=0$, $(-1)m=-m$, $r0=0$ (full statements: Problem 1).
+\item Thm.~III.5.14: a homomorphism killing $I$ factors uniquely through $R/I$ (full statement: Problem 2). Ex.~III.5.12: bijective homomorphisms are isomorphisms (full statement: Problem 3).
+\item Prop.~III.5.3: every abelian group is a $\Z$-module in exactly one way, $na=a+\dots+a$; $\Z$-module homomorphisms are group homomorphisms.
+\item \emph{Number theory} (standard): for $a,b\ge1$ with $g=\gcd(a,b)$, $b\mid ax\iff (b/g)\mid x$ (since $\gcd(a/g,b/g)=1$ and Euclid's lemma).
+\item \emph{Cyclic groups} (standard): in $\Z/b\Z$ the subgroup generated by $\overline{c}$ with $c\mid b$, $c>0$, has $b/c$ elements and is isomorphic to $\Z/(b/c)\Z$.
+\end{itemize}}
+\defprob{6-stmt}{%
+Let $R$ be commutative, $I\subseteq R$ an ideal, $N$ an $R$-module. Goal: $\Hom_R(R/I,N)\cong N[I]$; then $\Hom_\Z(\Z/a\Z,\Z/b\Z)\cong\Z/\gcd(a,b)\Z$.
+\begin{enumerate}
+\item Show $N[I]$ is a submodule of $N$.
+\item For $\varphi\in\Hom_R(R/I,N)$ show $\varphi(1+I)\in N[I]$.
+\item For $n\in N[I]$ show that $\varphi_n(r+I):=rn$ is a well-defined $R$-module homomorphism $R/I\to N$.
+\item Show $\Phi\colon\Hom_R(R/I,N)\to N[I]$, $\Phi(\varphi)=\varphi(1+I)$, is an isomorphism of $R$-modules.
+\item Take $R=\Z$, $I=a\Z$, $N=\Z/b\Z$ ($a,b\ge1$). Compute $N[I]$ and conclude $\Hom_\Z(\Z/a\Z,\Z/b\Z)\cong\Z/\gcd(a,b)\Z$. Check against $a=30$, $b=21$.
+\end{enumerate}}
+\defprob{6-use}{(a) subgroup criterion; commutativity ($a(rn)=r(an)$). (b) $a(1+I)=a+I=0$ for $a\in I$. (c) Thm.~III.5.14 applied to $R\to N$, $r\mapsto rn$. (d) (b), (c), Ex.~III.5.12, \S III.5.2 structure. (e) number-theory fact; cyclic-groups fact.}
+\defprob{6-hint}{(b) $a\varphi(1+I)=\varphi(a+I)$. (c) Kernel of $r\mapsto rn$ contains $I$ exactly because $n\in N[I]$. (d) Injective: $\varphi$ is determined by $\varphi(1+I)$ since $\varphi(r+I)=r\varphi(1+I)$. Surjective: (c). (e) $N[a\Z]=\{\overline{x}\in\Z/b\Z: b\mid ax\}$.}
+
+%======================================================================
+% PART B. Direct sums, products, free modules
+%======================================================================
+
+%---------------------------------------------------------------------- 7
+% Provenance: Aluffi Ex III.6.7 (definition of products/coproducts of families);
+% D&F 10.5 Ex 12(a),(b) (translated: D&F writes \oplus for coproduct and \prod for product, same as Aluffi).
+\defprob{7-title}{Products, coproducts and $\Hom$}
+\defprob{7-src}{Aluffi Ex.~III.6.7 (definitions) and Prop.~III.6.1; D\&F \S10.5 Ex.~12, translated}
+\defprob{7-bys}{%
+\textbf{Definitions.}
+\begin{itemize}
+\item Module, homomorphism, submodule: Problem 1 (full statements: Problem 1). $\Hom_R(M,N)$ is an abelian group under pointwise addition (full statement: Problem 6).
+\item \emph{Product} of a family $\{M_a\}_{a\in A}$ (Ex.~III.6.7): $\prod_{a}M_a$ = all families $(m_a)_{a\in A}$ with $m_a\in M_a$, with componentwise $+$ and $r(m_a)_a=(rm_a)_a$; projections $\pi_b\colon\prod_a M_a\to M_b$, $(m_a)_a\mapsto m_b$.
+\item \emph{Direct sum / coproduct}: $\bigoplus_a M_a\subseteq\prod_a M_a$ = families with $m_a=0$ for all but finitely many $a$; inclusions $i_b\colon M_b\to\bigoplus_aM_a$, $i_b(m)$ = the family with $m$ in slot $b$ and $0$ elsewhere.
+\item \emph{Universal property of a product}: for every module $P$ and homomorphisms $\varphi_a\colon P\to M_a$ there is a unique homomorphism $\varphi\colon P\to\prod_aM_a$ with $\pi_a\varphi=\varphi_a$ for all $a$.
+\item \emph{Universal property of a coproduct}: for every $P$ and homomorphisms $\psi_a\colon M_a\to P$ there is a unique homomorphism $\psi\colon\bigoplus_aM_a\to P$ with $\psi i_a=\psi_a$ for all $a$.
+\end{itemize}
+\textbf{Results.}
+\begin{itemize}
+\item Ex.~III.5.12: bijective homomorphisms (here: of abelian groups) are isomorphisms (full statement: Problem 3).
+\item \textbf{Prop.~III.6.1.} For two modules, $M\oplus N$ (pairs, componentwise operations) satisfies both universal properties, with $\varphi_M\times\varphi_N\colon p\mapsto(\varphi_M(p),\varphi_N(p))$ and $\psi_M\oplus\psi_N\colon(m,n)\mapsto\psi_M(m)+\psi_N(n)$. (Here $A=\{1,2\}$ and $\prod=\bigoplus$.)
+\item Subgroup criterion: Problem 1.
+\item \emph{Finite support} (standard): every $x=(m_a)_a\in\bigoplus_aM_a$ equals the finite sum $\sum_{a\in S}i_a(m_a)$, where $S=\{a:m_a\neq0\}$; and this is the only way to write $x$ as $\sum_{a\in S'}i_a(x_a)$ with $S'$ finite and the $a\in S'$ distinct, up to adding terms $i_a(0)$.
+\end{itemize}}
+\defprob{7-stmt}{%
+Let $\{M_a\}_{a\in A}$ be a family of $R$-modules ($A$ any set) and $N$ an $R$-module. Goal: verify the universal properties and the two $\Hom$ formulas.
+\begin{enumerate}
+\item Show $\bigoplus_aM_a$ is a submodule of $\prod_aM_a$, and that $\pi_b$, $i_b$ are homomorphisms.
+\item Prove the universal property of $\prod_aM_a$: define $\varphi$, check it is a homomorphism, check $\pi_a\varphi=\varphi_a$ and uniqueness.
+\item Prove the universal property of $\bigoplus_aM_a$ with $\psi((m_a)_a):=\sum_{a:\,m_a\neq0}\psi_a(m_a)$. Why is this sum meaningful? Check additivity and uniqueness.
+\item Show that $\Hom_R(\bigoplus_aM_a,N)\to\prod_a\Hom_R(M_a,N)$, $\psi\mapsto(\psi\circ i_a)_a$, is an isomorphism of abelian groups.
+\item Show that $\Hom_R(N,\prod_aM_a)\to\prod_a\Hom_R(N,M_a)$, $\varphi\mapsto(\pi_a\circ\varphi)_a$, is an isomorphism of abelian groups.
+\end{enumerate}}
+\defprob{7-use}{(a) subgroup criterion; support of $x-y$ and $rx$ is inside the union of supports. (b) definition of $\prod$; a family is determined by its components. (c) finite support fact. (d) (c): existence = surjectivity, uniqueness = injectivity. (e) (b) likewise.}
+\defprob{7-hint}{(b) Forced: $\varphi(p)=(\varphi_a(p))_a$. (c) The sum has finitely many terms because $x\in\bigoplus$. For additivity it is cleaner to write $\psi(x)=\sum_{a\in S}\psi_a(m_a)$ for \emph{any} finite $S$ containing the support (extra terms are $\psi_a(0)=0$), and take $S$ = union of the two supports. For uniqueness use the finite-support fact and $\psi'i_a=\psi_a$. (d) Additivity: $(\psi+\psi')\circ i_a=\psi\circ i_a+\psi'\circ i_a$.}
+
+%---------------------------------------------------------------------- 8
+% Provenance: Aluffi Ex III.6.3; uses Aluffi Ex VI.5.1 (internal direct sum), proved as step (a).
+\defprob{8-title}{Idempotents split off direct summands}
+\defprob{8-src}{Aluffi Ex.~III.6.3, with Ex.~VI.5.1 as step (a)}
+\defprob{8-bys}{%
+\textbf{Definitions.}
+\begin{itemize}
+\item Module, homomorphism, submodule, $\ker$, $\im$: Problem 1. Sum of submodules $K+L$: Problem 4 (full statements there).
+\item Direct sum $K\oplus L$ of two modules: pairs with componentwise operations (full statement: Problem 7, Prop.~III.6.1).
+\item A homomorphism $p\colon M\to M$ is a \emph{projection} (idempotent) if $p\circ p=p$.
+\end{itemize}
+\textbf{Results.}
+\begin{itemize}
+\item \textbf{Ex.~VI.5.1} (internal direct sum). If $K,L$ are submodules of $M$ with $K\cap L=\{0\}$ and $K+L=M$, then $\sigma\colon K\oplus L\to M$, $(k,l)\mapsto k+l$, is an isomorphism. (You prove this in (a).)
+\item Problem 1(e): a homomorphism is injective iff its kernel is $0$. Ex.~III.5.12: bijective homomorphisms are isomorphisms (full statement: Problem 3).
+\end{itemize}}
+\defprob{8-stmt}{%
+Goal: prove Ex.~III.6.3: if $p\colon M\to M$ is a homomorphism with $p^2=p$, then $M\cong\ker p\oplus\im p$.
+\begin{enumerate}
+\item Prove Ex.~VI.5.1: show $\sigma$ is a homomorphism, surjective, and injective.
+\item Now let $p^2=p$. Show that for every $m\in M$, $m-p(m)\in\ker p$. Conclude $M=\ker p+\im p$.
+\item Show that $x\in\im p$ implies $p(x)=x$. Conclude $\ker p\cap\im p=\{0\}$.
+\item Conclude $M\cong\ker p\oplus\im p$, and write the inverse isomorphism $M\to\ker p\oplus\im p$ explicitly.
+\item Show $1-p$ (i.e.\ $m\mapsto m-p(m)$) is again idempotent, with $\im(1-p)=\ker p$ and $\ker(1-p)=\im p$.
+\end{enumerate}}
+\defprob{8-use}{(a) Problem 1(e); Ex.~III.5.12. (b) $p(p(m))=p(m)$. (c) write $x=p(y)$. (d) (a), (b), (c). (e) expand $(1-p)^2$; (b), (c).}
+\defprob{8-hint}{(a) $\ker\sigma$: $k+l=0$ means $k=-l\in K\cap L$. (b) $m=(m-p(m))+p(m)$. (c) $p(x)=p(p(y))=p(y)=x$; if also $p(x)=0$ then $x=0$. (d) $m\mapsto(m-p(m),\,p(m))$.}
+
+%---------------------------------------------------------------------- 9
+% Provenance: D&F 12.1 Ex 7 (m = 2 case), translated (D&F's \oplus = Aluffi's \oplus); cf. D&F 10.2 Ex 11.
+\defprob{9-title}{Quotient of a direct sum}
+\defprob{9-src}{D\&F \S12.1 Ex.~7 (two summands), translated; cf.\ D\&F \S10.2 Ex.~11}
+\defprob{9-bys}{%
+\textbf{Definitions.}
+\begin{itemize}
+\item Module, submodule, homomorphism, $\ker$: Problem 1. Quotient module: Problem 2. $A_1\oplus A_2$: Problem 7 (full statements there).
+\end{itemize}
+\textbf{Results.}
+\begin{itemize}
+\item Subgroup criterion (full statement: Problem 1).
+\item Cor.~III.5.16: a surjective homomorphism $f\colon A\to B$ induces an isomorphism $A/\ker f\to B$, $a+\ker f\mapsto f(a)$ (full statement: Problem 3).
+\item Prop.~III.6.1: a pair of homomorphisms $P\to M$, $P\to N$ gives a homomorphism $P\to M\oplus N$ (full statement: Problem 7).
+\end{itemize}}
+\defprob{9-stmt}{%
+Let $B_1\subseteq A_1$, $B_2\subseteq A_2$ be submodules. Goal: $(A_1\oplus A_2)/(B_1\oplus B_2)\cong A_1/B_1\oplus A_2/B_2$.
+\begin{enumerate}
+\item Show $B_1\oplus B_2$ is a submodule of $A_1\oplus A_2$.
+\item Show $f\colon A_1\oplus A_2\to A_1/B_1\oplus A_2/B_2$, $f(a_1,a_2)=(a_1+B_1,\,a_2+B_2)$, is a surjective homomorphism.
+\item Show $\ker f=B_1\oplus B_2$.
+\item Conclude, and write the isomorphism on cosets. Then check directly (without (b)--(c)) that the formula is well defined on cosets.
+\item Apply: $(\Z\oplus\Z)/(2\Z\oplus3\Z)\cong\Z/2\Z\oplus\Z/3\Z$, and $\Z^{r}/2\Z^{r}\cong(\Z/2\Z)^{r}$, where $2\Z^r:=\{2x:x\in\Z^r\}$; first check $2\Z^r=(2\Z)^{\oplus r}$, then use the evident $r$-summand version (same proof).
+\end{enumerate}}
+\defprob{9-use}{(a) subgroup criterion. (b) Prop.~III.6.1 with $\pi_1\circ\mathrm{pr}_1$, $\pi_2\circ\mathrm{pr}_2$. (c) $a_i+B_i=0\iff a_i\in B_i$. (d) Cor.~III.5.16. (e) (d).}
+\defprob{9-hint}{(d) If $(a_1,a_2)-(a_1',a_2')\in B_1\oplus B_2$ then $a_1-a_1'\in B_1$ and $a_2-a_2'\in B_2$.}
+
+%---------------------------------------------------------------------- 10
+% Provenance: Aluffi Ex III.6.1 (Claim III.6.3), done for a finite set; D&F 10.3 Ex 14 (Hom(R^n,M) = M^n), translated.
+\defprob{10-title}{Free modules of finite rank}
+\defprob{10-src}{Aluffi Ex.~III.6.1 (Claim III.6.3), finite case; D\&F \S10.3 Ex.~14, translated}
+\defprob{10-bys}{%
+\textbf{Definitions.}
+\begin{itemize}
+\item Module, homomorphism: Problem 1. $\Hom_R(M,N)$ and, for $R$ commutative, its $R$-module structure: Problem 6 (full statements there).
+\item $R^{\oplus n}=R\oplus\dots\oplus R$ ($n$ copies), $e_i=(0,\dots,0,1,0,\dots,0)$ ($1$ in place $i$); $j\colon\{1,\dots,n\}\to R^{\oplus n}$, $j(i)=e_i$.
+\item \emph{Free module on a set $A$} (\S III.6.3): a module $F$ with a function $j\colon A\to F$ such that for every module $M$ and every \emph{function} $f\colon A\to M$ there is a unique homomorphism $\varphi\colon F\to M$ with $\varphi\circ j=f$.
+\item \emph{Submodule generated by a subset $S$} (\S III.6.4): the image of the induced map $R^{\oplus S}\to M$; equivalently all finite sums $\sum r_s s$. $M$ is finitely generated iff there is a surjective homomorphism $R^{\oplus n}\to M$ for some $n$.
+\end{itemize}
+\textbf{Results.}
+\begin{itemize}
+\item Problem 1(a),(b): $0m=0$ and $(-1)m=-m$ (full statements: Problem 1).
+\item \textbf{Claim III.6.3} ($A$ finite). $R^{\oplus n}$ with $j$ is a free module on $\{1,\dots,n\}$. (You prove this.)
+\item Ex.~III.5.12: bijective homomorphisms are isomorphisms (full statement: Problem 3).
+\end{itemize}}
+\defprob{10-stmt}{%
+Goal: prove Claim III.6.3 for $A=\{1,\dots,n\}$ and deduce $\Hom_R(R^{\oplus n},M)\cong M^{\oplus n}$.
+\begin{enumerate}
+\item Show every $x\in R^{\oplus n}$ is $\sum_i r_ie_i$ for unique $r_1,\dots,r_n\in R$.
+\item Given a function $f\colon\{1,\dots,n\}\to M$, show $\varphi(r_1,\dots,r_n):=\sum_ir_if(i)$ is a homomorphism with $\varphi\circ j=f$.
+\item Show $\varphi$ is the only homomorphism with $\varphi\circ j=f$.
+\item Show $\Phi\colon\Hom_R(R^{\oplus n},M)\to M^{\oplus n}$, $\Phi(\varphi)=(\varphi(e_1),\dots,\varphi(e_n))$, is an isomorphism of abelian groups, and of $R$-modules if $R$ is commutative.
+\item Show $\im\varphi$ is the submodule generated by $f(1),\dots,f(n)$; conclude that $M$ is generated by $m_1,\dots,m_n$ iff the homomorphism $R^{\oplus n}\to M$, $e_i\mapsto m_i$, is surjective.
+\end{enumerate}}
+\defprob{10-use}{(a) componentwise operations. (b) module axioms. (c) (a) and additivity/$R$-linearity. (d) (b) gives surjectivity, (c) injectivity; Ex.~III.5.12. (e) definition of generated submodule.}
+\defprob{10-hint}{(a) $(r_1,\dots,r_n)=\sum r_ie_i$ coordinatewise; for uniqueness compare coordinates. (b) $\varphi(r\cdot x)=\sum(rr_i)f(i)=r\sum r_if(i)$ uses $(rs)m=r(sm)$. (c) If $\psi(e_i)=f(i)$ for all $i$ then $\psi(\sum r_ie_i)=\sum r_i\psi(e_i)$. (d) For $R$-linearity of $\Phi$: $(r\varphi)(e_i)=r\varphi(e_i)$.}
+
+%======================================================================
+% PART C. Exact sequences and splitting
+%======================================================================
+
+%---------------------------------------------------------------------- 11
+% Provenance: Aluffi Examples III.7.1, III.7.2 and Ex III.7.1, III.7.2, III.7.3.
+\defprob{11-title}{Exactness at one spot at a time}
+\defprob{11-src}{Aluffi Examples III.7.1--7.2 and Ex.~III.7.1, 7.2, 7.3}
+\defprob{11-bys}{%
+\textbf{Definitions.}
+\begin{itemize}
+\item Homomorphism, $\ker$, $\im$: Problem 1. Quotient: Problem 2 (full statements there).
+\item \emph{Complex} (\S III.7.1): a sequence $\cdots\to M_{i+1}\xrightarrow{d_{i+1}}M_i\xrightarrow{d_i}M_{i-1}\to\cdots$ of homomorphisms with $d_i\circ d_{i+1}=0$ for all $i$, i.e.\ $\im d_{i+1}\subseteq\ker d_i$.
+\item \emph{Exact at $M_i$}: $\im d_{i+1}=\ker d_i$. \emph{Exact}: exact at every module. Tails of $0$'s are usually omitted.
+\item \emph{Cokernel} (\S III.6.2): $\coker\varphi=N/\im\varphi$ for $\varphi\colon M\to N$.
+\end{itemize}
+\textbf{Results.}
+\begin{itemize}
+\item \textbf{Example III.7.1.} $\cdots\to0\to L\xrightarrow{\alpha}M\to\cdots$ is exact at $L$ iff $\alpha$ is injective.
+\item \textbf{Example III.7.2.} $\cdots\to M\xrightarrow{\beta}N\to0\to\cdots$ is exact at $N$ iff $\beta$ is surjective.
+\item Problem 1(e): injective $\iff$ kernel $0$. Ex.~III.5.12: bijective homomorphisms are isomorphisms (full statement: Problem 3). Cor.~III.5.16: surjective $f\colon A\to B$ gives $A/\ker f\cong B$ (full statement: Problem 3).
+\item The only homomorphism $0\to M$ and the only homomorphism $M\to0$ are the zero maps; $\im(0\to M)=\{0\}$, $\ker(M\to0)=M$.
+\end{itemize}}
+\defprob{11-stmt}{%
+Goal: read off module-theoretic facts from exactness, one spot at a time.
+\begin{enumerate}
+\item Prove Examples III.7.1 and III.7.2.
+\item (Ex.~III.7.1) If $\cdots\to0\to M\to0\to\cdots$ is exact, then $M=0$.
+\item (Ex.~III.7.2) If $\cdots\to0\to M\xrightarrow{f}M'\to0\to\cdots$ is exact, then $f$ is an isomorphism.
+\item (Ex.~III.7.3) Suppose $\cdots\to0\to L\xrightarrow{\alpha}M\xrightarrow{\varphi}M'\xrightarrow{\beta}N\to0\to\cdots$ is exact. Show $\alpha$ induces an isomorphism $L\cong\ker\varphi$. (Exactness at $L$ and at $M$.)
+\item Same sequence: show $\beta$ induces an isomorphism $\coker\varphi\cong N$. (Exactness at $M'$ and at $N$.)
+\end{enumerate}}
+\defprob{11-use}{(a) the last bullet of Results; Problem 1(e). (b) exactness at $M$. (c) (a) at $M$ and at $M'$; Ex.~III.5.12. (d) (a); exactness at $M$ gives $\im\alpha=\ker\varphi$. (e) (a) gives $\beta$ onto; exactness at $M'$ gives $\ker\beta=\im\varphi$; Cor.~III.5.16.}
+\defprob{11-hint}{(b) $\ker(M\to0)=M$, $\im(0\to M)=0$. (d) $\alpha\colon L\to\im\alpha=\ker\varphi$ is injective and surjective. (e) $\beta$ induces $M'/\ker\beta\cong N$ and $\ker\beta=\im\varphi$, so $M'/\im\varphi\cong N$.}
+
+%---------------------------------------------------------------------- 12
+% Provenance: Aluffi \S III.7.1 (the SES of a homomorphism, stated) and Example III.7.4 (stated without proof);
+% (c) is derived here (glue).
+\defprob{12-title}{Short exact sequences; a non-split one}
+\defprob{12-src}{Aluffi \S III.7.1 (sequence of a homomorphism) and Example III.7.4; (c) derived here}
+\defprob{12-bys}{%
+\textbf{Definitions.}
+\begin{itemize}
+\item Complex, exact at a spot, exact: Problem 11 (full statement: Problem 11).
+\item \textbf{Def.~III.7.3.} A \emph{short exact sequence} is an exact complex $0\to L\xrightarrow{\alpha}M\xrightarrow{\beta}N\to0$: $\alpha$ injective, $\beta$ surjective, $\im\alpha=\ker\beta$.
+\item \emph{Split} (\S III.7.2): $0\to L\xrightarrow{\alpha}M\xrightarrow{\beta}N\to0$ splits if there are isomorphisms $f\colon L\to L'$, $g\colon M\to L'\oplus N'$, $h\colon N\to N'$ making both squares commute with the standard sequence $0\to L'\xrightarrow{i_{L'}}L'\oplus N'\xrightarrow{\pi_{N'}}N'\to0$, i.e.\ $g\alpha=i_{L'}f$ and $\pi_{N'}g=h\beta$.
+\item \emph{Order} of an element $x$ of an abelian group: least $k\ge1$ with $kx=0$ (infinite if none).
+\end{itemize}
+\textbf{Results.}
+\begin{itemize}
+\item \emph{Sums of isomorphisms} (standard): if $u\colon A\to A'$ and $v\colon B\to B'$ are isomorphisms, so is $u\oplus v\colon A\oplus B\to A'\oplus B'$, $(a,b)\mapsto(u(a),v(b))$.
+\item Examples III.7.1--7.2: exactness at the left end $\iff$ injective, at the right end $\iff$ surjective (full statement: Problem 11).
+\item Problem 1(c),(d): $\ker$ and $\im$ are submodules.
+\item \emph{Isomorphisms preserve order} (standard): if $g$ is a group isomorphism, $x$ and $g(x)$ have the same order.
+\end{itemize}}
+\defprob{12-stmt}{%
+Goal: check exactness spot by spot in two basic examples, and show that the second does not split.
+\begin{enumerate}
+\item For a homomorphism $\varphi\colon M\to M'$, let $\iota\colon\ker\varphi\into M$ be the inclusion and $\varphi'\colon M\to\im\varphi$, $m\mapsto\varphi(m)$. Show $0\to\ker\varphi\xrightarrow{\iota}M\xrightarrow{\varphi'}\im\varphi\to0$ is exact, spot by spot (three spots).
+\item Show $0\to\Z\xrightarrow{\cdot2}\Z\xrightarrow{\pi}\Z/2\Z\to0$ is exact, spot by spot.
+\item (derived here; Problem 14(e) uses it) Show that every group homomorphism $\Z/2\Z\to\Z$ is zero.
+\item Show that $\Z\oplus\Z/2\Z$ has an element of order $2$ and $\Z$ does not.
+\item Conclude that the sequence in (b) does not split.
+\end{enumerate}}
+\defprob{12-use}{(a) Examples III.7.1--7.2; definition of $\ker$. (b) same. (c) $2s(\bar1)=s(2\cdot\bar1)=s(0)$. (d) direct. (e) definition of split (only the isomorphisms $f,g,h$ are needed, not the commuting squares); isomorphisms preserve order.}
+\defprob{12-hint}{(a) The middle spot: $\im\iota=\ker\varphi$ and $\ker\varphi'=\ker\varphi$. (b) At the middle: $\ker\pi=2\Z=\im(\cdot2)$. (c) In $\Z$, $2y=0\Rightarrow y=0$. (e) A splitting would include an isomorphism $g\colon\Z\to L'\oplus N'$ with $L'\cong\Z$, $N'\cong\Z/2\Z$; then $L'\oplus N'\cong\Z\oplus\Z/2\Z$ has an element of order $2$.}
+
+%---------------------------------------------------------------------- 13
+% Provenance: Aluffi Prop III.7.5 ("all necessary verifications are immediate and are left to the reader") and Ex III.7.6.
+\defprob{13-title}{Split monomorphisms and split epimorphisms}
+\defprob{13-src}{Aluffi Prop.~III.7.5 (verifications left to the reader) and Ex.~III.7.6}
+\defprob{13-bys}{%
+\textbf{Definitions.}
+\begin{itemize}
+\item Short exact sequence; split short exact sequence: Problem 12 (full statements: Problem 12). Cokernel: Problem 11.
+\item $\psi$ is a \emph{left inverse} of $\varphi$ if $\psi\circ\varphi=\id$; $s$ is a \emph{right inverse} of $\varphi$ if $\varphi\circ s=\id$.
+\end{itemize}
+\textbf{Results.}
+\begin{itemize}
+\item Prop.~III.6.1: maps into and out of $M\oplus N$ are given by pairs of maps; $\pi_{L'}i_{L'}=\id$ (full statement: Problem 7).
+\item \textbf{Prop.~III.7.5.} Let $\varphi\colon M\to N$ be a homomorphism. $\varphi$ has a left inverse iff $0\to M\xrightarrow{\varphi}N\to\coker\varphi\to0$ is (exact and) split. $\varphi$ has a right inverse iff $0\to\ker\varphi\to M\xrightarrow{\varphi}N\to0$ is (exact and) split. (You prove the verifications.)
+\item Ex.~III.5.12: bijective homomorphisms are isomorphisms; Problem 1(e) (full statements: Problems 3, 1).
+\end{itemize}}
+\defprob{13-stmt}{%
+Let $\varphi\colon M\to N$ be a homomorphism. Goal: prove Prop.~III.7.5.
+\begin{enumerate}
+\item Suppose $0\to M\xrightarrow{\varphi}N\to\coker\varphi\to0$ splits via $f,g,h$ (notation of Problem 12). Show $\psi:=f^{-1}\pi_{L'}g$ is a left inverse of $\varphi$.
+\item Conversely let $\psi\varphi=\id_M$. Show $\theta\colon M\oplus\ker\psi\to N$, $(m,k)\mapsto\varphi(m)+k$, is an isomorphism with inverse $n\mapsto(\psi(n),\,n-\varphi\psi(n))$. (Check the second component lies in $\ker\psi$, and both composites.)
+\item Same situation: show the composite $\kappa\colon\ker\psi\into N\onto\coker\varphi$ is an isomorphism.
+\item Same situation: show that $f=\id_M$, $g=\theta^{-1}$, $h=\kappa^{-1}$ make the splitting diagram commute, after checking that the top row is exact ($\varphi$ is injective because $\psi\varphi=\id$). (So $\varphi$ has a left inverse $\Rightarrow$ split.)
+\item (Ex.~III.7.6) Let $\varphi$ be surjective with a right inverse $s$. Show $M\to\ker\varphi\oplus N$, $m\mapsto(m-s\varphi(m),\,\varphi(m))$, is an isomorphism with inverse $(k,n)\mapsto k+s(n)$ (also check the two squares, as in (d)). Conversely, if $0\to\ker\varphi\to M\xrightarrow{\varphi}N\to0$ splits via $f,g,h$, show $s:=g^{-1}i_{N'}h$ is a right inverse of $\varphi$.
+\end{enumerate}}
+\defprob{13-use}{(a) $g\varphi=i_{L'}f$ and $\pi_{L'}i_{L'}=\id$. (b) $\psi\varphi=\id$. (c) injective: $\ker\psi\cap\im\varphi=0$; surjective: decomposition from (b). (d) evaluate both paths on elements. (e) $\varphi s=\id_N$.}
+\defprob{13-hint}{(a) $\psi\varphi=f^{-1}\pi_{L'}g\varphi=f^{-1}\pi_{L'}i_{L'}f$. (b) $\psi(n-\varphi\psi(n))=\psi(n)-\psi(n)=0$. Composite $\theta\circ(\text{inverse})$ sends $n$ to $\varphi\psi(n)+n-\varphi\psi(n)$. (c) If $k\in\ker\psi$ and $k=\varphi(m)$ then $m=\psi\varphi(m)=\psi(k)=0$. For surjectivity, $n+\im\varphi=(n-\varphi\psi(n))+\im\varphi$. (d) Left square: $\theta^{-1}(\varphi(m))=(m,0)$. Right square: $\pi_2\theta^{-1}(n)=n-\varphi\psi(n)$ and $\kappa$ of that is $n+\im\varphi$.}
+
+%---------------------------------------------------------------------- 14
+% Provenance: Aluffi Ex III.6.9 (both directions) and Ex III.7.8 (hint there: use Ex 6.9).
+\defprob{14-title}{Sequences ending in a free module split}
+\defprob{14-src}{Aluffi Ex.~III.6.9 and Ex.~III.7.8}
+\defprob{14-bys}{%
+\textbf{Definitions.}
+\begin{itemize}
+\item Free module $F$ on a set $A$ with $j\colon A\to F$, universal property (full statement: Problem 10). For any set $A$, $R^{\oplus A}$ (finitely supported functions $A\to R$) with $j(a)$ = indicator of $a$ is free on $A$ (Claim III.6.3, general case; take this as given).
+\item Short exact sequence, split: Problem 12 (full statements: Problem 12).
+\end{itemize}
+\textbf{Results.}
+\begin{itemize}
+\item Universal property, uniqueness half: two homomorphisms $F\to N$ that agree on all $j(a)$ are equal (full statement: Problem 10).
+\item \emph{Axiom of choice} (standard): given a surjective function $\varphi$ and a family of targets $y_a$, one can choose $x_a$ with $\varphi(x_a)=y_a$ for all $a\in A$ simultaneously.
+\item Prop.~III.7.5, second part: $\varphi$ has a right inverse iff $0\to\ker\varphi\to M\xrightarrow{\varphi}N\to0$ splits (full statement: Problem 13).
+\item Problem 12(c): every homomorphism $\Z/2\Z\to\Z$ is zero. Problem 11(d): in an exact $0\to M'\xrightarrow{\iota}M\xrightarrow{\varphi}F$, $\iota$ is an isomorphism onto $\ker\varphi$. Problem 13(e): if $\varphi s=\id$, then $m\mapsto(m-s\varphi(m),\varphi(m))$ is an isomorphism $M\to\ker\varphi\oplus N$.
+\end{itemize}}
+\defprob{14-stmt}{%
+Let $F$ be a nonzero free module on $A$, and $\varphi\colon M\to N$ a homomorphism. Goal: Ex.~III.6.9 and Ex.~III.7.8.
+\begin{enumerate}
+\item ($\Rightarrow$ of Ex.~III.6.9) Suppose $\varphi$ is onto and $\alpha\colon F\to N$ is a homomorphism. Construct $\beta\colon F\to M$ with $\varphi\beta=\alpha$.
+\item ($\Leftarrow$) Suppose every $\alpha\colon F\to N$ lifts to some $\beta$ with $\varphi\beta=\alpha$. Show $\varphi$ is onto.
+\item (Ex.~III.7.8) Let $0\to M'\to M\xrightarrow{\varphi}F\to0$ be exact. Use (a) to find $s\colon F\to M$ with $\varphi s=\id_F$.
+\item Conclude that the sequence in (c) splits.
+\item Show that $\Z/2\Z$ is not a free $\Z$-module, consistently with Problem 12.
+\end{enumerate}}
+\defprob{14-use}{(a) axiom of choice; existence half of the universal property; uniqueness half. (b) existence half of the universal property, with one basis element. (c) (a) with $N=F$, $\alpha=\id_F$. (d) Prop.~III.7.5. (e) universal property with target $\Z$; Problem 12(c).}
+\defprob{14-hint}{(a) For each $a$ pick $m_a\in M$ with $\varphi(m_a)=\alpha(j(a))$; let $\beta$ be induced by $a\mapsto m_a$; compare $\varphi\beta$ and $\alpha$ on each $j(a)$. (b) Given $n\in N$, fix $a_0\in A$ (here $F\neq0$ is used: $A\neq\emptyset$) and let $\alpha$ send $j(a_0)\mapsto n$, $j(a)\mapsto0$ otherwise. (e) Map out of the supposed free module into $\Z$, sending one basis element to $1$; compare with Problem 12(c).}
+
+%---------------------------------------------------------------------- 15
+% Provenance: Aluffi Ex III.7.7 (i), (iii), (iv) [part (ii) = Problem 6]; cf. D&F 10.5 Ex 14(b) / Thm 33.
+\defprob{15-title}{$\Hom_R(-,L)$ is left exact}
+\defprob{15-src}{Aluffi Ex.~III.7.7 (i), (iii), (iv)}
+\defprob{15-bys}{%
+\textbf{Definitions.}
+\begin{itemize}
+\item $\Hom_R(M,L)$ with pointwise addition (an $R$-module if $R$ is commutative): Problem 6 (full statement: Problem 6).
+\item Short exact sequence, split, exactness at a spot: Problems 11--12 (full statements there).
+\item For $\alpha\colon M\to N$ let $\alpha^*\colon\Hom_R(N,L)\to\Hom_R(M,L)$, $\alpha^*(f)=f\circ\alpha$.
+\end{itemize}
+\textbf{Results.}
+\begin{itemize}
+\item Problem 13(a): if a short exact sequence $0\to M\xrightarrow{\alpha}N\to P\to0$ splits via $f,g,h$, then $\rho=f^{-1}\pi_{L'}g$ satisfies $\rho\alpha=\id_M$ (the computation is the same as there).
+\item Problem 10(d): $\Hom_\Z(\Z,A)\cong A$, $f\mapsto f(1)$.
+\end{itemize}}
+\defprob{15-stmt}{%
+Let $0\to M\xrightarrow{\alpha}N\xrightarrow{\beta}P\to0$ be exact and $L$ a module. Goal: $0\to\Hom_R(P,L)\xrightarrow{\beta^*}\Hom_R(N,L)\xrightarrow{\alpha^*}\Hom_R(M,L)$ is exact, and $\alpha^*$ need not be onto.
+\begin{enumerate}
+\item Show $\alpha^*,\beta^*$ are homomorphisms of abelian groups.
+\item Exactness at $\Hom_R(P,L)$: show $\beta^*$ is injective.
+\item Show $\alpha^*\beta^*=0$.
+\item Show $\ker\alpha^*\subseteq\im\beta^*$: given $f\colon N\to L$ with $f\alpha=0$, construct $g\colon P\to L$ with $g\beta=f$ and check $g$ is a well-defined homomorphism.
+\item For $0\to\Z\xrightarrow{\cdot2}\Z\to\Z/2\Z\to0$ and $L=\Z/2\Z$, show $\alpha^*$ is the zero map on $\Hom_\Z(\Z,\Z/2\Z)\cong\Z/2\Z$; hence not onto.
+\item If the sequence splits, show $\alpha^*$ is onto.
+\end{enumerate}}
+\defprob{15-use}{(a) pointwise addition. (b) $\beta$ surjective. (c) $\beta\alpha=0$. (d) $\ker\beta=\im\alpha$; $\beta$ surjective. (e) Problem 10(d). (f) Problem 13(a).}
+\defprob{15-hint}{(b) If $g\beta=0$ then $g(p)=g(\beta(n))=0$. (d) Put $g(p):=f(n)$ for any $n$ with $\beta(n)=p$; two choices differ by an element of $\ker\beta=\im\alpha$, which $f$ kills. (e) $\alpha^*(f)(1)=f(2)=2f(1)=0$. (f) Given $u\colon M\to L$, try $u\rho$.}
+
+%======================================================================
+% PART D. Snake lemma, four lemma, five lemma
+%======================================================================
+% Common setup macro (Aluffi \S III.7.3 notation).
+\newcommand{\snakediagram}{%
+\[\begin{tikzcd}[ampersand replacement=\&,row sep=small]
+0\ar[r]\&L_1\ar[r,"\alpha_1"]\ar[d,"\lambda"]\&M_1\ar[r,"\beta_1"]\ar[d,"\mu"]\&N_1\ar[r]\ar[d,"\nu"]\&0\\
+0\ar[r]\&L_0\ar[r,"\alpha_0"']\&M_0\ar[r,"\beta_0"']\&N_0\ar[r]\&0
+\end{tikzcd}\]}
+\newcommand{\snakesetup}{%
+\item \emph{Snake setup} (\S III.7.3): a commutative diagram of $R$-modules with exact rows
+\snakediagram
+so $\alpha_1,\alpha_0$ injective, $\beta_1,\beta_0$ surjective, $\im\alpha_i=\ker\beta_i$, and $\mu\alpha_1=\alpha_0\lambda$, $\nu\beta_1=\beta_0\mu$.}
+\newcommand{\snakestatement}{%
+\item \textbf{Lemma III.7.8} (snake lemma). In the snake setup there is an exact sequence
+$0\to\ker\lambda\xrightarrow{\alpha_1|}\ker\mu\xrightarrow{\beta_1|}\ker\nu\xrightarrow{\delta}\coker\lambda\xrightarrow{\bar\alpha_0}\coker\mu\xrightarrow{\bar\beta_0}\coker\nu\to0$, where $\alpha_1|,\beta_1|$ are restrictions, $\bar\alpha_0(\ell+\im\lambda)=\alpha_0(\ell)+\im\mu$, $\bar\beta_0(m+\im\mu)=\beta_0(m)+\im\nu$, and $\delta$ is defined in Problem 17.}
+\newcommand{\deltadef}{%
+\item \emph{Connecting map} $\delta$ (\S III.7.3): for $a\in\ker\nu\subseteq N_1$ choose $c\in M_1$ with $\beta_1(c)=a$; put $d=\mu(c)$; then $\beta_0(d)=0$, so $d=\alpha_0(e)$ for a unique $e\in L_0$; set $\delta(a):=e+\im\lambda\in\coker\lambda$.}
+
+%---------------------------------------------------------------------- 16
+% Provenance: Aluffi Lemma III.7.8 (proof "left to the reader"), first two spots and the induced maps.
+\defprob{16-title}{Snake lemma I: the induced maps, exactness at the kernels}
+\defprob{16-src}{Aluffi Lemma III.7.8 (proof left to the reader)}
+\defprob{16-bys}{%
+\textbf{Definitions.}
+\begin{itemize}
+\snakesetup
+\item Exactness, short exact sequence: Problems 11--12. Cokernel $\coker\lambda=L_0/\im\lambda$: Problem 11. Well defined: Problem 2 (full statements there).
+\end{itemize}
+\textbf{Results.}
+\begin{itemize}
+\snakestatement
+\item Thm.~III.5.14: a homomorphism $M\to P$ vanishing on a submodule $N$ factors uniquely through $M/N$ (full statement: Problem 2).
+\item Problem 1(e): injective $\iff$ kernel $0$.
+\end{itemize}}
+\defprob{16-stmt}{%
+Goal: define the four ``easy'' maps of the snake sequence and prove exactness at $\ker\lambda$ and $\ker\mu$.
+\begin{enumerate}
+\item Show $\alpha_1(\ker\lambda)\subseteq\ker\mu$ and $\beta_1(\ker\mu)\subseteq\ker\nu$, so the restrictions are homomorphisms $\ker\lambda\to\ker\mu\to\ker\nu$.
+\item Show $\bar\alpha_0\colon\coker\lambda\to\coker\mu$ and $\bar\beta_0\colon\coker\mu\to\coker\nu$ are well defined homomorphisms.
+\item Exactness at $\ker\lambda$ (i.e.\ of $0\to\ker\lambda\to\ker\mu$): show $\alpha_1|$ is injective.
+\item Exactness at $\ker\mu$: show $\im(\alpha_1|)\subseteq\ker(\beta_1|)$.
+\item Exactness at $\ker\mu$: show $\ker(\beta_1|)\subseteq\im(\alpha_1|)$. Point out where injectivity of $\alpha_0$ is used.
+\end{enumerate}}
+\defprob{16-use}{(a) commutativity of both squares. (b) commutativity; Thm.~III.5.14 applied to $L_0\xrightarrow{\alpha_0}M_0\to\coker\mu$. (c) $\alpha_1$ injective. (d) $\beta_1\alpha_1=0$. (e) exactness of the top row at $M_1$; left square; $\alpha_0$ injective.}
+\defprob{16-hint}{(a) $\mu(\alpha_1\ell)=\alpha_0(\lambda\ell)$. (b) You need $\alpha_0(\im\lambda)\subseteq\im\mu$: $\alpha_0(\lambda(x))=\mu(\alpha_1(x))$. (e) $m\in\ker\mu$ with $\beta_1(m)=0$ gives $m=\alpha_1(\ell)$; you must still show $\ell\in\ker\lambda$, not just $\ell\in L_1$.}
+
+%---------------------------------------------------------------------- 17
+% Provenance: Aluffi \S III.7.3 (definition of delta, well-definedness sketched); D&F 17.1 Ex 3(a),(b) (translated:
+% D&F's f,g,h = Aluffi's lambda,mu,nu). (d) numbers derived here.
+\defprob{17-title}{Snake lemma II: the connecting homomorphism}
+\defprob{17-src}{Aluffi \S III.7.3 (definition of $\delta$); D\&F \S17.1 Ex.~3(a),(b), translated; (d) derived here}
+\defprob{17-bys}{%
+\textbf{Definitions.}
+\begin{itemize}
+\item Snake setup: $0\to L_1\xrightarrow{\alpha_1}M_1\xrightarrow{\beta_1}N_1\to0$ over $0\to L_0\xrightarrow{\alpha_0}M_0\xrightarrow{\beta_0}N_0\to0$ with $\lambda,\mu,\nu$, exact rows, commuting squares (full statement: Problem 16).
+\deltadef
+\item Well defined: Problem 2. Cokernel: Problem 11.
+\end{itemize}
+\textbf{Results.}
+\begin{itemize}
+\item Lemma III.7.8 (snake lemma), statement (full statement: Problem 16).
+\end{itemize}}
+\defprob{17-stmt}{%
+Goal: show $\delta\colon\ker\nu\to\coker\lambda$ is a well-defined homomorphism.
+\begin{enumerate}
+\item Justify each step of the definition: why $c$ exists, why $\beta_0(d)=0$, why $e$ exists and is unique.
+\item Show $\delta(a)$ does not depend on the choice of $c$.
+\item Show $\delta$ is additive and $R$-linear.
+\item (derived here) Take both rows equal to $0\to\Z\xrightarrow{\cdot2}\Z\xrightarrow{\pi}\Z/2\Z\to0$ and $\lambda=\mu=\cdot2$, $\nu=0$ (multiplication by $2$ on $\Z/2\Z$). Check the squares commute, and compute $\ker\nu$, $\coker\lambda$ and $\delta(\bar1)$. Is $\delta$ an isomorphism here?
+\end{enumerate}}
+\defprob{17-use}{(a) $\beta_1$ onto; right square and $\nu(a)=0$; $\ker\beta_0=\im\alpha_0$ and $\alpha_0$ injective. (b) $\ker\beta_1=\im\alpha_1$; left square; $\alpha_0$ injective. (c) (b): you may choose the $c$'s conveniently. (d) the definition, literally.}
+\defprob{17-hint}{(b) Two choices $c,c'$: $c'-c=\alpha_1(g)$. Then $\mu(c')=\mu(c)+\alpha_0(\lambda(g))$, so $e'=e+\lambda(g)$ (why exactly? injectivity of $\alpha_0$). (c) If $c_1,c_2$ are choices for $a_1,a_2$, then $c_1+c_2$ is a choice for $a_1+a_2$ and $rc_1$ for $ra_1$. (d) $\coker\lambda=\Z/2\Z$; choose $c=1$.}
+
+%---------------------------------------------------------------------- 18
+% Provenance: Aluffi Lemma III.7.8: "most of the work will go into proving exactness at ker nu and coker lambda".
+\defprob{18-title}{Snake lemma III: exactness at $\ker\nu$ and $\coker\lambda$}
+\defprob{18-src}{Aluffi Lemma III.7.8 (``most of the work'')}
+\defprob{18-bys}{%
+\textbf{Definitions.}
+\begin{itemize}
+\item Snake setup (full statement: Problem 16); $\delta$: for $a\in\ker\nu$ choose $c$ with $\beta_1(c)=a$, let $e$ be the unique element with $\alpha_0(e)=\mu(c)$, $\delta(a)=e+\im\lambda$ (full statement: Problem 17; independent of $c$ by Problem 17(b)).
+\item $\bar\alpha_0(\ell+\im\lambda)=\alpha_0(\ell)+\im\mu$ (full statement: Problem 16).
+\end{itemize}
+\textbf{Results.}
+\begin{itemize}
+\item Lemma III.7.8 statement (full statement: Problem 16). Exactness at $X$ in $W\xrightarrow{u}X\xrightarrow{v}Y$ means $\im u=\ker v$, i.e.\ $vu=0$ and $\ker v\subseteq\im u$ (full statement: Problem 11).
+\end{itemize}}
+\defprob{18-stmt}{%
+Goal: exactness of $\ker\mu\xrightarrow{\beta_1|}\ker\nu\xrightarrow{\delta}\coker\lambda\xrightarrow{\bar\alpha_0}\coker\mu$ at its two middle spots.
+\begin{enumerate}
+\item Show $\delta\circ\beta_1|=0$.
+\item Show $\ker\delta\subseteq\im(\beta_1|)$.
+\item Show $\bar\alpha_0\circ\delta=0$.
+\item Show $\ker\bar\alpha_0\subseteq\im\delta$.
+\end{enumerate}}
+\defprob{18-use}{(a) independence of $c$ (Problem 17(b)): pick $c\in\ker\mu$ itself. (b) $\delta(a)=0$ means $e\in\im\lambda$; left square; $\beta_1\alpha_1=0$. (c) $\alpha_0(e)=\mu(c)\in\im\mu$. (d) right square; $\beta_0\alpha_0=0$; well-definedness of $\delta$ (compute with the given $c$).}
+\defprob{18-hint}{(a) For $a=\beta_1(c)$ with $\mu(c)=0$: $d=0$, $e=0$. (b) Write $e=\lambda(g)$, and show $c-\alpha_1(g)\in\ker\mu$ maps to $a$. (d) If $\alpha_0(\ell)=\mu(c)$ for some $c\in M_1$, put $a=\beta_1(c)$; check $a\in\ker\nu$ and compute $\delta(a)$ using this very $c$.}
+
+%---------------------------------------------------------------------- 19
+% Provenance: Aluffi Lemma III.7.8 (remaining spots), Cor III.7.12, Ex III.7.10 (short five lemma via the snake).
+\defprob{19-title}{Snake lemma IV: the cokernel end; short five lemma}
+\defprob{19-src}{Aluffi Lemma III.7.8, Cor.~III.7.12, Ex.~III.7.10}
+\defprob{19-bys}{%
+\textbf{Definitions.}
+\begin{itemize}
+\item Snake setup; $\bar\alpha_0$, $\bar\beta_0$ (full statements: Problem 16).
+\end{itemize}
+\textbf{Results.}
+\begin{itemize}
+\item Ex.~III.5.12: bijective homomorphisms are isomorphisms (full statement: Problem 3).
+\item Lemma III.7.8 (full statement: Problem 16); exactness at $\ker\lambda,\ker\mu$ (Problem 16), at $\ker\nu,\coker\lambda$ (Problem 18).
+\item Ex.~III.7.1: if $\cdots\to0\to X\to0\to\cdots$ is exact then $X=0$ (full statement: Problem 11).
+\item \textbf{Prop.~III.6.2} (the parts used here). In $R$-Mod a homomorphism $\varphi$ is a monomorphism $\iff$ $\ker\varphi=0$ $\iff$ $\varphi$ is injective; it is an epimorphism $\iff$ $\coker\varphi=0$ $\iff$ $\varphi$ is surjective. (Kernels and cokernels exist, $\coker\varphi=N/\im\varphi$.)
+\item \textbf{Cor.~III.7.12.} In the snake setup, if $\mu$ is surjective and $\nu$ injective, then $\lambda$ is surjective and $\nu$ is an isomorphism.
+\item \textbf{Ex.~III.7.10} (short five lemma). In the snake setup, if $\lambda$ and $\nu$ are isomorphisms then so is $\mu$.
+\end{itemize}}
+\defprob{19-stmt}{%
+Goal: finish the snake lemma and read off two corollaries.
+\begin{enumerate}
+\item Exactness at $\coker\mu$: show $\bar\beta_0\bar\alpha_0=0$ and $\ker\bar\beta_0\subseteq\im\bar\alpha_0$.
+\item Exactness at $\coker\nu$ (i.e.\ of $\coker\mu\to\coker\nu\to0$): show $\bar\beta_0$ is surjective.
+\item Prove Cor.~III.7.12 from the snake sequence.
+\item Prove Ex.~III.7.10 (short five lemma) from the snake sequence.
+\end{enumerate}}
+\defprob{19-use}{(a) $\beta_0\alpha_0=0$; right square; $\beta_1$ onto; $\ker\beta_0=\im\alpha_0$. (b) $\beta_0$ onto. (c),(d) Prop.~III.6.2; the full exact snake sequence; Ex.~III.7.1.}
+\defprob{19-hint}{(a) If $\beta_0(m)=\nu(n)$, write $n=\beta_1(c)$ and look at $m-\mu(c)$. (c) Feed $\coker\mu=0$ and $\ker\nu=0$ in: the pieces $0\to\coker\lambda\to0$ and $0\to\coker\nu\to0$ appear. (d) $\ker\lambda=\ker\nu=0$ and $\coker\lambda=\coker\nu=0$ give $0\to\ker\mu\to0$ and $0\to\coker\mu\to0$.}
+
+%---------------------------------------------------------------------- 20
+% Provenance: Aluffi Ex III.7.12 (four lemma, mono version); the chase follows the hint of D&F 10.5 Ex 1(a) (translated).
+\newcommand{\fourdiagramA}{%
+\[\begin{tikzcd}[ampersand replacement=\&,row sep=small]
+A_1\ar[r,"f_1"]\ar[d,"\alpha"]\&B_1\ar[r,"g_1"]\ar[d,"\beta"]\&C_1\ar[r,"h_1"]\ar[d,"\gamma"]\&D_1\ar[d,"\delta"]\\
+A_0\ar[r,"f_0"']\&B_0\ar[r,"g_0"']\&C_0\ar[r,"h_0"']\&D_0
+\end{tikzcd}\]}
+\defprob{20-title}{Four lemma, monomorphism version}
+\defprob{20-src}{Aluffi Ex.~III.7.12; route as in the hint to D\&F \S10.5 Ex.~1(a), translated}
+\defprob{20-bys}{%
+\textbf{Definitions.}
+\begin{itemize}
+\item Exactness at a spot: Problem 11 (full statement: Problem 11).
+\item The diagram (commutative, rows exact at $B_i$ and $C_i$):
+\fourdiagramA
+Commutativity: $\beta f_1=f_0\alpha$, $\gamma g_1=g_0\beta$, $\delta h_1=h_0\gamma$. (In Aluffi's Ex.~III.7.12 the horizontal maps are unnamed; the names $f_i,g_i,h_i$ are ours.)
+\end{itemize}
+\textbf{Results.}
+\begin{itemize}
+\item Prop.~III.6.2: mono $\iff$ injective $\iff$ kernel $0$; epi $\iff$ surjective (full statement: Problem 19).
+\item \textbf{Ex.~III.7.12} (four lemma). If $\alpha$ is surjective and $\beta,\delta$ are injective, then $\gamma$ is injective.
+\end{itemize}}
+\defprob{20-stmt}{%
+Goal: prove Ex.~III.7.12 by an element chase. Let $c\in C_1$ with $\gamma(c)=0$.
+\begin{enumerate}
+\item Show $h_1(c)=0$.
+\item Deduce $c=g_1(b)$ for some $b\in B_1$, and show $\beta(b)=f_0(a_0)$ for some $a_0\in A_0$.
+\item Write $a_0=\alpha(a_1)$ and show $b=f_1(a_1)$.
+\item Conclude $c=0$.
+\item Write down which hypothesis (surjective/injective/exact at which spot/commutativity of which square) each of (a)--(d) used. Which exactness hypothesis is \emph{not} used?
+\end{enumerate}}
+\defprob{20-use}{(a) third square, $\delta$ injective. (b) exactness of the top row at $C_1$; second square; exactness of the bottom row at $B_0$. (c) $\alpha$ surjective; first square; $\beta$ injective. (d) $g_1f_1=0$ (top row is a complex at $B_1$).}
+\defprob{20-hint}{(a) $\delta(h_1c)=h_0(\gamma c)$. (b) $g_0(\beta b)=\gamma(g_1b)=\gamma(c)$. (c) $\beta(f_1a_1)=f_0(\alpha a_1)=f_0(a_0)=\beta(b)$. (e) Count: exactness of the top row is used at $C_1$ and at $B_1$ (only $g_1f_1=0$); the bottom row only at $B_0$.}
+
+%---------------------------------------------------------------------- 21
+% Provenance: Aluffi Ex III.7.13 (four lemma, epi version) and Ex III.7.14 (five lemma, "by pasting"); cf. D&F 10.5 Ex 2(b).
+\newcommand{\fourdiagramB}{%
+\[\begin{tikzcd}[ampersand replacement=\&,row sep=small]
+B_1\ar[r,"g_1"]\ar[d,"\beta"]\&C_1\ar[r,"h_1"]\ar[d,"\gamma"]\&D_1\ar[r,"k_1"]\ar[d,"\delta"]\&E_1\ar[d,"\varepsilon"]\\
+B_0\ar[r,"g_0"']\&C_0\ar[r,"h_0"']\&D_0\ar[r,"k_0"']\&E_0
+\end{tikzcd}\]}
+\defprob{21-title}{Four lemma, epimorphism version; the five lemma}
+\defprob{21-src}{Aluffi Ex.~III.7.13 and Ex.~III.7.14}
+\defprob{21-bys}{%
+\textbf{Definitions.}
+\begin{itemize}
+\item Exactness at a spot: Problem 11 (full statement there).
+\item The diagram (commutative, rows exact at $C_i$ and $D_i$; horizontal names are ours):
+\fourdiagramB
+\end{itemize}
+\textbf{Results.}
+\begin{itemize}
+\item \textbf{Ex.~III.7.13} (four lemma, epi version). If $\beta,\delta$ are surjective and $\varepsilon$ is injective, then $\gamma$ is surjective.
+\item Ex.~III.7.12 (four lemma, mono version): for $A_1\to B_1\to C_1\to D_1$ over $A_0\to\dots\to D_0$ with rows exact at $B_i,C_i$: $\alpha$ onto, $\beta,\delta$ injective $\Rightarrow$ $\gamma$ injective (full statement: Problem 20).
+\item \textbf{Ex.~III.7.14} (five lemma). For a commutative diagram $A_1\to B_1\to C_1\to D_1\to E_1$ over $A_0\to\dots\to E_0$ with exact rows and vertical maps $\alpha,\beta,\gamma,\delta,\varepsilon$: if $\beta,\delta$ are isomorphisms, $\alpha$ is surjective and $\varepsilon$ is injective, then $\gamma$ is an isomorphism.
+\item Ex.~III.5.12: bijective homomorphisms are isomorphisms (full statement: Problem 3).
+\end{itemize}}
+\defprob{21-stmt}{%
+Goal: prove Ex.~III.7.13, then get Ex.~III.7.14 by pasting. Let $c_0\in C_0$.
+\begin{enumerate}
+\item Write $h_0(c_0)=\delta(d_1)$ and show $k_1(d_1)=0$.
+\item Deduce $d_1=h_1(c_1)$ and show $c_0-\gamma(c_1)\in\ker h_0$.
+\item Write $c_0-\gamma(c_1)=g_0(b_0)$, $b_0=\beta(b_1)$, and conclude $c_0=\gamma(c_1+g_1(b_1))$.
+\item List the hypothesis used in each of (a)--(c).
+\item Prove the five lemma: apply Problem 20 to the left four columns and (a)--(c) to the right four columns; check that each needed hypothesis holds.
+\end{enumerate}}
+\defprob{21-use}{(a) $\delta$ onto; third square; $k_0h_0=0$; $\varepsilon$ injective. (b) exactness at $D_1$; second square. (c) exactness at $C_0$; $\beta$ onto; first square. (e) Problem 20; (a)--(c); Ex.~III.5.12.}
+\defprob{21-hint}{(a) $\varepsilon(k_1d_1)=k_0(\delta d_1)=k_0h_0(c_0)=0$. (b) $h_0(\gamma c_1)=\delta(h_1c_1)=\delta(d_1)=h_0(c_0)$. (e) Left block $A,B,C,D$: need $\alpha$ onto, $\beta,\delta$ injective, rows exact at $B,C$. Right block $B,C,D,E$: need $\beta,\delta$ onto, $\varepsilon$ injective, rows exact at $C,D$.}
+
+%======================================================================
+% PART E. Finitely generated abelian groups
+%======================================================================
+
+%---------------------------------------------------------------------- 22
+% Provenance: Aluffi Ex II.4.9 (C_mn = C_m x C_n for coprime m,n), in additive notation; (d) converse derived here.
+\defprob{22-title}{$\Z/mn\Z\cong\Z/m\Z\oplus\Z/n\Z$ for coprime $m,n$}
+\defprob{22-src}{Aluffi Ex.~II.4.9 (additive notation); (d) derived here}
+\defprob{22-bys}{%
+\textbf{Definitions.}
+\begin{itemize}
+\item Abelian group $=$ $\Z$-module (Prop.~III.5.3; full statement: Problem 6). $\Z/m\Z$, cosets $\bar k=k+m\Z$. Direct sum: Problem 7. Order of an element: Problem 12 (full statements there).
+\item $C_m$ in Aluffi = cyclic group of order $m$, here written $\Z/m\Z$.
+\end{itemize}
+\textbf{Results.}
+\begin{itemize}
+\item Prop.~III.6.1: a pair of homomorphisms $P\to M$, $P\to N$ gives a homomorphism $P\to M\oplus N$ (full statement: Problem 7). Ex.~III.5.12 (full statement: Problem 3).
+\item Cor.~III.5.16: surjective $f$ gives $A/\ker f\cong B$; more generally (Thm.~III.5.15) any $f\colon A\to B$ induces an injective homomorphism $A/\ker f\to B$, $a+\ker f\mapsto f(a)$ (full statements: Problem 3).
+\item \emph{Arithmetic} (standard): $m\mid k$ and $n\mid k$ $\iff$ $\operatorname{lcm}(m,n)\mid k$; and $\operatorname{lcm}(m,n)=mn/\gcd(m,n)$.
+\item \emph{Finite sets} (standard): an injective map between finite sets with the same number of elements is bijective.
+\item Isomorphisms preserve orders of elements (full statement: Problem 12). In $\Z/N\Z$ the element $\bar1$ has order $N$.
+\item \textbf{Lemma IV.6.1} (for the Remark only): if $H,K\le G$ (abelian) have coprime orders then $H+K\cong H\oplus K$.
+\end{itemize}}
+\defprob{22-stmt}{%
+Let $m,n\ge1$. Goal: $\Z/mn\Z\cong\Z/m\Z\oplus\Z/n\Z$ iff $\gcd(m,n)=1$.
+\begin{enumerate}
+\item Show $f\colon\Z\to\Z/m\Z\oplus\Z/n\Z$, $f(k)=(k+m\Z,\,k+n\Z)$, is a homomorphism.
+\item Show $\ker f=\operatorname{lcm}(m,n)\Z$; if $\gcd(m,n)=1$ this is $mn\Z$.
+\item For $\gcd(m,n)=1$: show the induced map $\bar f\colon\Z/mn\Z\to\Z/m\Z\oplus\Z/n\Z$ is well defined and injective, then bijective. Conclude.
+\item (derived here) If $g=\gcd(m,n)>1$, show every element of $\Z/m\Z\oplus\Z/n\Z$ is killed by $mn/g$, so the group has no element of order $mn$; conclude it is not isomorphic to $\Z/mn\Z$.
+\item Decide: $\Z/12\Z\cong\Z/4\Z\oplus\Z/3\Z$? \ $\Z/12\Z\cong\Z/2\Z\oplus\Z/6\Z$?
+\end{enumerate}}
+\defprob{22-use}{(a) Prop.~III.6.1 (pair of projections). (b) arithmetic fact. (c) Thm.~III.5.15 / Problem 2(e); finite-sets fact. (d) arithmetic fact; orders preserved. (e) (c), (d).}
+\defprob{22-hint}{(b) $f(k)=0\iff m\mid k$ and $n\mid k$. (c) Both sides have $mn$ elements. (d) $\operatorname{lcm}(m,n)=mn/g$, and $\operatorname{lcm}\cdot(x,y)=0$ since $m$ and $n$ divide the lcm. (e) $\gcd(4,3)=1$; $\gcd(2,6)=2$.}
+
+%---------------------------------------------------------------------- 23
+% Provenance: Aluffi Ex IV.6.4 (classify abelian groups of order 400).
+\defprob{23-title}{Abelian groups of order 400}
+\defprob{23-src}{Aluffi Ex.~IV.6.4}
+\defprob{23-bys}{%
+\textbf{Definitions.}
+\begin{itemize}
+\item \emph{Elementary divisors} and \emph{invariant factors} of a finite abelian group: the prime powers $p_i^{n_{ij}}$, resp.\ the integers $d_1\mid\dots\mid d_s$, in the two forms of Thm.~IV.6.6.
+\item A \emph{partition} of $r\ge1$: a non-increasing sequence of positive integers with sum $r$.
+\end{itemize}
+\textbf{Results.}
+\begin{itemize}
+\item \emph{Sums of isomorphisms}: $u\oplus v$ is an isomorphism if $u,v$ are (full statement: Problem 12).
+\item \textbf{Thm.~IV.6.6.} Let $G$ be a finite nontrivial abelian group. (1) There are primes $p_i$ and positive integers $n_{ij}$ with $|G|=\prod_{i,j}p_i^{n_{ij}}$ and $G\cong\bigoplus_{i,j}\Z/p_i^{n_{ij}}\Z$. (2) There are integers $1<d_1\mid d_2\mid\dots\mid d_s$ with $|G|=d_1\cdots d_s$ and $G\cong\Z/d_1\Z\oplus\dots\oplus\Z/d_s\Z$. Both decompositions are uniquely determined by $G$ (up to order of the summands).
+\item \emph{Conversion} (Aluffi \S IV.6.2): list, for each prime, its elementary divisors in decreasing order; the largest invariant factor $d_s$ is the product over primes of the largest powers, $d_{s-1}$ the product of the second largest, and so on. Conversely factor each $d_k$ into prime powers.
+\item Problem 22: $\Z/ab\Z\cong\Z/a\Z\oplus\Z/b\Z$ when $\gcd(a,b)=1$ (full statement: Problem 22).
+\item \emph{Cyclic} (standard): a finite abelian group of order $N$ is cyclic iff it has an element of order $N$; $\Z/d_1\Z\oplus\dots\oplus\Z/d_s\Z$ with $d_1\mid\dots\mid d_s$ has every element killed by $d_s$.
+\end{itemize}}
+\defprob{23-stmt}{%
+Goal: list all abelian groups of order $400=2^4\cdot5^2$ up to isomorphism, in both forms.
+\begin{enumerate}
+\item Explain, using the uniqueness in Thm.~IV.6.6, why isomorphism classes correspond to a choice of a partition of $4$ (exponents of $2$) and a partition of $2$ (exponents of $5$). How many classes are there?
+\item Write all of them in elementary-divisor form.
+\item Convert five of them to invariant-factor form: those with $2$-part $\Z/16$, $\Z/8\oplus\Z/2$, $\Z/4\oplus\Z/4$, $\Z/4\oplus\Z/2\oplus\Z/2$, $(\Z/2)^{\oplus4}$ and $5$-part $\Z/5\oplus\Z/5$. (Optional, longer: all ten.)
+\item Which ones are cyclic? Which ones have every element of order dividing $20$?
+\item Show directly with Problem 22 that $\Z/4\Z\oplus\Z/100\Z\cong\Z/4\Z\oplus\Z/4\Z\oplus\Z/25\Z$.
+\end{enumerate}}
+\defprob{23-use}{(a) Thm.~IV.6.6 (existence and uniqueness of form (1)). (b) (a). (c) conversion rule. (d) cyclic criterion; $d_s$ kills everything and $\bar1$ in $\Z/d_s\Z$ has order $d_s$. (e) Problem 22 with $100=4\cdot25$, plus $A\oplus(B\oplus C)\cong A\oplus B\oplus C$.}
+\defprob{23-hint}{(a) Partitions of $4$: $5$; of $2$: $2$. (c) E.g.\ $2^2,2^1,2^1$ and $5^1,5^1$ give $d_3=2^2\cdot5$, $d_2=2\cdot5$, $d_1=2$. (d) The exponent (largest invariant factor) divides $20$ iff the $2$-part has all exponents $\le2$ and the $5$-part all exponents $\le1$.}
+
+%---------------------------------------------------------------------- 24
+% Provenance: Aluffi Example VI.4.14 (posed to the reader in \S VI.4.3 "before reading on"), Prop VI.4.13, Ex VI.4.16.
+\defprob{24-title}{Reading a presentation}
+\defprob{24-src}{Aluffi Example VI.4.14 (posed to the reader in \S VI.4.3), Prop.~VI.4.13, Ex.~VI.4.16}
+\defprob{24-bys}{%
+\textbf{Definitions.}
+\begin{itemize}
+\item Cokernel $\coker\varphi=N/\im\varphi$: Problem 11. Free module $\Z^n=\Z^{\oplus n}$, homomorphisms out of it determined by images of $e_i$: Problem 10 (full statements there).
+\item \emph{Matrix of a homomorphism} (\S VI.2.1): an $m\times n$ matrix $A$ over $R$ represents $\varphi\colon R^n\to R^m$, $x\mapsto Ax$ (column vectors); the $j$-th column is $\varphi(e_j)$. So $\im\varphi$ is the submodule generated by the columns.
+\item \textbf{Def.~VI.4.7.} $M$ is \emph{finitely presented} if there is an exact sequence $R^n\xrightarrow{\varphi}R^m\to M\to0$ (a \emph{presentation}); then $M\cong\coker\varphi$. ``The module represented by $A$'' means $\coker(x\mapsto Ax)$.
+\item An \emph{elementary operation} is multiplication on the right (columns) or left (rows) by an invertible matrix, e.g.\ adding a multiple of one column/row to another, swapping, or multiplying one by a unit.
+\end{itemize}
+\textbf{Results.}
+\begin{itemize}
+\item \emph{Direct sum of maps} (as in Ex.~VI.4.16): for $\varphi\colon A\to B$, $\psi\colon C\to D$, $\varphi\oplus\psi\colon A\oplus C\to B\oplus D$, $(a,c)\mapsto(\varphi(a),\psi(c))$; its matrix is the block matrix $\begin{psmallmatrix}\varphi&0\\0&\psi\end{psmallmatrix}$ (Lemma VI.4.12).
+\item \textbf{Prop.~VI.4.13.} Let $A$ be a matrix over an integral domain $R$ and let $B$ be obtained from $A$ by swapping rows/columns, adding to a row (column) a multiple of another row (column), multiplying a row or column by a unit, or, if a unit is the only nonzero entry of a row (or column), deleting that row and column. Then $A$ and $B$ represent isomorphic $R$-modules.
+\item \textbf{Ex.~VI.4.16.} For $\varphi\colon R^n\to R^m$, $\psi\colon R^p\to R^q$: $\coker(\varphi\oplus\psi)\cong\coker\varphi\oplus\coker\psi$.
+\item Problem 9: $(A_1\oplus A_2)/(B_1\oplus B_2)\cong A_1/B_1\oplus A_2/B_2$ (full statement: Problem 9).
+\item Thm.~III.5.14: maps out of quotients (full statement: Problem 2).
+\end{itemize}}
+\defprob{24-stmt}{%
+Let $A=\begin{psmallmatrix}1&3\\2&3\\5&9\end{psmallmatrix}$, $\varphi\colon\Z^2\to\Z^3$, $x\mapsto Ax$, and $G=\coker\varphi$. Goal: $G\cong\Z/3\Z\oplus\Z$, with every step justified.
+\begin{enumerate}
+\item (Column operations.) Let $Q$ be an invertible $2\times2$ integer matrix, $q\colon\Z^2\to\Z^2$ the corresponding automorphism. Show $\im(\varphi\circ q)=\im\varphi$, so $\coker(AQ)=\coker(A)$ (equal, not just isomorphic).
+\item (Row operations.) Let $P$ be an invertible $3\times3$ integer matrix, $p\colon\Z^3\to\Z^3$. Show $x+\im\varphi\mapsto p(x)+\im(p\varphi)$ is a well-defined isomorphism $\coker(A)\to\coker(PA)$.
+\item Use one column operation and two row operations to bring $A$ to $\begin{psmallmatrix}1&0\\0&-3\\0&-6\end{psmallmatrix}$; record the matrices of the operations.
+\item (Deleting a unit.) Using Ex.~VI.4.16, show this matrix represents the same group as $\begin{psmallmatrix}-3\\-6\end{psmallmatrix}$, and then as $\begin{psmallmatrix}3\\0\end{psmallmatrix}$.
+\item Show $\coker\bigl(\Z\to\Z^2,\ 1\mapsto(3,0)\bigr)\cong\Z/3\Z\oplus\Z$. Conclude $G\cong\Z/3\Z\oplus\Z$.
+\end{enumerate}}
+\defprob{24-use}{(a) $q$ surjective. (b) $p(\im\varphi)=\im(p\varphi)$; Thm.~III.5.14; $p^{-1}$ gives the inverse. (c) arithmetic. (d) Ex.~VI.4.16 with $\coker(\id_\Z)=0$; (b) for the remaining row operations. (e) $\im=3\Z\oplus0$; Problem 9 with $A_2/0\cong A_2$.}
+\defprob{24-hint}{(a) $\varphi(q(\Z^2))=\varphi(\Z^2)$. (b) The map $\Z^3\xrightarrow{p}\Z^3\to\coker(p\varphi)$ kills $\im\varphi$. (c) Column: $C_2\leftarrow C_2-3C_1$, i.e.\ $Q=\begin{psmallmatrix}1&-3\\0&1\end{psmallmatrix}$. Rows: $R_2\leftarrow R_2-2R_1$, $R_3\leftarrow R_3-5R_1$. (d) The matrix is the block matrix of $\id_\Z\oplus\psi$ with $\psi\colon\Z\to\Z^2$, $1\mapsto(-3,-6)$. Then $R_2\leftarrow R_2-2R_1$ (giving $(-3,0)^T$), then $R_1\leftarrow-R_1$.}
+
+%---------------------------------------------------------------------- 25
+% Provenance: Aluffi Ex VI.4.1 and Ex VI.5.10 (for R = Z); D&F 10.3 Ex 2 (R^n = R^m iff n = m), translated to Z with I = 2Z.
+\defprob{25-title}{Torsion part and free rank are well defined}
+\defprob{25-src}{Aluffi Ex.~VI.4.1 and Ex.~VI.5.10 ($R=\Z$); D\&F \S10.3 Ex.~2, translated}
+\defprob{25-bys}{%
+\textbf{Definitions.}
+\begin{itemize}
+\item \textbf{Def.~VI.4.1.} $m\in M$ is a \emph{torsion element} if $rm=0$ for some $r\neq0$ in $R$; $\Tor(M)$ is the set of torsion elements; $M$ is \emph{torsion-free} if $\Tor(M)=0$, a \emph{torsion module} if $\Tor(M)=M$.
+\item \emph{Integral domain}: commutative ring, $0\neq1$, no zero divisors ($rs=0\Rightarrow r=0$ or $s=0$).
+\item Submodule, quotient, direct sum: Problems 1, 2, 7 (full statements there).
+\end{itemize}
+\textbf{Results.}
+\begin{itemize}
+\item Cor.~III.5.16: surjective $f\colon A\to B$ gives $A/\ker f\cong B$ (full statement: Problem 3).
+\item \textbf{Ex.~VI.4.1.} If $R$ is an integral domain, $\Tor(M)$ is a submodule of $M$; this can fail if $R$ is not a domain.
+\item \textbf{Thm.~VI.5.6} for $R=\Z$ (structure theorem for finitely generated abelian groups). If $M$ is a finitely generated abelian group, then $M\cong\Z^{r}\oplus\Z/a_1\Z\oplus\dots\oplus\Z/a_m\Z$ with $a_i>1$ and $a_1\mid\dots\mid a_m$ (and also in elementary-divisor form), and $r$ and the $a_i$ are uniquely determined by $M$. (Here we prove the uniqueness of $r$ and of the torsion part.)
+\item \textbf{Ex.~VI.5.10} ($R=\Z$). If $M\cong\Z^r\oplus T$ with $T$ torsion, then $T\cong\Tor(M)$ and $r$ is determined by $M$.
+\item Problem 9: $(A_1\oplus A_2)/(B_1\oplus B_2)\cong A_1/B_1\oplus A_2/B_2$ (full statement: Problem 9). Isomorphisms preserve orders (Problem 12).
+\item Thm.~III.5.14 (maps out of quotients; full statement: Problem 2).
+\end{itemize}}
+\defprob{25-stmt}{%
+Goal: in the structure theorem, $\Tor(M)$ and the free rank $r$ depend only on $M$.
+\begin{enumerate}
+\item Prove Ex.~VI.4.1 for an integral domain $R$.
+\item Show that for $R=\Z/6\Z$ and $M=R$, $\Tor(M)$ is not a submodule.
+\item Let $M=\Z^r\oplus T$ with $T$ a torsion abelian group. Show $\Tor(M)=0\oplus T$.
+\item Deduce $M/\Tor(M)\cong\Z^r$, and that if $f\colon M\to M'$ is an isomorphism then $f(\Tor M)=\Tor M'$, so $f$ induces $\Tor M\cong\Tor M'$ and $M/\Tor M\cong M'/\Tor M'$.
+\item Show $\Z^r\cong\Z^s$ implies $r=s$ (with $2\Z^r:=\{2x:x\in\Z^r\}$): an isomorphism $f$ satisfies $f(2\Z^r)=2\Z^s$, hence induces $\Z^r/2\Z^r\cong\Z^s/2\Z^s$; count elements.
+\end{enumerate}}
+\defprob{25-use}{(a) no zero divisors; commutativity. (b) $3\cdot2=0=2\cdot3$ in $\Z/6\Z$. (c) $\Z$ torsion-free (domain); every element of $T$ is torsion. (d) Problem 9 with $B_1=0$, $B_2=T$; $f(rm)=rf(m)$, $f$ injective. (e) Thm.~III.5.14; Problem 9(e): $\Z^r/2\Z^r\cong(\Z/2\Z)^r$ has $2^r$ elements.}
+\defprob{25-hint}{(a) If $rm=0$, $sn=0$ with $r,s\neq0$, then $rs(m-n)=0$ and $rs\neq0$. (c) $(x,t)$ with $kx=0$ in $\Z^r$, $k\neq0$, forces $x=0$. (d) If $km=0$ then $kf(m)=0$; apply the same to $f^{-1}$. (e) $f(2x)=2f(x)$, and $f$ surjective gives $\supseteq$.}
+
+%======================================================================
+% PART F. Complexes, cohomology, morphisms, homotopy  (Aluffi Chapter IX convention: cochain complexes)
+%======================================================================
+\newcommand{\cochainbasics}{%
+\item \emph{Convention.} Chapter IX of Aluffi uses \emph{cochain} complexes (increasing upper indices); Chapter III uses chain complexes. Dictionary (\S IX.3.1): $M_i=M^{-i}$, $d_i=d^{-i}$, $H_i(M_\bullet)=H^{-i}(M^\bullet)$.
+\item \emph{Cochain complex} (\S IX.3.1): modules $M^i$ ($i\in\Z$) and homomorphisms $d^i\colon M^i\to M^{i+1}$ with $d^{i}\circ d^{i-1}=0$, i.e.\ $\im d^{i-1}\subseteq\ker d^i$. Exact at $M^i$: $\im d^{i-1}=\ker d^i$.
+\item \emph{Cohomology} (\S IX.3.1): $H^i(M^\bullet)=\ker d^i/\im d^{i-1}$; the class of a \emph{cocycle} $z\in\ker d^i$ is $[z]=z+\im d^{i-1}$.}
+\newcommand{\morphismdef}{%
+\item \emph{Morphism of complexes} (\S IX.3.2): $\alpha^\bullet\colon L^\bullet\to M^\bullet$ is a family of homomorphisms $\alpha^i\colon L^i\to M^i$ with $d_M^i\circ\alpha^i=\alpha^{i+1}\circ d_L^i$ for all $i$. Composition and sums are degreewise; $\id^\bullet$ has components $\id_{M^i}$.}
+\newcommand{\homotopydef}{%
+\item \textbf{Def.~IX.4.8.} A \emph{homotopy} between morphisms $\alpha^\bullet,\beta^\bullet\colon L^\bullet\to M^\bullet$ is a family $h^i\colon L^i\to M^{i-1}$ with $\beta^i-\alpha^i=d_M^{i-1}\circ h^i+h^{i+1}\circ d_L^i$ for all $i$. Write $\alpha^\bullet\sim\beta^\bullet$ if one exists.
+\item \textbf{Def.~IX.4.9.} $\alpha^\bullet\colon L^\bullet\to M^\bullet$ is a \emph{homotopy equivalence} if there is $\beta^\bullet\colon M^\bullet\to L^\bullet$ with $\alpha^\bullet\beta^\bullet\sim\id_{M^\bullet}$ and $\beta^\bullet\alpha^\bullet\sim\id_{L^\bullet}$.}
+
+%---------------------------------------------------------------------- 26
+% Provenance: Aluffi Example III.7.7 (stated) and \S IX.3.3 ("H^0, resp. H^1, simply stands for the kernel, resp. cokernel");
+% D&F 17.1 Ex 9 with m=4, d=2 (only the exactness part; D&F's cochain indexing kept, degrees shifted to start at -1);
+% (c) derived here.
+\defprob{26-title}{Cohomology of small complexes}
+\defprob{26-src}{Aluffi Example III.7.7 and \S IX.3.3; D\&F \S17.1 Ex.~9 ($m=4$, $d=2$; exactness part, translated); (c) derived here}
+\defprob{26-bys}{%
+\textbf{Definitions.}
+\begin{itemize}
+\cochainbasics
+\item \textbf{Def.~III.7.6} (homological): $H_i(M_\bullet)=\ker d_i/\im d_{i+1}$.
+\item Cokernel: Problem 11 (full statement: Problem 11).
+\end{itemize}
+\textbf{Results.}
+\begin{itemize}
+\item \textbf{Example III.7.7.} For the chain complex $0\to M_1\xrightarrow{\varphi}M_0\to0$: $H_1\cong\ker\varphi$, $H_0\cong\coker\varphi$. (Cohomologically, \S IX.3.3: for $0\to M^0\xrightarrow{\varphi}M^1\to0$, $H^0=\ker\varphi$, $H^1=\coker\varphi$.)
+\item $M/0\cong M$ via $m+0\mapsto m$ (Cor.~III.5.16 for $\id_M$; full statement: Problem 3).
+\item \emph{Direct check}: in $\Z/4\Z$, $2\bar x=\bar0\iff\bar x\in\{\bar0,\bar2\}$, and $\im(\cdot2)=\{\bar0,\bar2\}$.
+\end{itemize}}
+\defprob{26-stmt}{%
+Goal: compute cohomology and check exactness spot by spot.
+\begin{enumerate}
+\item Prove Example III.7.7 (homological indexing), and translate it via the dictionary: this gives $H^{-1}\cong\ker\varphi$, $H^0\cong\coker\varphi$ for the complex in degrees $-1,0$; shifting all degrees up by one gives the \S IX.3.3 form ($M^0\xrightarrow{\varphi}M^1$, $H^0=\ker\varphi$, $H^1=\coker\varphi$).
+\item Let $C^{-1}=\Z/2\Z$, $C^i=\Z/4\Z$ for $i\ge0$, $C^i=0$ for $i<-1$; $d^{-1}(\bar x)=\overline{2x}$ and $d^i=\cdot2$ for $i\ge0$. Show $d^{-1}$ is well defined, and that $C^\bullet$ is a complex.
+\item Show $C^\bullet$ is exact at every spot (treat $C^{-1}$, $C^0$ and $C^i$, $i\ge1$, separately).
+\item (derived here) Let $D^\bullet$ be $0\to\Z/4\Z\xrightarrow{\cdot2}\Z/4\Z\to0$ in degrees $0,1$. Compute $H^0(D^\bullet)$ and $H^1(D^\bullet)$.
+\item Let $E^\bullet$ be $0\to\Z\xrightarrow{\cdot2}\Z\to0$ in degrees $0,1$. Compute $H^0,H^1$. Which of $C^\bullet,D^\bullet,E^\bullet$ are exact?
+\end{enumerate}}
+\defprob{26-use}{(a) definitions; $M/0\cong M$; $\im(0\to X)=0$, $\ker(X\to0)=X$. (b) well-definedness on $\Z/2\Z$; $2\cdot2=4\equiv0$. (c) the $\Z/4\Z$ fact; $\im(\cdot2)=\{\bar0,\bar2\}$. (d),(e) (a).}
+\defprob{26-hint}{(a) $H_1=\ker\varphi/\im(0\to M_1)$ and $H_0=\ker(M_0\to0)/\im\varphi$. (b) If $x\equiv x'\pmod2$ then $2x\equiv2x'\pmod4$. (c) At $C^{-1}$: injectivity of $d^{-1}$. (d) $\ker(\cdot2)=\{\bar0,\bar2\}\cong\Z/2\Z$, $\coker(\cdot2)=(\Z/4\Z)/\{\bar0,\bar2\}\cong\Z/2\Z$.}
+
+%---------------------------------------------------------------------- 27
+% Provenance: Aluffi Lemma IX.3.4 (proof sketched; functoriality "clear").
+\defprob{27-title}{Morphisms of complexes induce maps on cohomology}
+\defprob{27-src}{Aluffi Lemma IX.3.4}
+\defprob{27-bys}{%
+\textbf{Definitions.}
+\begin{itemize}
+\cochainbasics
+\morphismdef
+\item Well defined; quotient module: Problem 2 (full statements there).
+\end{itemize}
+\textbf{Results.}
+\begin{itemize}
+\item \textbf{Lemma IX.3.4.} For every $i$, $H^i$ is an additive covariant functor: a morphism $\alpha^\bullet\colon L^\bullet\to M^\bullet$ induces a homomorphism $H^i(\alpha^\bullet)\colon H^i(L^\bullet)\to H^i(M^\bullet)$, $[z]\mapsto[\alpha^i(z)]$, with $H^i(\id)=\id$, $H^i(\beta^\bullet\alpha^\bullet)=H^i(\beta^\bullet)H^i(\alpha^\bullet)$ and $H^i(\alpha^\bullet+\alpha'^\bullet)=H^i(\alpha^\bullet)+H^i(\alpha'^\bullet)$.
+\item Thm.~III.5.14 (maps out of a quotient; full statement: Problem 2).
+\end{itemize}}
+\defprob{27-stmt}{%
+Let $\alpha^\bullet\colon L^\bullet\to M^\bullet$ be a morphism of cochain complexes. Goal: prove Lemma IX.3.4.
+\begin{enumerate}
+\item Show $\alpha^i(\ker d_L^i)\subseteq\ker d_M^i$.
+\item Show $\alpha^i(\im d_L^{i-1})\subseteq\im d_M^{i-1}$.
+\item Show $[z]\mapsto[\alpha^i(z)]$ is a well-defined homomorphism $H^i(L^\bullet)\to H^i(M^\bullet)$.
+\item Prove $H^i(\id)=\id$, $H^i(\beta^\bullet\alpha^\bullet)=H^i(\beta^\bullet)H^i(\alpha^\bullet)$ and additivity.
+\item Deduce: if $\alpha^\bullet$ is an isomorphism of complexes (has an inverse morphism), then every $H^i(\alpha^\bullet)$ is an isomorphism.
+\end{enumerate}}
+\defprob{27-use}{(a) right-hand square $d_M^i\alpha^i=\alpha^{i+1}d_L^i$. (b) left-hand square $d_M^{i-1}\alpha^{i-1}=\alpha^id_L^{i-1}$. (c) (a), (b), Thm.~III.5.14 for $\ker d_L^i\to\ker d_M^i\to H^i(M^\bullet)$. (d) formula in (c). (e) (d).}
+\defprob{27-hint}{(c) Two representatives $z,z'$ of the same class differ by $d_L^{i-1}(y)$; apply (b). (e) $H^i(\alpha)H^i(\alpha^{-1})=H^i(\id)$.}
+
+%---------------------------------------------------------------------- 28
+% Provenance: Aluffi Prop IX.4.10 and Cor IX.4.11; D&F 17.1 Ex 4(a) (translated: D&F's s_n: A^{n+1}->B^n with
+% alpha_n - beta_n = d s + s d corresponds to Aluffi's h^{n+1} with beta - alpha = d h + h d, up to the sign of h);
+% (d) derived here.
+\defprob{28-title}{Homotopic morphisms induce the same map on cohomology}
+\defprob{28-src}{Aluffi Prop.~IX.4.10, Cor.~IX.4.11; D\&F \S17.1 Ex.~4(a), translated; (d) derived here}
+\defprob{28-bys}{%
+\textbf{Definitions.}
+\begin{itemize}
+\item Cochain complex, cohomology, morphism of complexes (full statements: Problem 27).
+\homotopydef
+\end{itemize}
+\textbf{Results.}
+\begin{itemize}
+\item Lemma IX.3.4: $H^i(\alpha)[z]=[\alpha^i(z)]$ is well defined and functorial (full statement: Problem 27).
+\item \textbf{Prop.~IX.4.10.} If $\alpha^\bullet\sim\beta^\bullet$, then $H^i(\alpha^\bullet)=H^i(\beta^\bullet)$ for all $i$.
+\item \textbf{Cor.~IX.4.11.} Homotopy equivalent complexes have isomorphic cohomology.
+\end{itemize}}
+\defprob{28-stmt}{%
+Goal: prove Prop.~IX.4.10 and Cor.~IX.4.11 and see them in an example.
+\begin{enumerate}
+\item Let $h$ be a homotopy from $\alpha^\bullet$ to $\beta^\bullet$ and $z\in\ker d_L^i$. Show $\beta^i(z)-\alpha^i(z)\in\im d_M^{i-1}$. Conclude Prop.~IX.4.10.
+\item Prove Cor.~IX.4.11: if $\alpha^\bullet$ is a homotopy equivalence with $\beta^\bullet$ as in Def.~IX.4.9, then $H^i(\alpha^\bullet)$ and $H^i(\beta^\bullet)$ are inverse isomorphisms.
+\item Let $T^\bullet$ be $0\to\Z\xrightarrow{\id}\Z\to0$ in degrees $0,1$. Find $h^i\colon T^i\to T^{i-1}$ with $\id_{T^\bullet}-0=dh+hd$, checking the identity in every degree.
+\item (derived here) Deduce $H^i(T^\bullet)=0$ for all $i$, and that $T^\bullet$ is homotopy equivalent to the zero complex.
+\end{enumerate}}
+\defprob{28-use}{(a) Def.~IX.4.8 evaluated at $z$; $d_L^i(z)=0$. (b) Lemma IX.3.4 (functoriality) and (a). (c) Def.~IX.4.8 degree by degree. (d) (a) with $\alpha=0$, $\beta=\id$; Lemma IX.3.4; Def.~IX.4.9 with the zero morphisms.}
+\defprob{28-hint}{(a) $\beta^i(z)-\alpha^i(z)=d_M^{i-1}(h^i z)+h^{i+1}(d_L^i z)$. (b) $H^i(\beta)H^i(\alpha)=H^i(\beta\alpha)=H^i(\id)$. (c) Take $h^1=\id\colon T^1\to T^0$ and all other $h^i=0$; check degrees $0$, $1$ and the rest. (d) $\id$ and $0$ induce the same map on $H^i$.}
+
+%---------------------------------------------------------------------- 29
+% Provenance: Aluffi Ex IX.4.4 (first part), Ex IX.4.6; D&F 17.1 Ex 4(b) (translated).
+\defprob{29-title}{Homotopy is an equivalence relation compatible with composition}
+\defprob{29-src}{Aluffi Ex.~IX.4.4, IX.4.6; D\&F \S17.1 Ex.~4(b), translated}
+\defprob{29-bys}{%
+\textbf{Definitions.}
+\begin{itemize}
+\item Cochain complex, morphism of complexes (full statements: Problem 27). Homotopy (Def.~IX.4.8), homotopy equivalence (Def.~IX.4.9) (full statements: Problem 28).
+\end{itemize}
+\textbf{Results.}
+\begin{itemize}
+\item \textbf{Ex.~IX.4.4.} $\sim$ is an equivalence relation on morphisms $L^\bullet\to M^\bullet$; homotopy equivalence is an equivalence relation on complexes.
+\item \textbf{Ex.~IX.4.6.} (i) If $\alpha^\bullet\sim0$ or $\beta^\bullet\sim0$ then $\beta^\bullet\alpha^\bullet\sim0$. (ii) If $\alpha_0^\bullet\sim\alpha_1^\bullet$ and $\beta_0^\bullet\sim\beta_1^\bullet$ then $\beta_0^\bullet\alpha_0^\bullet\sim\beta_1^\bullet\alpha_1^\bullet$.
+\item Composition of homomorphisms distributes over sums: $u(v+w)=uv+uw$, $(v+w)u=vu+wu$ (standard).
+\end{itemize}}
+\defprob{29-stmt}{%
+Goal: prove Ex.~IX.4.6 and the first half of Ex.~IX.4.4, then the second half.
+\begin{enumerate}
+\item Show: $\alpha^\bullet\sim\beta^\bullet\iff0\sim\beta^\bullet-\alpha^\bullet$, with the same $h$. (By symmetry, (b), it does not matter on which side the $0$ is written; but the \emph{same} $h$ works only in this form.)
+\item Show $\sim$ is reflexive, symmetric and transitive (give the homotopy each time).
+\item Prove Ex.~IX.4.6(i): if $h$ is a homotopy from $0$ to $\alpha^\bullet$, then $\beta^{i-1}h^i$ is a homotopy from $0$ to $\beta^\bullet\alpha^\bullet$; if $k$ is a homotopy from $0$ to $\beta^\bullet$, then $k^i\alpha^i$ is one from $0$ to $\beta^\bullet\alpha^\bullet$.
+\item Prove Ex.~IX.4.6(ii) using $\beta_1\alpha_1-\beta_0\alpha_0=\beta_1(\alpha_1-\alpha_0)+(\beta_1-\beta_0)\alpha_0$.
+\item Show homotopy equivalence of complexes is transitive.
+\end{enumerate}}
+\defprob{29-use}{(a) Def.~IX.4.8 with $\beta-\alpha$ versus $(\beta-\alpha)-0$. (b) $0=d0+0d$; negate; add. (c) $\beta$ and $\alpha$ commute with $d$; distributivity. (d) (a), (b), (c). (e) (d).}
+\defprob{29-hint}{(b) Transitivity: if $h$ works for $\alpha\sim\beta$ and $h'$ for $\beta\sim\gamma$, add the two identities. (c) $\beta^i\alpha^i=\beta^i(d^{i-1}h^i+h^{i+1}d^i)=d^{i-1}(\beta^{i-1}h^i)+(\beta^ih^{i+1})d^i$; check the index on the second term. (e) If $\alpha\colon L\to M$, $\alpha'\colon M\to N$ have homotopy inverses $\beta,\beta'$, compute $(\alpha'\alpha)(\beta\beta')=\alpha'(\alpha\beta)\beta'$ and use (d) twice.}

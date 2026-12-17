@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%%TITLE%%</title>
+<meta name="claude:search" content="A study page of ranked practice questions for a Master's deep learning exam. Each question has fold-out hint, theoretical background and solution, with rendered equations. The reader works top to bottom, ticks questions done and jumps by number. Like an interactive exam workbook or flashcard set.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0b10,#e8ebf5);--mute:light-dark(#5a5f70,#9aa1b8);--line:light-dark(#dfe3ee,#232a40);--zone:light-dark(#eef2ff,#121a33);--acc:#1240e0;--hint:light-dark(#fff4d6,#2e2610);--bgd:light-dark(#e6efff,#13203f);--sol:light-dark(#e3f6ea,#0f2a1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:.92em}html{scroll-padding-top:120px}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--acc);color:#fff;padding:28px 16px 22px}
+.top>div,.bar>div,main{max-width:900px;margin:0 auto}
+.top h1{font-size:clamp(30px,5vw,46px);margin:0 0 8px}
+.top p{margin:0;max-width:62ch;opacity:.92}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px}
+.bar>div{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.bar a{color:var(--acc);text-decoration:none;font-weight:600;font-size:14px;padding:6px 2px}
+:root[data-theme=dark] .bar a{color:#8ea8ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .bar a{color:#8ea8ff}}
+.prog{margin-left:auto;font-size:14px;color:var(--mute);display:flex;gap:10px;align-items:center}
+.prog input{width:5.5em;font:16px Inter,sans-serif;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.meter{height:6px;width:120px;background:var(--zone);border-radius:3px;overflow:hidden}.meter i{display:block;height:100%;background:var(--acc);width:0}
+</style>
+<header class="top"><div>
+<h1>%%TITLE%%</h1>
+<p>%%COUNT%% questions in priority order: stop anywhere and you have covered the most important first. Answer on paper, then open Hint, Theoretical background and Solution only as needed.</p>
+</div></header>
+<nav class="bar"><div>
+%%NAV%%
+<span class="prog"><span id="cnt">0 done</span><span class="meter"><i id="met"></i></span><input id="jump" type="number" min="1" max="%%COUNT%%" placeholder="Go to Q" aria-label="Go to question number"></span>
+</div></nav>
+<style>
+main{padding:8px 16px 80px}
+main h2{font-size:28px;margin:44px 0 14px;padding-top:6px;border-top:3px solid var(--acc)}
+.q{border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:0 0 18px}
+.q.is-done{opacity:.6}
+.q header{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.q .num{font-family:"Space Grotesk",sans-serif;font-weight:600;color:#fff;background:var(--acc);border-radius:6px;padding:2px 9px;font-size:15px}
+.q h3{font-size:21px;margin:0;flex:1}
+.done{font-size:14px;color:var(--mute);display:flex;gap:6px;align-items:center;cursor:pointer;min-height:44px}
+.done input{width:20px;height:20px;accent-color:var(--acc)}
+.q header+p em{color:var(--mute);font-style:normal;font-size:14px}
+details{border-radius:8px;margin:10px 0;padding:0 14px}
+details>summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px;display:flex;align-items:center}
+details:nth-of-type(1){background:var(--hint)}details:nth-of-type(2){background:var(--bgd)}details:nth-of-type(3){background:var(--sol)}
+details[open]{padding-bottom:6px}
+pre{background:var(--zone);padding:10px 12px;border-radius:6px;font-size:14px;line-height:1.45}
+table{border-collapse:collapse;margin:10px 0;font-size:14px}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+summary:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+<main>
+%%QUESTIONS%%
+</main>
+<script>
+{
+  const key = 'exam-practice-done:' + document.title;
+  let done = {};
+  try { done = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) {}
+  const boxes = [...document.querySelectorAll('.done input')];
+  const total = boxes.length;
+  const show = () => {
+    const n = boxes.filter(b => b.checked).length;
+    document.getElementById('cnt').textContent = n + ' / ' + total + ' done';
+    document.getElementById('met').style.width = (100 * n / total) + '%';
+  };
+  for (const b of boxes) {
+    b.checked = !!done[b.dataset.q];
+    b.closest('.q').classList.toggle('is-done', b.checked);
+    b.addEventListener('change', () => {
+      done[b.dataset.q] = b.checked;
+      b.closest('.q').classList.toggle('is-done', b.checked);
+      try { localStorage.setItem(key, JSON.stringify(done)); } catch (e) {}
+      show();
+    });
+  }
+  show();
+  const j = document.getElementById('jump');
+  j.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { const t = document.getElementById('q' + parseInt(j.value, 10)); if (t) t.scrollIntoView(); }
+  });
+}
+</script>
+</body>
+</html>

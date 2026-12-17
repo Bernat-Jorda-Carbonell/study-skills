@@ -1,0 +1,672 @@
+% ===================================================================
+% problems.tex -- statements, Before-you-start blocks, Use, Hints.
+% Primary source: Munkres, Topology (2nd ed.), Ch. 3 (§§23-27, 29).
+% Pool: Lee, Introduction to Topological Manifolds (1st ed.), Ch. 4.
+% Convention (Munkres §17): "neighbourhood of x" = OPEN set containing x.
+% Points of products are written x \times y, as in Munkres.
+% ===================================================================
+
+% ---------------- Problem 1 ----------------
+% Provenance: Munkres §23 Exercise 1; step (c) example derived here.
+\defprob{1}{%
+\bys{%
+\item \emph{Separation; connected} (§23): a \emph{separation} of a space $X$ is a pair $U,V$ of disjoint nonempty open subsets of $X$ with $U\cup V=X$. $X$ is \emph{connected} if no separation of $X$ exists.
+\item \emph{Finer} (§12): for topologies $\mathcal T,\mathcal T'$ on the same set $X$, $\mathcal T'$ is finer than $\mathcal T$ if $\mathcal T'\supset\mathcal T$ (every $\mathcal T$-open set is $\mathcal T'$-open).
+\item \emph{Discrete topology}: every subset of $X$ is open.
+}{%
+\item \textbf{Clopen criterion} (§23, p.\,148): $X$ is connected iff the only subsets of $X$ that are both open and closed in $X$ are $\emptyset$ and $X$.
+\item \textbf{Cor 24.2}: $\R$ is connected, and so are intervals and rays in $\R$.
+}
+\begin{problem}[{Connectedness and finer/coarser topologies}]
+\source{Munkres §23, Exercise 1.}
+Let $\mathcal T\subset\mathcal T'$ be topologies on $X$. Goal: decide which way connectedness transfers.
+\begin{enumerate}
+\item Show: if $U,V$ is a separation of $(X,\mathcal T)$, then $U,V$ is a separation of $(X,\mathcal T')$.
+\item Conclude: if $X$ is connected in $\mathcal T'$, it is connected in $\mathcal T$.
+\item Show the converse of (b) fails: take $X=\R$, $\mathcal T$ the standard topology, $\mathcal T'$ the discrete topology. Check $\mathcal T\subset\mathcal T'$, and decide connectedness of each.
+\end{enumerate}
+\end{problem}
+\block{Use} (a): definition of separation and of finer. (b): contrapositive of (a). (c): Cor 24.2; definition of separation.
+\block{Hints} (a) Of the four conditions in ``separation'' (open, disjoint, nonempty, union $X$), only one mentions the topology. (c) In the discrete topology, try $U=\{0\}$.
+}
+
+% ---------------- Problem 2 ----------------
+% Provenance: Munkres §23 Exercise 2; step (d) derived here.
+\defprob{2}{%
+\bys{%
+\item \emph{Connected subspace}: $Y\subset X$ is connected if $Y$ with the subspace topology is connected (full statement of ``connected'': Problem 1).
+}{%
+\item \textbf{Thm 23.3}: the union of a collection of connected subspaces of $X$ that have a point in common is connected.
+}
+\begin{problem}[{A chain of connected sets}]
+\source{Munkres §23, Exercise 2.}
+Let $(A_n)_{n\in\Z_+}$ be connected subspaces of $X$ with $A_n\cap A_{n+1}\ne\emptyset$ for all $n$. Goal: $\bigcup_n A_n$ is connected. Put $B_n=A_1\cup\dots\cup A_n$.
+\begin{enumerate}
+\item Show by induction on $n$ that every $B_n$ is connected.
+\item Show that all the $B_n$ have a point in common and that $\bigcup_n B_n=\bigcup_n A_n$.
+\item Conclude.
+\item Explain why Thm 23.3 cannot be applied directly to the collection $\{A_n\}$.
+\end{enumerate}
+\end{problem}
+\block{Use} (a), (c): Thm 23.3 (in (a) for a collection of \emph{two} sets). (d): read the hypothesis of Thm 23.3.
+\block{Hints} (a) $B_{n+1}=B_n\cup A_{n+1}$; find a point of $B_n\cap A_{n+1}$ using $A_n\subset B_n$. (b) Any point of $A_1$. (d) Try $A_1=[0,1]$, $A_2=[1,2]$, $A_3=[2,3]$ in $\R$.
+}
+
+% ---------------- Problem 3 ----------------
+% Provenance: Munkres §23 Exercise 6.
+\defprob{3}{%
+\bys{%
+\item \emph{Limit point} (§17): $x\in X$ is a limit point of $A\subset X$ if every neighbourhood of $x$ (= open set containing $x$) meets $A$ in a point other than $x$.
+\item \emph{Closure} $\ol A$: the intersection of all closed sets of $X$ containing $A$; it is the smallest closed set containing $A$, so $A\subset B\Rightarrow\ol A\subset\ol B$.
+\item \emph{Boundary} (§17, Exercise 19): $\Bd A=\ol A\cap\ol{X-A}$.
+\item \emph{Separation, connected}: Problem 1.
+}{%
+\item \textbf{Thm 17.6}: $\ol A=A\cup A'$, where $A'$ is the set of limit points of $A$ (in $X$).
+\item \textbf{Lemma 23.1}: if $Y$ is a subspace of $X$, a separation of $Y$ is the same as a pair of disjoint nonempty sets $P,Q$ with $P\cup Q=Y$, neither of which contains a limit point (in $X$) of the other. $Y$ is connected iff no such pair exists.
+}
+\begin{problem}[{A connected set crossing $A$ meets $\Bd A$}]
+\source{Munkres §23, Exercise 6.}
+Let $A\subset X$ and let $C\subset X$ be connected with $C\cap A\neq\emptyset\neq C\cap(X-A)$. Goal: $C\cap\Bd A\ne\emptyset$. Suppose, for contradiction, $C\cap\Bd A=\emptyset$. Put $P=C\cap A$, $Q=C\cap(X-A)$.
+\begin{enumerate}
+\item Check that $P,Q$ are disjoint, nonempty, and $P\cup Q=C$.
+\item Show that no point of $P$ is a limit point of $Q$.
+\item Show that no point of $Q$ is a limit point of $P$.
+\item Conclude.
+\end{enumerate}
+\end{problem}
+\block{Use} (b), (c): Thm 17.6, monotonicity of closure, definition of $\Bd$. (d): Lemma 23.1.
+\block{Hints} (b) If $x\in P$ is a limit point of $Q$, then $x\in\ol Q\subset\ol{X-A}$; where else does $x$ lie? (c) Same with $A$ and $X-A$ swapped.
+}
+
+% ---------------- Problem 4 ----------------
+% Provenance: Munkres §23 Exercise 9.
+\defprob{4}{%
+\bys{%
+\item \emph{Product topology} on $X\times Y$ (§15): the topology with basis all $U\times V$, $U$ open in $X$, $V$ open in $Y$. Points are written $x\times y$.
+\item \emph{Slices}: $x\times Y=\{x\times y: y\in Y\}$ and $X\times y=\{x\times y:x\in X\}$.
+\item \emph{Proper subset}: $A\subsetneq X$.
+\item Connected: Problem 1.
+}{%
+\item \textbf{Thm 18.4}: $f\colon Z\to X\times Y$, $f(z)=f_1(z)\times f_2(z)$, is continuous iff $f_1$ and $f_2$ are continuous.
+\item \textbf{Thm 18.2(a),(b)}: constant maps are continuous; inclusions of subspaces (in particular identity maps) are continuous.
+\item \textbf{Thm 23.5}: the image of a connected space under a continuous map is connected.
+\item \textbf{Thm 23.3}: union of connected subspaces with a common point is connected.
+}
+\begin{problem}[{$(X\times Y)-(A\times B)$ is connected}]
+\source{Munkres §23, Exercise 9.}
+Let $X,Y$ be connected, $A\subsetneq X$, $B\subsetneq Y$, and $Z=(X\times Y)-(A\times B)$. Goal: $Z$ is connected.
+\begin{enumerate}
+\item Show every slice $x\times Y$ and $X\times y$ is connected.
+\item Fix $a\in X-A$, $b\in Y-B$. Show: $x\notin A\Rightarrow x\times Y\subset Z$, and $y\notin B\Rightarrow X\times y\subset Z$.
+\item For $x\notin A$ let $L_x=(x\times Y)\cup(X\times b)$; for $y\notin B$ let $M_y=(X\times y)\cup(a\times Y)$. Show each $L_x$, $M_y$ is connected, lies in $Z$, and contains $a\times b$.
+\item Show $Z=\bigcup_{x\notin A}L_x\ \cup\ \bigcup_{y\notin B}M_y$ and conclude.
+\end{enumerate}
+\end{problem}
+\block{Use} (a): Thm 18.4 + 18.2(a) + Thm 23.5. (c), (d): Thm 23.3.
+\block{Hints} (a) $x\times Y$ is the image of $Y\to X\times Y$, $y\mapsto x\times y$. (b) $x\times y\in A\times B$ iff $x\in A$ \emph{and} $y\in B$. (c) $L_x$: the two pieces share $x\times b$. (d) A point $x\times y$ of $Z$ has $x\notin A$ or $y\notin B$.
+}
+
+% ---------------- Problem 5 ----------------
+% Provenance: Munkres §23 Exercise 11.
+\defprob{5}{%
+\bys{%
+\item \emph{Quotient map} (§22): a \emph{surjective} map $p\colon X\to Y$ such that $U\subset Y$ is open in $Y$ iff $p^{-1}(U)$ is open in $X$.
+\item \emph{Saturated} (§22): $C\subset X$ is saturated (w.r.t.\ $p$) if $C=p^{-1}(p(C))$, i.e.\ $C$ contains every fibre $p^{-1}(\{y\})$ that it meets.
+\item Separation, connected: Problem 1.
+}{%
+\item \textbf{Lemma 23.2}: if $C,D$ form a separation of $X$ and $Y\subset X$ is a connected subspace, then $Y\subset C$ or $Y\subset D$.
+\item \textbf{Set facts}: always $U\subset p^{-1}(p(U))$; if $p$ is surjective, $p(p^{-1}(W))=W$ for every $W\subset Y$, and $p(X)=Y$.
+}
+\begin{problem}[{Connected fibres + connected quotient $\Rightarrow$ connected}]
+\source{Munkres §23, Exercise 11.}
+Let $p\colon X\to Y$ be a quotient map, $Y$ connected, and every fibre $p^{-1}(\{y\})$ connected. Goal: $X$ connected. Suppose $U,V$ is a separation of $X$.
+\begin{enumerate}
+\item Show each fibre lies entirely in $U$ or entirely in $V$.
+\item Show $U$ and $V$ are saturated.
+\item Show $p(U)$ and $p(V)$ are open in $Y$.
+\item Show $p(U),p(V)$ is a separation of $Y$; conclude.
+\end{enumerate}
+\end{problem}
+\block{Use} (a): Lemma 23.2. (b): (a) + definition of saturated. (c): definition of quotient map + (b). (d): (a), surjectivity, Problem 1's definition.
+\block{Hints} (b) Take $x\in p^{-1}(p(U))$: then $p(x)=p(u)$ for some $u\in U$; which fibre contains both $x$ and $u$? (c) Compute $p^{-1}(p(U))$. (d) Disjointness: a $y$ in both images has a fibre meeting both $U$ and $V$.
+}
+
+% ---------------- Problem 6 ----------------
+% Provenance: Munkres §24 Exercise 1(a); lemma (b) derived here.
+\defprob{6}{%
+\bys{%
+\item \emph{Homeomorphism} (§18): a bijection $f\colon X\to Y$ with $f$ and $f^{-1}$ continuous.
+\item \emph{Subspace topology} (§16): for $Y\subset X$, the open sets of $Y$ are the sets $U\cap Y$, $U$ open in $X$.
+\item Separation, connected: Problem 1.
+}{%
+\item \textbf{Thm 18.2(d),(e)}: restricting the domain of a continuous map to a subspace gives a continuous map; restricting the range to a subspace $Z\supset f(X)$ gives a continuous map.
+\item \textbf{Cor 24.2}: intervals and rays in $\R$ are connected.
+\item \textbf{Thm 23.5}: continuous image of connected is connected.
+}
+\begin{problem}[{$(0,1)$, $(0,1]$, $[0,1]$ are pairwise non-homeomorphic}]
+\source{Munkres §24, Exercise 1(a). Step (b) is a lemma derived here.}
+\begin{enumerate}
+\item Let $f\colon X\to Y$ be a homeomorphism and $S\subset X$. Show $f$ restricts to a homeomorphism $X-S\to Y-f(S)$.
+\item Let $Z\subset\R$ and suppose there are $z_1<c<z_2$ with $z_1,z_2\in Z$, $c\notin Z$. Show $Z$ is not connected.
+\item Show $(0,1]\not\cong(0,1)$ (remove the point $1$).
+\item Show $[0,1]\not\cong(0,1)$ (remove the point $0$).
+\item Show $[0,1]\not\cong(0,1]$ (remove the two points $0,1$).
+\end{enumerate}
+\end{problem}
+\block{Use} (a): Thm 18.2(d),(e). (b): subspace topology, definition of separation. (c)--(e): (a), (b), Cor 24.2, Thm 23.5.
+\block{Hints} (a) Check $f(X-S)=Y-f(S)$ using injectivity \emph{and} surjectivity; the inverse of the restriction is the restriction of $f^{-1}$. (b) $Z\cap(-\infty,c)$ and $Z\cap(c,\infty)$. (e) If $g\colon[0,1]\to(0,1]$, then $p=\min(g(0),g(1))$ satisfies $0<p<1$.
+}
+
+% ---------------- Problem 7 ----------------
+% Provenance: Munkres §24 Exercise 2.
+\defprob{7}{%
+\bys{%
+\item $S^1=\{x\in\R^2:\|x\|=1\}$ with the subspace topology from $\R^2$.
+\item \emph{Path; path connected} (§24): a path from $x$ to $y$ in $X$ is a continuous $f\colon[a,b]\to X$ with $f(a)=x$, $f(b)=y$; $X$ is path connected if any two points are joined by a path.
+}{%
+\item \textbf{Thm 24.3 (IVT)}: $f\colon X\to Y$ continuous, $X$ connected, $Y$ ordered with the order topology (e.g.\ $\R$); if $a,b\in X$ and $r$ lies between $f(a)$ and $f(b)$, then $f(c)=r$ for some $c\in X$.
+\item \textbf{Example 5 of §24}: $S^{n-1}$ is path connected for $n>1$. \textbf{(§24, p.\,155)}: path connected $\Rightarrow$ connected.
+\item \textbf{Thm 21.5}: sums, differences, products of continuous real functions are continuous (quotients where the denominator is nonzero).
+\item \textbf{Thm 18.4} (maps into products) and \textbf{Thm 18.2(d),(e)}: full statements in Problems 4 and 6. \textbf{Thm 18.2(c)}: composites of continuous maps are continuous.
+\item \textbf{Projections} $\pi_1,\pi_2\colon\R\times\R\to\R$ are continuous (§18; $\pi_1^{-1}(U)=U\times\R$ is open).
+}
+\begin{problem}[{Antipodal points with equal values}]
+\source{Munkres §24, Exercise 2.}
+Let $f\colon S^1\to\R$ be continuous. Goal: $f(x)=f(-x)$ for some $x\in S^1$.
+\begin{enumerate}
+\item Show that $x\mapsto-x$ is a continuous map $S^1\to S^1$.
+\item Let $g(x)=f(x)-f(-x)$. Show $g\colon S^1\to\R$ is continuous and $g(-x)=-g(x)$.
+\item Show $S^1$ is connected.
+\item Conclude with the IVT.
+\end{enumerate}
+\end{problem}
+\block{Use} (a): Thm 18.4, Thm 21.5, Thm 18.2(d),(e). (b): (a), Thm 18.2(c), Thm 21.5. (c): Example 5 + path connected $\Rightarrow$ connected. (d): Thm 24.3.
+\block{Hints} (a) $\R^2\to\R^2$, $x_1\times x_2\mapsto(-x_1)\times(-x_2)$, then restrict domain and range. (d) Pick any $x_0$; if $g(x_0)\neq0$, compare the signs of $g(x_0)$ and $g(-x_0)$.
+}
+
+% ---------------- Problem 8 ----------------
+% Provenance: Munkres §24 Exercise 8(a),(c),(d); step (a) is the remark in §25 p.160.
+\defprob{8}{%
+\bys{%
+\item Path, path connected: Problem 7. Product topology: Problem 4.
+}{%
+\item \textbf{Thm 18.3 (pasting lemma)}: if $X=A\cup B$ with $A,B$ closed in $X$, and $f\colon A\to Y$, $g\colon B\to Y$ are continuous with $f=g$ on $A\cap B$, then $h=f$ on $A$, $h=g$ on $B$ is continuous $X\to Y$.
+\item \textbf{Thm 18.2}: (b) inclusions of subspaces are continuous; (c) composites of continuous maps are continuous; (e) range restriction (Problem 6).
+\item \textbf{Thm 18.4}: maps into products (Problem 4).
+\item \textbf{Standard}: $t\mapsto a+t(b-a)$ is a homeomorphism $[0,1]\to[a,b]$ for $a<b$ (continuous with continuous inverse $s\mapsto(s-a)/(b-a)$, by Thm 21.5).
+}
+\begin{problem}[{What preserves path connectedness}]
+\source{Munkres §24, Exercise 8(a),(c),(d); step (a) is the remark in §25 (p.\,160).}
+\begin{enumerate}
+\item Show: if there is a path $[a,b]\to X$ from $x$ to $y$ ($a<b$), there is one with domain $[0,1]$, and also one with domain $[1,2]$.
+\item Show: $X$, $Y$ path connected $\Rightarrow$ $X\times Y$ path connected.
+\item Show: $f\colon X\to Y$ continuous, $X$ path connected $\Rightarrow$ $f(X)$ path connected.
+\item Show: if each $A_\alpha\subset X$ is path connected and $p\in\bigcap_\alpha A_\alpha$, then $W=\bigcup_\alpha A_\alpha$ is path connected.
+\end{enumerate}
+\end{problem}
+\block{Use} (a): the standard homeomorphism, Thm 18.2(c). (b): (a), Thm 18.4. (c): Thm 18.2(c),(e). (d): (a), Thm 18.3, Thm 18.2(b),(e).
+\block{Hints} (b) Paths $\alpha$ in $X$, $\beta$ in $Y$ on $[0,1]$; take $t\mapsto\alpha(t)\times\beta(t)$. (c) Compose a path with $f$; the composite lands in $f(X)$. (d) Go from $x\in A_\alpha$ to $p$ on $[0,1]$ and from $p$ to $y\in A_\beta$ on $[1,2]$; paste in $X$, then restrict the range to $W$.
+}
+
+% ---------------- Problem 9 ----------------
+% Provenance: Lee Problem 4-5 (topologist's sine curve) translated to Munkres §24 Example 7.
+\defprob{9}{%
+\bys{%
+\item $S=\{x\times\sin(1/x):0<x\le1\}\subset\R^2$, $V=0\times[-1,1]$, and $T=S\cup V$. (Munkres §24 Example 7 states $T=\ol S$, the topologist's sine curve; here we only use $V\subset\ol S$, proved in (c).)
+\item Closure, limit point: Problem 3. Path connected: Problem 7.
+}{%
+\item \textbf{Thm 23.4}: if $A$ is connected and $A\subset B\subset\ol A$, then $B$ is connected.
+\item \textbf{Thm 23.5}: continuous image of connected is connected. \textbf{Cor 24.2}: intervals in $\R$ connected.
+\item \textbf{Problem 8(c)} (= Munkres §24 Exercise 8(c); also remarked in §24 Example 5): continuous image of path connected is path connected.
+\item \textbf{Thm 17.5(a)}: $x\in\ol A$ iff every neighbourhood of $x$ meets $A$. In a metric space it suffices to check the balls $B(x,\varepsilon)$ (they form a basis, Thm 17.5(b)).
+\item \textbf{Standard}: $\sin$ is continuous on $\R$; intervals in $\R$ are path connected (straight-line path); Thm 18.4, Thm 21.5; Thm 18.2(c) (composites of continuous maps are continuous).
+}
+\begin{problem}[{Topologist's sine curve I: connected pieces}]
+\source{Lee, Problem 4-5 (first half), translated into Munkres's notation (§24, Example 7).}
+Goal: $T$ is connected, and $S$ and $V$ are each path connected.
+\begin{enumerate}
+\item Show $\varphi\colon(0,1]\to\R^2$, $\varphi(x)=x\times\sin(1/x)$, is continuous with image $S$; deduce $S$ is connected and path connected.
+\item Show $V$ is path connected.
+\item Show $V\subset\ol S$: for $y\in[-1,1]$ write $y=\sin\theta$ with $\theta\in[-\pi/2,\pi/2]$ and use $x_n=1/(\theta+2\pi n)$.
+\item Conclude $T$ is connected.
+\end{enumerate}
+\end{problem}
+\block{Use} (a): Thm 18.4, Thm 21.5, Cor 24.2, Thm 23.5, Problem 8(c). (b): straight-line path. (c): Thm 17.5. (d): Thm 23.4.
+\block{Hints} (a) $(0,1]$ is an interval, hence connected and path connected. (c) Check $x_n\in(0,1]$ for $n\ge1$, $\sin(1/x_n)=y$, and $d(x_n\times y,\,0\times y)=x_n\to0$. (d) $S\subset T\subset\ol S$.
+}
+
+% ---------------- Problem 10 ----------------
+% Provenance: Munkres §24 Example 7 (argument scaffolded) + §24 Exercise 8(b) + Lee Problem 4-5(b).
+\defprob{10}{%
+\bys{%
+\item $S$, $V$, $T=S\cup V$: Problem 9.
+\item \emph{Components} (§25): classes of the equivalence relation ``$x\sim y$ iff some connected subspace contains $x$ and $y$''. \emph{Path components}: classes of ``$x\sim y$ iff there is a path from $x$ to $y$''.
+\item \emph{Convergence} of a sequence in $\R$: usual $\varepsilon$--$N$ definition.
+}{%
+\item \textbf{Thm 25.1}: the components are connected, disjoint, cover $X$, and each nonempty connected subspace meets only one of them.
+\item \textbf{Thm 25.2}: the path components are path connected, disjoint, cover $X$, and each nonempty path-connected subspace meets only one of them.
+\item \textbf{Thm 24.3 (IVT)}: Problem 7. \textbf{Thm 21.3}: if $f$ is continuous and $x_n\to x$, then $f(x_n)\to f(x)$.
+\item \textbf{Standard}: a nonempty closed subset of $\R$ that is bounded above contains its supremum. Preimages of closed sets under continuous maps are closed (Thm 18.1). $V$ is closed in $\R^2$, hence $V=V\cap T$ is closed in $T$.
+\item Problem 8(a) (reparametrise to $[0,1]$); Problem 9 ($T$ connected; $S$, $V$ path connected; $V\subset\ol S$).
+\item \textbf{Thm 18.4} (maps into products, Problem 4); \textbf{Thm 18.2(d)}: restricting the domain of a continuous map gives a continuous map. Projections are continuous.
+\item \textbf{Cor 24.2}: intervals in $\R$ are connected (needed to apply the IVT on $[0,1/n]$).
+\item \textbf{Thm 17.3}: if $A$ is closed in $Y$ and $Y$ is closed in $X$, then $A$ is closed in $X$.
+\item \textbf{Thm 17.4}: for $A\subset Y\subset X$, the closure of $A$ in the subspace $Y$ is $\ol A\cap Y$ ($\ol A$ = closure in $X$).
+}
+\begin{problem}[{Topologist's sine curve II: not path connected}]
+\source{Munkres §24, Example 7 (argument split into steps) and Exercise 8(b); Lee, Problem 4-5(b), translated.}
+Suppose $f\colon[a,c]\to T$ is a path with $f(a)\in V$ and $f(c)\in S$. Goal: contradiction.
+\begin{enumerate}
+\item Show $B=f^{-1}(V)$ has a largest element $b$, and $b<c$.
+\item Restrict to $[b,c]$ and reparametrise to $[0,1]$. Writing $f(t)=x(t)\times y(t)$, show: $x,y$ are continuous, $x(0)=0$, and for $t>0$: $x(t)>0$ and $y(t)=\sin(1/x(t))$.
+\item Fix $n\ge1$. Find $u_n$ with $0<u_n<x(1/n)$ and $\sin(1/u_n)=(-1)^n$.
+\item Find $t_n\in(0,1/n)$ with $x(t_n)=u_n$, and compute $y(t_n)$.
+\item Derive the contradiction; conclude $T$ is not path connected. Then show that the closure of $S$ \emph{in the space $T$} is $T$; deduce (Munkres Exercise 24.8(b)) that the closure of a path-connected subspace need not be path connected.
+\item Determine the components and the path components of $T$.
+\end{enumerate}
+\end{problem}
+\block{Use} (a): Thm 18.1, Thm 17.3, standard sup fact. (b): Thm 18.2(d), Problem 8(a), Thm 18.4. (c): $\sin(\tfrac\pi2+k\pi)=(-1)^k$. (d): Cor 24.2 + Thm 24.3 applied to $x$ on $[0,1/n]$. (e): Thm 21.3; Thm 17.4 + Problem 9(c). (f): (e), Thm 25.1, Thm 25.2, Problem 9.
+\block{Hints} (a) $c\notin B$ because $f(c)\in S$ and $S\cap V=\emptyset$. (c) $u_n=1/(\tfrac{\pi}{2}+k\pi)$ with $k\equiv n\pmod 2$ and $k$ large. (d) $x(0)=0<u_n<x(1/n)$. (e) $\ol S\cap T$. (f) Path components: the class of a point of $S$ contains $S$ and misses $V$.
+}
+
+% ---------------- Problem 11 ----------------
+% Provenance: Munkres §25 Exercise 4, applied to give §24 Exercise 10; step (e) derived here.
+\defprob{11}{%
+\bys{%
+\item \emph{Locally path connected} (§25): $X$ is locally path connected at $x$ if for every neighbourhood $U$ of $x$ there is a path-connected neighbourhood $V$ of $x$ with $V\subset U$ (both open, Munkres's convention); locally path connected = at every point.
+\item Components, path components: Problem 10.
+\item \emph{Subspace of a subspace} (standard, §16 Ex.\,1): if $V\subset U\subset X$, the topology $V$ inherits from $U$ equals the one it inherits from $X$.
+}{%
+\item \textbf{Thm 25.5}: each path component of $X$ lies in a component of $X$; if $X$ is locally path connected, the components and the path components of $X$ are the same.
+\item \textbf{Lemma 16.2}: if $Y$ is open in $X$ and $U$ is open in $Y$, then $U$ is open in $X$. Conversely (definition of subspace topology) a set open in $X$ and contained in $Y$ is open in $Y$.
+\item \textbf{§24 Example 3}: open balls in $\R^n$ are path connected. Open sets of a metric space contain a ball around each of their points.
+\item Problems 9, 10 ($T$ connected, not path connected).
+}
+\begin{problem}[{Open + connected + locally path connected $\Rightarrow$ path connected}]
+\source{Munkres §25, Exercise 4; (d) recovers Munkres §24, Exercise 10.}
+\begin{enumerate}
+\item Let $X$ be locally path connected and $U\subset X$ open. Show $U$ (as a space) is locally path connected.
+\item Show: if moreover $U$ is nonempty and connected, then $U$ has exactly one path component; so $U$ is path connected.
+\item Show $\R^2$ (indeed $\R^n$) is locally path connected.
+\item Conclude: every open connected subset of $\R^2$ is path connected.
+\item The space $T$ of Problems 9--10 is connected but not path connected. Deduce that $T$ is not locally path connected.
+\end{enumerate}
+\end{problem}
+\block{Use} (a): Lemma 16.2, subspace-of-subspace. (b): Thm 25.5 applied to the space $U$. (c): Example 3. (d): (a)--(c). (e): Thm 25.5 + Problem 10(f).
+\block{Hints} (a) A neighbourhood $W$ of $x$ in $U$ is open in $X$; take the path-connected neighbourhood inside $W$ given in $X$ and check it is open in $U$. (b) How many components does a connected space have? (e) Count components and path components of $T$.
+}
+
+% ---------------- Problem 12 ----------------
+% Provenance: Munkres §25 Exercise 1; step (e) derived here.
+\defprob{12}{%
+\bys{%
+\item \emph{Lower limit topology} $\Rl$ (§13): the topology on $\R$ with basis all $[a,b)$, $a<b$.
+\item Components, path components: Problem 10. Separation: Problem 1.
+}{%
+\item \textbf{Thm 25.5} (first half): each path component lies in a component.
+\item \textbf{Thm 23.5}, \textbf{Cor 24.2}: continuous images of connected spaces are connected; $\R$ is connected.
+\item \textbf{Thm 25.1}: each nonempty connected subspace meets only one component (full statement: Problem 10).
+}
+\begin{problem}[{Components of $\Rl$}]
+\source{Munkres §25, Exercise 1.}
+\begin{enumerate}
+\item For $y\in\R$, show that $[y,\infty)$ and $(-\infty,y)$ are both open in $\Rl$.
+\item Show: a subspace $C\subset\Rl$ containing two points $x<y$ is not connected. Conclude the components of $\Rl$ are the one-point sets.
+\item Conclude the path components of $\Rl$ are the one-point sets.
+\item Show every continuous $f\colon\R\to\Rl$ ($\R$ standard) is constant.
+\item Is $\Rl$ discrete? (Is $\{0\}$ open?)
+\end{enumerate}
+\end{problem}
+\block{Use} (a): basis of $\Rl$, unions of open sets are open. (b): (a), subspace topology, Problem 1's definition. (c): Thm 25.5. (d): Cor 24.2, Thm 23.5, (b), Thm 25.1.
+\block{Hints} (a) $[y,\infty)=\bigcup_n[y,y+n)$ and $(-\infty,y)=\bigcup_n[y-n,y)$. (b) $C\cap(-\infty,y)$ and $C\cap[y,\infty)$. (e) Every basis element containing $0$ contains $[0,b)$.
+}
+
+% ---------------- Problem 13 ----------------
+% Provenance: Munkres §26 Exercise 3; (b),(c) are Lee Exercise 4.4 translated (Munkres states it after Thm 26.9).
+\defprob{13}{%
+\bys{%
+\item \emph{Covering, compact} (§26): a collection $\mathcal A$ of subsets of $X$ covers $X$ if its union is $X$; it is an open covering if its elements are open. $X$ is \emph{compact} if every open covering of $X$ contains a finite subcollection covering $X$. A subspace is compact if it is compact in the subspace topology.
+\item \emph{Finite intersection property (FIP)}: a collection $\mathcal C$ of subsets has the FIP if every finite subcollection has nonempty intersection.
+}{%
+\item \textbf{Lemma 26.1}: $Y\subset X$ is compact iff every covering of $Y$ by sets open in $X$ contains a finite subcollection covering $Y$.
+\item \textbf{Thm 26.9}: $X$ is compact iff every collection of closed sets of $X$ with the FIP has nonempty intersection.
+}
+\begin{problem}[{Finite unions; nested closed sets}]
+\source{(a): Munkres §26, Exercise 3. (b),(c): Lee, Exercise 4.4, translated (it is the special case stated after Munkres's Thm 26.9).}
+\begin{enumerate}
+\item Show a finite union $A_1\cup\dots\cup A_n$ of compact subspaces of $X$ is compact.
+\item Let $X$ be compact and $C_1\supset C_2\supset\cdots$ nonempty closed sets. Show $\bigcap_nC_n\ne\emptyset$.
+\item Show both hypotheses in (b) are needed: (i) $X=\R$, $C_n=[n,\infty)$; (ii) $X=[0,1]$, $C_n=(0,1/n)$ (say why these $C_n$ are not closed in $[0,1]$).
+\end{enumerate}
+\end{problem}
+\block{Use} (a): Lemma 26.1 (twice: for each $A_i$, and for the union). (b): Thm 26.9. (c): compute the intersections; in (i) note $\R$ is not compact (this is what fails).
+\block{Hints} (a) Given a covering $\mathcal A$ of the union by sets open in $X$, pick a finite subcollection for each $A_i$ and take the union of these $n$ finite collections. (b) A finite subcollection $C_{n_1},\dots,C_{n_k}$ has intersection $C_{\max n_j}$.
+}
+
+% ---------------- Problem 14 ----------------
+% Provenance: Munkres §26 Exercise 1(a),(b); step (c) derived here.
+\defprob{14}{%
+\bys{%
+\item Compact: Problem 13. Finer, discrete: Problem 1.
+\item \emph{Hausdorff} (§17): any two distinct points have disjoint neighbourhoods.
+\item Homeomorphism: Problem 6. A map is continuous iff preimages of open sets are open.
+}{%
+\item \textbf{Thm 26.6}: if $f\colon X\to Y$ is a bijective continuous map, $X$ compact and $Y$ Hausdorff, then $f$ is a homeomorphism.
+\item \textbf{Cor 27.2}: $[0,1]$ is compact (in the standard topology).
+}
+\begin{problem}[{Compact Hausdorff topologies are rigid}]
+\source{Munkres §26, Exercise 1(a),(b). Step (c) is derived here.}
+Let $\mathcal T\subset\mathcal T'$ be topologies on $X$.
+\begin{enumerate}
+\item Show: $X$ compact in $\mathcal T'$ $\Rightarrow$ compact in $\mathcal T$. Show the converse fails ($[0,1]$, standard vs.\ discrete).
+\item Show: if $X$ is compact Hausdorff in both $\mathcal T$ and $\mathcal T'$, then $\mathcal T=\mathcal T'$.
+\item Let $(X,\mathcal T)$ be compact Hausdorff and $\mathcal T''$ another topology on $X$. Show: if $\mathcal T''\supsetneq\mathcal T$, then $(X,\mathcal T'')$ is not compact; if $\mathcal T''\subsetneq\mathcal T$, then $(X,\mathcal T'')$ is not Hausdorff.
+\end{enumerate}
+\end{problem}
+\block{Use} (a): definitions; Cor 27.2. (b): Thm 26.6 applied to $\mathrm{id}\colon(X,\mathcal T')\to(X,\mathcal T)$. (c): (a), (b), and ``a topology finer than a Hausdorff one is Hausdorff''.
+\block{Hints} (a) A $\mathcal T$-open covering is a $\mathcal T'$-open covering. For the converse: in the discrete topology, the singletons cover. (b) Which direction is the identity continuous in? What does ``$\mathrm{id}^{-1}$ continuous'' say about the topologies? (c) Apply (b) to the pair $\mathcal T,\mathcal T''$.
+}
+
+% ---------------- Problem 15 ----------------
+% Provenance: Munkres §26 Exercise 5; step (d) derived here (finite complement topology from §12/§26 Ex.2).
+\defprob{15}{%
+\bys{%
+\item Hausdorff: Problem 14. Compact: Problem 13.
+\item \emph{Finite complement topology} on $X$ (§12): $U$ is open iff $U=\emptyset$ or $X-U$ is finite.
+}{%
+\item \textbf{Lemma 26.4}: if $Y$ is a compact subspace of the Hausdorff space $X$ and $x_0\notin Y$, there exist disjoint open sets $U\ni x_0$ and $V\supset Y$ of $X$.
+\item \textbf{Lemma 26.1}: full statement in Problem 13.
+\item Finite intersections and arbitrary unions of open sets are open.
+}
+\begin{problem}[{Separating two disjoint compact sets}]
+\source{Munkres §26, Exercise 5. Step (d) is derived here.}
+Let $A,B$ be disjoint compact subspaces of the Hausdorff space $X$. Goal: disjoint open $U\supset A$, $V\supset B$. (If $B=\emptyset$, take $U=X$, $V=\emptyset$; assume $B\ne\emptyset$.)
+\begin{enumerate}
+\item For each $b\in B$ produce disjoint open $U_b\supset A$ and $V_b\ni b$.
+\item Extract finitely many $b_1,\dots,b_n$ with $B\subset V_{b_1}\cup\dots\cup V_{b_n}$.
+\item Define $U$, $V$ and check: open, disjoint, $A\subset U$, $B\subset V$.
+\item Show Hausdorff cannot be dropped: in $\R$ with the finite complement topology, $\{0\}$ and $\{1\}$ are compact and disjoint, but have no disjoint neighbourhoods.
+\end{enumerate}
+\end{problem}
+\block{Use} (a): Lemma 26.4 (with $Y=A$, $x_0=b$; note the roles). (b): Lemma 26.1 applied to $B$. (c): finite intersections of open sets. (d): definition; finite sets are compact.
+\block{Hints} (c) $U=\bigcap_iU_{b_i}$ (why must the intersection be finite?), $V=\bigcup_iV_{b_i}$. (d) Two nonempty open sets with finite complements: is their intersection's complement finite?
+}
+
+% ---------------- Problem 16 ----------------
+% Provenance: Munkres §26 Exercise 6 + Thm 26.6; packaged as Lee Lemma 4.25 (Closed Map Lemma), translated.
+\defprob{16}{%
+\bys{%
+\item \emph{Closed map} (§22): $f(A)$ is closed for every closed $A\subset X$.
+\item \emph{Quotient map}: Problem 5. \emph{Homeomorphism}: Problem 6. Hausdorff: Problem 14.
+\item \emph{Imbedding} (§18): an injective continuous $f\colon X\to Y$ such that $f\colon X\to f(X)$ (range restricted, $f(X)$ with the subspace topology) is a homeomorphism.
+\item \emph{Indiscrete topology}: only $\emptyset$ and $X$ are open.
+}{%
+\item \textbf{Thm 26.2}: a closed subspace of a compact space is compact.
+\item \textbf{Thm 26.3}: a compact subspace of a Hausdorff space is closed.
+\item \textbf{Thm 26.5}: the image of a compact space under a continuous map is compact.
+\item \textbf{Thm 18.1}: $f$ is continuous iff $f^{-1}(B)$ is closed for every closed $B$.
+\item \textbf{Thm 18.2(e)}: range restriction (Problem 6). \textbf{Thm 17.11}: subspaces (and products) of Hausdorff spaces are Hausdorff. Metric spaces are Hausdorff (§21).
+\item \textbf{Thm 27.3}: $A\subset\R^n$ is compact iff closed and bounded. ($S^1$ is closed: it is the preimage of $\{1\}$ under the continuous $x\mapsto\|x\|$.)
+\item \textbf{Standard}: $t\mapsto(\cos2\pi t,\sin2\pi t)$ is a continuous bijection $[0,1)\to S^1$.
+}
+\begin{problem}[{The closed map lemma}]
+\source{Munkres §26, Exercise 6 and Thm 26.6; the four-part packaging is Lee's Lemma 4.25 (Closed Map Lemma), translated into Munkres's terms. Munkres has no result of that name.}
+Let $f\colon X\to Y$ be continuous, $X$ compact, $Y$ Hausdorff.
+\begin{enumerate}
+\item Show $f$ is a closed map.
+\item Show: if $f$ is surjective, it is a quotient map.
+\item Show: if $f$ is bijective, it is a homeomorphism (this is Thm 26.6).
+\item Show: if $f$ is injective, it is an imbedding.
+\item Both hypotheses are needed. (i) $\mathrm{id}\colon[0,1]_{\text{std}}\to[0,1]_{\text{indiscrete}}$ is a continuous bijection, not a homeomorphism. (ii) $g\colon[0,1)\to S^1$, $g(t)=(\cos2\pi t,\sin2\pi t)$, is a continuous bijection, not a homeomorphism. Prove both and say which hypothesis fails.
+\end{enumerate}
+\end{problem}
+\block{Use} (a): Thms 26.2, 26.5, 26.3. (b): (a) + surjectivity + continuity. (c): (a) + Thm 18.1 applied to $f^{-1}$. (d): (c) applied to $X\to f(X)$, Thm 18.2(e), Thm 17.11. (e): definitions; Thm 27.3, Thm 26.5, Thm 26.3.
+\block{Hints} (b) If $f^{-1}(B)$ is closed, then $B=f(f^{-1}(B))$ -- which hypothesis gives this equality? (c) $(f^{-1})^{-1}(A)=f(A)$. (e)(ii) If $g^{-1}$ were continuous, $[0,1)=g^{-1}(S^1)$ would be compact; is $[0,1)$ closed in $\R$?
+}
+
+% ---------------- Problem 17 ----------------
+% Provenance: Lee §4 in-text application of Lemma 4.25 (I x I -> T^2, p.79), simplified to the circle first; translated to Munkres Cor 22.3.
+\defprob{17}{%
+\bys{%
+\item \emph{Quotient space from a surjection} (§22, Cor 22.3): for a surjective $g\colon X\to Z$, $X^*=\{g^{-1}(\{z\}):z\in Z\}$ is a partition of $X$; give it the quotient topology from the map $p\colon X\to X^*$ sending $x$ to the set containing it.
+\item Quotient map: Problem 5. $S^1$: Problem 7. The torus is $S^1\times S^1\subset\R^2\times\R^2=\R^4$.
+}{%
+\item \textbf{Cor 22.3}: let $g\colon X\to Z$ be surjective continuous. (a) $g$ induces a bijective continuous $f\colon X^*\to Z$ with $f\circ p=g$; $f$ is a homeomorphism iff $g$ is a quotient map. (b) If $Z$ is Hausdorff, so is $X^*$.
+\item \textbf{Problem 16(b)}: continuous surjection compact $\to$ Hausdorff is a quotient map.
+\item \textbf{Cor 27.2}: $[0,1]$ is compact. \textbf{Thm 26.7}: finite products of compact spaces are compact. \textbf{Thm 17.11}: products and subspaces of Hausdorff spaces are Hausdorff; metric spaces are Hausdorff.
+\item \textbf{Standard trigonometry}: $(\cos2\pi s,\sin2\pi s)=(\cos2\pi t,\sin2\pi t)$ iff $s-t\in\Z$; every point of $S^1$ is $(\cos\theta,\sin\theta)$ for some $\theta\in[0,2\pi)$. $\cos$, $\sin$ are continuous.
+\item Thm 18.4 (maps into products, Problem 4); Thm 18.2(c) (composites continuous), Thm 18.2(e) (range restriction); projections $\pi_1,\pi_2\colon[0,1]^2\to[0,1]$ are continuous.
+}
+\begin{problem}[{The circle and the torus as quotients}]
+\source{Lee, in-text application of Lemma 4.25 to $I\times I\to T^2$ (p.\,79), translated to Munkres's Cor 22.3; the circle case (a)--(d) is derived here as the warm-up.}
+Let $g\colon[0,1]\to S^1$, $g(t)=(\cos2\pi t,\sin2\pi t)$.
+\begin{enumerate}
+\item Show $g$ is continuous and surjective.
+\item Show $g$ is a quotient map.
+\item Determine the fibres $g^{-1}(\{z\})$, i.e.\ the partition $X^*$.
+\item Conclude $X^*\cong S^1$: say which map is the homeomorphism, why it is well defined, and which hypothesis of Cor 22.3 you verified.
+\item Let $G\colon[0,1]^2\to S^1\times S^1$, $G(s\times t)=g(s)\times g(t)$. Show $G$ is a quotient map and describe its fibres (which points of the square are identified).
+\end{enumerate}
+\end{problem}
+\block{Use} (a): Thm 18.4, standard trig. (b): Problem 16(b), Cor 27.2, metric $\Rightarrow$ Hausdorff + Thm 17.11. (c): trig. (d): Cor 22.3(a). (e): Thm 26.7, Thm 17.11, Problem 16(b), Thm 18.4.
+\block{Hints} (c) For $s,t\in[0,1]$, $s-t\in\Z$ forces $s=t$ or $\{s,t\}=\{0,1\}$. (d) $f(p(t))=g(t)$; well defined because $g$ is constant on each element of $X^*$. (e) $G(s\times t)=G(s'\times t')$ iff $g(s)=g(s')$ and $g(t)=g(t')$.
+}
+
+% ---------------- Problem 18 ----------------
+% Provenance: Munkres §26 Exercise 7; step (d) derived here (cf. Munkres §26 Example 7).
+\defprob{18}{%
+\bys{%
+\item Product topology, slices: Problem 4. Closed map: Problem 16.
+\item \emph{Projection} $\pi_1\colon X\times Y\to X$, $\pi_1(x\times y)=x$; continuous (§15).
+\item \emph{Tube} about $x_0\times Y$: a set $W\times Y$ with $W$ a neighbourhood of $x_0$.
+}{%
+\item \textbf{Lemma 26.8 (tube lemma)}: let $Y$ be compact. If $N$ is open in $X\times Y$ and $N\supset x_0\times Y$, then $N\supset W\times Y$ for some neighbourhood $W$ of $x_0$ in $X$.
+\item \textbf{Thm 18.1}: preimages of closed sets under continuous maps are closed. \textbf{Thm 21.5}: products of continuous real functions are continuous.
+}
+\begin{problem}[{Projection along a compact factor is closed}]
+\source{Munkres §26, Exercise 7. Step (d) is derived here.}
+Let $Y$ be compact. Goal: $\pi_1\colon X\times Y\to X$ is a closed map. Let $A\subset X\times Y$ be closed and $x_0\notin\pi_1(A)$.
+\begin{enumerate}
+\item Show $x_0\times Y\subset N:=(X\times Y)-A$, and $N$ is open.
+\item Get a neighbourhood $W$ of $x_0$ with $W\cap\pi_1(A)=\emptyset$.
+\item Conclude $\pi_1(A)$ is closed.
+\item Show compactness of $Y$ is needed: for $Y=\R$, $A=\{x\times y\in\R^2:xy=1\}$ is closed but $\pi_1(A)$ is not.
+\end{enumerate}
+\end{problem}
+\block{Use} (a): definition of $\pi_1$. (b): Lemma 26.8. (c): ``$X-\pi_1(A)$ is a union of open sets''. (d): Thm 18.1, Thm 21.5.
+\block{Hints} (a) If $x_0\times y\in A$ then $x_0=\pi_1(x_0\times y)\in\pi_1(A)$. (b) $W\times Y\subset N$; if $x\in W\cap\pi_1(A)$, $x=\pi_1(x\times y)$ with $x\times y\in A$. (d) $\pi_1(A)=\R-\{0\}$.
+}
+
+% ---------------- Problem 19 ----------------
+% Provenance: Munkres §26 Exercise 8 (the "closed graph theorem" stated there); step (c) derived here.
+\defprob{19}{%
+\bys{%
+\item \emph{Graph} of $f\colon X\to Y$: $G_f=\{x\times f(x):x\in X\}\subset X\times Y$.
+\item Hausdorff: Problem 14. Product topology: Problem 4.
+}{%
+\item \textbf{Problem 18}: if $Y$ is compact, $\pi_1\colon X\times Y\to X$ is a closed map.
+\item \textbf{Thm 18.1(4)}: $f$ is continuous iff for each $x\in X$ and each neighbourhood $V$ of $f(x)$ there is a neighbourhood $U$ of $x$ with $f(U)\subset V$.
+\item \textbf{Thm 17.8}: finite sets in a Hausdorff space are closed. Finite unions of closed sets are closed. Thm 18.1 and Thm 21.5 (Problem 18).
+}
+\begin{problem}[{Closed graph theorem for compact Hausdorff targets}]
+\source{Munkres §26, Exercise 8 (with its hint). Step (c) is derived here.}
+Let $f\colon X\to Y$ with $Y$ compact Hausdorff. Goal: $f$ continuous iff $G_f$ closed.
+\begin{enumerate}
+\item Assume $f$ continuous. Show $G_f$ is closed. Which hypothesis on $Y$ did you use?
+\item Assume $G_f$ closed. Fix $x_0$ and a neighbourhood $V$ of $f(x_0)$. Show $K=\pi_1\bigl(G_f\cap(X\times(Y-V))\bigr)$ is closed and $x_0\notin K$; put $U=X-K$ and show $f(U)\subset V$. Conclude.
+\item Show compactness of $Y$ is needed: $f\colon\R\to\R$, $f(x)=1/x$ ($x\ne0$), $f(0)=0$ has closed graph but is not continuous.
+\end{enumerate}
+\end{problem}
+\block{Use} (a): Hausdorff, product basis. (b): Problem 18, Thm 18.1(4). (c): Thm 18.1, Thm 21.5, Thm 17.8.
+\block{Hints} (a) If $x_0\times y_0\notin G_f$, separate $y_0$ from $f(x_0)$ by $V'\ni y_0$, $V\ni f(x_0)$; consider $f^{-1}(V)\times V'$. (b) If $x\in U$ and $f(x)\notin V$, then $x\times f(x)\in G_f\cap(X\times(Y-V))$. (c) $G_f=\{x\times y:xy=1\}\cup\{0\times0\}$.
+}
+
+% ---------------- Problem 20 ----------------
+% Provenance: Munkres §26 Exercise 4; step (d) derived here.
+\defprob{20}{%
+\bys{%
+\item \emph{Metric space; ball} $B_d(x,\varepsilon)=\{y:d(x,y)<\varepsilon\}$; the metric topology has the balls as a basis (§20).
+\item \emph{Bounded} (§20): $A$ is bounded if there is $M$ with $d(a_1,a_2)\le M$ for all $a_1,a_2\in A$.
+\item Compact: Problem 13.
+}{%
+\item Metric topologies are Hausdorff (§21). \textbf{Thm 26.3}: compact subspaces of Hausdorff spaces are closed.
+\item \textbf{Lemma 26.1}: Problem 13.
+\item \textbf{Thm 20.1}: $\bar d(x,y)=\min\{d(x,y),1\}$ is a metric inducing the same topology as $d$.
+\item \textbf{Thm 27.3}: $A\subset\R^n$ is compact iff closed and bounded in the euclidean metric (or the square metric).
+\item \textbf{§26 Example 1}: $\R$ is not compact.
+}
+\begin{problem}[{Compact $\Rightarrow$ closed and bounded, not conversely}]
+\source{Munkres §26, Exercise 4. Step (d) is derived here.}
+Let $(X,d)$ be a metric space and $A\subset X$ compact.
+\begin{enumerate}
+\item Show $A$ is closed.
+\item Show $A$ is bounded.
+\item Find a metric space in which some closed bounded subset is not compact: try $(\R,\bar d)$ and $A=\R$.
+\item Explain why (c) does not contradict Thm 27.3.
+\end{enumerate}
+\end{problem}
+\block{Use} (a): §21 + Thm 26.3. (b): Lemma 26.1 with the balls $B_d(x_0,n)$. (c): Thm 20.1, §26 Example 1. (d): read Thm 27.3's hypotheses.
+\block{Hints} (b) Fix $x_0\in A$ (if $A=\emptyset$ there is nothing to do); finitely many balls $B(x_0,n)$ cover $A$; use the triangle inequality. (c) $\bar d\le1$ always; same topology as the usual one.
+}
+
+% ---------------- Problem 21 ----------------
+% Provenance: Munkres §27 Exercise 2(a),(b),(d),(e).
+\defprob{21}{%
+\bys{%
+\item \emph{Distance to a set} (§27): for $\emptyset\ne A\subset X$, $d(x,A)=\inf\{d(x,a):a\in A\}$.
+\item \emph{$\varepsilon$-neighbourhood} (§27 Exercise 2): $U(A,\varepsilon)=\{x:d(x,A)<\varepsilon\}$.
+\item Metric topology, balls: Problem 20. Closure: Problem 3.
+}{%
+\item \textbf{§27, p.\,175}: $|d(x,A)-d(y,A)|\le d(x,y)$; hence $x\mapsto d(x,A)$ is continuous.
+\item \textbf{Thm 17.5(b)}: $x\in\ol A$ iff every basis element containing $x$ meets $A$; in a metric space, iff every ball $B(x,\varepsilon)$ meets $A$.
+\item \textbf{Thm 27.4 (EVT)}: a continuous $f\colon X\to Y$ ($Y$ ordered, e.g.\ $\R$) on a nonempty compact $X$ attains a minimum and a maximum.
+\item \textbf{Inf facts}: if $\inf S<\varepsilon$ there is $s\in S$ with $s<\varepsilon$; $\inf S\le s$ for all $s\in S$.
+\item Thm 21.5, Thm 18.2(d) (restriction), Thm 18.1. $x\mapsto|x|$ is continuous on $\R$.
+}
+\begin{problem}[{Distance to a compact set}]
+\source{Munkres §27, Exercise 2(a),(b),(d),(e).}
+Let $(X,d)$ be a metric space, $\emptyset\ne A\subset X$.
+\begin{enumerate}
+\item Show $d(x,A)=0$ iff $x\in\ol A$.
+\item Show: if $A$ is compact, $d(x,A)=d(x,a)$ for some $a\in A$.
+\item Let $A$ be compact and $U\supset A$ open. Show $U(A,\varepsilon)\subset U$ for some $\varepsilon>0$.
+\item Show (c) fails for closed non-compact $A$: in $\R^2$, $A=\R\times0$, $U=\{x\times y:|y|<1/(1+x^2)\}$.
+\end{enumerate}
+\end{problem}
+\block{Use} (a): Thm 17.5(b), inf facts. (b): continuity of $a\mapsto d(x,a)$, Thm 27.4. (c): (a) with the closed set $B=X-U$, continuity of $d(\cdot,B)$, Thm 27.4. (d): Thm 21.5, Thm 18.1.
+\block{Hints} (a) $d(x,A)<\varepsilon$ iff $B(x,\varepsilon)$ meets $A$. (c) If $U=X$ any $\varepsilon$ works; otherwise minimise $a\mapsto d(a,X-U)$ over $A$. (d) For given $\varepsilon$, the point $x\times(\varepsilon/2)$ with $x$ large.
+}
+
+% ---------------- Problem 22 ----------------
+% Provenance: (invented) -- (a),(b) reconstruct the proof of Lee's Lemma 4.21 for Munkres's Lemma 27.5;
+% (c) derived here; (d) is Munkres's proof of Thm 27.6 split into steps; (e) derived here.
+\defprob{22}{%
+\bys{%
+\item \emph{Diameter} (§20): $\diam S=\sup\{d(s_1,s_2):s_1,s_2\in S\}$ for bounded $S$.
+\item \emph{Lebesgue number} for an open covering $\mathcal A$ of $(X,d)$: a $\delta>0$ such that every subset of diameter $<\delta$ lies in some element of $\mathcal A$.
+\item \emph{Uniformly continuous} (§27): $f\colon(X,d_X)\to(Y,d_Y)$ such that for each $\varepsilon>0$ there is $\delta>0$ with $d_X(x_1,x_2)<\delta\Rightarrow d_Y(f(x_1),f(x_2))<\varepsilon$.
+\item Compact: Problem 13. Path: Problem 7.
+}{%
+\item \textbf{Lemma 27.5 (Lebesgue number lemma)}: every open covering of a compact metric space has a Lebesgue number.
+\item \textbf{Thm 27.6}: a continuous map from a compact metric space to a metric space is uniformly continuous.
+\item \textbf{Cor 27.2}: $[0,1]$ is compact; with $d(s,t)=|s-t|$ it is a compact metric space.
+\item Open sets in a metric space contain a ball around each of their points; triangle inequality.
+}
+\begin{problem}[{The Lebesgue number lemma and two uses}]
+\source{(invented) (a),(b) reconstruct, in Munkres's setting, the proof Lee gives for his Lemma 4.21 (Munkres proves Lemma 27.5 differently); (c), (e) derived here; (d) is Munkres's proof of Thm 27.6 split into steps.}
+Let $(X,d)$ be a nonempty compact metric space and $\mathcal A$ an open covering.
+\begin{enumerate}
+\item For each $x$ choose $r(x)>0$ with $B(x,2r(x))\subset A_x$ for some $A_x\in\mathcal A$. Extract $x_1,\dots,x_n$ with $X=\bigcup_iB(x_i,r(x_i))$, and let $\delta=\min_ir(x_i)$.
+\item Show $\delta$ is a Lebesgue number for $\mathcal A$.
+\item Let $\gamma\colon[0,1]\to Y$ be a path in any space $Y$ and $\mathcal U$ an open covering of $Y$. Show there is $n$ such that each $\gamma([k/n,(k+1)/n])$ lies in one element of $\mathcal U$.
+\item Use Lemma 27.5 to prove Thm 27.6.
+\item Show the compactness hypothesis in Lemma 27.5 is needed: $X=(0,1)$, $\mathcal A=\{(1/n,1):n\ge2\}$.
+\end{enumerate}
+\end{problem}
+\block{Use} (a): definition of open in a metric space, compactness. (b): triangle inequality. (c): Lemma 27.5 for $\{\gamma^{-1}(U)\}$ on $[0,1]$, Cor 27.2. (d): Lemma 27.5 for $\{f^{-1}(B(y,\varepsilon/2))\}$. (e): definitions.
+\block{Hints} (b) For $S$ with $\diam S<\delta$, pick $y\in S$, then $i$ with $y\in B(x_i,r(x_i))$; for $z\in S$, $d(z,x_i)<\delta+r(x_i)\le2r(x_i)$. (c) Take $1/n<\delta$. (d) A two-point set $\{x_1,x_2\}$ with $d(x_1,x_2)<\delta$. (e) For $\delta>0$, look at $S=(0,\min(\delta,1)/2)$.
+}
+
+% ---------------- Problem 23 ----------------
+% Provenance: Lee Problem 4-8, translated into Munkres's metric-topology language (Lemma 20.2).
+\defprob{23}{%
+\bys{%
+\item \emph{Norm} on a real vector space $V$: $|v|\ge0$ with $|v|=0$ iff $v=0$; $|cv|=|c|\,|v|$; $|v+w|\le|v|+|w|$. It induces the metric $d(v,w)=|v-w|$ and hence a metric topology (§20).
+\item $\|\cdot\|$ = euclidean norm on $\R^n$; $S^{n-1}=\{x:\|x\|=1\}$.
+}{%
+\item \textbf{Lemma 20.2}: for metrics $d,d'$ on $X$ with topologies $\mathcal T,\mathcal T'$: $\mathcal T'$ is finer than $\mathcal T$ iff for each $x$ and $\varepsilon>0$ there is $\delta>0$ with $B_{d'}(x,\delta)\subset B_d(x,\varepsilon)$.
+\item \textbf{Thm 27.3}: Problem 20 ($S^{n-1}$ is closed as the preimage of $\{1\}$ under the continuous $\|\cdot\|$, and bounded). \textbf{Thm 27.4 (EVT)} on a nonempty compact space: Problem 21.
+\item \textbf{Standard}: $|x_i|\le\|x\|$ for each coordinate; a linear bijection $T\colon\R^n\to V$ exists once a basis $v_1,\dots,v_n$ of $V$ is fixed ($T(x)=\sum x_iv_i$). In a metric space a set is open iff it is a union of balls.
+\item Continuity in metric spaces: $\varepsilon$--$\delta$ (Thm 21.1).
+}
+\begin{problem}[{All norms on a finite-dimensional space give the same topology}]
+\source{Lee, Problem 4-8, translated: Lee's ``same topology'' is checked here with Munkres's Lemma 20.2.}
+Let $\dim V=n\ge1$.
+\begin{enumerate}
+\item Given a norm $|\cdot|$ on $V$, put $N(x)=|Tx|$. Show $N$ is a norm on $\R^n$ and $T(B_N(x,r))=B_{|\cdot|}(Tx,r)$ for all $x$, $r$.
+\item Deduce: it suffices to prove that every norm $N$ on $\R^n$ induces the euclidean topology.
+\item Show $N(x)\le C\|x\|$ with $C=\sum_iN(e_i)$ ($e_i$ the standard basis).
+\item Show $N\colon\R^n\to\R$ is continuous for the euclidean metric.
+\item Show there is $c>0$ with $N(x)\ge c\|x\|$ for all $x$.
+\item Conclude with Lemma 20.2.
+\end{enumerate}
+\end{problem}
+\block{Use} (a): linearity and injectivity of $T$. (b): (a) + ``open = union of balls''. (c): triangle inequality, homogeneity, $|x_i|\le\|x\|$. (d): (c) + $|N(x)-N(y)|\le N(x-y)$. (e): Thm 27.3 ($S^{n-1}$ compact), Thm 27.4, positivity. (f): Lemma 20.2 twice.
+\block{Hints} (a) $|Tx-Ty|=N(x-y)$. (b) $U$ is $|\cdot|$-open iff $T^{-1}(U)$ is $N$-open; compare two norms on $V$ through $T$. (e) $c=\min_{S^{n-1}}N$; then scale. (f) $\delta=c\varepsilon$ one way, $\delta=\varepsilon/C$ the other.
+}
+
+% ---------------- Problem 24 ----------------
+% Provenance: Munkres §29 Exercise 1; step (d) applies Munkres Cor 29.3 (derived here).
+\defprob{24}{%
+\bys{%
+\item \emph{Locally compact} (§29): $X$ is locally compact at $x$ if some compact subspace $C$ of $X$ contains a neighbourhood of $x$; locally compact if this holds at every point.
+\item Subspace topology on $\Q\subset\R$; subspace of a subspace (Problem 11).
+}{%
+\item \textbf{Thm 26.3}: compact subspaces of Hausdorff spaces are closed. $\R$ is Hausdorff.
+\item \textbf{Standard}: a subset $C\subset\Q$ is compact as a subspace of $\Q$ iff it is compact as a subspace of $\R$ (same subspace topology). Every open interval of $\R$ contains rationals and irrationals.
+\item \textbf{Thm 17.5(a)}: Problem 9. Monotonicity of closure: Problem 3.
+\item \textbf{§29 Example 2}: $\R^n$ is locally compact. $\R^n$ is Hausdorff.
+\item \textbf{Cor 29.3}: if $X$ is locally compact Hausdorff and $A\subset X$ is open or closed in $X$, then $A$ is locally compact.
+}
+\begin{problem}[{$\Q$ is not locally compact}]
+\source{Munkres §29, Exercise 1. Step (d) is derived here from Cor 29.3.}
+Fix $x\in\Q$ and suppose $C\subset\Q$ is compact and contains a neighbourhood $U$ of $x$ in $\Q$.
+\begin{enumerate}
+\item Show $U\supset(x-\varepsilon,x+\varepsilon)\cap\Q$ for some $\varepsilon>0$.
+\item Show $C$ is closed in $\R$.
+\item Show $C\supset[x-\varepsilon,x+\varepsilon]$; derive a contradiction.
+\item Show every open subset of $\R^n$ is locally compact. Why does this not apply to $\Q\subset\R$?
+\end{enumerate}
+\end{problem}
+\block{Use} (a): subspace topology + basis of $\R$. (b): ``standard'' fact + Thm 26.3. (c): Thm 17.5(a), density, monotonicity of closure. (d): §29 Example 2, Cor 29.3.
+\block{Hints} (a) $U=W\cap\Q$ with $W$ open in $\R$, $x\in W$. (c) $C$ is closed in $\R$ and contains $(x-\varepsilon,x+\varepsilon)\cap\Q$, so it contains the closure in $\R$ of that set.
+}
+
+% ---------------- Problem 25 ----------------
+% Provenance: Munkres §29 Exercise 6; method = Lee Problem 4-12 (n = 1), translated; the use of Thm 26.6 is derived here.
+\defprob{25}{%
+\bys{%
+\item \emph{One-point compactification} (§29, proof of Thm 29.1): for $X$ locally compact Hausdorff, $Y=X\cup\{\infty\}$ with open sets (1) all $U$ open in $X$, and (2) all $Y-C$ with $C$ a compact subspace of $X$.
+\item $N=0\times1\in S^1$. \emph{Stereographic projection} $\sigma\colon S^1-\{N\}\to\R$, $\sigma(u\times v)=u/(1-v)$; $\tau\colon\R\to\R^2$, $\tau(t)=\frac{2t}{t^2+1}\times\frac{t^2-1}{t^2+1}$.
+\item Homeomorphism: Problem 6.
+}{%
+\item \textbf{Thm 29.1} (as proved, Step 2): for $X$ locally compact Hausdorff, the $Y$ above is a compact Hausdorff space containing $X$ as a subspace.
+\item \textbf{Thm 26.6}: bijective continuous, compact $\to$ Hausdorff $\Rightarrow$ homeomorphism.
+\item \textbf{Thm 26.5}, \textbf{Thm 26.3}: continuous images of compact sets are compact; compact subsets of Hausdorff spaces are closed.
+\item \textbf{Thm 27.3}: $S^1$ is compact. \textbf{Thm 17.8}: points are closed in Hausdorff spaces. \textbf{Lemma 16.2}: open in an open subspace $\Rightarrow$ open.
+\item \textbf{§29 Example 1}: $\R$ is locally compact; $\R$ is Hausdorff. Thm 18.2, 18.4, 21.5.
+}
+\begin{problem}[{The one-point compactification of $\R$ is $S^1$}]
+\source{Munkres §29, Exercise 6. Method: Lee, Problem 4-12 for $n=1$ (stereographic projection), translated; the closing argument via Thm 26.6 is derived here.}
+Let $Y=\R\cup\{\infty\}$ be the one-point compactification of $\R$.
+\begin{enumerate}
+\item Show $\tau$ maps $\R$ into $S^1-\{N\}$, and $\sigma\circ\tau=\mathrm{id}_\R$, $\tau\circ\sigma=\mathrm{id}_{S^1-\{N\}}$. Deduce $\sigma$ is a homeomorphism.
+\item Define $\Phi\colon S^1\to Y$ by $\Phi=\sigma$ on $S^1-\{N\}$ and $\Phi(N)=\infty$. Show $\Phi$ is bijective.
+\item Show $\Phi^{-1}(U)$ is open in $S^1$ for every $U$ open in $\R$.
+\item Show $\Phi^{-1}(Y-C)$ is open in $S^1$ for every compact $C\subset\R$.
+\item Conclude $\Phi$ is a homeomorphism. List each place where ``compact'' or ``Hausdorff'' was used.
+\end{enumerate}
+\end{problem}
+\block{Use} (a): Thms 18.2, 18.4, 21.5 (algebra for the identities). (b): (a). (c): (a), Thm 17.8, Lemma 16.2. (d): Thm 26.5, Thm 26.3, $\sigma^{-1}=\tau$. (e): Thm 27.3, Thm 29.1, Thm 26.6.
+\block{Hints} (a) For $u\times v\in S^1$, $u^2=(1-v)(1+v)$, so $t=\sigma(u\times v)$ satisfies $t^2=(1+v)/(1-v)$. (c) $\Phi^{-1}(U)=\tau(U)=\sigma^{-1}(U)$, open in $S^1-\{N\}$. (d) $\Phi^{-1}(Y-C)=S^1-\tau(C)$.
+}

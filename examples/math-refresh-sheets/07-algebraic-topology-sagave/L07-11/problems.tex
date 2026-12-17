@@ -1,0 +1,807 @@
+% =====================================================================
+% problems.tex -- Lectures 7--11 of Sagave, Algebraic Topology (2023)
+% Each problem X has macros: \titleX, \srcX, \bysX (Before you start),
+% \stmtX (scaffolded statement), \useX, \hintX.
+% Provenance is recorded in the comment above each problem and printed
+% by \srcX.
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% Problem 1 (A). Provenance: (invented) hand computation of the
+% construction in the proof of Lemma 7.3; step (b) checks formula (7.1).
+% ---------------------------------------------------------------------
+\newcommand{\titleA}{Barycentric subdivision by hand}
+\newcommand{\srcA}{\src{(invented) A hand computation of the construction in the notes' proof of Lemma~7.3, including formula~(7.1). The course sheets and the pool books have no exercise on this construction.}}
+\newcommand{\bysA}{\bys
+\defs
+\begin{itemize}
+\item \emph{Standard simplex} (Def 1.11): $\Delta^n=\{(t_0,\dots,t_n)\in\R^{n+1}: t_i\ge0,\ \sum t_i=1\}$, vertices $e_0,\dots,e_n$. \emph{Face map} (Def 1.12): $\delta_i\colon\Delta^{n-1}\to\Delta^n$, $(t_0,\dots,t_{n-1})\mapsto(t_0,\dots,t_{i-1},0,t_i,\dots,t_{n-1})$, the face opposite $e_i$.
+\item \emph{Singular chains} (Defs 2.1--2.4, 1.10): $S(X)_n$ is the set of continuous maps $\sigma\colon\Delta^n\to X$; $C_n(X;A)=A[S(X)_n]$ is the group of finite formal sums $\sum a_j\sigma_j$ ($a_j\in A$); $d_i\sigma=\sigma\circ\delta_i$, $\partial=\sum_{i=0}^n(-1)^id_i$. A continuous $f\colon X\to Y$ induces $f_*(\sum a_j\sigma_j)=\sum a_j(f\circ\sigma_j)$.
+\item \emph{Chain map} (Def 2.10): homomorphisms $g_n\colon C_n\to D_n$ with $\partial g_n=g_{n-1}\partial$. \emph{Chain homotopy} (Def 5.11): homomorphisms $P_n\colon C_n\to D_{n+1}$ with $\partial P_n+P_{n-1}\partial=(f_1)_n-(f_0)_n$; this is called a chain homotopy \emph{from $f_0$ to $f_1$} (in degree $0$ read $P_{-1}\partial$ as $0$).
+\item \emph{Affine simplex, barycenter} (Lecture 7): for $v_0,\dots,v_n\in\R^k$, $(v_0,\dots,v_n)=\conv(v_0,\dots,v_n)=\{t_0v_0+\dots+t_nv_n:t_i\ge0,\sum t_i=1\}$. (The notes print $t_1v_0+\dots+t_nv_n$; this is a typo.) Barycenter $b=\sum_{i=0}^n\frac1{n+1}v_i$.
+\item \emph{Barycentric subdivision} (Lecture 7): $\beta_0(v_0)=\{(v_0)\}$; for $n\ge1$,\[\beta_n(v_0,\dots,v_n)=\{(w_0,\dots,w_{n-1},b):(w_0,\dots,w_{n-1})\in\beta_{n-1}(\partial(v_0,\dots,v_n))\},\]where $\beta_{n-1}(\partial(v_0,\dots,v_n))$ is the union over $k$ of $\beta_{n-1}(v_0,\dots,\widehat{v_k},\dots,v_n)$ and $b$ is the barycenter of $(v_0,\dots,v_n)$. Write $\beta_n(\Delta^n)=\beta_n(e_0,\dots,e_n)$.
+\item \emph{Affine singular simplex} (Def 7.2): for $w_0,\dots,w_m\in\Delta^n$, the map $(w_0,\dots,w_m)\colon\Delta^m\to\Delta^n$, $(t_0,\dots,t_m)\mapsto\sum t_iw_i$. Its boundary is $\partial(a(w_0,\dots,w_m))=\sum_{i=0}^m(-1)^ia(w_0,\dots,\widehat{w_i},\dots,w_m)$ for $m\ge1$ (and $\partial=0$ on $C'_0$). These span a subcomplex $C'(\Delta^n;A)\subseteq C(\Delta^n;A)$. We write $a\cdot1$ for $a\cdot\id_{\Delta^n}=a\cdot(e_0,\dots,e_n)$.
+\item For $\sigma\colon\Delta^n\to X$ and $w_0,\dots,w_n\in\Delta^n$: $\sigma_{(w_0,\dots,w_n)}=\sigma\circ(w_0,\dots,w_n)$, i.e.\ $(t_0,\dots,t_n)\mapsto\sigma(t_0w_0+\dots+t_nw_n)$.
+\item \emph{The cone operator} (Lecture 7): with $b$ the barycenter of $\Delta^n$, $\beta\colon C'_m(\Delta^n;A)\to C'_{m+1}(\Delta^n;A)$, $\beta(a(w_0,\dots,w_m))=a(w_0,\dots,w_m,b)$.
+\item \emph{Augmentation}: $\varepsilon\colon C_0(X;A)\to A$, $\sum a_jx_j\mapsto\sum a_j$.
+\end{itemize}
+\ress
+\begin{itemize}
+\item \textbf{Formula (7.1)} (as printed in the notes): $\partial\circ\beta=\beta\circ\partial+(-1)^{m+1}\id$ on $C'_m(\Delta^n;A)$.
+\item \textbf{Construction (7.2)} (proof of Lemma 7.3): $u_0=\id$, $D_0=0$; for $m\ge1$, on $a\cdot1\in C'_m(\Delta^m;A)$ (so $n=m$):
+\[u_m(a\cdot1)=(-1)^n\beta\,u\,\partial(a\cdot1),\qquad D_m(a\cdot1)=(-1)^{n+1}\beta\bigl(a\cdot1-D\partial(a\cdot1)\bigr),\]
+and for an affine $\sigma=(w_0,\dots,w_m)$: $u(a\sigma)=\sigma_*(u(a\cdot1))$, $D(a\sigma)=\sigma_*(D(a\cdot1))$ ("naturality trick"). The same formulas $u(a\sigma)=\sigma_*u(a\cdot1)$, $D(a\sigma)=\sigma_*D(a\cdot1)$ define $u,D$ on $C(X;A)$ for every space $X$ (proof of Prop 7.1).
+\item \textbf{Prop 7.1.} There are a chain map $u\colon C(X;A)\to C(X;A)$ and homomorphisms $D$ with $\partial D+D\partial=\id-u$ such that (i) $u,D$ are natural in $X$ ($f_*u=uf_*$, $f_*D=Df_*$); (ii) $u(a\sigma)=\sum_{(w_0,\dots,w_m)\in\beta_m(\Delta^m)}\pm a\,\sigma_{(w_0,\dots,w_m)}$; (iii) if $\sigma$ is $\cO$-small for an admissible cover $\cO$, so are $u(a\sigma)$ and $D(a\sigma)$. (The notes call $D$ ``a chain homotopy from $\id$ to $u$''; by Def 5.11 the identity $\partial D+D\partial=\id-u$ makes it a chain homotopy from $u$ to $\id$. See Problem~4.)
+\end{itemize}}
+\newcommand{\stmtA}{Goal: see the subdivision operator $u$ and the homotopy $D$ explicitly in dimensions $\le2$, and find the one place where formula (7.1) is wrong.
+\begin{enumerate}
+\item List the elements of $\beta_1(e_0,e_1)$ and of $\beta_2(e_0,e_1,e_2)$ (write $b_{ij}$ for the midpoint of $e_i,e_j$ and $b$ for the barycenter). Then prove $|\beta_n(v_0,\dots,v_n)|=(n+1)!$ for affinely independent $v_0,\dots,v_n$, by induction on $n$.
+\item Prove formula (7.1) for $m\ge1$ from the boundary formula for affine simplices. Then compute $\partial\beta(a(w_0))$ for $m=0$ and show that (7.1) is \emph{false} in degree $0$. Show instead: $\partial\beta(x)=-x+\varepsilon(x)\cdot(b)$ for $x\in C'_0(\Delta^n;A)$. On which $0$-chains does (7.1) hold?
+\item Take $n=m=1$. Compute $u_1(a\cdot1)$ and $D_1(a\cdot1)$ from (7.2). Check by direct computation that $\partial u_1(a\cdot1)=u_0\partial(a\cdot1)$ and $\partial D_1(a\cdot1)+D_0\partial(a\cdot1)=a\cdot1-u_1(a\cdot1)$.
+\item For a path $\sigma\colon\Delta^1\to X$ write $u(a\sigma)$ as a combination of $\sigma_{(w_0,w_1)}$'s. Describe each of the two singular $1$-simplices in words (where it starts, where it ends), and explain the sign.
+\item In the notes' verification that $u$ is a chain map (proof of Lemma 7.3, case $m=n=1$), formula (7.1) is applied in degree $0$ to $x=u\partial(a\cdot1)$. Using (b), explain why the result is nevertheless correct.
+\end{enumerate}}
+\newcommand{\useA}{\usehead
+(a): definition of $\beta_n$. (b): boundary formula for affine simplices; definition of $\beta$ and $\varepsilon$. (c): construction (7.2) with $u_0=\id$, $D_0=0$; boundary formula. (d): $u(a\sigma)=\sigma_*(u(a\cdot1))$ and $\sigma_*(a(w_0,w_1))=a\,\sigma_{(w_0,w_1)}$. (e): (b) and $\varepsilon(\partial y)=0$ for every $1$-chain $y$.}
+\newcommand{\hintA}{\hinthead
+(a) $\partial(e_0,e_1,e_2)$ has three faces; subdivide each, then append $b$. For the count: $n+1$ faces, each contributing $n!$ simplices -- but check that different faces give \emph{different} tuples (look at the last entry of the tuple). (b) In $\partial(w_0,\dots,w_m,b)$ separate the term that deletes $b$ from the terms that delete some $w_i$. For $m=0$ there is no ``$\beta\partial$'' term to absorb $(b)$. (c) $\partial(a\cdot1)=a(e_1)-a(e_0)$. You should get $u_1(a\cdot1)=a(e_0,b)-a(e_1,b)$ and $D_1(a\cdot1)=a(e_0,e_1,b)$. (d) $\sigma_{(e_1,b)}$ starts at $\sigma(e_1)$. (e) Compute $\varepsilon(\partial(a\cdot1))$.}
+
+% ---------------------------------------------------------------------
+% Problem 2 (B). Provenance: 2017 course sheet Ex 6.1 (Lebesgue number;
+% the notes call it "Exercise 12.5"), translated; step (e) derived here
+% from the proof of Lemma 7.5. Lee, Lemma 7.18 is the same statement
+% (a result there, not an exercise).
+% ---------------------------------------------------------------------
+\newcommand{\titleB}{Lebesgue numbers}
+\newcommand{\srcB}{\src{2017 course sheet, Ex 6.1 (the notes cite it as ``Exercise 12.5''), with the hint given there. Step (e) is derived here from the proof of Lemma~7.5. The same statement is Lee, Lemma~7.18, where it is a result rather than an exercise.}}
+\newcommand{\bysB}{\bys
+\defs
+\begin{itemize}
+\item \emph{Metric space} $(X,d)$; open ball $B(x,r)=\{y:d(x,y)<r\}$; $U\subseteq X$ is open iff every $x\in U$ has some $B(x,r)\subseteq U$. $\diam S=\sup\{d(x,y):x,y\in S\}$.
+\item \emph{Quasi-compact / compact} (Def 8.1): $X$ is quasi-compact if every open cover has a finite subcover, and compact if it is quasi-compact and Hausdorff. Metric spaces are Hausdorff.
+\item \emph{Lebesgue number}: for an open cover $(O_i)_{i\in I}$ of $(X,d)$, an $\varepsilon>0$ such that for every $x\in X$ there is $i\in I$ with $B(x,\varepsilon)\subseteq O_i$.
+\item \emph{Lipschitz}: $g\colon X\to\R$ is $1$-Lipschitz if $|g(x)-g(x')|\le d(x,x')$ for all $x,x'$.
+\item \emph{Admissible cover, $\cO$-small} (Lecture 6, before Thm 6.17): a family $\cO=(O_i)_{i\in I}$ of subsets of $X$ is an admissible cover if $X=\bigcup_i\interior(O_i)$. A singular simplex $\sigma\colon\Delta^n\to X$ is $\cO$-small if $\sigma(\Delta^n)\subseteq O_i$ for some $i$; a chain is $\cO$-small if it is a combination of $\cO$-small simplices.
+\end{itemize}
+\ress
+\begin{itemize}
+\item (standard) A $1$-Lipschitz function is continuous. If $g_i$ ($i\in I$) are $1$-Lipschitz and $g(x)=\sup_ig_i(x)<\infty$ for all $x$, then $g$ is $1$-Lipschitz.
+\item (standard) A continuous function $g\colon K\to\R$ on a non-empty quasi-compact space attains its minimum. A quasi-compact metric space is bounded.
+\item (standard) $\Delta^n$ is closed and bounded in $\R^{n+1}$, hence quasi-compact (Heine--Borel); with the Euclidean metric it is a compact metric space.
+\item (standard) If $f$ is continuous and $O$ is a subset of its target, then\\ $f^{-1}(\interior O)\subseteq\interior f^{-1}(O)$.
+\end{itemize}}
+\newcommand{\stmtB}{Goal: every open cover of a compact metric space has a Lebesgue number; then see exactly how this enters Lemma 7.5. Let $(X,d)$ be a compact metric space and $(O_i)_{i\in I}$ an open cover.
+\begin{enumerate}
+\item If $O_i=X$ for some $i$, show every $\varepsilon>0$ is a Lebesgue number. From now on assume every $C_i=X\setminus O_i$ is non-empty and put $d_i(x)=\inf_{y\in C_i}d(x,y)$. Show $d_i$ is $1$-Lipschitz.
+\item Show: $d_i(x)>0\iff x\in O_i$.
+\item Put $F(x)=\sup_id_i(x)$. Show $F(x)<\infty$, $F$ is continuous, and $F(x)>0$ for all $x$.
+\item Let $\varepsilon_0=\min_XF$. Show that $\varepsilon=\varepsilon_0/2$ is a Lebesgue number. Why not simply take $\varepsilon=\varepsilon_0$?
+\item Application. Let $\cO=(O_i)$ be an admissible cover of a space $Y$ and $\sigma\colon\Delta^n\to Y$ continuous. Show that $(\sigma^{-1}(\interior O_i))_i$ is an open cover of $\Delta^n$, and that, for a Lebesgue number $\varepsilon$ of it, every non-empty $S\subseteq\Delta^n$ with $\diam S<\varepsilon$ satisfies $\sigma(S)\subseteq O_i$ for some $i$. (The notes apply the Lebesgue lemma to the cover $(\sigma^{-1}(O_i))$. Why is that cover not directly allowed?)
+\end{enumerate}}
+\newcommand{\useB}{\usehead
+(a): triangle inequality, definition of $\inf$. (b): $O_i$ open (balls), $C_i$ closed. (c): sup of $1$-Lipschitz functions; boundedness of compact metric spaces; $(O_i)$ covers $X$. (d): minimum attained (quasi-compactness); definition of $\sup$. (e): $f^{-1}(\interior O)\subseteq\interior f^{-1}(O)$; $\Delta^n$ compact metric; $S\subseteq B(x,\varepsilon)$ for any $x\in S$.}
+\newcommand{\hintB}{\hinthead
+(a) For $y\in C_i$: $d(x,y)\le d(x,x')+d(x',y)$; take $\inf_y$. (b) If $x\in O_i$, pick $B(x,r)\subseteq O_i$; then every $y\in C_i$ has $d(x,y)\ge r$. If $x\notin O_i$, take $y=x$. (c) $d_i(x)\le d(x,y)$ for any fixed $y\in C_i$, and $X$ is bounded. (d) $F(x)\ge\varepsilon_0>\varepsilon_0/2$, so \emph{some} $d_i(x)>\varepsilon_0/2$ -- a supremum need not be attained. (e) The cover in the Lebesgue lemma must consist of open sets; $\sigma^{-1}(O_i)$ need not be open.}
+
+% ---------------------------------------------------------------------
+% Problem 3 (C). Provenance: (derived here) details of the notes' Lemma
+% 7.4 (diameter of a simplex) and Lemma 7.5 (choice of k); not an
+% exercise in any source.
+% ---------------------------------------------------------------------
+\newcommand{\titleC}{Subdivision makes simplices small (Lemmas 7.4, 7.5)}
+\newcommand{\srcC}{\src{(invented) The problem fills in two steps the notes treat quickly: the diameter of an affine simplex in Lemma~7.4, and the choice of $k$ in Lemma~7.5. In the notes, Lemma~7.5 states $(\tfrac{n}{n+1})^{k_j}\le\varepsilon_j$, which leaves out the factor $\diam\Delta^n$ and needs a strict inequality. No pool exercise covers these steps.}}
+\newcommand{\bysC}{\bys
+\defs
+\begin{itemize}
+\item Affine simplex $(v_0,\dots,v_n)$, barycenter, $\beta_n$, $\sigma_{(w)}$ (full statements: Problem 1). $\diam S=\sup_{x,y\in S}\|x-y\|$ (full statement: Problem 2).
+\item \emph{$k$-fold subdivision}: $\beta^1_n(\Delta^n)=\beta_n(\Delta^n)$ and $\beta^{k}_n(\Delta^n)=\bigcup_{(v)\in\beta^{k-1}_n(\Delta^n)}\beta_n(v)$.
+\item $\cO$-small simplex and chain; admissible cover (full statement: Problem 2).
+\end{itemize}
+\ress
+\begin{itemize}
+\item \textbf{Lemma 7.4.} For $(w_0,\dots,w_n)\in\beta_n(v_0,\dots,v_n)$: $\diam(w_0,\dots,w_n)\le\frac n{n+1}\diam(v_0,\dots,v_n)$.
+\item \textbf{Fact S} (derived from Prop 7.1(ii) and naturality, take as given): for $\sigma\colon\Delta^n\to X$ and $k\ge1$, $u^k(a\sigma)=\sum_{(w)\in\beta^k_n(\Delta^n)}\pm a\,\sigma_{(w)}$, and $\sigma_{(w)}(\Delta^n)=\sigma(\conv(w))$.
+\item \textbf{Prop 7.1(iii)}: $u$ maps $\cO$-small chains to $\cO$-small chains (full statement: Problem 1).
+\item \textbf{Lebesgue numbers} (Problem 2(d),(e)): for $\sigma\colon\Delta^n\to X$ and an admissible cover $\cO$ there is $\varepsilon>0$ such that every non-empty $S\subseteq\Delta^n$ with $\diam S<\varepsilon$ has $\sigma(S)\subseteq O_i$ for some $i$.
+\item \textbf{Lemma 7.5} (to be proved): for every $c\in C_n(X;A)$ there is $k\ge0$ with $u^k(c)$ $\cO$-small.
+\end{itemize}}
+\newcommand{\stmtC}{Goal: prove Lemma 7.5 with the constants right.
+\begin{enumerate}
+\item Show $\diam(v_0,\dots,v_n)=\max_{i,j}\|v_i-v_j\|$. (This is used without proof in Lemma 7.4.)
+\item For $n=1$ compute the diameters of the two simplices of $\beta_1(v_0,v_1)$ and compare with Lemma 7.4.
+\item Show that every simplex of $\beta^k_n(\Delta^n)$ has diameter $\le(\frac n{n+1})^k\sqrt2$ ($n\ge1$). Given $\varepsilon>0$, show there is $k$ with $(\frac n{n+1})^k\sqrt2<\varepsilon$. State the two defects of the condition $(\frac n{n+1})^{k}\le\varepsilon$ used in the notes.
+\item Prove Lemma 7.5 for a single term $a\sigma$: choose $k$ such that $u^k(a\sigma)$ is $\cO$-small. Treat $n=0$ separately.
+\item Prove Lemma 7.5 for $c=\sum_{j=1}^la_j\sigma_j$ with $k=\max_jk_j$. Which result guarantees that $u^k(a_j\sigma_j)$ is still small when $k>k_j$?
+\end{enumerate}}
+\newcommand{\useC}{\usehead
+(a): convexity estimate $\|\sum t_i(v_i-y)\|\le\sum t_i\|v_i-y\|$. (b): definition of $\beta_1$. (c): Lemma 7.4, induction on $k$, (a) for $\Delta^n$. (d): Fact S, Lebesgue numbers (Problem 2(e)), (c). (e): Prop 7.1(iii).}
+\newcommand{\hintC}{\hinthead
+(a) For $x=\sum t_iv_i$ and any $y$: $\|x-y\|\le\max_i\|v_i-y\|$. Apply this twice. (b) Both have diameter $\frac12\|v_0-v_1\|$. (c) $\diam\Delta^n=\|e_0-e_1\|=\sqrt2$; $q^k\to0$ for $0\le q<1$. (d) $\sigma_{(w)}(\Delta^n)=\sigma(\conv(w))$; apply Problem 2(e) to $S=\conv(w)$. (e) $u^k=u^{k-k_j}\circ u^{k_j}$.}
+
+% ---------------------------------------------------------------------
+% Problem 4 (D). Provenance: Hatcher, Section 2.1, Exercise 12 (chain
+% homotopy is an equivalence relation), translated to Sagave's Def 5.11;
+% parts (b)-(e) derived here (the operator P_k of the proof of Thm 7.6).
+% ---------------------------------------------------------------------
+\newcommand{\titleD}{Chain homotopies compose}
+\newcommand{\srcD}{\src{Hatcher, \S2.1, Exercise~12 (chain homotopy is an equivalence relation), translated to the sign convention of Def~5.11. Parts (b)--(e) are derived here: they produce the operator $P_k$ used in the proof of Thm~7.6.}}
+\newcommand{\bysD}{\bys
+\defs
+\begin{itemize}
+\item Chain complex (Def 2.6), chain map (Def 2.10), chain homotopy from $f_0$ to $f_1$: $\partial P+P\partial=f_1-f_0$ (Def 5.11) (full statements: Problem 1). Write $f_0\simeq f_1$ if a chain homotopy from $f_0$ to $f_1$ exists. Composites and sums of chain maps are chain maps; $u^0=\id$, $u^{i+1}=u\circ u^i$.
+\end{itemize}
+\ress
+\begin{itemize}
+\item \textbf{Prop 5.12.} If there is a chain homotopy from $f_0$ to $f_1$, then $(f_0)_*=(f_1)_*\colon H_n(C)\to H_n(D)$.
+\item \textbf{Prop 7.1}: $u$ is a chain map and $\partial D+D\partial=\id-u$ (full statement: Problem 1).
+\end{itemize}}
+\newcommand{\stmtD}{Goal: the algebra behind $P_k=\sum_{i=0}^{k-1}u^iD$ in the proof of Thm 7.6. Chain complexes $B,C,D,E$ (here $D$ is a chain complex; the homotopy of Prop 7.1 is called $D$ only in (c)--(e)).
+\begin{enumerate}
+\item Show that $\simeq$ is reflexive, symmetric and transitive on chain maps $C\to D$.
+\item Let $P$ be a chain homotopy from $f_0$ to $f_1\colon C\to D$, and let $g\colon D\to E$, $h\colon B\to C$ be chain maps. Show that $gP$ is a chain homotopy from $gf_0$ to $gf_1$ and that $Ph$ is a chain homotopy from $f_0h$ to $f_1h$.
+\item Let $u\colon C\to C$ be a chain map and $D_n\colon C_n\to C_{n+1}$ with $\partial D+D\partial=\id-u$. Show directly that $P_k=\sum_{i=0}^{k-1}u^iD$ satisfies $\partial P_k+P_k\partial=\id-u^k$.
+\item According to Def 5.11, between which two chain maps is $P_k$ a chain homotopy, and in which direction? Re-derive (c) from (a) and (b) without computing.
+\item Conclude that $u^k$ induces the identity on $H_n(C)$ for every $k\ge0$.
+\end{enumerate}}
+\newcommand{\useD}{\usehead
+(a): Def 5.11; take $0$, $-P$, $P+Q$. (b): $g$, $h$ chain maps. (c): $u^i$ is a chain map (induction), telescoping sum. (d): (b) with $g=u^i$, then (a) transitivity; Def 5.11. (e): Prop 5.12.}
+\newcommand{\hintD}{\hinthead
+(a) If $\partial P+P\partial=f_1-f_0$ and $\partial Q+Q\partial=f_2-f_1$, add. (b) $\partial(gP)=g\partial P$ because $g$ is a chain map. (c) $\partial u^iD+u^iD\partial=u^i(\partial D+D\partial)$; then $\sum_{i<k}(u^i-u^{i+1})$ telescopes. (d) $D$ itself goes from $u$ to $\id$ in Def 5.11 terms. (e) Prop 5.12 applied to $P_k$.}
+
+% ---------------------------------------------------------------------
+% Problem 5 (E). Provenance: (invented) reconstruction of the proof of
+% Theorem 7.6, scaffolded.
+% ---------------------------------------------------------------------
+\newcommand{\titleE}{Small chains compute homology (Thm 7.6)}
+\newcommand{\srcE}{\src{(invented) A scaffolded reconstruction of the notes' proof of Thm~7.6, which is Thm~6.17.}}
+\newcommand{\bysE}{\bys
+\defs
+\begin{itemize}
+\item $\cO$-small simplex, admissible cover (full statement: Problem 2). $C^\cO_n(X;A)\subseteq C_n(X;A)$ is the subgroup spanned by the $\cO$-small simplices $a\sigma$.
+\item Homology of a chain complex (Def 2.7): $H_n(C)=\ker\partial_n/\im\partial_{n+1}$. A chain map $g$ induces $g_*[x]=[g(x)]$ (Lemma 2.11).
+\item $P_k=\sum_{i=0}^{k-1}u^iD$ (Problem 4), with $\partial P_k+P_k\partial=\id-u^k$.
+\end{itemize}
+\ress
+\begin{itemize}
+\item \textbf{Prop 7.1} (full statement: Problem 1), in particular (iii): $u$ and $D$ map $\cO$-small chains to $\cO$-small chains.
+\item \textbf{Lemma 7.5} (Problem 3): for every $c\in C_n(X;A)$ there is $k\ge0$ with $u^k(c)\in C^\cO_n(X;A)$.
+\item \textbf{Thm 7.6} (to be proved): the inclusion $i\colon C^\cO(X;A)\to C(X;A)$ induces isomorphisms\\ $H_n(C^\cO(X;A))\to H_n(X;A)$ for all $n$.
+\end{itemize}}
+\newcommand{\stmtE}{Goal: prove Thm 7.6.
+\begin{enumerate}
+\item Show that $C^\cO(X;A)$ is a subcomplex, i.e.\ $\partial(C^\cO_n)\subseteq C^\cO_{n-1}$. Conclude that the inclusion $i$ is an injective chain map.
+\item Show that $P_k$ maps $C^\cO_n$ into $C^\cO_{n+1}$.
+\item Surjectivity of $i_*$: let $c\in C_n(X;A)$ be a cycle. Find a cycle $c'\in C^\cO_n$ with $[c]=i_*[c']$.
+\item Injectivity of $i_*$: let $c\in C^\cO_n$ be a cycle with $c=\partial b$ for some $b\in C_{n+1}(X;A)$. Show $c=\partial b'$ for some $b'\in C^\cO_{n+1}$.
+\end{enumerate}}
+\newcommand{\useE}{\usehead
+(a): $\sigma\circ\delta_i(\Delta^{n-1})\subseteq\sigma(\Delta^n)$. (b): Prop 7.1(iii); $C^\cO$ is a subgroup. (c): Lemma 7.5, $u^k$ chain map, $\partial P_k+P_k\partial=\id-u^k$. (d): the same, applied to $b$, and (b).}
+\newcommand{\hintE}{\hinthead
+(c) Take $c'=u^k(c)$; compute $c-u^k(c)$. (d) Choose $l$ with $u^l(b)$ small and apply $\id-u^l=\partial P_l+P_l\partial$ to $b$, then apply $\partial$: you should find $c=\partial\bigl(P_l(c)+u^l(b)\bigr)$.}
+% ---------------------------------------------------------------------
+% Problem 6 (F). Provenance: notes Example 8.5(i) (stated without
+% proof). Explicit map: derived here.
+% ---------------------------------------------------------------------
+\newcommand{\titleF}{$S^n\cong D^n/\partial D^n$ (Example 8.5(i))}
+\newcommand{\srcF}{\src{The notes, Example~8.5(i), which states this without proof. The explicit map $\varphi$ is derived here.}}
+\newcommand{\bysF}{\bys
+\defs
+\begin{itemize}
+\item $D^n=\{x\in\R^n:\|x\|\le1\}$, $\partial D^n=S^{n-1}=\{\|x\|=1\}$, $\Dint^n=\{\|x\|<1\}$; $S^n\subseteq\R^{n+1}$ the unit sphere; $N=(0,\dots,0,1)\in S^n$.
+\item \emph{Quotient topology}: for a surjection $q\colon Z\to Y$, $O\subseteq Y$ is open iff $q^{-1}(O)$ is open. A continuous surjection with this property is a \emph{quotient map} (Def 8.11). For $\emptyset\ne A\subseteq Z$, $Z/A$ is the quotient by the relation collapsing $A$ to one point.
+\item \emph{Pushout} (Def 8.2): for $B\xleftarrow{i}A\xrightarrow{f}X$, $X\cup_AB=(X\sqcup B)/{\sim}$ with $\sim$ the equivalence relation generated by $i(a)\sim f(a)$ ($a\in A$).
+\item \emph{Attaching an $n$-cell} (Def 8.4): $Y$ arises from $X$ by attaching an $n$-cell along $f\colon\partial D^n\to X$ if there is a pushout square ($\partial D^n\to X$ along $f$, $\partial D^n\to D^n$ the inclusion) with $X\to Y$ as the right-hand map, i.e.\ the induced map $X\cup_{\partial D^n}D^n\to Y$ is a homeomorphism (Def 8.3).
+\end{itemize}
+\ress
+\begin{itemize}
+\item (standard; universal property of the quotient topology) If $q\colon Z\to Y$ is a quotient map and $g\colon Z\to W$ is continuous and constant on the fibres of $q$, then there is a unique $\bar g\colon Y\to W$ with $\bar gq=g$, and $\bar g$ is continuous.
+\item \textbf{Def 8.1 (iii)}: a continuous bijection from a quasi-compact space to a Hausdorff space is a homeomorphism.
+\item (standard) Continuous images of quasi-compact spaces are quasi-compact; $D^n$ is quasi-compact (Heine--Borel); subspaces of Hausdorff spaces are Hausdorff.
+\end{itemize}}
+\newcommand{\stmtF}{Goal: an honest proof that $S^n\cong D^n/\partial D^n$, and that this is the cell attachment $D^0\cup_{\partial D^n}D^n$. Let $n\ge1$ and
+\[\varphi\colon D^n\to\R^n\times\R,\qquad \varphi(x)=\Bigl(2\sqrt{1-\|x\|^2}\;x,\ 2\|x\|^2-1\Bigr).\]
+\begin{enumerate}
+\item Show $\varphi$ is continuous, $\varphi(D^n)\subseteq S^n$ and $\varphi(\partial D^n)=\{N\}$.
+\item Show $\varphi|_{\Dint^n}$ is injective with image $S^n\setminus\{N\}$ (write down the inverse).
+\item Show that $\varphi$ induces a well-defined continuous bijection $\bar\varphi\colon D^n/\partial D^n\to S^n$.
+\item Show $\bar\varphi$ is a homeomorphism.
+\item Show that $D^n/\partial D^n$ is homeomorphic to the pushout $D^0\cup_{\partial D^n}D^n$ of $D^0\leftarrow\partial D^n\hookrightarrow D^n$, compatibly with the maps from $D^n$. Conclude that $S^n$ arises from $D^0$ by attaching one $n$-cell. What goes wrong for $n=0$, and how does the convention $L/\emptyset=L\sqcup\{*\}$ (Remark 11.5) repair it?
+\end{enumerate}}
+\newcommand{\useF}{\usehead
+(a): polynomials and $\sqrt{\ }$ on $[0,\infty)$ are continuous. (b): algebra. (c): universal property of the quotient topology. (d): Def 8.1(iii); quasi-compact image; Hausdorff subspace. (e): universal property of the quotient topology, applied twice; definition of the pushout.}
+\newcommand{\hintF}{\hinthead
+(a) Compute $\|\varphi(x)\|^2$ with $r=\|x\|$. (b) Given $(y,t)\in S^n$ with $t\ne1$: $\|x\|^2=(1+t)/2$ forces $x=y/\sqrt{2(1-t)}$. (c) ``Constant on fibres'' means: constant on $\partial D^n$, and nothing else is identified. (d) $D^n/\partial D^n$ is the image of $D^n$. (e) Both spaces are quotients of $D^n$ (resp.\ of $D^0\sqcup D^n$) and the equivalence classes match; for $n=0$, $\partial D^0=\emptyset$, so ``collapsing $\partial D^0$ to a point'' is not defined by the $Z/A$ recipe, but the pushout is $D^0\sqcup D^0$.}
+
+% ---------------------------------------------------------------------
+% Problem 7 (G). Provenance: notes Def 8.2 (universal property stated
+% without proof) and Example 8.5(ii) (stated without proof).
+% ---------------------------------------------------------------------
+\newcommand{\titleG}{The universal property of the pushout; Example 8.5(ii)}
+\newcommand{\srcG}{\src{The notes, Def~8.2 (the universal property is stated, not proved) and Example~8.5(ii) (stated without proof).}}
+\newcommand{\bysG}{\bys
+\defs
+\begin{itemize}
+\item Pushout $X\cup_AB=(X\sqcup B)/{\sim}$ (full statement: Problem 6); canonical maps $j_X\colon X\to X\cup_AB$, $j_B\colon B\to X\cup_AB$ (inclusion into $X\sqcup B$ followed by the quotient map).
+\item \emph{Equivalence relation generated by} a relation $R$: the intersection of all equivalence relations containing $R$ (the smallest one).
+\item \emph{Pushout square} (Def 8.3): a commutative square $A\to X$, $A\to B$, $X\to Y$, $B\to Y$ such that the induced map $X\cup_AB\to Y$ is a homeomorphism.
+\end{itemize}
+\ress
+\begin{itemize}
+\item (standard) A map out of $X\sqcup B$ is continuous iff its restrictions to $X$ and $B$ are continuous.
+\item Universal property of the quotient topology (full statement: Problem 6).
+\item \textbf{Universal property of the pushout} (Def 8.2, to be proved): if $g_X\colon X\to Y$, $g_B\colon B\to Y$ are continuous with $g_Xf=g_Bi$, there is a unique continuous $h\colon X\cup_AB\to Y$ with $hj_X=g_X$ and $hj_B=g_B$.
+\end{itemize}}
+\newcommand{\stmtG}{Goal: prove the universal property and use it to identify a pushout.
+\begin{enumerate}
+\item Let $g_X,g_B$ be as above and $G\colon X\sqcup B\to Y$ the map equal to $g_X$ on $X$ and to $g_B$ on $B$. Show that $z\sim z'$ implies $G(z)=G(z')$.
+\item Deduce the existence of $h$, its continuity, and its uniqueness.
+\item (Example 8.5(ii)) Take $A=\partial D^n$, $X=S^{n-1}$, $f=\id$, $B=D^n$, $i$ the inclusion. Let $h\colon S^{n-1}\cup_{\partial D^n}D^n\to D^n$ be induced by $g_X=$ inclusion and $g_B=\id$. Show $h$ is a homeomorphism with inverse $j_B$.
+\item Conclude that the square with $S^{n-1}\hookrightarrow D^n$ as right-hand map is a pushout square, i.e.\ $D^n$ arises from $S^{n-1}$ by attaching an $n$-cell along the identity.
+\end{enumerate}}
+\newcommand{\useG}{\usehead
+(a): definition of the generated equivalence relation. (b): universal property of the quotient topology; continuity on $X\sqcup B$; surjectivity of $X\sqcup B\to X\cup_AB$. (c): (b); the relation $i(a)\sim f(a)$. (d): Def 8.3.}
+\newcommand{\hintG}{\hinthead
+(a) Show that $\{(z,z'):G(z)=G(z')\}$ is an equivalence relation containing every generator $(i(a),f(a))$. (b) Uniqueness: every point of $X\cup_AB$ is $j_X(x)$ or $j_B(b)$. (c) $j_B$ is continuous; check $h\circ j_B=\id_{D^n}$ and $j_B\circ h=\id$ on points of the form $j_B(b)$ and $j_X(x)$; for the latter use $j_X(x)=j_B(x)$ when $x\in S^{n-1}=\partial D^n$.}
+
+% ---------------------------------------------------------------------
+% Problem 8 (H). Provenance: 2017 course sheet Ex 7.1 (ii) and (i)
+% (= "Exercise 6.1" cited in the proof of Prop 8.14), translated to
+% Sagave's "compact = quasi-compact + Hausdorff". Lee, Lemma 4.35 (Tube
+% Lemma) is the special case L=Y.
+% ---------------------------------------------------------------------
+\newcommand{\titleH}{The tube lemma and local compactness}
+\newcommand{\srcH}{\src{2017 course sheet, Ex~7.1(ii) and~(i). Part~(ii) is what the proof of Prop~8.14 cites as ``Exercise~6.1''. The problem is translated to Sagave's convention compact $=$ quasi-compact $+$ Hausdorff. Lee's Lemma~4.35 (the tube lemma) is the case $L=Y$.}}
+\newcommand{\bysH}{\bys
+\defs
+\begin{itemize}
+\item \emph{Product topology} on $X\times Y$: generated by the boxes $U\times V$, $U\subseteq X$, $V\subseteq Y$ open; so $O\subseteq X\times Y$ is open iff each point of $O$ lies in a box contained in $O$.
+\item Quasi-compact / compact (full statement: Problem 2). A subspace $L$ is quasi-compact iff every cover of $L$ by open subsets of the ambient space has a finite subcover.
+\item \emph{Neighbourhood} of $x$: a set containing an open set containing $x$. \emph{Locally compact} (Def 8.12): for every $x$ and every neighbourhood $U$ of $x$ there is a compact neighbourhood $V$ of $x$ with $V\subseteq U$. ($[0,1]$ and $\R^n$ are locally compact, Example 8.13.)
+\end{itemize}
+\ress
+\begin{itemize}
+\item \textbf{Def 8.1 (i), (ii)}: a compact subspace of a Hausdorff space is closed; a closed subspace of a compact space is compact.
+\item (standard) For $W\subseteq X$, $\closure W$ is the smallest closed set containing $W$.
+\item \textbf{Prop 8.14} (where (d) is used): if $f\colon X\to Y$ is a quotient map and $K$ is locally compact, then $f\times\id_K\colon X\times K\to Y\times K$ is a quotient map.
+\end{itemize}}
+\newcommand{\stmtH}{Goal: the two point-set facts behind Prop 8.14.
+\begin{enumerate}
+\item Let $X,Y$ be spaces, $x\in X$, $L\subseteq Y$ quasi-compact, $O\subseteq X\times Y$ open with $\{x\}\times L\subseteq O$. For each $l\in L$ choose open $U_l\ni x$, $V_l\ni l$ with $U_l\times V_l\subseteq O$. Why is this possible?
+\item Show that finitely many $V_{l_1},\dots,V_{l_r}$ cover $L$.
+\item Show that $V=U_{l_1}\cap\dots\cap U_{l_r}$ is an open neighbourhood of $x$ with $V\times L\subseteq O$. (What if $L=\emptyset$?)
+\item In the proof of Prop 8.14 one needs: for $G\subseteq X\times K$ open and $L\subseteq K$ quasi-compact, the set $\{x\in X:\{x\}\times L\subseteq G\}$ is open in $X$. Deduce this from (c).
+\item Let $X$ be compact (quasi-compact and Hausdorff), $x\in X$, $U$ a neighbourhood of $x$; let $U'\subseteq U$ be open with $x\in U'$. Show that there are disjoint open sets $W\ni x$ and $W'\supseteq X\setminus U'$.
+\item Show that $\closure W$ is a compact neighbourhood of $x$ contained in $U$. Conclude: compact spaces are locally compact. Where was Hausdorff used?
+\end{enumerate}}
+\newcommand{\useH}{\usehead
+(a): definition of the product topology. (b): quasi-compactness of $L$. (c): finite intersections of open sets are open. (d): (c) with $Y=K$, $O=G$. (e): Hausdorff property and quasi-compactness of the closed set $X\setminus U'$ (Def 8.1(ii)). (f): $\closure W\subseteq X\setminus W'$; Def 8.1(ii).}
+\newcommand{\hintH}{\hinthead
+(b) $\{V_l\cap L\}$ is an open cover of $L$. (c) Any $(x',l)$ with $x'\in V$, $l\in L$ lies in some $U_{l_k}\times V_{l_k}$. (d) The set is a union of open sets $V$ obtained from (c). (e) For each $y\in X\setminus U'$ separate $y$ from $x$ by disjoint open $P_y\ni y$, $Q_y\ni x$; finitely many $P_y$ cover $X\setminus U'$. (f) $X\setminus W'$ is closed and contains $W$.}
+
+% ---------------------------------------------------------------------
+% Problem 9 (I). Provenance: notes, proof of Prop 6.4 ("The implicit
+% claim that H' is continuous ... can be deduced from Proposition 8.14
+% below"), left to the reader. Step (b): Lee Prop 3.62(d) (left to the
+% reader there as Exercise 3.63), translated.
+% ---------------------------------------------------------------------
+\newcommand{\titleI}{Homotopies on quotients (the claim in Prop 6.4)}
+\newcommand{\srcI}{\src{The notes, proof of Prop~6.4: ``The implicit claim that $H'$ is continuous \dots{} can be deduced from Proposition~8.14'' is left to the reader. Step (b) is Lee's Prop~3.62(d), the closed case, which Lee leaves as Exercise~3.63.}}
+\newcommand{\bysI}{\bys
+\defs
+\begin{itemize}
+\item \emph{Suspension} (Lecture 6): $SX=X\times[-1,1]/{\sim}$, $\sim$ generated by $(x,-1)\sim(x',-1)$ and $(x,1)\sim(x',1)$; $\pi$ the quotient map; $U_{-1}=\pi(X\times[-1,\tfrac12])$ (subspace of $SX$); $x_{-1}=\pi(x_0,-1)$.
+\item \emph{Saturated}: $F\subseteq Z$ is saturated for $q\colon Z\to Y$ if $q^{-1}(q(F))=F$.
+\item Quotient map, $Z/A$ (full statement: Problem 6). \emph{Homotopy}, \emph{homotopy equivalence} (Lecture 4): $f\simeq g$ via $H\colon X\times[0,1]\to Y$ continuous with $H_0=f$, $H_1=g$; $f$ is a homotopy equivalence if there is $g$ with $fg\simeq\id$ and $gf\simeq\id$.
+\end{itemize}
+\ress
+\begin{itemize}
+\item \textbf{Example 8.10} (via Prop 8.8, Cor 8.9). Let $f_0,f_1\colon Z\to W$ be continuous and $A\subseteq Z$ with $f_0(A)=\{w_0\}=f_1(A)$; let $h_0,h_1\colon Z/A\to W$ be the induced maps. If $F\colon Z\times[0,1]\to W$ is a homotopy from $f_0$ to $f_1$ with $F(A\times[0,1])=\{w_0\}$, then there is a homotopy $\bar F\colon Z/A\times[0,1]\to W$ from $h_0$ to $h_1$ with $\bar F(q(z),t)=F(z,t)$.
+\item \textbf{Prop 8.14} (full statement: Problem 8) -- this is what makes Prop 8.8 and hence Example 8.10 work.
+\item Universal property of the quotient topology (full statement: Problem 6). (standard) If $q_1\colon Z\to Y_1$, $q_2\colon Z\to Y_2$ are quotient maps with the same fibres, the induced bijection $Y_1\to Y_2$ is a homeomorphism.
+\end{itemize}}
+\newcommand{\stmtI}{Goal: prove that $\{x_{-1}\}\hookrightarrow U_{-1}$ is a homotopy equivalence, with all continuity checks. Let $X\ne\emptyset$, $Z=X\times[-1,\tfrac12]$, $A=X\times\{-1\}\subseteq Z$.
+\begin{enumerate}
+\item Show $H\colon Z\times[0,1]\to Z$, $H((x,s),t)=(x,(1-t)s-t)$ is well defined and continuous, $H_0=\id$, $H_1(x,s)=(x,-1)$; and $F=\pi\circ H$ maps $A\times[0,1]$ to $\{x_{-1}\}$.
+\item Show that $Z$ is closed and saturated in $X\times[-1,1]$. Prove that the restriction of a quotient map $q\colon Z'\to Y$ to a closed saturated subset $F$ is a quotient map $F\to q(F)$. Deduce that $\pi|_Z\colon Z\to U_{-1}$ is a quotient map and $Z/A\cong U_{-1}$.
+\item Apply Example 8.10 to $F$ and obtain a continuous $G\colon U_{-1}\times[0,1]\to U_{-1}$ with $G_0=\id$, $G_1\equiv x_{-1}$.
+\item Conclude that the inclusion $\{x_{-1}\}\to U_{-1}$ is a homotopy equivalence.
+\end{enumerate}}
+\newcommand{\useI}{\usehead
+(a): products and compositions of continuous maps. (b): description of the classes of $\sim$; definition of quotient topology via closed sets; the standard fact on quotient maps with equal fibres. (c): Example 8.10 with $W=U_{-1}$, $w_0=x_{-1}$; (b). (d): definition of homotopy equivalence.}
+\newcommand{\hintI}{\hinthead
+(a) Check $-1\le(1-t)s-t\le\tfrac12$. (b) If $B\subseteq q(F)$ and $q^{-1}(B)\cap F$ is closed in $F$, then $q^{-1}(B)=q^{-1}(B)\cap F$ (saturation) is closed in $Z'$ (as $F$ is closed). (c) The $h_0$ of Example 8.10 is the homeomorphism $Z/A\to U_{-1}$; compose $\bar F$ with its inverse $\times\id_{[0,1]}$. (d) The composite $U_{-1}\to\{x_{-1}\}\to U_{-1}$ is $G_1$.}
+
+% ---------------------------------------------------------------------
+% Problem 10 (J). Provenance: notes Lemma 8.18 (proof only sketched),
+% re-proved with Lemma 9.3; cross-check: Lee, Cor 5.15 (CW complex
+% compact iff finite).
+% ---------------------------------------------------------------------
+\newcommand{\titleJ}{The Hawaiian earring is not a cell attachment}
+\newcommand{\srcJ}{\src{The notes, Lemma~8.18, whose proof is only sketched. Here it is proved via Lemma~9.3. Lee's Cor~5.15 (a CW complex is compact iff it is finite) gives the same conclusion in Lee's conventions.}}
+\newcommand{\bysJ}{\bys
+\defs
+\begin{itemize}
+\item $K_n=\{x\in\R^2:\|x-(\frac1n,0)\|=\frac1n\}$, $H=\bigcup_{n\in\N}K_n\subseteq\R^2$ (subspace topology), $\N=\{1,2,\dots\}$.
+\item $W=D^0\cup_{\N\times\partial D^1}\N\times D^1$ (attaching map the unique map to $D^0$), $D^1=[-1,1]$; $p\colon D^0\sqcup\N\times D^1\to W$ the quotient map; $w=p(D^0)$; open $1$-cells $p(\{n\}\times\Dint^1)$. Similarly $W_m$ with $\{1,\dots,m\}$ in place of $\N$.
+\item Quasi-compact, compact (full statement: Problem 2).
+\end{itemize}
+\ress
+\begin{itemize}
+\item (standard) Heine--Borel: closed bounded subsets of $\R^k$ are quasi-compact. Homeomorphisms preserve quasi-compactness.
+\item \textbf{Lemma 9.1.} If $X$ is Hausdorff, then $X\cup_{J\times\partial D^n}J\times D^n$ is Hausdorff.
+\item \textbf{Lemma 9.3.} If $K\subseteq X\cup_{J\times\partial D^n}J\times D^n$ is compact, then $K$ meets only finitely many open cells $p(\{j\}\times\Dint^n)$.
+\item \textbf{Lemma 9.8 / Cor 9.2.} If $X$ is compact and $J$ finite, then $X\cup_{J\times\partial D^n}J\times D^n$ is compact.
+\item \textbf{Lemma 8.16.} If $U\subseteq X\sqcup J\times D^n$ is saturated and open, then $p(U)$ is open.
+\item \textbf{Cor 8.17.} If $V_j\subseteq\{j\}\times D^n$ is open with $\{j\}\times\partial D^n\subseteq V_j$ for all $j$, then $p(X\cup\bigcup_jV_j)$ is open.
+\end{itemize}}
+\newcommand{\stmtJ}{Goal: $W\not\cong H$, by a short complete proof, and see what the notes' sketch would still need.
+\begin{enumerate}
+\item Show that $H$ is closed and bounded in $\R^2$; conclude $H$ is compact.
+\item Show that $W$ is Hausdorff but not quasi-compact.
+\item Conclude $W\not\cong H$. By contrast show that $W_m$ is compact for every finite $m$.
+\item (The notes' route.) Show that $O=p\bigl(D^0\cup\bigcup_n\{n\}\times([-1,-\frac12)\cup(\frac12,1])\bigr)$ is an open neighbourhood of $w$ containing none of the circles $p(\{n\}\times D^1)$; and that every open $U\ni0$ in $H$ contains $K_n$ for all large $n$.
+\item Explain why (d) alone does not yet prove $W\not\cong H$: what would one additionally have to know about a homeomorphism $\phi\colon W\to H$?
+\end{enumerate}}
+\newcommand{\useJ}{\usehead
+(a): $K_n\subseteq\{\|x\|\le\frac2n\}$; finite unions of closed sets are closed; Heine--Borel; $\R^2$ Hausdorff. (b): Lemma 9.1, Lemma 9.3 with $K=W$. (c): homeomorphisms preserve quasi-compactness; Lemma 9.8. (d): Cor 8.17; $p$ is injective on open cells. (e): (d).}
+\newcommand{\hintJ}{\hinthead
+(a) For $z\notin H$ ($z\ne0$ since $0\in H$), the ball $B(z,\|z\|/2)$ can only meet $K_n$ with $\frac2n\ge\frac{\|z\|}2$. (b) $W$ meets every open cell. (d) $(n,0)\notin V_n$; balls around $0$. (e) Must $\phi(w)=0$? Must $\phi$ send $p(\{n\}\times D^1)$ to some $K_m$?}
+
+% ---------------------------------------------------------------------
+% Problem 11 (K). Provenance: 2017 course sheet Ex 7.3 (= "Exercise 6.3"
+% cited in Lemma 9.1), translated (no use of the sheet-5 notion of
+% "neighbourhood deformation retract"); step (d) is the third case of
+% the proof of Lemma 9.1. Quotient-restriction fact: Lee Prop 3.62(d).
+% ---------------------------------------------------------------------
+\newcommand{\titleK}{A neighbourhood retraction; Hausdorffness of cell attachments}
+\newcommand{\srcK}{\src{2017 course sheet, Ex~7.3, which the notes cite in Lemma~9.1 as ``Exercise~6.3''. It is translated here: the conclusion is stated as ``deformation retract of an open neighbourhood'', and the sheet's own definition is not used. Step~(d) is the third case of the proof of Lemma~9.1. The fact about restricting quotient maps is Lee's Prop~3.62(d).}}
+\newcommand{\bysK}{\bys
+\defs
+\begin{itemize}
+\item $n\ge1$, $f\colon J\times\partial D^n\to X$ continuous, $Y=X\cup_{J\times\partial D^n}J\times D^n$, $p\colon X\sqcup J\times D^n\to Y$ the quotient map; write $[j,v]=p(j,v)$.
+\item Saturated set (full statement: Problem 9). \emph{Deformation retract}: $X'\subseteq O$ is a deformation retract of $O$ if there is a homotopy $R\colon O\times[0,1]\to O$ with $R_0=\id$, $R_1(O)\subseteq X'$, $R_t|_{X'}=\id$ for all $t$.
+\end{itemize}
+\ress
+\begin{itemize}
+\item \textbf{Lemma 8.15(i).} $p(X)\subseteq Y$ is closed and $p|_X\colon X\to p(X)$ is a homeomorphism.
+\item \textbf{Lemma 8.16} (full statement: Problem 10).
+\item (Lee Prop 3.62(d); proved for closed sets in Problem 9(b), same proof with ``open'') The restriction of a quotient map to a saturated open subset $U$ is a quotient map $U\to q(U)$.
+\item \textbf{Prop 8.14} (full statement: Problem 8); $[0,1]$ is locally compact.
+\item Universal property of the quotient topology (full statement: Problem 6).
+\end{itemize}}
+\newcommand{\stmtK}{Goal: $p(X)$ is a deformation retract of an open neighbourhood $O$, and use this to separate points of $p(X)$.
+\begin{enumerate}
+\item Show $\tilde U=X\sqcup J\times(D^n\setminus\{0\})$ is open and saturated; conclude $O=p(\tilde U)$ is an open subset of $Y$ containing $p(X)$.
+\item Define $\tilde r\colon\tilde U\to X$ by $\tilde r(x)=x$, $\tilde r(j,v)=f(j,v/\|v\|)$. Show $\tilde r$ is continuous and constant on the fibres of $p|_{\tilde U}$, and obtain a continuous $r\colon O\to X$ with $r\circ p|_X=\id_X$.
+\item Define $\tilde R\colon\tilde U\times[0,1]\to\tilde U$ by $\tilde R(x,t)=x$ and $\tilde R((j,v),t)=(j,(1-t)v+tv/\|v\|)$. Show it is well defined, continuous, compatible with $p$, and induces a continuous $R\colon O\times[0,1]\to O$ exhibiting $p(X)$ as a deformation retract of $O$.
+\item (Lemma 9.1, case $x,y\in p(X)$) Assume $X$ Hausdorff. Separate two distinct points of $p(X)$ by disjoint open subsets of $Y$.
+\end{enumerate}}
+\newcommand{\useK}{\usehead
+(a): disjoint-union topology; Lemma 8.16. (b): restriction of quotient maps to saturated open sets; universal property; $\tilde r(j,a)=f(j,a)=\tilde r(f(j,a))$ for $a\in\partial D^n$. (c): Prop 8.14 for $p|_{\tilde U}\times\id_{[0,1]}$; universal property. (d): Lemma 8.15(i), (b), and ``open in an open subspace $\Rightarrow$ open''.}
+\newcommand{\hintK}{\hinthead
+(a) The only identifications involve points of $X$ and of $J\times\partial D^n$, all of which lie in $\tilde U$. (b) Fibres of $p|_{\tilde U}$ are of the form $\{x\}\cup f^{-1}(x)$ or single points. (c) $(1-t)v+tv/\|v\|=\lambda v$ with $\lambda\ge1$, and its norm is $(1-t)\|v\|+t\le1$. (d) Write the two points as $p(x),p(y)$ with $x\ne y$ in $X$, separate $x,y$ in $X$ by disjoint open $O_x,O_y$, and take $r^{-1}(O_x)$, $r^{-1}(O_y)$.}
+
+% ---------------------------------------------------------------------
+% Problem 12 (L). Provenance: 2017 course sheet Ex 7.4 (the notes'
+% "Exercise 7.2"); Lee, Problem 5-12 (same characteristic map);
+% the notes sketch the argument in Lecture 11. Hausdorff step derived
+% here.
+% ---------------------------------------------------------------------
+\newcommand{\titleL}{$\RP^n$ arises from $\RP^{n-1}$ by attaching one $n$-cell}
+\newcommand{\srcL}{\src{2017 course sheet, Ex~7.4 (the notes' ``Exercise~7.2''). Also Lee, Problem~5-12, which uses the same characteristic map. The notes sketch the argument in Lecture~11 (``one first verifies \dots{} bijection \dots{} quasi-compact \dots{} Hausdorff''). The proof that $\RP^n$ is Hausdorff is derived here.}}
+\newcommand{\bysL}{\bys
+\defs
+\begin{itemize}
+\item $\RP^n=(\R^{n+1}\setminus\{0\})/{\sim}$, $x\sim\lambda x$ ($\lambda\ne0$); $q_n$ the quotient map; $[x]=q_n(x)$. $i_n\colon\RP^{n-1}\to\RP^n$, $[x_1,\dots,x_n]\mapsto[x_1,\dots,x_n,0]$.
+\item $\chi_n\colon D^n\to\RP^n$, $\chi_n(x_1,\dots,x_n)=[x_1,\dots,x_n,\sqrt{1-x_1^2-\dots-x_n^2}]$.
+\item Pushout, attaching an $n$-cell (full statement: Problem 6).
+\end{itemize}
+\ress
+\begin{itemize}
+\item Universal property of the quotient topology; Def 8.1(iii); continuous images of quasi-compact spaces are quasi-compact (full statements: Problem 6).
+\item (standard) If $g\colon Y\to Z$ is continuous and injective and $Z$ is Hausdorff, then $Y$ is Hausdorff.
+\item (standard) A finite disjoint union of quasi-compact spaces is quasi-compact.\item (set-level part of Lemma 8.15) The underlying set of $X\cup_{J\times\partial D^n}J\times D^n$ is the disjoint union of $p(X)$ and $p(J\times\Dint^n)$, and $p$ is injective on $X$ and on $J\times\Dint^n$.
+\end{itemize}}
+\newcommand{\stmtL}{Goal: the pushout square $\partial D^n\xrightarrow{\chi_n|}\RP^{n-1}$, $D^n\xrightarrow{\chi_n}\RP^n$ (Lecture 11), with all checks. Let $n\ge1$.
+\begin{enumerate}
+\item Show $\chi_n$ and $i_n$ are well defined and continuous, and that $\chi_n|_{\partial D^n}=i_n\circ q_{n-1}|_{\partial D^n}$. So the square with attaching map $\varphi=q_{n-1}|_{S^{n-1}}\colon\partial D^n\to\RP^{n-1}$ commutes.
+\item Show $i_n$ is injective, and $\chi_n|_{\Dint^n}$ is injective with image $\RP^n\setminus i_n(\RP^{n-1})$.
+\item Show that the induced map $\Phi\colon\RP^{n-1}\cup_{\partial D^n}D^n\to\RP^n$ is a continuous bijection.
+\item Show $\RP^n$ is Hausdorff, using $M\colon\RP^n\to\R^{(n+1)\times(n+1)}$, $[x]\mapsto xx^{T}/(x^{T}x)$.
+\item Show the source of $\Phi$ is quasi-compact, and conclude that $\Phi$ is a homeomorphism.
+\end{enumerate}}
+\newcommand{\useL}{\usehead
+(a): universal property of the quotient topology (for $i_n$: the map $\R^n\setminus0\to\R^{n+1}\setminus0\to\RP^n$ is constant on classes). (b): choose the representative with $\|x\|=1$, $x_{n+1}>0$. (c): set-level Lemma 8.15; universal property of the pushout (Problem 7). (d): continuous injective into Hausdorff. (e): $q_{n-1}(S^{n-1})=\RP^{n-1}$; Def 8.1(iii).}
+\newcommand{\hintL}{\hinthead
+(a) Continuity of $\chi_n$: it is $q_n$ composed with a continuous map $D^n\to\R^{n+1}\setminus0$ (the vector has norm $1$). (b) Every class with $x_{n+1}\ne0$ has exactly one representative of norm $1$ with $x_{n+1}>0$. (d) $xx^T/(x^Tx)$ is the orthogonal projection onto $\R x$; its image recovers the line. (e) $\RP^{n-1}\sqcup D^n$ is quasi-compact.}
+
+% ---------------------------------------------------------------------
+% Problem 13 (M). Provenance: 2017 course sheet Ex 8.1(i); notes Cor
+% 9.14 ("it is easy to show that chi_j(D^n) equals the closure"); Lee,
+% Lemma 5.12 for (d).
+% ---------------------------------------------------------------------
+\newcommand{\titleM}{Closures of cells}
+\newcommand{\srcM}{\src{2017 course sheet, Ex~8.1(i). Also the notes, Cor~9.14: ``it is easy to show that $\chi_j(D^n)$ equals the closure of $\chi_j(\Dint^n)$''. Part~(d) is Lee's Lemma~5.12, in Lee's conventions.}}
+\newcommand{\bysM}{\bys
+\defs
+\begin{itemize}
+\item \emph{Relative CW complex} (Def 9.4): a space $X$ with subspaces $A=X_{-1}\subseteq X_0\subseteq X_1\subseteq\dots$, $X=\bigcup X_n$, such that (i) $X_n$ arises from $X_{n-1}$ by attaching $n$-cells (pushout of $J_n\times\partial D^n\to X_{n-1}$ and $J_n\times\partial D^n\hookrightarrow J_n\times D^n$), and (ii) $O\subseteq X$ is open iff $O\cap X_n$ is open in $X_n$ for all $n$. \emph{Characteristic map} $\chi_j\colon D^n\to X_n\subseteq X$: the composite $D^n\cong\{j\}\times D^n\to J_n\times D^n\to X_n$. \emph{Open $n$-cell} $e_j=\chi_j(\Dint^n)$; $X_n\setminus X_{n-1}=\bigsqcup_je_j$. Standing assumption (after Lemma 9.9): $A$ is Hausdorff.
+\item \emph{Subcomplex} (Def 9.10): $(Y,A)$ relative CW complex with $Y\subseteq X$, $Y_n=Y\cap X_n$, and $Y_n\setminus Y_{n-1}$ a union of open $n$-cells of $X$. \emph{Finite}: finitely many cells.
+\end{itemize}
+\ress
+\begin{itemize}
+\item \textbf{Lemma 9.9.} If $A$ is Hausdorff, so is $X$.
+\item Def 8.1(i) (full statement: Problem 8); quasi-compact images (Problem 6).
+\item (standard) If $g$ is continuous, $g(\closure S)\subseteq\closure g(S)$. For $n\ge1$ the closure of $\Dint^n$ in $D^n$ is $D^n$.
+\item \textbf{Thm 9.13.} Every compact $K\subseteq X$ is contained in a finite subcomplex.
+\end{itemize}}
+\newcommand{\stmtM}{Goal: closures of cells are compact, are images of characteristic maps, and meet only finitely many cells. Let $e=e_j=\chi_j(\Dint^n)$ be an $n$-cell of $(X,A)$.
+\begin{enumerate}
+\item Show $\chi_j(D^n)$ is compact and closed in $X$.
+\item Show $\closure e=\chi_j(D^n)$.
+\item Show $\closure e\subseteq X_n$ and $\closure e\setminus e\subseteq X_{n-1}$.
+\item Show that $\closure e$ meets only finitely many open cells of $X$.
+\end{enumerate}}
+\newcommand{\useM}{\usehead
+(a): continuity of $\chi_j$ into $X$; quasi-compact image; Lemma 9.9; Def 8.1(i). (b): (a) for ``$\subseteq$''; $g(\closure S)\subseteq\closure g(S)$ for ``$\supseteq$'' ($n\ge1$; $n=0$ trivial). (c): commutativity of the pushout square: $\chi_j(\partial D^n)\subseteq X_{n-1}$. (d): Thm 9.13 and Def 9.10; open cells are pairwise disjoint.}
+\newcommand{\hintM}{\hinthead
+(a) $\chi_j$ is continuous into $X_n$, and $X_n$ carries the subspace topology of $X$. (d) If an open $m$-cell $e'$ meets a subcomplex $Y$ in a point $y$, then $y\in Y_m\setminus Y_{m-1}$, which is a union of open $m$-cells of $X$; so $e'\subseteq Y$.}
+
+% ---------------------------------------------------------------------
+% Problem 14 (N). Provenance: 2017 course sheet Ex 8.4 (Moebius strip,
+% Klein bottle), notes Example 9.6 and Def 9.7; step (e) uses Thm 10.9.
+% ---------------------------------------------------------------------
+\newcommand{\titleN}{CW structures on surfaces and Euler characteristics}
+\newcommand{\srcN}{\src{2017 course sheet, Ex~8.4 (i) Möbius strip and (iv) Klein bottle; the notes, Example~9.6 and Def~9.7. Part~(d) ($\RP^2$ as a square) and part~(e) are derived here.}}
+\newcommand{\bysN}{\bys
+\defs
+\begin{itemize}
+\item \emph{Euler characteristic} (Def 9.7) of a finite CW complex: $\chi(X)=\sum_n(-1)^n\cdot\#\{n\text{-cells}\}$.
+\item Quotients of $Q=[0,1]^2$ by the equivalence relation generated by: torus $T$: $(s,0)\sim(s,1)$, $(0,t)\sim(1,t)$; Klein bottle $K$: $(s,0)\sim(1-s,1)$, $(0,t)\sim(1,t)$; Möbius strip $M$: $(0,t)\sim(1,1-t)$. $\RP^2$: $[-1,1]^2/{\sim}$ with $z\sim-z$ for $z$ on the boundary square.
+\item \emph{Convention for this problem}: as in the notes' torus example, a polygon with edge identifications gets the CW structure whose $0$-cells are the classes of vertices, $1$-cells the classes of (open) edges, and one $2$-cell (the open polygon). Take as given that this is a CW structure.
+\end{itemize}
+\ress
+\begin{itemize}
+\item \textbf{Thm 10.9.} Homotopy equivalent finite CW complexes have the same Euler characteristic. (In particular two finite CW structures on the same space give the same $\chi$.)
+\item (notes, Ex 9.6, Def 9.7) $\chi(S^n)=1+(-1)^n$; $\chi(\RP^n)$ is $1$ for $n$ even, $0$ for $n$ odd.
+\end{itemize}}
+\newcommand{\stmtN}{Goal: count cells correctly by tracking the identifications.
+\begin{enumerate}
+\item Torus: find the classes of the four corners and of the four edges; compute $\chi(T)$.
+\item Klein bottle: same; show all four corners are identified; compute $\chi(K)$.
+\item Möbius strip: show there are exactly two classes of corners and three classes of edges; compute $\chi(M)$.
+\item $\RP^2$ as the square $[-1,1]^2$: count cells and compare $\chi$ with Example 9.6(v).
+\item Use Thm 10.9 to show that $S^2$ is not homotopy equivalent to $T$ or $K$. Is your value of $\chi(M)$ consistent with $M\simeq S^1$ (take this homotopy equivalence as given)?
+\end{enumerate}}
+\newcommand{\useN}{\usehead
+(a)--(d): the generating identifications (follow each corner through them); Def 9.7. (e): Thm 10.9; $\chi(S^1)=0$, $\chi(S^2)=2$.}
+\newcommand{\hintN}{\hinthead
+(b) $s=0$ in $(s,0)\sim(1-s,1)$ gives $(0,0)\sim(1,1)$; combine with $(0,t)\sim(1,t)$ at $t=0,1$. (c) $(0,0)\sim(1,1)$ and $(0,1)\sim(1,0)$, but nothing identifies $(0,0)$ with $(1,0)$. The bottom and top edges are \emph{not} identified with each other. (d) Opposite corners are identified; opposite edges are identified.}
+% ---------------------------------------------------------------------
+% Problem 15 (O). Provenance: 2017 course sheet Ex 10.1 (RP^infty),
+% translated: RP^infty is defined here as the union of the RP^n with the
+% weak topology (the 2017 sheet defines it as S^infty/+-; equivalence of
+% the two not proved here). Uses Cor 10.1, Prop 10.12, Thm 11.9.
+% ---------------------------------------------------------------------
+\newcommand{\titleO}{$\RP^\infty$ and the passage to finite skeleta}
+\newcommand{\srcO}{\src{2017 course sheet, Ex~10.1, translated. Here $\RP^\infty$ is \emph{defined} as the union of the $\RP^n$ with the weak topology. The 2017 sheet defines it as $S^\infty/\pm$, and the two definitions are not compared here.}}
+\newcommand{\bysO}{\bys
+\defs
+\begin{itemize}
+\item $\RP^\infty=\bigcup_n\RP^n$ along the inclusions $i_n\colon\RP^{n-1}\to\RP^n$ (Problem 12), with the topology: $O$ is open iff $O\cap\RP^n$ is open in $\RP^n$ for every $n$ (equivalently for closed sets).
+\item Relative CW complex, skeleta, characteristic maps (full statement: Problem 13). Cellular chain complex (Def 10.3): $\cC_n(X)=H_n(X_n,X_{n-1})$, differential the connecting map of the triple $(X_n,X_{n-1},X_{n-2})$.
+\end{itemize}
+\ress
+\begin{itemize}
+\item Problem 12: $\RP^n$ arises from $\RP^{n-1}$ by attaching one $n$-cell. \textbf{Lemma 8.15(i)} (full statement: Problem 11): hence $i_n$ is a homeomorphism onto a closed subset.
+\item \textbf{Lemma 9.9} (full statement: Problem 13): $\RP^\infty$ is Hausdorff. \textbf{Thm 9.13} (full statement: Problem 13). \textbf{Cor 10.1.} Every singular chain $c\in C_n(X;A)$ of a CW complex lies in the image of $C_n(X_p;A)\to C_n(X;A)$ for some $p$.
+\item \textbf{Prop 10.12.} The inclusion $X_{n+1}\to X$ induces an isomorphism $H_n(X_{n+1};A)\to H_n(X;A)$.
+\item \textbf{Thm 10.7, Cor 10.6.} $H_n(X;A)\cong H_n(\cC(X;A))$, and $\cC_n(X;A)\cong A[J_n]$.
+\item \textbf{Lecture 11 computation / Thm 11.9.} For $\RP^k$ (one cell in each dimension $0,\dots,k$), $\cd_{j}\colon\cC_{j}\to\cC_{j-1}$ is, up to sign, multiplication by $1+(-1)^{j}$ ($1\le j\le k$). Hence $H_n(\RP^k)\cong\Z$ for $n=0$ and for $n=k$ odd, $\Z/2$ for $n$ odd with $0<n<k$, and $0$ otherwise.
+\end{itemize}}
+\newcommand{\stmtO}{Goal: compute $H_*(\RP^\infty)$ in two ways.
+\begin{enumerate}
+\item Show that each $\RP^n$ has, as a subspace of $\RP^\infty$, its original topology. Conclude that $\RP^\infty$ is a CW complex with $n$-skeleton $\RP^n$.
+\item Let $\sigma\colon\Delta^m\to\RP^\infty$ be a singular simplex. Show $\sigma(\Delta^m)\subseteq\RP^p$ for some $p$.
+\item Show $H_n(\RP^{n+1})\to H_n(\RP^\infty)$ is an isomorphism.
+\item Compute $H_n(\RP^\infty)$ for all $n$.
+\item Cross-check: show the cellular chain complex of $\RP^\infty$ agrees with that of $\RP^{k}$ in degrees $\le k$, and compute its homology directly.
+\end{enumerate}}
+\newcommand{\useO}{\usehead
+(a): closed sets: Lemma 8.15(i) (iterated) and the definition of the topology; Def 9.4 with Problem 12. (b): Cor 10.1 (or Thm 9.13). (c): Prop 10.12. (d): Thm 11.9 with $k=n+1$. (e): Def 10.3 only involves $X_j,X_{j-1},X_{j-2}$; Thm 10.7.}
+\newcommand{\hintO}{\hinthead
+(a) If $F\subseteq\RP^n$ is closed, check $F\cap\RP^m$ is closed in $\RP^m$ for $m\le n$ (subspace) and $m>n$ ($\RP^n$ closed in $\RP^m$). (d) $k=n+1>n$, so $n=k$ never happens. (e) $\cd_j=1+(-1)^j$: $0$ for $j$ odd, $\pm2$ for $j$ even.}
+
+% ---------------------------------------------------------------------
+% Problem 16 (P). Provenance: Hatcher, Section 2.1 Ex 22(a) and Section
+% 2.2 Ex 15, translated to Sagave's skeleta/triples; steps (a),(b)
+% reproduce Lemma 10.5/10.10, (d) Lemma 10.4.
+% ---------------------------------------------------------------------
+\newcommand{\titleP}{Vanishing above the dimension; $H_n(X_n)$ is free}
+\newcommand{\srcP}{\src{Hatcher, \S2.1, Exercise~22(a) and \S2.2, Exercise~15, translated to Sagave's skeleta and long exact sequences of triples. Steps (b) and (d) re-prove Lemma~10.10 and Lemma~10.4.}}
+\newcommand{\bysP}{\bys
+\defs
+\begin{itemize}
+\item Absolute CW complex $X$ ($X_{-1}=\emptyset$), skeleta, $J_n$ (full statement: Problem 13). Cellular chain complex (full statement: Problem 15). $C(\emptyset)=0$, so $H_k(Y,\emptyset)=H_k(Y)$.
+\item \emph{Exact} (Def 4.1): $\im f_{i+1}=\ker f_i$.
+\end{itemize}
+\ress
+\begin{itemize}
+\item \textbf{Cor 4.14} (LES of a pair): $\cdots\to H_k(Y')\to H_k(Y)\to H_k(Y,Y')\xrightarrow{\delta}H_{k-1}(Y')\to\cdots\to H_0(Y,Y')\to0$.
+\item \textbf{Prop 10.2} (LES of a triple $Y''\subseteq Y'\subseteq Y$): $\cdots\to H_k(Y',Y'')\to H_k(Y,Y'')\to H_k(Y,Y')\to H_{k-1}(Y',Y'')\to\cdots$; the third map is $H_k(Y,Y')\xrightarrow{\delta}H_{k-1}(Y')\to H_{k-1}(Y',Y'')$.
+\item \textbf{Lemma 10.5.} $\bigoplus_{J_n}H_k(D^n,\partial D^n;A)\to H_k(X_n,X_{n-1};A)$, induced by the characteristic maps, is an isomorphism (the notes state it for $k=n$; the proof works for every $k$).
+\item \textbf{Thm 4.24} and the computation for a point: $H_k(D^n,\partial D^n;A)\cong A$ if $k=n$ and $0$ otherwise (for $n=0$: $H_k(D^0,\emptyset)=H_k(\ast)$).
+\item \textbf{Ex 4.3--4.5}: in an exact sequence $0\to B\to C$ the map is injective; $B\to C\to0$ surjective; if the outer groups of $P\to Q\to R\to S$ vanish then $Q\to R$ is an isomorphism; if $Q=0=S$ in $Q\to R\to S$ then $R=0$.
+\item (standard) A subgroup of a free abelian group is free abelian.
+\end{itemize}}
+\newcommand{\stmtP}{Goal: the vanishing results that drive cellular homology. $X$ is an absolute CW complex, coefficients $\Z$.
+\begin{enumerate}
+\item Show $H_k(X_n,X_{n-1})=0$ for $k\ne n$ and $H_n(X_n,X_{n-1})\cong\Z[J_n]$.
+\item (Lemma 10.10) Show $H_k(X_n,X_m)=0$ for $n>m\ge-1$ and $k>n$ or $k\le m$, by induction on $n-m$.
+\item Deduce $H_k(X_n)=0$ for $k>n$. Conclude that if $X=X_N$ then $H_k(X)=0$ for $k>N$.
+\item (Lemma 10.4) Show $\cd_{n-1}\circ\cd_n=0$. Then show that $H_n(X_n)\to H_n(X_n,X_{n-1})$ is injective with image $\ker\cd_n$.
+\item Conclude that $H_n(X_n)$ is free abelian, and that $H_N(X)$ is free abelian if $X=X_N$.
+\end{enumerate}}
+\newcommand{\useP}{\usehead
+(a): Lemma 10.5 and the disk computation. (b): Prop 10.2 for $X_m\subseteq X_{n-1}\subseteq X_n$; (a); Ex 4.5. (c): (b) with $m=-1$. (d): Prop 10.2's description of $\cd$; Cor 4.14 for $(X_{n-1},X_{n-2})$ (composite of two consecutive maps is $0$); Cor 4.14 for $(X_n,X_{n-1})$; (c). (e): subgroups of free abelian groups.}
+\newcommand{\hintP}{\hinthead
+(b) In $H_k(X_{n-1},X_m)\to H_k(X_n,X_m)\to H_k(X_n,X_{n-1})$ both outer terms vanish. (d) $\cd_n=j\circ\delta$ with $\delta\colon H_n(X_n,X_{n-1})\to H_{n-1}(X_{n-1})$ and $j\colon H_{n-1}(X_{n-1})\to H_{n-1}(X_{n-1},X_{n-2})$; $j$ is injective because $H_{n-1}(X_{n-2})=0$ by (c). Then $\ker\cd_n=\ker\delta$. (e) $\ker\cd_n\subseteq\Z[J_n]$.}
+
+% ---------------------------------------------------------------------
+% Problem 17 (Q). Provenance: notes' "Exercise 2.4" (Euler char of a
+% chain complex, used in Cor 10.8) -- statement reconstructed here since
+% the 2023 sheet is not available; Hatcher 2.2 Ex 20, 21; 2017 Ex
+% 10.3(ii).
+% ---------------------------------------------------------------------
+\newcommand{\titleQ}{Euler characteristic}
+\newcommand{\srcQ}{\src{The notes' ``Exercise~2.4'', used in the proof of Cor~10.8. Its 2023 wording is not available here, so the statement is reconstructed from how it is used. Part~(d) is Hatcher, \S2.2, Exercise~21. Part~(e) is Hatcher, \S2.2, Exercise~20, which is also 2017 course sheet Ex~10.3(ii), with the product cell structure of 10.3(i) taken as given.}}
+\newcommand{\bysQ}{\bys
+\defs
+\begin{itemize}
+\item Euler characteristic of a finite CW complex (full statement: Problem 14). For a chain complex $C$ of finite-dimensional $k$-vector spaces with $C_n=0$ for $n>N$: $Z_n=\ker\partial_n$, $B_n=\im\partial_{n+1}$ ($B_N=0$, and $\partial_0=0$ so $Z_0=C_0$), $H_n=Z_n/B_n$.
+\item Subcomplexes (full statement: Problem 13). For subcomplexes $A,B$ of $X$ with $X=A\cup B$: the cells of $X$ are the cells of $A$ together with those of $B$, and $A\cap B$ is a subcomplex whose cells are the cells common to $A$ and $B$ (take as given).
+\item \emph{Product cell structure} (2017 Ex 10.3(i), take as given): for finite CW complexes $X,Y$ with $n$-cell sets $I_n$, $J_n$, $X\times Y$ is a CW complex whose $n$-cells are indexed by $\bigsqcup_{p+q=n}I_p\times J_q$.
+\end{itemize}
+\ress
+\begin{itemize}
+\item (standard) Rank--nullity: $\dim V=\dim\ker g+\dim\im g$ for $g\colon V\to W$ linear, $V$ finite-dimensional; $\dim(Z/B)=\dim Z-\dim B$.
+\item \textbf{Cor 10.6, Thm 10.7} (full statement: Problem 15), with $A=k$: $\cC_n(X;k)\cong k[J_n]$ has dimension $|J_n|$.
+\item \textbf{Cor 10.8} (to be proved): for a finite CW complex and a field $k$, $\chi(X)=\sum_n(-1)^n\dim_kH_n(X;k)$.
+\item \textbf{Thm 10.9} (full statement: Problem 14). \textbf{Cor 6.5}: $\rH_n(S^m;A)\cong A$ if $n=m$, $0$ otherwise.
+\end{itemize}}
+\newcommand{\stmtQ}{Goal: $\chi$ is computable from homology, and behaves well under unions and products.
+\begin{enumerate}
+\item Prove: $\sum_n(-1)^n\dim C_n=\sum_n(-1)^n\dim H_n(C)$ for $C$ as above.
+\item Deduce Cor 10.8.
+\item Check Cor 10.8 for $S^m$ ($m\ge1$) by computing both sides.
+\item Show $\chi(A\cup B)=\chi(A)+\chi(B)-\chi(A\cap B)$ for finite subcomplexes $A,B$.
+\item Show $\chi(X\times Y)=\chi(X)\chi(Y)$ for the product cell structure. Check with the torus $T=S^1\times S^1$ (take this homeomorphism as given) and Problem 14(a).
+\end{enumerate}}
+\newcommand{\useQ}{\usehead
+(a): rank--nullity for $\partial_n$; $\dim H_n=\dim Z_n-\dim B_n$. (b): (a) for $\cC(X;k)$; Cor 10.6; Thm 10.7. (c): Cor 6.5 with $A=k$, and $H_0=\rH_0\oplus k$ for non-empty spaces; the CW structure with one $0$-cell and one $m$-cell. (d): counting. (e): counting; $\sum_{p+q=n}$ splits the double sum.}
+\newcommand{\hintQ}{\hinthead
+(a) $\dim C_n=\dim Z_n+\dim B_{n-1}$ and $\dim Z_n=\dim H_n+\dim B_n$; the $B$'s cancel in the alternating sum. (c) For $S^m$, $\dim H_0(S^m;k)=1$ (use $H_0(X;k)\cong\rH_0(X;k)\oplus k$ for non-empty $X$, from Def 6.1). (e) $\sum_n(-1)^n\sum_{p+q=n}|I_p||J_q|=\sum_p(-1)^p|I_p|\cdot\sum_q(-1)^q|J_q|$.}
+
+% ---------------------------------------------------------------------
+% Problem 18 (R). Provenance: Hatcher Section 2.1 Ex 22(b), translated;
+% notes Thm 10.16 (CP^k); step (b) derived here.
+% ---------------------------------------------------------------------
+\newcommand{\titleR}{When all differentials must vanish}
+\newcommand{\srcR}{\src{Hatcher, \S2.1, Exercise~22(b), translated, together with the notes' Thm~10.16 ($\CP^k$). Steps (b) and (e) are derived here.}}
+\newcommand{\bysR}{\bys
+\defs
+\begin{itemize}
+\item Cellular chain complex (full statement: Problem 15); cellular $H_0=\cC_0/\im\cd_1$.
+\item $\CP^k$ (Def 10.15): $(\C^{k+1}\setminus0)/(x\sim\lambda x,\ \lambda\in\C^\times)$; the notes give a CW structure with one cell in each even dimension $0,2,\dots,2k$ (take as given).
+\item $S^2\vee S^4$: CW structure with one $0$-cell, one $2$-cell, one $4$-cell (attached by constant maps). $S^2\times S^2$: product cell structure (Problem 17) from $S^2=e^0\cup e^2$.
+\end{itemize}
+\ress
+\begin{itemize}
+\item \textbf{Cor 10.6, Thm 10.7} (full statement: Problem 15).
+\item \textbf{Thm 2.16.} For a non-empty path-connected $X$, $H_0(X)\cong\Z$ (more generally $H_0(X)\cong\Z[\pi_0X]$).
+\item \textbf{Thm 4.24}: $H_n(S^m)\cong\Z$ for $n=m>0$, $0$ for $n\ne m$, $n>0$.
+\end{itemize}}
+\newcommand{\stmtR}{Goal: recognise the cases where cellular homology is read off from cell counts.
+\begin{enumerate}
+\item $S^n$, $n\ge2$, one $0$-cell and one $n$-cell: write the cellular chain complex and compute $H_*(S^n)$. Compare with Thm 4.24.
+\item $S^1$, one $0$-cell and one $1$-cell: show $\cd_1=0$ using only Thm 2.16.
+\item Recompute Thm 10.16 for $\CP^k$.
+\item Prove: if $X$ has no $(n-1)$-cells and no $(n+1)$-cells, then $H_n(X)\cong\Z[J_n]$. Deduce: if all cells of $X$ are in even dimensions, $H_n(X)\cong\Z[J_n]$ for all $n$.
+\item Compute $H_*(S^2\times S^2)$, $H_*(\CP^2)$ and $H_*(S^2\vee S^4)$.
+\end{enumerate}}
+\newcommand{\useR}{\usehead
+(a): Cor 10.6, Thm 10.7; a homomorphism into or out of $0$ is $0$. (b): Thm 2.16 for $S^1$; cellular $H_0$; $\Z/m\Z\cong\Z\iff m=0$. (c), (d), (e): Cor 10.6, Thm 10.7, cell counts.}
+\newcommand{\hintR}{\hinthead
+(b) If $\cd_1$ is multiplication by $m$, cellular $H_0=\Z/m\Z$. (d) Both $\cd_n$ (into $\cC_{n-1}=0$) and $\cd_{n+1}$ (out of $\cC_{n+1}=0$) are zero. (e) $S^2\times S^2$ has cells $1,2,1$ in dimensions $0,2,4$.}
+
+% ---------------------------------------------------------------------
+% Problem 19 (S). Provenance: (invented) the case n=1 of Thm 11.4,
+% applied to Example 9.6(ii) and to graphs.
+% ---------------------------------------------------------------------
+\newcommand{\titleS}{Thm 11.4 in degree 1: graphs}
+\newcommand{\srcS}{\src{(invented) The case $n=1$ of Thm~11.4, applied to the notes' Example~9.6(ii) and to finite graphs.}}
+\newcommand{\bysS}{\bys
+\defs
+\begin{itemize}
+\item \emph{Reduced homology} (Def 6.1): $\rH_0(X)=\ker(H_0(X)\to H_0(\ast))$, $\rH_n=H_n$ for $n>0$. For $S^0=\{1,-1\}$: $H_0(S^0)\cong\Z[\{1,-1\}]=\Z^2$ (Thm 2.16), coordinates $(a,b)\leftrightarrow a[1]+b[-1]$, and $\rH_0(S^0)=\{(a,-a)\}\cong\Z$. A map $g\colon S^0\to S^0$ acts on $H_0$ by $[x]\mapsto[g(x)]$.
+\item \emph{Degree} (Def 6.6): for $g\colon S^m\to S^m$, $\deg g\in\Z$ with $g_*(a)=\deg(g)\,a$ on $\rH_m(S^m)$.
+\item Basis of cellular chains (Cor 11.1): $e^n_\alpha=(\chi_\alpha)_*(1_n)$, $\alpha\in J_n$, for a fixed generator $1_n\in H_n(D^n,\partial D^n)$; $\cd_n(e^n_\alpha)=\sum_\beta d_{\alpha\beta}e^{n-1}_\beta$.
+\item \emph{Collapse maps} (Lecture 11): $q\colon X_{n-1}\to X_{n-1}/X_{n-2}$; $q_\beta\colon X_{n-1}/X_{n-2}\to D^{n-1}/\partial D^{n-1}$ is the identity on the cell $\beta$ (via $\chi_\beta$) and sends everything else to the base point $[\partial D^{n-1}]$; $h_{n-1}\colon D^{n-1}/\partial D^{n-1}\to\partial D^n$ a fixed homeomorphism. For $n=1$: $X_{-1}=\emptyset$, $L/\emptyset=L\sqcup\{\ast\}$ (Remark 11.5), $D^0/\partial D^0=D^0\sqcup\{\ast\}$ (two points), and $h_0$ is a bijection onto $\partial D^1=\{-1,1\}$.
+\item A \emph{graph} is a $1$-dimensional CW complex: $X_0$ a discrete set of vertices (indexed by $J_0$), $1$-cells (edges) with endpoints $\chi_\alpha(-1),\chi_\alpha(1)\in X_0$.
+\end{itemize}
+\ress
+\begin{itemize}
+\item \textbf{Thm 11.4.} $d_{\alpha\beta}=\deg\bigl(h_{n-1}\circ q_\beta\circ q\circ\chi_\alpha|_{\partial D^n}\colon\partial D^n\to\partial D^n\bigr)$.
+\item \textbf{Remark 11.6.} Replacing $h_{n-1}$ by a homeomorphism whose effect on homology differs by $-1$ changes \emph{all} $d_{\alpha\beta}$ (for this $n$) by the sign $-1$; kernels and images, hence homology, are unchanged.
+\item \textbf{Cor 10.6, Thm 10.7} (full statement: Problem 15); \textbf{Thm 2.16} (full statement: Problem 18).
+\item (standard) Subgroups of free abelian groups are free; for finitely generated abelian groups, $\rank$ is additive on short exact sequences.\item (standard; take as given) A connected graph is path connected, so Thm 2.16 applies to it.
+\end{itemize}}
+\newcommand{\stmtS}{Goal: the familiar formula ``$\partial(\text{edge})=\text{end}-\text{start}$'' as a consequence of Thm 11.4.
+\begin{enumerate}
+\item Compute the degrees of the four maps $S^0\to S^0$ (identity, swap, two constants).
+\item Let $\alpha$ be a $1$-cell and $\beta$ a $0$-cell. Compute the map $g=h_0\circ q_\beta\circ q\circ\chi_\alpha|_{\partial D^1}\colon\{-1,1\}\to\{-1,1\}$ in all cases, and deduce: there is $s\in\{\pm1\}$, independent of $\alpha$, with
+\[\cd_1(e^1_\alpha)=s\bigl(e^0_{\chi_\alpha(1)}-e^0_{\chi_\alpha(-1)}\bigr).\]
+\item The circle with $k\ge1$ vertices $v_1,\dots,v_k$ and $k$ edges $\alpha_i$ (Example 9.6(ii)), oriented so that $\chi_{\alpha_i}$ runs from $v_i$ to $v_{i+1}$ (indices mod $k$): compute $H_0$ and $H_1$. (Reversing an edge replaces $e_{\alpha_i}$ by $-e_{\alpha_i}$ and does not change the groups.)
+\item The theta graph (two vertices $x,y$, three edges from $x$ to $y$): compute $H_1$ and give a basis.
+\item For a finite connected graph with $V$ vertices and $E$ edges, show $H_1$ is free of rank $E-V+1$.
+\end{enumerate}}
+\newcommand{\useS}{\usehead
+(a): description of $\rH_0(S^0)$; Def 6.6. (b): definitions of $q,q_\beta,h_0$; Thm 11.4; (a); Remark 11.6. (c)--(d): (b), Thm 10.7. (e): (b); Thm 2.16 ($H_0\cong\Z$); free subgroups; rank additivity.}
+\newcommand{\hintS}{\hinthead
+(a) Apply each map to the generator $(1,-1)$. (b) $q_\beta\circ q$ sends the vertex $\beta$ to the point of $D^0$ and every other vertex to $\ast$; let $s=h_0(\text{point of }D^0)$. Cases: neither, one, or both endpoints equal to $\beta$. (c) With $s=1$ the matrix of $\cd_1$ is a cyclic difference matrix; its kernel is spanned by the sum of all edges. (e) $H_0=\Z^V/\im\cd_1\cong\Z$, so $\rank\im\cd_1=V-1$; then $\rank\ker\cd_1=E-(V-1)$.}
+
+% ---------------------------------------------------------------------
+% Problem 20 (T). Provenance: Hatcher Section 2.2 Ex 13 (homology parts
+% of (a)), translated; step (a) derived here from Thm 11.4.
+% ---------------------------------------------------------------------
+\newcommand{\titleT}{Attaching $2$-cells by maps of degree $2$ and $3$}
+\newcommand{\srcT}{\src{Hatcher, \S2.2, Exercise~13: the homology part of (a), for the subcomplexes containing $S^1$. Translated; step~(a) is derived here from Thm~11.4. Hatcher's part~(b) and the quotient complexes are not done.}}
+\newcommand{\bysT}{\bys
+\defs
+\begin{itemize}
+\item $X_1=S^1\subseteq\C$ with one $0$-cell $v=1$ and one $1$-cell, characteristic map $\chi(s)=e^{\pi i(s+1)}$, $s\in D^1=[-1,1]$. $X=X_1\cup e^2_a\cup e^2_b$ with attaching maps $\varphi_a,\varphi_b\colon\partial D^2=S^1\to X_1=S^1$ of degree $2$ and $3$.
+\item Degree (full statement: Problem 19); collapse maps $q,q_\beta,h_1$ (full statement: Problem 19).
+\end{itemize}
+\ress
+\begin{itemize}
+\item \textbf{Lemma 6.7.} (i) Homotopic maps have equal degree; (ii) $\deg(g\circ f)=\deg g\cdot\deg f$; (iii) a homotopy equivalence (e.g.\ a homeomorphism) has degree $\pm1$.
+\item \textbf{Thm 11.4, Remark 11.6} (full statement: Problem 19). From Problem 19(b): if $X_0$ is a single point, $\cd_1=0$.
+\item (standard) A bijective quotient map is a homeomorphism; collapsing a one-point subspace is a bijective quotient map. \textbf{Def 8.1(iii)}: a continuous bijection from a quasi-compact space to a Hausdorff space is a homeomorphism (full statement: Problem 6).
+\item \textbf{Cor 10.6, Thm 10.7} (full statement: Problem 15).
+\end{itemize}}
+\newcommand{\stmtT}{Goal: cellular homology of a complex built from the attaching degrees.
+\begin{enumerate}
+\item Show that, for a $2$-cell attached by $\varphi\colon\partial D^2\to X_1$, the map of Thm 11.4 is $\psi\circ\varphi$ with $\psi=h_1\circ q_\beta\circ q\colon S^1\to\partial D^2$ a homeomorphism that does not depend on the $2$-cell. Deduce $d=\varepsilon\deg\varphi$ with one sign $\varepsilon\in\{\pm1\}$ for all $2$-cells.
+\item Write down the cellular chain complex of $X$.
+\item Compute $H_*(X)$ and give a generator of $H_2(X)$.
+\item Compute $H_*$ of the subcomplexes $X_1$, $X_1\cup e^2_a$, $X_1\cup e^2_b$.
+\end{enumerate}}
+\newcommand{\useT}{\usehead
+(a): one $0$-cell $\Rightarrow$ $q$ homeomorphism; one $1$-cell $\Rightarrow$ $q_\beta$ homeomorphism; Lemma 6.7(ii),(iii); Thm 11.4. (b): (a), Problem 19(b), Cor 10.6. (c), (d): Thm 10.7; subgroup computations in $\Z^2$ and $\Z$.}
+\newcommand{\hintT}{\hinthead
+(a) With one $1$-cell, $q_\beta$ is the inverse of the homeomorphism $D^1/\partial D^1\to X_1/X_0$ induced by $\chi$. (b) $0\to\Z^2\xrightarrow{(2\varepsilon\ 3\varepsilon)}\Z\xrightarrow0\Z\to0$. (c) $2\Z+3\Z=\Z$; $\ker(x,y)\mapsto2x+3y$ is generated by $(3,-2)$. (d) Each subcomplex is a CW complex in its own right with the same characteristic maps.}
+
+% ---------------------------------------------------------------------
+% Problem 21 (U). Provenance: 2017 course sheet Ex 10.2 (Klein bottle),
+% with the notes' torus computation (Lecture 11) as model.
+% ---------------------------------------------------------------------
+\newcommand{\titleU}{The Klein bottle}
+\newcommand{\srcU}{\src{2017 course sheet, Ex~10.2, modelled on the notes' torus computation in Lecture~11.}}
+\newcommand{\bysU}{\bys
+\defs
+\begin{itemize}
+\item $K=[0,1]^2/{\sim}$, $(s,0)\sim(1-s,1)$, $(0,t)\sim(1,t)$ (full statement: Problem 14). CW structure (take as given): one $0$-cell $v$ (all corners); $1$-cells $a$ (image of the bottom edge, run from $(0,0)$ to $(1,0)$) and $b$ (image of the side edges, run from $(1,0)$ to $(1,1)$); one $2$-cell whose characteristic map is $D^2\cong[0,1]^2\to K$.
+\item \emph{Boundary word}: going once around $\partial[0,1]^2$ counterclockwise from $(0,0)$, record each edge as $a^{\pm1}$ or $b^{\pm1}$ according to the $1$-cell it maps to and whether it is run in the direction of that cell.
+\end{itemize}
+\ress
+\begin{itemize}
+\item \textbf{Fact W} (standard; derived from Thm 3.6 and $\pi_1(S^1)\cong\Z$, take as given). If $X$ has one $0$-cell and the attaching map of a $2$-cell has boundary word $w$, then for each $1$-cell $\beta$ the map of Thm 11.4 has degree $\varepsilon\cdot(\text{exponent sum of }\beta\text{ in }w)$, with $\varepsilon\in\{\pm1\}$ independent of $\beta$ and of the $2$-cell. (This is how the notes compute $a_v=a_w=0$ for the torus, word $vwv^{-1}w^{-1}$.)
+\item \textbf{Thm 11.4, Remark 11.6} (full statement: Problem 19). Problem 19(b): with one $0$-cell, $\cd_1=0$. \textbf{Cor 10.6, Thm 10.7} (full statement: Problem 15).
+\end{itemize}}
+\newcommand{\stmtU}{Goal: $H_*(K)$, and how it differs from $H_*(T)$.
+\begin{enumerate}
+\item Determine the boundary word of the $2$-cell of $K$. Check that its endpoints match up at the vertex.
+\item Compute $\cd_2(e^2)$ and $\cd_1$.
+\item Compute $H_n(K)$ for all $n$.
+\item Compare with the torus. Can $K$ and $T$ be homotopy equivalent? Can $\chi$ tell them apart?
+\end{enumerate}}
+\newcommand{\useU}{\usehead
+(a): the identifications. (b): Fact W, Problem 19(b). (c): Thm 10.7; quotient of $\Z^2$ by $\langle(2,0)\rangle$. (d): notes' torus computation; Cor 4.19 (homotopy equivalences induce isomorphisms); Problem 14.}
+\newcommand{\hintU}{\hinthead
+(a) The top edge, run from $(1,1)$ to $(0,1)$, consists of the points $(1-u,1)\sim(u,0)$. You should find $aba b^{-1}$. (c) $\Z^2/\langle(2,0)\rangle\cong\Z/2\oplus\Z$; $\cd_2$ is injective. (d) $H_1(T)\cong\Z^2$ has no torsion.}
+
+% ---------------------------------------------------------------------
+% Problem 22 (V). Provenance: Hatcher Section 2.2 Ex 9(a) and the first
+% half of Ex 10, translated; CW structures taken as given.
+% ---------------------------------------------------------------------
+\newcommand{\titleV}{Two quotients of $S^2$}
+\newcommand{\srcV}{\src{Hatcher, \S2.2, Exercise~9(a) and the first half of Exercise~10, translated. The CW structures are described and taken as given; the notes' Example~8.7 supplies the hemisphere cells in (b).}}
+\newcommand{\bysV}{\bys
+\defs
+\begin{itemize}
+\item $X=S^2/(N\sim S)$ (north and south poles identified). $Y=S^2/{\sim}$ with $x\sim-x$ for $x$ on the equator $S^1=\{x_3=0\}$.
+\item Boundary word; Fact W (full statement: Problem 21).
+\item \emph{CW structures (take as given).} $S^2$: $0$-cells $N,S$, one $1$-cell $m$ (a meridian from $S$ to $N$), one $2$-cell with boundary word $mm^{-1}$ (cut $S^2$ open along $m$). $X$: the induced structure with one $0$-cell, one $1$-cell $m$, one $2$-cell, same word. $Y$: $Y_1=S^1/(z\sim-z)$ with one $0$-cell $[1]$ and one $1$-cell $c$ (image of the upper semicircle $e^{i\theta}$, $0\le\theta\le\pi$, run with increasing $\theta$); two $2$-cells $e_\pm$ (the two hemispheres, Example 8.7) with characteristic maps $(x,y)\mapsto[(x,y,\pm\sqrt{1-x^2-y^2})]$, whose restriction to $\partial D^2=S^1$ is the quotient map $S^1\to Y_1$.
+\end{itemize}
+\ress
+\begin{itemize}
+\item \textbf{Fact W} (full statement: Problem 21); Problem 19(b): with one $0$-cell, $\cd_1=0$.
+\item \textbf{Cor 10.6, Thm 10.7} (full statement: Problem 15); \textbf{Thm 11.9} (full statement: Problem 15).
+\end{itemize}}
+\newcommand{\stmtV}{Goal: two quick cellular computations where the boundary word does all the work.
+\begin{enumerate}
+\item Compute $H_*(X)$.
+\item For $Y$: show that the attaching loop of each hemisphere, $\theta\mapsto[e^{i\theta}]$ ($0\le\theta\le2\pi$), has boundary word $cc$. Compute $\cd_2(e_+)$ and $\cd_2(e_-)$; explain why they have the \emph{same} sign.
+\item Compute $H_*(Y)$ and a generator of $H_2(Y)$.
+\item The subcomplex $Y_1\cup e_+$ is $\RP^2$ (take as given). Check your cellular computation against Thm 11.9.
+\end{enumerate}}
+\newcommand{\useV}{\usehead
+(a): Fact W with word $mm^{-1}$; Thm 10.7. (b): for $\theta\in[\pi,2\pi]$, $e^{i\theta}\sim e^{i(\theta-\pi)}$; Fact W; the two characteristic maps restrict to the same map on $\partial D^2$. (c): kernel of $(x,y)\mapsto2\varepsilon(x+y)$. (d): Thm 11.9 with $k=2$.}
+\newcommand{\hintV}{\hinthead
+(a) Exponent sum $0$. (b) Same restriction to $\partial D^2$ $\Rightarrow$ same map in Thm 11.4 $\Rightarrow$ same $d$. (c) $H_1=\Z/2$, $H_2\cong\Z$ generated by $e_+-e_-$.}
+
+% ---------------------------------------------------------------------
+% Problem 23 (W). Provenance: (invented) first exercises on local degree
+% (Def 11.7, Prop 11.8).
+% ---------------------------------------------------------------------
+\newcommand{\titleW}{Local degrees}
+\newcommand{\srcW}{\src{(invented) First exercises on local degree (Def~11.7, Prop~11.8).}}
+\newcommand{\bysW}{\bys
+\defs
+\begin{itemize}
+\item \emph{Setup of Lecture 11}: $n\ge1$, $f\colon S^n\to S^n$ continuous, $v\in S^n$ with $f^{-1}(v)=\{u_1,\dots,u_m\}$ finite; $U_1,\dots,U_m$ disjoint open with $u_i\in U_i$; $V$ open with $v\in V$ and $f(U_i)\subseteq V$. A generator $1\in H_n(S^n)$ determines generators $1\in H_n(U_i,U_i\setminus\{u_i\})$ and $1\in H_n(V,V\setminus\{v\})$ via $H_n(S^n)\xrightarrow{\cong}H_n(S^n,S^n\setminus\{x\})\xleftarrow{\cong}H_n(W,W\setminus\{x\})$ (long exact sequence/homotopy invariance, then excision).
+\item \emph{Local degree} (Def 11.7): $\deg f|_{u_i}\in\Z$ with $f_*(1)=(\deg f|_{u_i})\cdot1$ for $f_*\colon H_n(U_i,U_i\setminus\{u_i\})\to H_n(V,V\setminus\{v\})$. Degree (full statement: Problem 19).
+\end{itemize}
+\ress
+\begin{itemize}
+\item \textbf{Prop 11.8.} In the setup, $\deg f=\sum_{i=1}^m\deg f|_{u_i}$.
+\item \textbf{Cor 6.9.} The reflection $r(x_0,\dots,x_n)=(x_0,\dots,x_{n-1},-x_n)$ has degree $-1$.
+\item \textbf{Cor 6.3.} A contractible space has $\rH_*=0$. Functoriality: $(g\circ f)_*=g_*f_*$ on $\rH$.
+\end{itemize}}
+\newcommand{\stmtW}{Goal: local degrees in the simplest cases, with a consistency check.
+\begin{enumerate}
+\item Let $g\colon S^n\to S^n$ be a homeomorphism, $v\in S^n$, $u=g^{-1}(v)$, $U,V$ as in the setup. Show $\deg g|_u=\deg g$.
+\item (Locality.) Let $f,g\colon S^n\to S^n$, each satisfying the setup for the same $v$ and $V$ (their preimage sets $f^{-1}(v)$, $g^{-1}(v)$ may differ). Let $u$ be a point with an open $U\ni u$ such that $U$ is one of the chosen neighbourhoods for both maps, $f^{-1}(v)\cap U=\{u\}=g^{-1}(v)\cap U$, $f(U),g(U)\subseteq V$, and $f|_U=g|_U$. Show $\deg f|_u=\deg g|_u$.
+\item Let $F(x_0,\dots,x_n)=(x_0,\dots,x_{n-1},|x_n|)$ and $v=N=(0,\dots,0,1)$. Find $F^{-1}(N)$, choose $U_i$ and $V$, compute the local degrees and $\deg F$.
+\item Check $\deg F$ independently, by factoring $F$ through the closed upper hemisphere $D_+=\{x\in S^n:x_n\ge0\}$.
+\end{enumerate}}
+\newcommand{\useW}{\usehead
+(a): Prop 11.8 with $m=1$. (b): Def 11.7 at $u$ only involves $f|_U\colon(U,U\setminus u)\to(V,V\setminus v)$ and generators determined by $U,u,V,v$. (c): (a), (b) for $\id$ and $r$; Cor 6.9; Prop 11.8. (d): $D_+$ is contractible; Cor 6.3; functoriality.}
+\newcommand{\hintW}{\hinthead
+(c) $F(x)=N$ forces $x_0=\dots=x_{n-1}=0$, $|x_n|=1$. Take $U_\pm=\{\pm x_n>0\}$, $V=U_+$; on $U_-$, $F=r$. (d) $H(x,t)=\frac{(1-t)x+tN}{\|(1-t)x+tN\|}$ contracts $D_+$; check the denominator is never $0$ on $D_+$.}
+
+% ---------------------------------------------------------------------
+% Problem 24 (X). Provenance: notes, Lecture 11 (RP^n computation, the
+% local-degree step written out); Lee Problem 13-9 (H_*(RP^3)); Hatcher
+% Section 2.2 Ex 19 (RP^n/RP^m), translated.
+% ---------------------------------------------------------------------
+\newcommand{\titleX}{The cellular differential of $\RP^n$; $\RP^n/\RP^m$}
+\newcommand{\srcX}{\src{The notes, Lecture~11 ($\RP^n$), with the local-degree step written out. Part~(d) is also Lee, Problem~13-9 ($H_*(\RP^3)$). Part~(e) is Hatcher, \S2.2, Exercise~19, translated.}}
+\newcommand{\bysX}{\bys
+\defs
+\begin{itemize}
+\item \emph{Setup of the notes}: $U_1=\{x\in\partial D^{n+1}:x_{n+1}>0\}$, $U_2=\{x_{n+1}<0\}$, $u_1=(0,\dots,0,1)$, $u_2=-u_1$; $V'=\Dint^n\subseteq D^n/\partial D^n$, $v'=0$; $f\colon\partial D^{n+1}\to D^n/\partial D^n$ the attaching map of the $(n+1)$-cell of $\RP^{n+1}$, followed by $\RP^n\to\RP^n/\RP^{n-1}$ and the inverse of the homeomorphism $D^n/\partial D^n\cong\RP^n/\RP^{n-1}$ induced by $\chi_n$. Then $f^{-1}(v')=\{u_1,u_2\}$ and
+\[f|_{U_1}(x)=(x_1,\dots,x_n),\qquad f|_{U_2}(x)=(-x_1,\dots,-x_n)\]
+(homeomorphisms onto $V'$). $h_n\colon D^n/\partial D^n\to\partial D^{n+1}$ is a homeomorphism, $F=h_n\circ f\colon S^n\to S^n$ (here $S^n=\partial D^{n+1}$), $V=h_n(V')$, $v=h_n(v')$. $a\colon S^n\to S^n$ is the antipodal map and $\tau=a|_{U_1}\colon U_1\to U_2$.
+\item Local degree, local generators $g_i\in H_n(U_i,U_i\setminus u_i)$ (full statement: Problem 23): $g_i$ corresponds to $1\in H_n(S^n)$ under $j_i\colon H_n(S^n)\to H_n(S^n,S^n\setminus u_i)$ and the excision isomorphism $\kappa_i\colon H_n(U_i,U_i\setminus u_i)\to H_n(S^n,S^n\setminus u_i)$ (both induced by inclusions). We write $\kappa_i$ because the notes' $k_i$ is a different map, with target $H_n(S^n,S^n\setminus f^{-1}(v))$. Coordinates: $S^n=\partial D^{n+1}\subseteq\R^{n+1}$ with coordinates $x_1,\dots,x_{n+1}$ (the notes' indexing here; Problem 23 used $x_0,\dots,x_n$).
+\end{itemize}
+\ress
+\begin{itemize}
+\item (functoriality of relative homology) For maps of pairs, $(\phi\circ\psi)_*=\phi_*\psi_*$; hence $\kappa_2\circ\tau_*=a_*\circ\kappa_1$ and $j_2\circ a_*=a_*\circ j_1$, because the underlying maps of pairs agree.
+\item \textbf{Cor 6.10.} $\deg a=(-1)^{n+1}$. \textbf{Prop 11.8} (full statement: Problem 23).
+\item \textbf{Thm 11.4} (full statement: Problem 19). Here $\RP^n$ has one $n$-cell, and the notes show that the map in Thm 11.4 for $\cd_{n+1}$ is $F$; so $\cd_{n+1}(e^{n+1})=\deg(F)\,e^n$.
+\item \textbf{Thm 11.9} (full statement: Problem 15).
+\item \textbf{Quotient complexes} (2017 Ex 9.2(ii) and Thm 11.4, take as given): for $1\le m<n$, $\RP^n/\RP^m$ is a CW complex with one $0$-cell and one $k$-cell for each $m+1\le k\le n$; its cellular differential $\cd_k$ equals that of $\RP^n$ for $m+2\le k\le n$, and $\cd_{m+1}=0$.
+\end{itemize}}
+\newcommand{\stmtX}{Goal: the step in the notes from ``$f|_{U_1}=f|_{U_2}\circ\tau$'' to ``local degree $(-1)^{n+1}$ at $u_2$'', and its consequences.
+\begin{enumerate}
+\item Verify $f|_{U_1}=f|_{U_2}\circ\tau$ and hence $F|_{U_1}=F|_{U_2}\circ\tau$.
+\item Show $\tau_*(g_1)=(-1)^{n+1}g_2$ and deduce $\deg F|_{u_1}=(-1)^{n+1}\deg F|_{u_2}$.
+\item Choose $h_n$ with $\deg F|_{u_1}=1$ (why possible?). Deduce $\deg F=1+(-1)^{n+1}$ and write the cellular chain complex of $\RP^k$.
+\item Compute $H_*(\RP^2)$ and $H_*(\RP^3)$ and compare with Thm 11.9.
+\item Compute $H_*(\RP^4/\RP^1)$ and $H_*(\RP^3/\RP^1)$, then $H_i(\RP^n/\RP^m)$ in general.
+\end{enumerate}}
+\newcommand{\useX}{\usehead
+(a): the formulas for $f|_{U_i}$. (b): $\kappa_2\tau_*=a_*\kappa_1$, $j_2a_*=a_*j_1$, Cor 6.10, injectivity of $\kappa_2$; then (a) and Def 11.7. (c): $f|_{U_1}$ is a homeomorphism so $(f|_{U_1})_*$ maps generator to $\pm$generator; replacing $h_n$ by $h_n$ composed with a degree $-1$ map; Prop 11.8; Thm 11.4. (d): Thm 10.7. (e): the quotient complex fact; Thm 10.7.}
+\newcommand{\hintX}{\hinthead
+(b) $\kappa_2\tau_*g_1=a_*\kappa_1g_1=a_*j_1(1)=j_2a_*(1)$. (c) For $n$ odd $\deg F=2$, for $n$ even $0$; so $\cd_j$ is $\pm2$ for $j$ even and $0$ for odd $j\ge3$. The case $j=1$ ($n=0$) is not covered by the local-degree setup: use Problem 19(b) (one $0$-cell). (e) For $\RP^4/\RP^1$: cells in degrees $0,2,3,4$ with $\cd_4=\pm2$, $\cd_3=0$, $\cd_2=0$.}

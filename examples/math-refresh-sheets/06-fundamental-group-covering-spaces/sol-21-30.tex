@@ -1,0 +1,147 @@
+% ---------- Solution 21 ----------
+\soldef{21}{
+\textbf{(a)} $M_g^1$ is a wedge of $2g$ circles, with $\pione$ free on $a_1,b_1,\dots,a_g,b_g$\why{Ex.~1.21}; one 0-cell, so no connecting paths are needed. Prop.~1.26(a) gives $\pione(M_g)\cong\prs{a_1,b_1,\dots,a_g,b_g}{[a_1,b_1]\cdots[a_g,b_g]}$. The relator abelianizes to $\sum_i(a_i+b_i-a_i-b_i)=0$, so $\pione(M_g)\ab\cong\Z^{2g}$\why{presentations (ii)}.
+
+\textbf{(b)} A homotopy equivalence $f:M_g\to M_h$ induces $\pione(M_g,v)\cong\pione(M_h,f(v))$\why{Prop.~1.18}, and $\pione(M_h,f(v))\cong\pione(M_h,v')$ for the 0-cell $v'$\why{Prop.~1.5, $M_h$ path-connected}; so the groups presented in (a) are isomorphic, hence so are their abelianizations (apply the universal property to the isomorphism and to its inverse), so $\Z^{2g}\cong\Z^{2h}$ and $g=h$\why{rank}.
+
+\textbf{(c)} Likewise $\pione(N_g)\cong\prs{a_1,\dots,a_g}{a_1^2\cdots a_g^2}$, whose abelianization is $\Z^g/\langle2(a_1+\dots+a_g)\rangle$. The coordinates of $(a_1,\dots,a_{g-1},s)$ in the basis $(a_1,\dots,a_g)$ form a lower triangular matrix with diagonal entries $1$ (the last row is $(1,\dots,1)$), determinant $1$, so they form a basis\why{linear algebra over $\Z$}.
+
+\textbf{(d)} In that basis the subgroup is $\langle 2s\rangle$, so the quotient is $\Z^{g-1}\oplus\Z_2$. By uniqueness of the form $\Z^r\oplus T$: $N_g$ and $N_h$ have different free ranks if $g\neq h$, and $\pione(N_g)\ab$ has torsion while $\pione(M_h)\ab=\Z^{2h}$ does not. Prop.~1.18 together with Prop.~1.5 (as in (b), to compare at the 0-cells) then rules out homotopy equivalences.
+\care{The quotient $\Z^g/\langle 2s\rangle$ can only be read off after $s$ has been made part of a basis. ``$\Z^g$ modulo one relation, so $\Z^{g-1}\oplus\Z_2$'' is not a proof: $\Z^2/\langle(2,4)\rangle$ is $\Z\oplus\Z_2$ but $\Z^2/\langle(1,2)\rangle$ is $\Z$.}
+}
+{Presentations from Prop.~1.26(a) with the 1-skeleton identified; exponent-sum abelianization; for $N_g$ an explicit basis change with the determinant; the invariants used to distinguish ($r$ and $T$). Common gap in (b): comparing the groups $\pione$ themselves (hard to tell apart) instead of their abelianizations.}
+{These abelianizations are $H_1$ of the surfaces (unit 07); this is the first topological application of ``abelianize to distinguish'' (Problem 16(e) is the algebraic one).}
+
+% ---------- Solution 22 ----------
+\soldef{22}{
+\textbf{(a)} In $G_1$: $a^2(a^{-1}b)^2=a\,a\,a^{-1}b\,a^{-1}b=aba^{-1}b=1$. So the elements $a,a^{-1}b\in G_1$ satisfy the relator of $G_2$, and $\phi$ exists\why{presentations (i)}.
+
+\textbf{(b)} In $G_2$: $\psi(aba^{-1}b)=a\,(ac)\,a^{-1}\,(ac)=a^2c\,(a^{-1}a)\,c=a^2c^2=1$. So $\psi$ exists\why{presentations (i)}.
+
+\textbf{(c)} $\psi\phi(a)=a$, $\psi\phi(c)=\psi(a^{-1}b)=a^{-1}ac=c$; $\phi\psi(a)=a$, $\phi\psi(b)=\phi(ac)=a\,a^{-1}b=b$. Homomorphisms agreeing on generators are equal, so both composites are identities.
+
+\textbf{(d)} $G_1\ab=\Z^2/\langle a+b-a+b\rangle=\Z^2/\langle 2b\rangle\cong\Z\oplus\Z_2$. $G_2\ab=\Z^2/\langle 2a+2c\rangle$; $(a,a+c)$ is a basis (determinant $1$), in which the subgroup is $\langle 2(a+c)\rangle$, so again $\Z\oplus\Z_2$.
+\care{Each homomorphism out of a presented group needs its own relator check; checking that $\phi$ is well defined says nothing about $\psi$. And mutual inverses must be checked in both orders.}
+}
+{Two relator checks, two composites on generators, abelianizations with a basis change. Common gap: exhibiting only $\phi$ and checking it is surjective (surjective is not injective).}
+{Geometrically $c$ is the diagonal of the square: Hatcher's cut-and-reglue picture in \S1.2.}
+
+% ---------- Solution 23 ----------
+\soldef{23}{
+\textbf{(a)} $V=U\cap A$ is open in $A$ and contains $x$. Then $(p|_{\lift A})^{-1}(V)=p^{-1}(U)\cap p^{-1}(A)=\bigsqcup_i(\lift U_i\cap\lift A)$.
+
+\textbf{(b)} Each $\lift U_i\cap\lift A$ is open in $\lift A$\why{subspace topology}; they are pairwise disjoint (subsets of disjoint sets). Since $p(\lift U_i)\subset U$, $\lift U_i\cap\lift A=\lift U_i\cap p^{-1}(V)=(p|_{\lift U_i})^{-1}(V)$, and the homeomorphism $p|_{\lift U_i}:\lift U_i\to U$ restricts to a homeomorphism $(p|_{\lift U_i})^{-1}(V)\to V$\why{restriction of homeomorphisms}. So $V$ is evenly covered and $p|:\lift A\to A$ is a covering ($p|$ is continuous as a restriction).
+\care{The topology on $\lift U_i\cap\lift A$ as a subspace of $\lift A$ and as a subspace of $\lift U_i$ is the same (both are subspaces of $\Xt$); this is what lets the restriction fact apply. Hatcher's convention that $p^{-1}(V)$ may be empty is needed when $A\not\subset p(\Xt)$.}
+
+\textbf{(c)} Given $(x_1,x_2)$ with evenly covered $U_1\ni x_1$, $U_2\ni x_2$: $U_1\times U_2$ is open and $(p_1\times p_2)^{-1}(U_1\times U_2)=p_1^{-1}(U_1)\times p_2^{-1}(U_2)=\bigsqcup_{i,j}\lift U_{1,i}\times\lift U_{2,j}$. These are open; if $(i,j)\neq(i',j')$ then one factor pair is disjoint, so the products are disjoint; and $p_1\times p_2$ restricts to $(p_1|)\times(p_2|)$, a homeomorphism onto $U_1\times U_2$\why{products of homeomorphisms}. $p_1\times p_2$ is continuous (components continuous).
+
+\textbf{(d)} Over $U_z\times U_w$ with $z=p(\theta)$, $w=p(\theta')$: the sheets are the open unit squares $(\theta+m-\frac12,\theta+m+\frac12)\times(\theta'+n-\frac12,\theta'+n+\frac12)$, $(m,n)\in\Z^2$.
+}
+{All three conditions (open, disjoint, homeomorphic) for the proposed sheets, in both parts. Common gap: in (a) forgetting to intersect with $\lift A$ (the sets $\lift U_i$ are not subsets of $\lift A$).}
+{(c) gives the covering $\R^2\to S^1\times S^1$; Problem 29 gets a torus as $\R^2/H$ from Prop.~1.40 instead.}
+
+% ---------- Solution 24 ----------
+\soldef{24}{
+\textbf{(a)} $p\lift f_i(y)=f(y)\in U$, so $\lift f_i(y)\in p^{-1}(U)$, the union of the sheets over $U$.
+
+\textbf{(b)} $N$ is open\why{continuity of $\lift f_1,\lift f_2$; sheets open} and contains $y$. For $y'\in N$: $\lift f_1(y'),\lift f_2(y')\in\lift U$ and $p\lift f_1(y')=f(y')=p\lift f_2(y')$; $p$ is injective on $\lift U$, so they are equal. So $N\subset E$; $E$ is open.
+
+\textbf{(c)} If $\lift U_1=\lift U_2$, injectivity of $p$ on it and $p\lift f_1(y)=p\lift f_2(y)$ would give $y\in E$. So $\lift U_1\neq\lift U_2$, and distinct sheets over $U$ are disjoint. $N=\lift f_1^{-1}(\lift U_1)\cap\lift f_2^{-1}(\lift U_2)$ is an open neighbourhood of $y$ on which $\lift f_1,\lift f_2$ take values in disjoint sets, so $N\cap E=\varnothing$. Hence $Y\setminus E$ is open.
+\care{Disjointness is only guaranteed for distinct sheets over the \emph{same} evenly covered $U$; that is why step (a) is there.}
+
+\textbf{(d)} $E$ is open, closed and nonempty, $Y$ connected, so $E=Y$\why{clopen criterion}. For deck transformations $\tau,\tau'$ with $\tau(\xt)=\tau'(\xt)$: both are lifts of $p:\Xt\to X$ ($p\tau=p=p\tau'$), and $\Xt$ is connected (path-connected), so $\tau=\tau'$. If $\tau(\xt)=\xt=\id(\xt)$ then $\tau=\id$.
+
+\textbf{(e)} $X$ a point, $\Xt$ two points (discrete), $Y=\{y_1,y_2\}$ discrete, $f$ constant. Lifts: both points to $\xt_1$, or $y_1\mapsto\xt_1$, $y_2\mapsto\xt_2$. They agree at $y_1$ only.
+}
+{Openness of $E$ and of its complement, each with the role of injectivity or disjointness stated; the connectedness conclusion; the deck-transformation corollary. Common gap: proving only that $E$ is open (that alone does not give $E=Y$).}
+{Prop.~1.34 is the uniqueness half of every lifting statement: it is used in Problems 27 and 28 and in Prop.~1.39.}
+
+% ---------- Solution 25 ----------
+\soldef{25}{
+\textbf{(a)} Let $\lift f_0$ be a loop at $\xt_0$ with $p_*[\lift f_0]=1$: there is a homotopy of loops $f_t$ from $p\lift f_0$ to the constant loop. By Prop.~1.30 it lifts to a homotopy $\lift f_t$ starting at $\lift f_0$. The paths $t\mapsto\lift f_t(0)$ and $t\mapsto\lift f_t(1)$ lift constant paths, so are constant at $\xt_0$: $\lift f_t$ is a homotopy of loops. $\lift f_1$ lifts a constant path, so is constant. Hence $[\lift f_0]=1$; $p_*$ is a homomorphism with trivial kernel, so injective.
+
+\textbf{(b)} If the lift $\lift\gamma$ of $\gamma$ at $\xt_0$ is a loop, $[\gamma]=p_*[\lift\gamma]\in H$. Conversely, if $[\gamma]=p_*[\lift g]$, let $\gamma_t$ be a homotopy of loops from $p\lift g$ to $\gamma$; lift it starting at $\lift g$. Endpoints stay at $\xt_0$ (lifts of constant paths), so the end $\lift\gamma_1$ is a lift of $\gamma$ from $\xt_0$ that is a loop; by uniqueness it is \emph{the} lift.
+
+\textbf{(c)} $\lift g(1)\in p^{-1}(x_0)$ as $p\lift g(1)=g(1)=x_0$. Suppose $H[g]=H[g']$, i.e.\ $[g']=[h][g]$ with $[h]\in H$; by (b) the lift $\lift h$ at $\xt_0$ is a loop. The path $\lift h\cdot\lift g$ is defined, continuous, projects to $h\cdot g$ and starts at $\xt_0$, so it is the lift of $h\cdot g$; it ends at $\lift g(1)$. Since $g'\simeq h\cdot g$, their lifts from $\xt_0$ end at the same point (lift the homotopy; the endpoint path lifts a constant path). So $\lift{g'}(1)=\lift g(1)$.
+\care{$\Phi$ is defined on cosets via a representative loop and its lift; well-definedness needs both ``homotopic loops have lifts with the same endpoint'' and ``multiplying by $h\in H$ on the left does not move the endpoint''. Each is a separate lifting argument.}
+
+\textbf{(d)} Surjective: for $\xt\in p^{-1}(x_0)$ choose a path $\lift g$ from $\xt_0$ to $\xt$ ($\Xt$ path-connected); $g=p\lift g$ is a loop and $\Phi(H[g])=\xt$. Injective: if $\lift g_1(1)=\lift g_2(1)$, then $\lift g_1\cdot\inv{\lift g_2}$ is the lift of $g_1\cdot\inv{g_2}$ from $\xt_0$ and is a loop, so $[g_1][g_2]^{-1}\in H$\why{(b)}, i.e.\ $H[g_1]=H[g_2]$. So the index equals $|p^{-1}(x_0)|$, the number of sheets (constant since $X$ is connected).
+
+\textbf{(e)} $p_n(e^{2\pi iks/n})=e^{2\pi iks}=\omega_k(s)$, the path is continuous and starts at $1$, so it is the lift. It ends at $e^{2\pi ik/n}$, which is $1$ iff $n\mid k$. So $H=\{[\omega_k]:n\mid k\}$, which is $n\Z$ under the isomorphism $k\mapsto[\omega_k]$, of index $n$; $p_n^{-1}(1)$ is the $n$ roots of unity.
+}
+{(a) via a lifted homotopy of \emph{loops} ending at a constant; (b) both directions; (c) the two-part well-definedness; (d) both injectivity and surjectivity. Common gap: defining $\Phi$ on elements $[g]$ instead of cosets and never checking it is constant on cosets.}
+{Prop.~1.32 converts counting sheets into group theory; Problem 30 uses it to translate ``2-sheeted'' into ``index 2''.}
+
+% ---------- Solution 26 ----------
+\soldef{26}{
+\textbf{(a)} $f_*(\pione(X,x_0))$ is a subgroup of $\pione(S^1,f(x_0))\cong\Z$\why{Thm 1.7, Prop.~1.5} and is finite (image of a finite set). The only finite subgroup of $\Z$ is $\{0\}$, so $f_*$ is trivial.
+
+\textbf{(b)} $p:\R\to S^1$ is a covering\why{Problem 11}. Choose $\xt_0\in p^{-1}(f(x_0))$. $X$ is path-connected and locally path-connected, and $f_*\pione(X,x_0)=\{1\}\subset p_*\pione(\R,\xt_0)$. By Prop.~1.33 there is $\lift f:X\to\R$ with $p\lift f=f$.
+
+\textbf{(c)} $F(x,t)=p((1-t)\lift f(x))$ is continuous\why{compositions}, $F(\cdot,0)=p\lift f=f$, $F(\cdot,1)=p(0)=(1,0)$. So $f$ is nullhomotopic.
+
+\textbf{(d)} The quasi-circle is not locally path-connected; Prop.~1.33 does not apply, and indeed the quotient map to $S^1$ does not lift although $\pione=0$.
+\care{Every hypothesis of Prop.~1.33 must be named: $Y$ path-connected \emph{and} locally path-connected, and the subgroup inclusion. (d) shows the second one is not decoration.}
+}
+{(a) with the finite-subgroup argument; (b) with all hypotheses of the lifting criterion checked; (c) the explicit homotopy. Common gap: ``$\pione(X)$ is finite and $\pione(S^1)$ is infinite, so $f_*=0$'' (true here, but the reason is torsion-freeness of $\Z$, not cardinality).}
+{Example: $\RP^n$ ($n\ge2$, Problem 28) admits no essential map to $S^1$.}
+
+% ---------- Solution 27 ----------
+\soldef{27}{
+\textbf{(a)} $p_1=p_2f$ gives $p_{1*}=p_{2*}f_*$, so $H_1=p_{2*}(f_*\pione(\Xt_1,\xt_1))\subset H_2$. $f^{-1}$ is continuous with $p_2=p_1f^{-1}$ and $f^{-1}(\xt_2)=\xt_1$, so $H_2\subset H_1$.
+
+\textbf{(b)} $\Xt_1$ is path-connected (hypothesis) and locally path-connected (covering of a locally path-connected space). $p_1:(\Xt_1,\xt_1)\to(X,x_0)$ is continuous with $p_{1*}\pione(\Xt_1,\xt_1)=H_1\subset H_2=p_{2*}\pione(\Xt_2,\xt_2)$. By Prop.~1.33 there is $\lift p_1:(\Xt_1,\xt_1)\to(\Xt_2,\xt_2)$ with $p_2\lift p_1=p_1$.
+
+\textbf{(c)} Symmetrically $\lift p_2$ with $p_1\lift p_2=p_2$, $\lift p_2(\xt_2)=\xt_1$. Then $p_1(\lift p_2\lift p_1)=p_2\lift p_1=p_1$: so $\lift p_2\lift p_1$ and $\id$ are both lifts of $p_1$ through $p_1$, agreeing at $\xt_1$; $\Xt_1$ is connected, so they are equal\why{Prop.~1.34}. Likewise $\lift p_1\lift p_2=\id$.
+\care{The uniqueness step needs a \emph{common} map being lifted ($p_1$) and the \emph{same} covering ($p_1$) for both lifts. Writing ``$\lift p_2\lift p_1$ fixes $\xt_1$, so it is the identity'' skips exactly this.}
+
+\textbf{(d)} $\lift p_1$ is continuous with continuous inverse $\lift p_2$, so a homeomorphism, and $p_2\lift p_1=p_1$: an isomorphism of coverings taking $\xt_1$ to $\xt_2$.
+
+\textbf{(e)} If $n=m$ the identity works. If $f$ is an isomorphism from $z\mapsto z^n$ to $z\mapsto z^m$, it restricts to a bijection of the fibres over $1$, which have $n$ and $m$ points; so $n=m$. (Equivalently via Prop.~1.37: the subgroups at the basepoints $1$ and $f(1)$ are $n\Z$ and $m\Z$, computed as in Problem 25(e).)
+}
+{Both directions; in (b) every hypothesis of Prop.~1.33; in (c) a correct application of Prop.~1.34. Common gap: building $\lift p_1$ and declaring it a homeomorphism without constructing an inverse.}
+{Prop.~1.37 is the uniqueness half of the classification (Thm 1.38); existence is Prop.~1.36.}
+
+% ---------- Solution 28 ----------
+\soldef{28}{
+\textbf{(a)} $\tau(x)=-x$ is continuous with $\tau\tau=\id$, so a homeomorphism, and $0\mapsto\id$, $1\mapsto\tau$ is a homomorphism $\Z_2\to\Homeo(S^n)$.
+
+\textbf{(b)} $U$ is open\why{continuity of $\langle\cdot,y\rangle$} and contains $y$; $\tau(U)=\{x:\langle x,y\rangle<0\}$ is disjoint from $U$. So $U\cap g(U)\neq\varnothing$ forces $g=\id$.
+
+\textbf{(c)} The orbits are $\{x,-x\}$, so $S^n/\Z_2=\RP^n$. $S^n$ is path-connected and locally path-connected, and $\pione(S^n)=0$ for $n\ge2$\why{Prop.~1.14}. By Prop.~1.40(c), $\Z_2\cong\pione(\RP^n)/p_*\pione(S^n)=\pione(\RP^n)$.
+
+\textbf{(d)} Two paths $\lift\gamma,\lift\gamma'$ from $y$ to $-y$ are homotopic\why{Prop.~1.6, $S^n$ simply-connected}; composing the homotopy with $p$ gives a homotopy of loops $\gamma\simeq\gamma'$ at $p(y)$. So $[\gamma]$ is independent of $\lift\gamma$. The lift of $\gamma$ at $y$ is $\lift\gamma$ (uniqueness), which ends at $-y\neq y$: not a loop, so $[\gamma]\notin p_*\pione(S^n,y)=\{1\}$\why{Prop.~1.31}. Hence $[\gamma]$ is the nontrivial element.
+
+\textbf{(e)} $z\mapsto z^2$ is continuous and constant on orbits, so it induces a continuous $\RP^1\to S^1$\why{quotient property}; it is surjective, and injective because $z^2=w^2$ iff $w=\pm z$. $\RP^1$ is compact (continuous image of $S^1$) and $S^1$ is Hausdorff, so it is a homeomorphism\why{compact-to-Hausdorff}. So $\pione(\RP^1)\cong\Z$. In (c), $\pione(S^1)\neq0$: Prop.~1.40(c) still holds, giving $\Z/2\Z\cong\Z_2$, but it no longer computes $\pione(\RP^1)$ itself.
+}
+{$(\ast)$ with an explicit neighbourhood; the use of Prop.~1.40(c) with its hypotheses; in (d) independence of the path and nontriviality via Prop.~1.31. Common gap: ``$S^n\to\RP^n$ is two-to-one, hence a 2-sheeted covering'': two-to-one is not enough, $(\ast)$ is what gives evenly covered sets.}
+{Hatcher Ex.~1.43; the same template computes $\pione$ of lens spaces.}
+
+% ---------- Solution 29 ----------
+\soldef{29}{
+\textbf{(a)} $g_{m,n}g_{m',n'}(x,y)=g_{m,n}((-1)^{n'}x+m',y+n')=((-1)^{n+n'}x+(-1)^nm'+m,\ y+n+n')=g_{m+(-1)^nm',\,n+n'}(x,y)$. $g_{0,0}=\id$ and $g_{m,n}^{-1}=g_{-(-1)^nm,\,-n}$. Each $g_{m,n}$ is continuous with continuous inverse, so $G$ is a group of homeomorphisms. Since $g_{m,n}(0,0)=(m,n)$, the label $(m,n)$ is determined by the map, so $g_{m,n}\mapsto n\bmod 2$ is a well-defined surjective homomorphism $G\to\Z_2$ (exponents add) with kernel $H$, so $H$ is a normal subgroup of index 2.
+
+\textbf{(b)} Let $U$ be an open disk of radius $\frac12$, and suppose $u,v=g_{m,n}(u)\in U$. Then $|v-u|<1$; comparing $y$-coordinates, $|n|<1$, so $n=0$; then $v-u=(m,0)$ and $|m|<1$, so $m=0$. So $g(U)\cap U\neq\varnothing\Rightarrow g=\id$.
+
+\textbf{(c)} $\R^2$ is path-connected, locally path-connected and simply-connected (convex), so by Prop.~1.40(c) $\pione(\R^2/G)\cong G$; $\R^2/G$ is the Klein bottle\why{given}. $g_{1,0}g_{0,1}=g_{1,1}$ but $g_{0,1}g_{1,0}=g_{-1,1}$, so $G$ is nonabelian.
+
+\textbf{(d)} \emph{Well defined.} If $x'=hx$ ($h\in H$) then $gh=h'g$ with $h'=ghg^{-1}\in H$ (normality), so $H(gx')=H(h'gx)=H(gx)$. If $g'=gh$ the same computation gives $H(g'x)=H(gx)$. Each $gH$ acts by a homeomorphism (the map $x\mapsto H(gx)$ is continuous and constant on $H$-orbits, so it descends by the quotient property; $g^{-1}H$ gives the inverse), and the action rule is inherited from $G$. \emph{$(\ast)$.} With $U$ as in (b), $V=\pi_H(U)$ is open since $\pi_H^{-1}(V)=\bigcup_{h\in H}h(U)$. If $gH\cdot V\cap V\neq\varnothing$, then $H(gu)=H(u')$ with $u,u'\in U$, so $gu=hu'$ for some $h\in H$, i.e.\ $h^{-1}g(U)\cap U\neq\varnothing$; by (b) $g=h\in H$. \emph{Orbit space.} $\R^2\to\R^2/H\to(\R^2/H)/(G/H)$ is a composite of quotient maps, hence a quotient map, and two points have the same image iff they lie in one $G$-orbit. So the orbit space is homeomorphic to $\R^2/G$\why{same fibres}.
+\care{Normality of $H$ is used twice: for the action of $G/H$ on $H$-orbits to be well defined, and implicitly for $G/H$ to be a group at all. For a non-normal subgroup there is no such action, and the covering $\R^2/H\to\R^2/G$ (which still exists) is not normal (Prop.~1.39, since $\R^2$ is simply connected).}
+
+\textbf{(e)} By Prop.~1.40(a),(b), $\R^2/H\to\R^2/G$ is a normal covering with deck group $G/H\cong\Z_2$ ($\R^2/H$ is path-connected as a continuous image of $\R^2$). The fibre over a point is a $G/H$-orbit, of size 2 since the action is free (by $(\ast)$). With the given identifications: the torus is a 2-sheeted normal covering of the Klein bottle.
+}
+{Group law by an explicit formula; $(\ast)$ for $G$ with an explicit radius; for $G/H$: well-definedness (two checks), $(\ast)$ via (b), identification of the orbit space via quotient maps with the same fibres. Common gap: asserting ``$\R^2/H\to\R^2/G$ is clearly a covering'' without producing the action and $(\ast)$.}
+{Hatcher Ex.~1.42 identifies the two orbit spaces with the torus and Klein bottle; Lee 12-9 asks for exactly such a $G$.}
+
+% ---------- Solution 30 ----------
+\soldef{30}{
+\textbf{(a)} $X$ satisfies the hypotheses of Thm 1.38, and connected coverings of a locally path-connected space are path-connected (Hatcher \S1.3). So connected coverings up to isomorphism correspond to conjugacy classes of subgroups. ``2-sheeted'' means index 2\why{Prop.~1.32}. Index-2 subgroups are normal, so each conjugacy class is a single subgroup.
+
+\textbf{(b)} $H$ of index 2 gives $F(a,b)\to F(a,b)/H\cong\Z_2$, surjective with kernel $H$. A surjection $\phi$ has $\ker\phi$ of index $|\Z_2|=2$ (first isomorphism theorem). If $\ker\phi=\ker\phi'=K$, both induce isomorphisms $F/K\to\Z_2$ which differ by an automorphism of $\Z_2$; $\mathrm{Aut}(\Z_2)$ is trivial, so $\phi=\phi'$. A homomorphism is any choice of $(\phi(a),\phi(b))\in\Z_2^2$, surjective iff not $(0,0)$: three index-2 subgroups.
+
+\textbf{(c)} A loop at $x_0$ representing $w\in F(a,b)$ (concatenate the circle loops) lifts at $0$ to the edge path labelled $w$, which ends at $\phi(w)$\why{given description, uniqueness of lifts}. It is a loop iff $\phi(w)=0$, so $p_*\pione(\Xt_\phi,0)=\ker\phi$\why{Prop.~1.31}. Pictures (vertices $0,1$): $\phi=(1,0)$: two $a$-edges forming a circle through $0,1$, a $b$-loop at each vertex. $\phi=(0,1)$: same with $a,b$ swapped. $\phi=(1,1)$: two $a$-edges and two $b$-edges, each pair forming a circle through $0$ and $1$. Each is connected since $\phi$ is surjective.
+
+\textbf{(d)} $\ker\phi$ is normal, so the covering is normal and its deck group is $N(H)/H=F(a,b)/\ker\phi\cong\Z_2$\why{Prop.~1.39}. The nontrivial deck transformation swaps the two vertices and maps each edge to the edge with the same label and orientation between the swapped vertices; it commutes with $p$.
+}
+{(a) with the normality of index-2 subgroups; (b) as a bijection (with the $\mathrm{Aut}(\Z_2)$ point); (c) a lifting argument identifying $p_*\pione$, not just a picture. Common gap: counting graphs up to homeomorphism (the $(1,0)$ and $(0,1)$ graphs are homeomorphic but are different coverings, as in Hatcher's table).}
+{In Hatcher's table of coverings of $S^1\vee S^1$, entry (1) is $\phi=(0,1)$ ($a$ acts trivially on the fibre, $b$ swaps) and entry (2) is $\phi=(1,1)$; $\phi=(1,0)$ is entry (1) with $a,b$ exchanged. The 3-sheeted part of Ex.~1.3.10 works the same way with homomorphisms to $\Sigma_3$ up to conjugation.}

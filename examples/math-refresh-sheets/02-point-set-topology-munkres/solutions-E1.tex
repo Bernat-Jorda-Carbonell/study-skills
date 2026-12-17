@@ -1,0 +1,134 @@
+% ============================ PART E (first half) solutions
+\partheading{Part E. Quotient maps and quotient spaces}
+
+\showprob{21}
+\block{Solution}
+\textbf{(a)} $p^{-1}(\emptyset)=\emptyset$ and $p^{-1}(A)=X$ are open in $X$, so $\emptyset,A\in\cT$.\why{axiom (1) for $X$} If $U_\alpha\in\cT$ for all $\alpha\in J$, then $p^{-1}(\bigcup_\alpha U_\alpha)=\bigcup_\alpha p^{-1}(U_\alpha)$\why{set identities} is a union of open sets of $X$, hence open\why{axiom (2) for $X$}; so $\bigcup U_\alpha\in\cT$. If $U_1,\dots,U_n\in\cT$, then $p^{-1}(U_1\cap\dots\cap U_n)=p^{-1}(U_1)\cap\dots\cap p^{-1}(U_n)$\why{set identities} is open\why{axiom (3) for $X$}; so $\bigcap U_i\in\cT$. Hence $\cT$ is a topology on $A$.
+
+\textbf{(b)} $p$ is surjective by hypothesis, and for $U\subseteq A$: $U\in\cT\Leftrightarrow p^{-1}(U)$ open in $X$, by the very definition of $\cT$. That is the definition of a quotient map.\why{Def.\ §22} Now let $\cT'$ be any topology on $A$ such that $p\colon X\to(A,\cT')$ is a quotient map. For $U\subseteq A$:
+\[U\in\cT'\iff p^{-1}(U)\text{ open in }X\iff U\in\cT,\qquad\text{\why{definition of quotient map for $\cT'$; definition of $\cT$}}\]
+so $\cT'=\cT$.
+
+\care{The quotient-map condition is an \emph{if and only if}. Uniqueness uses both directions: ``$\Rightarrow$'' (continuity) gives $\cT'\subseteq\cT$, ``$\Leftarrow$'' gives $\cT\subseteq\cT'$. With continuity alone, every topology coarser than $\cT$ (e.g.\ the indiscrete one) would qualify --- $\cT$ is the \emph{finest} topology making $p$ continuous, not the only one.}
+
+\textbf{(c)} The preimages are:
+\[\begin{array}{c|c|c}
+U & p^{-1}(U) & \text{open in }\R?\\\hline
+\emptyset & \emptyset & \text{yes}\\
+\{a\} & (0,\infty) & \text{yes}\\
+\{b\} & (-\infty,0) & \text{yes}\\
+\{c\} & \{0\} & \text{no}\\
+\{a,b\} & \R-\{0\}=(-\infty,0)\cup(0,\infty) & \text{yes}\\
+\{a,c\} & [0,\infty) & \text{no}\\
+\{b,c\} & (-\infty,0] & \text{no}\\
+\{a,b,c\} & \R & \text{yes}
+\end{array}\]
+The ``yes'' entries are open rays, their union, $\emptyset$ or $\R$, all open\why{facts about $\R$}. The ``no'' entries all contain $0$, and every open interval $(c,d)$ containing $0$ contains a positive number $d/2$ and a negative number $c/2$; neither $\{0\}$, $[0,\infty)$ nor $(-\infty,0]$ contains both, so no interval around $0$ lies inside them and they are not open\why{facts about $\R$}. Hence the quotient topology is
+\[\cT=\{\emptyset,\{a\},\{b\},\{a,b\},\{a,b,c\}\}.\]
+
+\care{``Open in $\R$'' must be decided at a specific point: for the three ``no'' cases the bad point is always $0$, the only point of the fibre $p^{-1}(\{c\})$. A set of the form $p^{-1}(U)$ with $c\in U$ contains $0$, so it is open only if it contains an interval around $0$, i.e.\ points of both other fibres.}
+
+\textbf{(d)} The only element of $\cT$ containing $c$ is $A$ itself (from the list in (c)). So every neighbourhood of $c$ contains $a$, and $a\ne c$ have no disjoint neighbourhoods: $A$ is not Hausdorff.\why{definition of Hausdorff}
+
+\block{What counts as complete}
+(a) all three axioms, each by a preimage identity; (b) the quotient property \emph{and} uniqueness via a two-sided equivalence; (c) all eight preimages with a reason for each ``no''; (d) a named pair of points that cannot be separated. Common gaps: in (b), showing only that $p$ is continuous for $\cT$; in (c), listing the topology without justifying why $\{c\}$, $\{a,c\}$, $\{b,c\}$ are excluded.
+
+\block{Remark}
+A quotient of a Hausdorff space need not be Hausdorff; Munkres §22 calls this one of the delicate points about quotient spaces (cf.\ Problem 30).
+
+%-------------------------------------------------------------------
+\showprob{22}
+\block{Solution}
+\textbf{(a)} (1)$\Rightarrow$(2): $C\subseteq p^{-1}(p(C))$ always\why{set identities}. Let $x\in p^{-1}(p(C))$; then $p(x)=p(c)$ for some $c\in C$. So $C$ intersects the fibre $p^{-1}(\{p(x)\})$ (it contains $c$), hence by (1) contains it; in particular $x\in C$. So $C=p^{-1}(p(C))$.
+(2)$\Rightarrow$(3): take $V=p(C)$.
+(3)$\Rightarrow$(1): let $C=p^{-1}(V)$ and suppose $C$ intersects $p^{-1}(\{y\})$ at a point $c$. Then $y=p(c)\in V$, so every $x$ with $p(x)=y$ has $p(x)\in V$, i.e.\ $p^{-1}(\{y\})\subseteq p^{-1}(V)=C$.\why{definition of fibre and preimage}
+
+\textbf{(b)} For $A\subseteq Y$, $p^{-1}(Y-A)=X-p^{-1}(A)$\why{set identities}. Hence
+\[A\text{ closed in }Y\iff Y-A\text{ open}\qquad\text{and}\qquad p^{-1}(A)\text{ closed in }X\iff p^{-1}(Y-A)\text{ open}.\]
+So ``[$U$ open $\Leftrightarrow p^{-1}(U)$ open] for all $U\subseteq Y$'' is the same statement as ``[$A$ closed $\Leftrightarrow p^{-1}(A)$ closed] for all $A\subseteq Y$'', via $U=Y-A$ (which runs over all subsets of $Y$ as $A$ does). Both sides assume $p$ surjective. This is (i).
+
+\textbf{(c)} If $V$ is open in $Y$, then $p^{-1}(V)$ is open (``$\Rightarrow$'' half of the definition): $p$ is continuous. Let $W$ be saturated and open. By (a), $p^{-1}(p(W))=W$, which is open, so $p(W)$ is open (``$\Leftarrow$'' half applied to $U=p(W)$).\why{definition of quotient map; (a)}
+
+\care{Without saturation this fails: $p^{-1}(p(W))$ can be strictly larger than $W$ and need not be open. A quotient map need not be an open map (Problem 25); the content of (c) is that it is ``open on saturated sets''.}
+
+\textbf{(d)} Let $U\subseteq Y$ with $p^{-1}(U)$ open, and put $W=p^{-1}(U)$. $W$ is saturated\why{(a), (3)$\Rightarrow$(1)} and open, so $p(W)$ is open by hypothesis. Since $p$ is surjective, $p(p^{-1}(U))=U$\why{set identities: equality because $p$ is surjective}. So $U=p(W)$ is open. Together with continuity (which gives ``$U$ open $\Rightarrow p^{-1}(U)$ open''), $p$ is a quotient map.
+
+\care{Surjectivity is used exactly here. For a non-surjective $p$, $p(p^{-1}(U))=U\cap p(X)$, which can be smaller than $U$; the argument then only shows $U\cap p(X)$ is open. This is why surjectivity is built into Munkres' definition of quotient map.}
+
+\textbf{(e)} \emph{Closed version:} $p$ (surjective) is a quotient map iff $p$ is continuous and $p(C)$ is closed for every saturated closed $C\subseteq X$. ($\Rightarrow$) $p$ is continuous by the ``$\Rightarrow$'' half of the definition of quotient map; and for saturated closed $C$, $p^{-1}(p(C))=C$ is closed\why{(a)}, so $p(C)$ is closed\why{(b), ``$\Leftarrow$''}. ($\Leftarrow$) Let $A\subseteq Y$ with $p^{-1}(A)$ closed. Then $C=p^{-1}(A)$ is saturated\why{(a)} and closed, so $p(C)=A$\why{surjectivity} is closed. With continuity ($A$ closed $\Rightarrow p^{-1}(A)=X-p^{-1}(Y-A)$ closed) we get the condition in (i), so $p$ is a quotient map by (b).
+
+\textbf{(f)} If $p$ is continuous, surjective and open, then $p(W)$ is open for \emph{every} open $W$, in particular every saturated open $W$; by (d), $p$ is a quotient map. If $p$ is continuous, surjective and closed, then $p(C)$ is closed for every closed $C$, in particular every saturated closed $C$; by (e), $p$ is a quotient map.
+
+\block{What counts as complete}
+The three equivalences in (a) (the step (1)$\Rightarrow$(2) is the one usually skipped); the complement bookkeeping in (b); both directions of the saturated-open criterion with the use of surjectivity named in (d); the closed analogue; and (f) as a two-line consequence. Typical incomplete answer: ``open maps are quotient maps since they send open sets to open sets'' --- one must still say why that implies [$p^{-1}(U)$ open $\Rightarrow U$ open], which is (d).
+
+\block{Remark}
+Criterion (iii) is sufficient, not necessary: Problem 25 gives a quotient map that is neither open nor closed, and there one uses (d) or a section instead.
+
+%-------------------------------------------------------------------
+\showprob{23}
+\block{Solution}
+\textbf{(a)} For $y\in Y$, $y=\id_Y(y)=p(f(y))$, so $p$ is surjective. Let $U\subseteq Y$ with $p^{-1}(U)$ open in $X$. Since $f$ is continuous, $f^{-1}(p^{-1}(U))$ is open in $Y$\why{definition of continuity}. But
+\[f^{-1}(p^{-1}(U))=(p\circ f)^{-1}(U)=\id_Y^{-1}(U)=U.\qquad\text{\why{preimage of a composite; $p\circ f=\id_Y$}}\]
+So $U$ is open. Conversely if $U$ is open, $p^{-1}(U)$ is open because $p$ is continuous. Hence $p$ is a quotient map.\why{Def.\ §22}
+
+\care{Three different inputs are used and each must be named: continuity of $p$ (for ``$\Rightarrow$''), continuity of $f$ (for ``$\Leftarrow$''), and $p\circ f=\id$ (for surjectivity and for $f^{-1}p^{-1}(U)=U$). A continuous $f$ with $f\circ p=\id_X$ instead would make $p$ injective, not surjective --- check the order of composition.}
+
+\textbf{(b)} Let $j\colon A\to X$ be the inclusion; it is continuous\why{Theorem 18.2(b)}. For $a\in A$, $r(j(a))=r(a)=a$\why{definition of retraction}, so $r\circ j=\id_A$. $r$ is continuous by definition of retraction. By (a) with $p=r$, $f=j$, $r$ is a quotient map.
+
+\textbf{(c)} $q\circ p$ is surjective, being a composite of surjections. For $U\subseteq Z$:
+\[U\text{ open in }Z\iff q^{-1}(U)\text{ open in }Y\iff p^{-1}(q^{-1}(U))\text{ open in }X,\]
+\noindent\hfill\why{$q$ quotient, applied to $U$; $p$ quotient, applied to $q^{-1}(U)$}\par
+and $p^{-1}(q^{-1}(U))=(q\circ p)^{-1}(U)$\why{preimage of a composite}. So $q\circ p$ is a quotient map.
+
+\care{The second equivalence applies the definition of ``$p$ quotient'' to the subset $q^{-1}(U)$ of $Y$; this is legitimate because the definition quantifies over \emph{all} subsets of $Y$, not only open ones. Each equivalence is a full ``iff'', so the chain gives both halves of the quotient condition at once.}
+
+\block{What counts as complete}
+(a) surjectivity derived from $p\circ f=\id$ and both halves of the quotient condition; (b) naming the inclusion as the section and checking $r\circ j=\id_A$; (c) surjectivity plus a chain of two genuine equivalences. Common gap in (a): proving only continuity of $p$ (which was given) and calling it a quotient map.
+
+\block{Remark}
+Part (a) is the quickest way to prove many concrete maps are quotient maps: Problems 25 and 28 use it.
+
+%-------------------------------------------------------------------
+\showprob{24}
+\block{Solution}
+\textbf{(a)} \emph{Surjective:} fix $y_0\in Y$ (possible since $Y\ne\emptyset$); for $x\in X$, $\pi_1(x,y_0)=x$. \emph{Continuous:} Theorem 18.4. \emph{Open:} Problem 6. By criterion (iii) (Problem 22), $\pi_1$ is a quotient map. If $Y=\emptyset$ then $X\times Y=\emptyset$ and $\pi_1$ is not surjective unless $X=\emptyset$; so the hypothesis is needed for surjectivity only.
+
+\textbf{(b)} Let $U\subseteq X$, $V\subseteq X'$. ``$\subseteq$'': $(p\times q)(u,v)=(p(u),q(v))\in p(U)\times q(V)$ for $(u,v)\in U\times V$. ``$\supseteq$'': a point of $p(U)\times q(V)$ has the form $(p(u),q(v))$ with $u\in U$, $v\in V$, and equals $(p\times q)(u,v)$ with $(u,v)\in U\times V$.\why{definition of $p\times q$}
+Now let $W\subseteq X\times X'$ be open. The sets $U\times V$ ($U$, $V$ open) form a basis of $X\times X'$\why{Def.\ §15}, so $W=\bigcup_\alpha(U_\alpha\times V_\alpha)$ with $U_\alpha,V_\alpha$ open\why{Lemma 13.1}. Then
+\[(p\times q)(W)=\bigcup_\alpha(p\times q)(U_\alpha\times V_\alpha)=\bigcup_\alpha p(U_\alpha)\times q(V_\alpha),\]
+\noindent\hfill\why{images commute with unions; the identity just proved}\par
+and each $p(U_\alpha)\times q(V_\alpha)$ is a basis element of $Y\times Y'$ because $p,q$ are open maps. A union of open sets is open, so $p\times q$ is an open map.
+
+\care{Images commute with unions but \emph{not} with intersections; that is why one reduces to basis elements via unions (Lemma 13.1) and computes the image of a product set directly. The identity $(p\times q)(U\times V)=p(U)\times q(V)$ needs both inclusions; ``$\supseteq$'' is the one that uses that $u$ and $v$ can be chosen independently.}
+
+\textbf{(c)} $p\times q$ is surjective: given $(y,y')$, choose $x$ with $p(x)=y$ and $x'$ with $q(x')=y'$; then $(p\times q)(x,x')=(y,y')$. It is continuous (Problem 16) and open (by (b)). By criterion (iii) (Problem 22), $p\times q$ is a quotient map.
+
+\block{What counts as complete}
+(a) an explicit preimage point (and hence the use of $Y\neq\emptyset$), and the three properties quoted; (b) both inclusions of the product-image identity, the reduction to basis elements, and why each $p(U_\alpha)\times q(V_\alpha)$ is open; (c) surjectivity checked. Common gap: in (c), quoting ``product of quotient maps is a quotient map'' --- that statement is false in general (see the Remark); openness is what makes it work.
+
+\block{Remark}
+Without openness the product of two quotient maps need not be a quotient map: Munkres §22, Example 7, shows that $p\times i$ fails, where $p$ is the quotient map of $\R$ that collapses $\Zp$ to a point and $i$ is the identity of $\Q$.
+
+%-------------------------------------------------------------------
+\showprob{25}
+\block{Solution}
+\textbf{(a)} $\pi_1\colon\R^2\to\R$ is continuous\why{Theorem 18.4}, so its restriction $q=\pi_1|_A$ is continuous\why{Theorem 18.2(d)}. For $x\in\R$, $(x,0)\in A$ (since $y=0$) and $q(x,0)=x$; so $q$ is surjective.
+
+\textbf{(b)} $(-1,1)\times(0,1)$ is open in $\R^2$\why{basis element of the product topology}, so $U=A\cap((-1,1)\times(0,1))$ is open in $A$\why{definition of subspace topology}. A point $(x,y)$ of $(-1,1)\times(0,1)$ has $y>0$, so $y\ne0$, so it lies in $A$ iff $x\ge0$. Hence $U=[0,1)\times(0,1)$. Then $q(U)=[0,1)$: ``$\subseteq$'' is clear, and for $x\in[0,1)$, $(x,\tfrac12)\in U$ maps to $x$. Finally $[0,1)$ is not open in $\R$: every open interval $(c,d)\ni0$ contains $c/2<0$, so none lies in $[0,1)$. So $q$ is not an open map.
+
+\care{``Open in $A$'' and ``open in $\R^2$'' are different. $U$ is open in $A$ but \emph{not} in $\R^2$ (it contains $(0,\tfrac12)$ but no disc around it). Openness of $q$ is a statement about sets open in the \emph{domain} $A$, so the subspace topology is the one to use.}
+
+\textbf{(c)} $F=\pi_1\cdot\pi_2$ with $\pi_1,\pi_2$ continuous\why{Theorem 18.4}, so $F$ is continuous\why{Theorem 21.5}. $\{1\}$ is closed in $\R$\why{facts about $\R$}, so $F^{-1}(\{1\})$ is closed in $\R^2$\why{Theorem 18.1(3)}, and $C=A\cap F^{-1}(\{1\})$ is closed in $A$\why{Theorem 17.2}. If $xy=1$ then $y\ne0$, so $(x,y)\in A$ forces $x\ge0$; also $x\ne0$. Hence $C=\{(x,1/x): x>0\}$ and $q(C)=(0,\infty)$ (each $x>0$ is $q(x,1/x)$). Every open interval $(c,d)$ containing $0$ contains $d/2>0$, a point of $(0,\infty)$; so $0\in\cl{(0,\infty)}$\why{Theorem 17.5(b)} but $0\notin(0,\infty)$. So $q(C)$ is not closed and $q$ is not a closed map.
+
+\care{Closedness of $C$ in $A$ is the step usually waved through (``the hyperbola is obviously closed''). The proof needs: continuity of $F$ (an actual theorem, Theorem 21.5), closedness of $\{1\}$, Theorem 18.1(3), and Theorem 17.2 to pass from $\R^2$ to $A$.}
+
+\textbf{(d)} \emph{Well defined:} $s(x)=(x,0)$ has second coordinate $0$, so $s(x)\in A$. \emph{Continuous:} as a map $\R\to\R^2$ its coordinates are $\id_\R$ and the constant $0$, both continuous\why{identity: $\id^{-1}(U)=U$; Theorem 18.2(a)}, so it is continuous\why{Theorem 18.4}; since its image lies in $A$, it is continuous as a map $\R\to A$\why{Theorem 18.2(e)}. \emph{Section:} $q(s(x))=q(x,0)=x$, so $q\circ s=\id_\R$. By Problem 23(a), $q$ is a quotient map.
+
+\care{The range restriction $\R\to A$ is not automatic: Theorem 18.2(e) is what lets you regard a continuous map into $\R^2$ with image in $A$ as a continuous map into the subspace $A$. Problem 23(a) needs $s$ continuous \emph{into the domain of $q$}, i.e.\ into $A$.}
+
+\block{What counts as complete}
+(a) continuity and surjectivity with a preimage point; (b) $U$ shown open in $A$, computed, and $q(U)$ shown not open at the point $0$; (c) $C$ shown closed in $A$ with the four ingredients named, and $q(C)$ shown not closed via a closure point; (d) $s$ well defined, continuous into $A$, and a section. Common gap: proving only (b) and (c) and then asserting ``but $q$ is a quotient map'' --- that is the part that needs an argument.
+
+\block{Remark}
+So the converse of criterion (iii) in Problem 22 fails: a quotient map need not be open or closed. The part $\{x<0\}$ of $\R$ is only reached by the $x$-axis, which is what the section exploits.

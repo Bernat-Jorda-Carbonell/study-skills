@@ -1,0 +1,29 @@
+\input{preamble}
+\input{problems}
+\newcommand{\solhead}[1]{%
+  \clearpage
+  \csname bys#1\endcsname
+  \begin{problem}[\csname title#1\endcsname]
+  \csname src#1\endcsname
+  \csname stmt#1\endcsname
+  \end{problem}
+  \csname use#1\endcsname
+  \block{Solution}}
+
+\title{Algebraic Topology, Lectures 7--11\\[2pt]\large Solutions, rigour notes, and what counts as complete}
+\author{\small Primary source: S.~Sagave, \emph{Algebraic Topology} lecture notes (2023), Lectures 7--11.\\
+\small Problem pools: 2017 course exercise sheets; Hatcher, \emph{Algebraic Topology};\\
+\small Lee, \emph{Introduction to Topological Manifolds} (2nd ed.)}
+\date{}
+
+\begin{document}
+\maketitle
+
+\meta{\textbf{How to use.} Do each problem on the sheet first (10--25 minutes each, using only its Before-you-start block). Then compare with the solution here. Every non-trivial inference carries a bracketed justification \textsf{\small[\dots]} citing the notes' numbering, or a standard fact stated in the Before-you-start block. The boxed \emph{Rigour notes} mark the steps where a short answer is commonly not a proof: continuity, well-definedness, injectivity/surjectivity, quotient maps and exactness. \emph{What counts as complete} lists what a full answer contains and the usual incomplete answers. The Before-you-start blocks and statements are repeated here so the document can be read on its own. Hints are only in the sheet.}
+
+\meta{\textbf{Tags for load-bearing claims.} Results of the notes are cited by number (\emph{proved} there unless the ingest file says otherwise). ``(standard)'' marks standard undergraduate facts stated in full in the Before-you-start blocks. ``Derived here'' marks facts proved in this document. ``Take as given'' marks facts used without proof (mostly concrete CW structures); the problem states them.}
+
+\input{sol-1}
+\input{sol-2}
+\input{sol-3}
+\end{document}

@@ -1,0 +1,133 @@
+% ============================ PART E (second half) solutions: Problems 26-30
+
+\showprob{26}
+\block{Solution}
+\textbf{(a)} $[0,1]=X\cap[0,1]$ and $[2,3]=X\cap[2,3]$, with $[0,1],[2,3]$ closed in $\R$ (complements $(-\infty,0)\cup(1,\infty)$ etc.\ are open); so both pieces are closed in $X$\why{Theorem 17.2}, and they cover $X$. On $[0,1]$, $p$ is the inclusion $[0,1]\to\R$ (continuous, Theorem 18.2(b)) with range restricted to $Y\supseteq[0,1]$\why{Theorem 18.2(e)}; here $[0,1]$ carries its topology as a subspace of $\R$, which is the same as its topology as a subspace of $X$\why{subspace of a subspace, Problem 5}, so this is continuity of the piece $[0,1]\subseteq X$ as the pasting lemma needs it (same for $[2,3]$). On $[2,3]$, $p$ is the restriction of $x\mapsto x-1$, which is continuous $\R\to\R$\why{Theorem 21.5: difference of the identity and a constant}, to $[2,3]$\why{Theorem 18.2(d)}, with range restricted to $[1,2]\subseteq Y$\why{Theorem 18.2(e)}. The pieces do not overlap, so the agreement condition is vacuous, and $p\colon X\to Y$ is continuous\why{pasting lemma, Theorem 18.3}. Surjective: $p([0,1])=[0,1]$ and $p([2,3])=[1,2]$, whose union is $[0,2]=Y$.
+
+\care{The pasting lemma needs the pieces to be closed \emph{in $X$} (here they are also open in $X$, so the open version works too). It also needs each piece to be continuous \emph{as a map into the same space $Y$}: that is why the range restriction (Theorem 18.2(e)) is written.}
+
+\textbf{(b)} Let $C$ be closed in $X$; write $C=D\cap X$ with $D$ closed in $\R$\why{Theorem 17.2}. Then $C\cap[0,1]=D\cap[0,1]$ and $C\cap[2,3]=D\cap[2,3]$ are closed in $\R$\why{Theorem 17.1: finite intersection of closed sets}. Since $C=(C\cap[0,1])\cup(C\cap[2,3])$ and images commute with unions\why{set identities}, the definition of $p$ gives
+\[p(C)=p(C\cap[0,1])\cup p(C\cap[2,3])=(C\cap[0,1])\cup\bigl((C\cap[2,3])-1\bigr),\]
+With $\tau(x)=x+1$, $\tau^{-1}(E)=\{x:x+1\in E\}=E-1$; $\tau$ is continuous\why{Theorem 21.5}, so $(C\cap[2,3])-1=\tau^{-1}(C\cap[2,3])$ is closed in $\R$\why{Theorem 18.1(3)}. So $p(C)$ is a union of two closed subsets of $\R$, hence closed in $\R$\why{Theorem 17.1}; as $p(C)\subseteq Y$, $p(C)=p(C)\cap Y$ is closed in $Y$\why{Theorem 17.2}. Thus $p$ is a continuous surjective closed map, hence a quotient map\why{quotient criterion (iii), Problem 22}.
+
+\care{``Closed in $Y$'' and ``closed in $\R$'' are different statements; the chain here is: closed in $X$ $\to$ (Theorem 17.2) a closed set of $\R$ cut down $\to$ closed in $\R$ $\to$ (Theorem 17.2) closed in $Y$. Writing ``$p$ obviously maps closed sets to closed sets'' skips exactly this chain.}
+
+\textbf{(c)} $[0,1)=X\cap(-1,1)$ and $[2,3]=X\cap(\tfrac32,4)$, so $U=X\cap\bigl((-1,1)\cup(\tfrac32,4)\bigr)$ is open in $X$\why{subspace topology; union of open sets}. $q=p|_U$ is continuous\why{Theorem 18.2(d)}, and surjective since $q([0,1))=[0,1)$ and $q([2,3])=[1,2]$. Next,
+\[q^{-1}([1,2])=\{x\in[0,1): x\in[1,2]\}\cup\{x\in[2,3]: x-1\in[1,2]\}=\emptyset\cup[2,3]=[2,3],\]
+and $[2,3]=U\cap(\tfrac32,4)$ is open in $U$\why{subspace topology}. But $[1,2]$ is not open in $Y$: if $[1,2]=Y\cap V$ with $V$ open in $\R$, then $1\in V$, so $(1-\delta,1+\delta)\subseteq V$ for some $\delta$ with $0<\delta\le2$\why{definition of the standard topology; shrink $\delta$ if needed}, and then $1-\tfrac\delta2\in Y\cap V=[1,2]$, which is false. So $[1,2]$ is a subset of $Y$ with open preimage under $q$ that is not open: $q$ is not a quotient map\why{definition of quotient map}.
+
+\care{Non-quotient-ness is shown by \emph{one} set $V\subseteq Y$ with $q^{-1}(V)$ open and $V$ not open. Both halves must be checked in the right space: $q^{-1}(V)$ open in the domain $U$ (not in $X$ or $\R$), and $V$ not open in $Y$ (not in $\R$ --- $[1,2]$ is not open in $\R$ either, but ``not open in $Y$'' is what is needed and needs its own argument).}
+
+\textbf{(d)} $p(U)=[0,1)\cup[1,2]=Y$, so $p^{-1}(p(U))=X\neq U$: the fibre $p^{-1}(\{1\})=\{1,2\}$ meets $U$ (in $2$) but is not contained in $U$ ($1\notin U$). So $U$ is open but not saturated, and Theorem 22.1(1) has a hypothesis that fails.\why{definition of saturated}
+
+\textbf{(e)} \emph{Continuity and surjectivity.} $q$ is the restriction of the continuous $p$ to $A$\why{Theorem 18.2(d)} with range restricted to $p(A)\supseteq q(A)$\why{Theorem 18.2(e)}; it is surjective onto $p(A)$ by construction. So if $V$ is open in $p(A)$, $q^{-1}(V)$ is open in $A$.
+
+\emph{The converse.} Let $V\subseteq p(A)$ with $q^{-1}(V)$ open in $A$. First,
+\[q^{-1}(V)=A\cap p^{-1}(V)=p^{-1}(V),\]
+because $p^{-1}(V)\subseteq p^{-1}(p(A))=A$\why{$V\subseteq p(A)$; $A$ saturated}. So $p^{-1}(V)$ is open in $A$, and $A$ is open in $X$, hence $p^{-1}(V)$ is open in $X$\why{Lemma 16.2}. Since $p$ is a quotient map, $V$ is open in $Y$\why{definition of quotient map}, so $V=V\cap p(A)$ is open in $p(A)$\why{subspace topology}. Hence $q$ is a quotient map.
+
+\care{Saturation is used exactly once, in $p^{-1}(V)\subseteq A$, i.e.\ to get $q^{-1}(V)=p^{-1}(V)$. In (c) this fails: $q^{-1}([1,2])=[2,3]$ but $p^{-1}([1,2])=\{1\}\cup[2,3]$, which is not open in $X$. Openness of $A$ is used exactly once, in Lemma 16.2. A proof in which neither hypothesis visibly appears is not a proof.}
+
+\block{What counts as complete}
+(a) closedness of the pieces in $X$ and range restriction before pasting; (b) an arbitrary closed $C$, its image computed, closedness in $\R$ justified and then transferred to $Y$; (c) openness of $U$ in $X$, of $[2,3]$ in $U$, and non-openness of $[1,2]$ in $Y$, each with a reason; (d) a fibre that witnesses non-saturation; (e) the identity $q^{-1}(V)=p^{-1}(V)$ with the saturation reason, Lemma 16.2, and the final passage from ``open in $Y$'' to ``open in $p(A)$''. Common gaps: in (c), saying ``$[1,2]$ is not open'' without saying in which space; in (e), stopping at ``$V$ is open in $Y$'': the claim is about the space $p(A)$, so the last line ($V=V\cap p(A)$ is open in $p(A)$ by the subspace topology) must be written.
+
+\block{Remark}
+The closed case of Theorem 22.1(1) is the same proof with ``closed'' throughout and the closed-set form of the quotient criterion; this is the full content of Lee's Lemma 3.17 as printed in the attached PDF.
+
+%-------------------------------------------------------------------
+\showprob{27}
+\block{Solution}
+\textbf{(a)} Let $Z$ be a space and $f\colon Y\to Z$ a map. If $f$ is continuous, then $f\circ p$ is continuous, since $p$ is continuous (part of being a quotient map)\why{Theorem 18.2(c)}. Conversely, let $f\circ p$ be continuous and $V\subseteq Z$ open. Then $p^{-1}(f^{-1}(V))=(f\circ p)^{-1}(V)$ is open in $X$\why{set identity; continuity of $f\circ p$}, so $f^{-1}(V)$ is open in $Y$\why{definition of quotient map, ``if'' half}. Hence $f$ is continuous. (This is Theorem 22.2 applied to $g=f\circ p$, which is constant on fibres of $p$.)
+
+\care{The ``if'' half of the definition of quotient map ($p^{-1}(U)$ open $\Rightarrow U$ open) is the only place where ``quotient'' rather than ``continuous'' is used. If $p$ were merely continuous, ``$f\circ p$ continuous $\Rightarrow f$ continuous'' can fail (e.g.\ $p=\id\colon\Rl\to\R$ and $f=\id\colon\R\to\Rl$: $f\circ p$ is continuous, $f$ is not).}
+
+\textbf{(b)} Take $Z=(Y,\cT)$ and $f=\id_Y$, which is continuous\why{identity maps}. By the characteristic property, $f\circ p=p$ is continuous.
+
+\textbf{(c)} Take $Z=(Y,\cT_q)$ and $f=\id\colon(Y,\cT)\to(Y,\cT_q)$. The composite $f\circ p$ is $p$ regarded as a map $X\to(Y,\cT_q)$; for $U\in\cT_q$, $(f\circ p)^{-1}(U)=p^{-1}(U)$ is open in $X$ by the very definition of $\cT_q$. So $f\circ p$ is continuous, hence $f$ is continuous\why{characteristic property}, i.e.\ $\cT_q\subseteq\cT$\why{identity-map fact}.
+
+\care{In (c) the space $Z$ is \emph{the same set} $Y$ with a possibly different topology. Every step must say which topology is meant: the identity map is not automatically continuous between two different topologies, and that is exactly what is being decided.}
+
+\textbf{(d)} By (b), $p\colon X\to(Y,\cT)$ is continuous, so for every $U\in\cT$ the set $p^{-1}(U)$ is open in $X$, i.e.\ $U\in\cT_q$\why{definition of $\cT_q$}. Hence $\cT\subseteq\cT_q$, and with (c), $\cT=\cT_q$. So $U\in\cT\Leftrightarrow U\in\cT_q\Leftrightarrow p^{-1}(U)$ open in $X$: $p$ (surjective by hypothesis) is a quotient map.
+
+\textbf{(e)} If $p$ has the characteristic property for $\cT_1$ and for $\cT_2$, then by (b)--(d) applied to each, $\cT_1=\cT_q=\cT_2$.
+
+\block{What counts as complete}
+(a) both implications, with the ``if'' half of the quotient definition named; (b)--(d) two inclusions of topologies, each obtained from an explicit choice of $Z$ and $f$ (or from continuity of $p$), with the topology on each copy of $Y$ named. Common incomplete answer: ``the characteristic property determines the open sets, so the topology is the quotient topology'' --- that is the claim; the proof is the two test maps.
+
+\block{Remark}
+This is the template behind Lee's Corollary 3.32 (uniqueness of quotient spaces) and Munkres' Corollary 22.3(a): two quotient maps with the same fibres give homeomorphic quotients, and one never needs to know what the open sets ``look like''.
+
+%-------------------------------------------------------------------
+\showprob{28}
+\block{Solution}
+\textbf{(a)} $\pi_1,\pi_2\colon\R^2\to\R$ are continuous\why{Theorem 18.4}, so $g=\pi_1+\pi_2\cdot\pi_2$ is continuous\why{Theorem 21.5}. For $t\in\R$, $g(t,0)=t$, so $g$ is surjective.
+
+\textbf{(b)} The class of $(x,y)$ is $\{(x',y'): x'+y'^2=x+y^2\}=g^{-1}(\{g(x,y)\})$, a fibre. Conversely each fibre $g^{-1}(\{z\})$ is nonempty (by surjectivity it contains some $(x,y)$), and is then the class of $(x,y)$. So the partition of $\R^2$ into $\sim_1$-classes is $\{g^{-1}(\{z\}): z\in\R\}$, and $\R^2/{\sim_1}$ (that partition with the quotient topology) is the space $X^*$ of Corollary 22.3.\why{definitions of $\sim_1$, fibre, quotient space}
+
+\care{Corollary 22.3 is about the partition into fibres of $g$. To use it for the quotient by $\sim_1$ you must check that the two partitions are \emph{the same collection of sets} --- both inclusions, including that every fibre is a class (this uses surjectivity: an empty fibre is not a class).}
+
+\textbf{(c)} $s=(\id_\R,0)$ has continuous coordinates\why{Theorem 18.2(a), identity continuous}, so $s$ is continuous\why{Theorem 18.4}; and $g(s(t))=t+0^2=t$. Since $g$ is continuous with continuous right inverse $s$, $g$ is a quotient map\why{right inverse criterion, Problem 23(a)}.
+
+\textbf{(d)} By Corollary 22.3(a), $g$ induces a bijective continuous $f\colon\R^2/{\sim_1}\to\R$, and since $g$ is a quotient map, $f$ is a homeomorphism. So $\R^2/{\sim_1}\cong\R$. The classes are the parabolas $\{(z-y^2,y): y\in\R\}$, one for each $z\in\R$; $f$ sends a parabola to the $x$-coordinate $z$ of its vertex.
+
+\textbf{(e)} $h$ is continuous as a map $\R^2\to\R$\why{Theorem 21.5, projections continuous}, and $h(\R^2)\subseteq[0,\infty)$, so $h\colon\R^2\to[0,\infty)$ is continuous\why{Theorem 18.2(e)}. It is surjective: for $t\ge0$, $h(\sqrt t,0)=t$. The $\sim_2$-classes are the fibres $h^{-1}(\{t\})$, $t\ge0$, exactly as in (b) (every fibre is nonempty by surjectivity).
+
+\textbf{(f)} Let $s'(t)=(\sqrt t,0)$. Its coordinates $t\mapsto\sqrt t$\why{square root, standard} and $t\mapsto0$\why{Theorem 18.2(a)} are continuous on $[0,\infty)$, so $s'\colon[0,\infty)\to\R^2$ is continuous\why{Theorem 18.4}, and $h(s'(t))=t$ for $t\ge0$. So $h\colon\R^2\to[0,\infty)$ is a quotient map\why{right inverse criterion}, and by Corollary 22.3(a), $\R^2/{\sim_2}\cong[0,\infty)$. The classes are the circles centred at the origin and the origin itself; $f$ sends a circle of radius $r$ to $r^2$.
+
+\care{The codomain matters. As a map $\R^2\to\R$, $h$ is not surjective, so it is not a quotient map at all, and Corollary 22.3 does not apply. Also, $s'$ is only a right inverse of $h$ \emph{on} $[0,\infty)$, and $\sqrt t$ is only defined there. With codomain $[0,\infty)$ (subspace topology) everything matches.}
+
+\block{What counts as complete}
+For each part: continuity and surjectivity of $g$ (resp.\ $h$ onto $[0,\infty)$); the identification ``classes = fibres''; a reason why $g$ (resp.\ $h$) is a \emph{quotient} map (here the continuous right inverse); then Corollary 22.3(a). Common incomplete answer: ``$g$ is constant on classes, so it induces a continuous bijection, hence a homeomorphism'' --- a continuous bijection need not be a homeomorphism (Problem 29(e)); the quotient property of $g$ is what upgrades it.
+
+\block{Remark}
+The ``continuous right inverse'' trick proves quotient-ness whenever every class meets a nicely parametrised slice (here the $x$-axis); it fails for $\R/\Z\to S^1$ (no continuous right inverse exists there, not proved here), which is why Problem 29 needs openness instead.
+
+%-------------------------------------------------------------------
+\showprob{29}
+\block{Solution}
+\textbf{(a)} As a map $\R\to\R^2$, $e$ has coordinates $t\mapsto\cos2\pi t$ and $t\mapsto\sin2\pi t$, continuous as composites of $t\mapsto2\pi t$\why{Theorem 21.5} with $\cos,\sin$\why{trigonometry; Theorem 18.2(c)}. So $e\colon\R\to\R^2$ is continuous\why{Theorem 18.4}; since $\cos^2+\sin^2=1$, $e(\R)\subseteq S^1$, so $e\colon\R\to S^1$ is continuous\why{Theorem 18.2(e)}. Surjective: given $(u,v)\in S^1$, pick $\theta$ with $(u,v)=(\cos\theta,\sin\theta)$; then $e(\theta/2\pi)=(u,v)$\why{trigonometry}.
+
+\textbf{(b)} $e(s)=e(t)\Leftrightarrow s-t\in\Z\Leftrightarrow s\sim t$\why{trigonometry}. So the fibre $e^{-1}(\{e(t)\})$ is the class $t+\Z$ of $t$; and every fibre is nonempty (surjectivity), hence a class. The classes are the fibres.
+
+\textbf{(c)} Each $w\in W$ lies in $W\cap(w-\tfrac12,w+\tfrac12)$, which is $W\cap(a,a+1)$ with $a=w-\tfrac12$; conversely each $W\cap(a,a+1)\subseteq W$. So $W=\bigcup_{a\in\R}(W\cap(a,a+1))$ and
+\[e(W)=\bigcup_{a\in\R}e\bigl(W\cap(a,a+1)\bigr).\qquad\why{images commute with unions}\]
+Fix $a$. $W\cap(a,a+1)$ is open in $(a,a+1)$\why{subspace topology}. Since $e_a\colon(a,a+1)\to S^1-\{e(a)\}$ is a homeomorphism\why{local inverses of $e$}, it sends open sets to open sets\why{image criterion for homeomorphisms, §18}, so $e(W\cap(a,a+1))=e_a(W\cap(a,a+1))$ is open in $S^1-\{e(a)\}$. As $S^1-\{e(a)\}$ is open in $S^1$, this set is open in $S^1$\why{Lemma 16.2}. A union of open sets is open, so $e(W)$ is open in $S^1$: $e$ is an open map.
+
+\care{Two separate things are being used about $e_a$: that it is a homeomorphism (so it maps open sets of $(a,a+1)$ to open sets \emph{of $S^1-\{e(a)\}$}), and that $S^1-\{e(a)\}$ is open in $S^1$ (so that ``open in the subspace'' becomes ``open in $S^1$'' by Lemma 16.2). Dropping the second fact leaves you with sets open in the wrong space. Note also that $e$ itself is not injective, so one cannot argue with a global inverse; the cover by intervals of length $1$ is what makes the argument local.}
+
+\textbf{(d)} $e$ is continuous, surjective and open, hence a quotient map\why{quotient criterion (iii)}. By (b) the space $X^*$ of fibres in Corollary 22.3 is $\R/{\sim}$ (same partition, both with the quotient topology). By Corollary 22.3(a), the induced bijection $\R/{\sim}\to S^1$, $[t]\mapsto e(t)$, is continuous and, $e$ being a quotient map, a homeomorphism.
+
+\care{The induced map $[t]\mapsto e(t)$ is \emph{well defined} only because $e$ is constant on classes, which is (b). Corollary 22.3 packages this, but if you write the map down yourself, say why it does not depend on the representative $t$.}
+
+\textbf{(e)} $W'=[0,\tfrac12)=[0,1)\cap(-1,\tfrac12)$ is open in $[0,1)$\why{subspace topology}. Since $e'$ is injective, every fibre is a single point, so every subset of $[0,1)$ is saturated\why{definition of saturated}. Suppose $e'(W')$ were open in $S^1$, say $e'(W')=O\cap S^1$ with $O$ open in $\R^2$. Since $e(1)=e(0)\in e'(W')$, the set $e^{-1}(O\cap S^1)$ is open in $\R$\why{continuity of $e$} and contains $1$, so it contains $1-\delta$ for some $0<\delta<\tfrac12$\why{definition of the topology generated by the basis of open intervals}. Then $e'(1-\delta)=e(1-\delta)\in O\cap S^1=e'(W')$, so $1-\delta\in W'$ by injectivity of $e'$; but $1-\delta>\tfrac12$. Contradiction. So $e'$ maps a saturated open set to a non-open set and is not a quotient map\why{quotient criterion (ii)}; in particular it is not a homeomorphism (a bijective quotient map would be one, and conversely).
+
+\block{What counts as complete}
+(a) continuity into $\R^2$ \emph{and} the range restriction to $S^1$, plus surjectivity; (b) classes $=$ fibres, both directions; (c) the decomposition of $W$, openness in the subspace, the homeomorphism step, and Lemma 16.2; (d) the quotient criterion and Corollary 22.3; (e) a specific saturated open set and a proof that its image is not open. Common gap: in (c), ``$e$ is a local homeomorphism, hence open'' with no account of which space the images are open in.
+
+\block{Remark}
+Lee writes the circle as $\R/\Z$ and uses exactly this to build the torus as $\R^2/\Z^2$; the contrast (e) is why $[0,1)\to S^1$ (Munkres §18 Example 6) cannot be used to define the topology of $S^1$.
+
+%-------------------------------------------------------------------
+\showprob{30}
+\block{Solution}
+\textbf{(a)} For $x\ne0$: $\{(x,0),(x,1)\}$. For $x=0$: $\{(0,0)\}$ and $\{(0,1)\}$, two distinct singleton classes (the ``two origins'').
+
+\textbf{(b)} \emph{$\sigma$ is a homeomorphism.} $\tilde\sigma\colon\R^2\to\R^2$, $\tilde\sigma(x,y)=(x,1-y)$, has continuous coordinates $\pi_1$ and $1-\pi_2$\why{Theorem 18.4, Theorem 21.5}, so it is continuous\why{Theorem 18.4}. It maps $X$ into $X$ (it swaps the two lines), so $\sigma=\tilde\sigma|_X\colon X\to X$ is continuous\why{Theorem 18.2(d),(e)}. Since $\sigma\circ\sigma=\id_X$, $\sigma$ is bijective with continuous inverse $\sigma$: a homeomorphism.
+
+\emph{Saturation of $W$.} A point $z\in X$ lies in $p^{-1}(p(W))$ iff its class meets $W$. If $z\in X_0$, its class is $\{z,\sigma(z)\}$, which meets $W$ iff $z\in W$ or $\sigma(z)\in W$, i.e.\ iff $z\in W$ or $z\in\sigma(W\cap X_0)$ (use $\sigma\circ\sigma=\id$ and $\sigma(X_0)=X_0$). If $z$ is an origin, its class is $\{z\}$, which meets $W$ iff $z\in W$. Hence $p^{-1}(p(W))=W\cup\sigma(W\cap X_0)$.\why{definition of saturated / fibres}
+
+\emph{Openness.} $X_0=X\cap\bigl((\R-\{0\})\times\R\bigr)$ and $(\R-\{0\})\times\R$ is open in $\R^2$\why{product topology}, so $X_0$ is open in $X$, and so is $W\cap X_0$. Its image under the homeomorphism $\sigma$ is open in $X$\why{image criterion for homeomorphisms, §18}. So $p^{-1}(p(W))$ is open in $X$, and since $p$ is a quotient map, $p(W)$ is open in $X/{\sim}$\why{definition of quotient map}. So $p$ is an open map.
+
+\care{To show $p(W)$ open you must look at $p^{-1}(p(W))$, which is in general \emph{bigger} than $W$ (here it adds the mirror image). Writing ``$p^{-1}(p(W))=W$'' is the classic error; it is true only for saturated $W$. Notice also that removing the two origins before reflecting is necessary: $\sigma$ of the origin $(0,0)$ is $(0,1)$, which is \emph{not} in the class of $(0,0)$.}
+
+\textbf{(c)} $p^{-1}(U_0)$ is open in $X$\why{$p$ continuous} and contains $(0,0)$. Write $p^{-1}(U_0)=X\cap O_0$ with $O_0$ open in $\R^2$\why{subspace topology}; then $O_0$ contains a basis element $(a,b)\times(c,d)\ni(0,0)$\why{Theorem 15.1: the rectangles $(a,b)\times(c,d)$ form a basis of $\R^2$; definition of the generated topology}. With $\varepsilon_0=\min(-a,b)>0$, $(-\varepsilon_0,\varepsilon_0)\times\{0\}\subseteq X\cap O_0=p^{-1}(U_0)$. Likewise there is $\varepsilon_1>0$ with $(-\varepsilon_1,\varepsilon_1)\times\{1\}\subseteq p^{-1}(U_1)$. Let $\varepsilon=\min(\varepsilon_0,\varepsilon_1)$ and $x=\varepsilon/2\ne0$. Then $(x,0)\in p^{-1}(U_0)$ and $(x,1)\in p^{-1}(U_1)$, so $p(x,0)\in U_0$ and $p(x,1)\in U_1$; but $p(x,0)=p(x,1)$ since $x\ne0$. So $U_0\cap U_1\ne\emptyset$. The points $p(0,0)\ne p(0,1)$ (distinct classes by (a)) have no disjoint neighbourhoods, so $X/{\sim}$ is not Hausdorff\why{definition of Hausdorff}.
+
+\care{The argument must start from \emph{arbitrary} neighbourhoods $U_0,U_1$ in the quotient and pull them back --- this is the only access to open sets of a quotient. Showing that two particular neighbourhoods meet proves nothing. And the two points must be shown distinct in the quotient, otherwise there is nothing to separate.}
+
+\textbf{(d)} If $g\colon X\to Z$ were a continuous surjection onto a Hausdorff $Z$ with fibres exactly the $\sim$-classes, then $X^*=X/{\sim}$ would be Hausdorff\why{Corollary 22.3(b)}, contradicting (c).
+
+\block{What counts as complete}
+(a) the two kinds of classes; (b) $\sigma$ continuous with continuous inverse, the saturation formula proved pointwise, openness of $X_0$, and the quotient definition applied to $p(W)$; (c) arbitrary neighbourhoods, their preimages, explicit $\varepsilon$, an explicit common point; (d) one sentence. Common gap: in (c), saying ``every neighbourhood of either origin contains small intervals on both lines'' without the pull-back to $X$ and the basis element of $\R^2$.
+
+\block{Remark}
+With (b), $p$ restricted to $(\R\times\{0\})$ is an open injective continuous map onto an open set, which is how one shows the space is locally homeomorphic to $\R$ (Lee's other parts, outside this sheet): locally Euclidean and second countable, yet not Hausdorff.

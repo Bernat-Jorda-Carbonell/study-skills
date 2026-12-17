@@ -1,0 +1,19 @@
+\input{preamble}
+\input{problems}
+\input{solsrc}
+\begin{document}
+\begin{center}
+{\LARGE Groups, quotients, free groups, abelianization}\\[4pt]
+{\large Refresh sheet 01 \textemdash{} solutions}\\[2pt]
+Primary source: P.~Aluffi, \emph{Algebra: Chapter 0}, Ch.~II (with Ch.~I and \S IV.3.3). Problem pool: Dummit \& Foote, \emph{Abstract Algebra}, Part I.
+\end{center}
+
+\section*{How to use}
+Do \texttt{sheet.pdf} first. Each problem below repeats the Before-you-start block and statement, then gives a step-by-step solution in which every inference is tagged with its justification in brackets, \textsf{\small[like this]}. Boxed \textbf{rigour notes} sit at the steps where a short answer is usually not a proof. ``What counts as complete'' lists what a full answer contains and the typical gaps. Labels: \emph{derived here} = a short glue argument not in the books; \emph{(invented)} = problem not taken from either book.
+
+\newcount\pn \pn=1
+\loop
+  \BYS{\the\pn}\Statement{\the\pn}\UseHints{\the\pn}\Sol{\the\pn}
+  \advance\pn by 1
+\ifnum\pn<30 \repeat
+\end{document}

@@ -1,0 +1,64 @@
+\input{preamble}
+\newcommand{\block}[1]{\par\medskip\noindent\textbf{#1.}\ }
+\begin{document}
+\begin{center}\Large Sample: Problem 1 in the new format\end{center}
+\meta{Sheet version first (statement, definitions, results to use, hints), then the solution version (adds the solution and ``What counts as complete''). In the real documents the sheet version omits the last two blocks.}
+
+\section*{Sheet version}
+
+\begin{problem}[Linearization and homology of direct sums]
+\leavevmode
+\begin{enumerate}
+\item Let $M$ be a set and $B$ an abelian group. Show that every map of sets $f\colon M\to B$ extends uniquely to a group homomorphism $\tilde f\colon\Z[M]\to B$ with $\tilde f(x)=f(x)$ for all $x\in M$.
+\item Let $(C^j)_{j\in J}$ be chain complexes. Show that the levelwise direct sum $\bigoplus_jC^j$ is a chain complex and that the inclusions $C^j\to\bigoplus_jC^j$ induce an isomorphism $\bigoplus_jH_n(C^j)\to H_n\bigl(\bigoplus_jC^j\bigr)$ for every $n$.
+\item Show that an isomorphism of chain complexes induces isomorphisms on all homology groups.
+\end{enumerate}
+\end{problem}
+
+\block{Definitions}
+\begin{itemize}[leftmargin=*,nosep]
+\item \emph{$A$-linearization} (Def 1.10): $A[M]=\{f\colon M\to A\mid f(x)\ne0\text{ for only finitely many }x\}$, with $(f+g)(x)=f(x)+g(x)$ and neutral element the zero function. For $x\in M$ we write $x$ also for the function that is $1$ at $x$ and $0$ elsewhere; so every element is written $\sum_{x}a_x\,x$ with $a_x=f(x)$.
+\item \emph{Group homomorphism}: $h\colon G\to H$ with $h(g+g')=h(g)+h(g')$. (Then automatically $h(0)=0$ and $h(-g)=-h(g)$.)
+\item \emph{Chain complex} (Def 2.6): abelian groups $C_n$, $n\ge0$, with $\partial_n\colon C_n\to C_{n-1}$ ($n\ge1$) such that $\partial_{n-1}\partial_n=0$. \emph{Chain map} (Def 2.10): $g_n\colon C_n\to D_n$ with $\partial^D_ng_n=g_{n-1}\partial^C_n$. \emph{Isomorphism of chain complexes}: a chain map $g$ for which there is a chain map $h$ in the other direction with $hg=\id$, $gh=\id$ (equivalently: a chain map with every $g_n$ bijective; see (c)).
+\item \emph{Homology} (Def 2.7): $H_n(C)=\ker\partial_n/\im\partial_{n+1}$ for $n\ge1$, $H_0(C)=C_0/\im\partial_1$.
+\item \emph{Direct sum} of abelian groups: $\bigoplus_jG_j=\{(g_j)_j:g_j\in G_j,\ g_j=0\text{ for all but finitely many }j\}$, componentwise addition. The \emph{levelwise direct sum} of chain complexes is $(\bigoplus_jC^j)_n=\bigoplus_jC^j_n$ with $\partial(c_j)_j=(\partial^jc_j)_j$.
+\item \emph{Induced map on homology} (Lemma 2.11): a chain map $g$ induces $H_n(g)\colon H_n(C)\to H_n(D)$, $[x]\mapsto[g_n(x)]$.
+\end{itemize}
+
+\block{Use}
+\begin{itemize}[leftmargin=*,nosep]
+\item (a) Only the definitions. A homomorphism out of a group is determined by its values on a generating set; here the generating set is $M\subseteq\Z[M]$, since $\sum a_xx$ is a finite $\Z$-linear combination of elements of $M$.
+\item (b) For a family of homomorphisms $\varphi_j\colon G_j\to G'_j$ and $\varphi=\bigoplus_j\varphi_j$: $\ker\varphi=\bigoplus_j\ker\varphi_j$ and $\im\varphi=\bigoplus_j\im\varphi_j$ (check componentwise). For subgroups $N_j\le G_j$: $\bigoplus_jG_j/\bigoplus_jN_j\cong\bigoplus_j(G_j/N_j)$ via $[(g_j)_j]\mapsto([g_j])_j$.
+\item (c) Functoriality of $H_n$ (Lemma 2.11 and the remark after it): $H_n(g\circ h)=H_n(g)\circ H_n(h)$ and $H_n(\id_C)=\id_{H_n(C)}$.
+\end{itemize}
+
+\block{Hints}
+(a) Define $\tilde f$ by the only possible formula, then check three things separately: well-defined, additive, agrees with $f$ on $M$. Uniqueness is a one-liner from ``determined on generators''.
+(b) Do it in three steps: $\partial\partial=0$ componentwise; identify cycles and boundaries of the sum as sums of cycles and boundaries; apply the quotient-of-sums fact. Finally say why the resulting map is the one induced by the inclusions.
+(c) If $g$ has a chain-map inverse $h$, apply $H_n$ to $hg=\id$ and $gh=\id$. If you only know each $g_n$ is bijective, first show the levelwise inverse is a chain map.
+
+\section*{Solution version (additional blocks)}
+
+\begin{solution}
+(a) \emph{Existence.} For $\sum_xa_xx\in\Z[M]$ (finitely many $a_x\ne0$) set $\tilde f(\sum a_xx)=\sum a_xf(x)\in B$. This is well defined because the coefficients $a_x$ are uniquely determined by the element (they are its values as a function $M\to\Z$). It agrees with $f$ on $M$: the element $x$ has $a_x=1$ and all other coefficients $0$, so $\tilde f(x)=f(x)$. It is additive: by definition of addition in $\Z[M]$, $(\sum a_xx)+(\sum b_xx)=\sum(a_x+b_x)x$, hence $\tilde f$ of the sum is $\sum(a_x+b_x)f(x)=\sum a_xf(x)+\sum b_xf(x)$.
+
+\emph{Uniqueness.} Let $g\colon\Z[M]\to B$ be any homomorphism with $g(x)=f(x)$ for $x\in M$. Since $\sum a_xx$ is a finite sum of the elements $\pm x$, additivity gives $g(\sum a_xx)=\sum a_xg(x)=\sum a_xf(x)=\tilde f(\sum a_xx)$.
+
+(b) Write $C=\bigoplus_jC^j$. \emph{Chain complex:} $\partial\partial(c_j)_j=(\partial^j\partial^jc_j)_j=(0)_j=0$. \emph{Cycles and boundaries:} since $\partial_n=\bigoplus_j\partial^j_n$, the kernel/image fact gives $\ker\partial_n=\bigoplus_j\ker\partial^j_n$ and $\im\partial_{n+1}=\bigoplus_j\im\partial^j_{n+1}$. \emph{Quotient:} by the quotient-of-sums fact,
+\[H_n(C)=\frac{\bigoplus_j\ker\partial^j_n}{\bigoplus_j\im\partial^j_{n+1}}\ \cong\ \bigoplus_j\frac{\ker\partial^j_n}{\im\partial^j_{n+1}}=\bigoplus_jH_n(C^j),\qquad[(z_j)_j]\mapsto([z_j])_j.\]
+(For $n=0$ read $\ker\partial_0=C_0$.) \emph{It is the right map:} the inclusion $\mathrm{in}_j\colon C^j\to C$ is a chain map, and $H_n(\mathrm{in}_j)[z]=[(0,\dots,z,\dots,0)]$, which under the displayed isomorphism goes to $(0,\dots,[z],\dots,0)$, i.e.\ to the inclusion of the $j$-th summand. So the map induced by the inclusions is the inverse of the displayed isomorphism.
+
+(c) Let $g\colon C\to D$ be an isomorphism of chain complexes with inverse chain map $h$. By functoriality $H_n(h)H_n(g)=H_n(hg)=H_n(\id_C)=\id$ and $H_n(g)H_n(h)=H_n(gh)=\id$, so $H_n(g)$ is a bijective homomorphism with inverse $H_n(h)$. If one only knows that each $g_n$ is bijective, let $h_n=g_n^{-1}$; then $\partial^Ch_n=h_{n-1}g_{n-1}\partial^Ch_n=h_{n-1}\partial^Dg_nh_n=h_{n-1}\partial^D$, so $h$ is a chain map and the above applies.
+\end{solution}
+
+\block{What counts as complete}
+\begin{itemize}[leftmargin=*,nosep]
+\item (a) A full answer has four separate checks: well-defined, agrees with $f$, \emph{additive}, unique. Writing down the formula and proving uniqueness is \emph{not} enough: uniqueness only says ``if a homomorphism exists it is this one''; existence is the additivity check. It is a one-line check here, but it is the step that fails for non-free groups (e.g.\ there is no homomorphism $\Z/2\to\Z$ sending the generator to $1$), so it must be present.
+\item (b) Three things must be visible: (i) $\partial\partial=0$ for the sum; (ii) cycles/boundaries of the sum are the sums of cycles/boundaries -- an answer that jumps from ``homology is defined levelwise'' to the conclusion has skipped this; (iii) that the isomorphism obtained is the one \emph{induced by the inclusions}, not just some abstract isomorphism (the problem asks for a specific map). Any one of the three missing is a gap.
+\item (c) Two lines suffice \emph{if} you use functoriality explicitly; an answer saying ``clear since $g$ is bijective in each degree'' is not enough, because bijectivity of $g_n$ does not by itself give bijectivity of $[x]\mapsto[g_n(x)]$ (that needs $g$ to respect cycles and boundaries both ways, which is exactly what ``the inverse is a chain map'' provides).
+\end{itemize}
+
+\begin{remark}
+(a) says $\Z[M]$ is the \emph{free abelian group} on $M$; it is why one must linearize before taking alternating sums (Lecture 1, motivating example). (b) is the step hidden in Lemma 2.14 (homology of disjoint unions).
+\end{remark}
+\end{document}

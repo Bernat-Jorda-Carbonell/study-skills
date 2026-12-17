@@ -1,0 +1,135 @@
+% ================= Solutions 1-9 =================
+\showprob{1}
+\begin{solution}
+\textbf{(a)} Let $U,V$ separate $(X,\mathcal T)$. Then $U,V\in\mathcal T\subset\mathcal T'$, so they are $\mathcal T'$-open\why{def.\ of finer}. Disjointness, nonemptiness and $U\cup V=X$ are statements about sets and do not depend on the topology. So $U,V$ separate $(X,\mathcal T')$.
+
+\textbf{(b)} Contrapositive of (a): if $(X,\mathcal T)$ is not connected, it has a separation, which by (a) is a separation of $(X,\mathcal T')$, so $(X,\mathcal T')$ is not connected.
+
+\textbf{(c)} Every subset is discrete-open, so $\mathcal T\subset\mathcal T'$. $(\R,\mathcal T)$ is connected\why{Cor 24.2}. In $(\R,\mathcal T')$, $U=\{0\}$ and $V=\R-\{0\}$ are open, disjoint, nonempty, with union $\R$: a separation. So connectedness in the coarser $\mathcal T$ does not give connectedness in the finer $\mathcal T'$.
+\care{Get the direction right: a finer topology has \emph{more} open sets, hence more candidate separations, so it is \emph{harder} to be connected. Connectedness passes from finer to coarser. ``Connected in one, so connected in the other'' without saying which is not an answer.}
+\end{solution}
+\block{What counts as complete} (a) must name the single condition that involves the topology and use $\mathcal T\subset\mathcal T'$ for it. (b) must be stated as a contrapositive (or equivalent). (c) needs both a reason why the standard $\R$ is connected (cite Cor 24.2, not ``obviously'') and an explicit discrete separation.
+\begin{remark}Connectedness passes from finer to coarser topologies (it is harder to be connected in a finer topology); compactness behaves the same way (Problem 14).\end{remark}
+\clearpage
+
+\showprob{2}
+\begin{solution}
+\textbf{(a)} $B_1=A_1$ is connected. Suppose $B_n$ connected. Pick $p\in A_n\cap A_{n+1}$ (nonempty by hypothesis). Since $A_n\subset B_n$, $p\in B_n\cap A_{n+1}$. So $\{B_n,A_{n+1}\}$ is a collection of connected subspaces of $X$ with the common point $p$, and $B_{n+1}=B_n\cup A_{n+1}$ is connected\why{Thm 23.3}.
+
+\textbf{(b)} Pick $q\in A_1$ ($A_1\ne\emptyset$ since $A_1\cap A_2\neq\emptyset$). $q\in A_1\subset B_n$ for every $n$. $\bigcup B_n\subset\bigcup A_n$ since each $B_n$ is a union of $A_k$'s; $\bigcup A_n\subset\bigcup B_n$ since $A_n\subset B_n$.
+
+\textbf{(c)} $\{B_n\}$ consists of connected subspaces with the common point $q$, so $\bigcup B_n=\bigcup A_n$ is connected\why{Thm 23.3}.
+
+\textbf{(d)} Thm 23.3 needs one point common to \emph{all} the sets; here only consecutive sets meet. E.g.\ $[0,1],[1,2],[2,3]$: $[0,1]\cap[2,3]=\emptyset$, so no common point, yet the union is connected. The $B_n$ manufacture a common point.
+\care{``$A_n$ and $A_{n+1}$ overlap, so the union is connected by Thm 23.3'' is the typical gap: Thm 23.3 has a \emph{common point} hypothesis, not pairwise intersection. The induction in (a) is exactly what bridges it.}
+\end{solution}
+\block{What counts as complete} An induction with a named common point at each step; a single point common to all $B_n$; equality of the two unions. An answer applying Thm 23.3 directly to $\{A_n\}$ is incorrect, not just incomplete.
+\begin{remark}The same chain trick proves that a space is connected if any two points can be joined by a finite chain of connected sets with consecutive overlaps.\end{remark}
+\clearpage
+
+\showprob{3}
+\begin{solution}
+\textbf{(a)} $P\cap Q\subset A\cap(X-A)=\emptyset$; $P\cup Q=C\cap(A\cup(X-A))=C$; both nonempty by hypothesis.
+
+\textbf{(b)} Let $x\in P$ be a limit point of $Q$. Then $x\in\ol Q$\why{Thm 17.6}, and $Q\subset X-A$ gives $\ol Q\subset\ol{X-A}$\why{monotonicity of closure}. Also $x\in A\subset\ol A$. So $x\in\ol A\cap\ol{X-A}=\Bd A$, and $x\in C$: contradicts $C\cap\Bd A=\emptyset$.
+
+\textbf{(c)} Let $x\in Q$ be a limit point of $P$. Then $x\in\ol P\subset\ol A$\why{Thm 17.6, monotonicity}, and $x\in X-A\subset\ol{X-A}$. So $x\in C\cap\Bd A$, contradiction.
+
+\textbf{(d)} By (a)--(c), $P,Q$ are disjoint nonempty sets with union $C$, neither containing a limit point of the other, i.e.\ a separation of $C$\why{Lemma 23.1}. This contradicts connectedness of $C$. Hence $C\cap\Bd A\neq\emptyset$.
+\care{Lemma 23.1 is used because $P$, $Q$ are \emph{not} given as open sets of $C$; you cannot write ``$P$, $Q$ are open in $C$'' without proof ($A$ is an arbitrary subset, not open). The limit-point form lets you work with closures in $X$ directly. Note also that ``limit point'' in Lemma 23.1 is in $X$; Thm 17.6 is the bridge from ``limit point'' to ``closure''.}
+\end{solution}
+\block{What counts as complete} Both directions (b) and (c); the explicit membership $x\in\ol A$ \emph{and} $x\in\ol{X-A}$ in each; citing Lemma 23.1 (or proving $P$, $Q$ open in $C$, which needs the same work). A common gap: proving only (b) ``by symmetry'' without checking that the symmetry swaps $A$ and $X-A$ consistently (it does, since $\Bd A=\Bd(X-A)$ -- that should be said).
+\begin{remark}Taking $X=\R$, $A=(-\infty,c)$: a connected set containing points on both sides of $c$ contains $c$ -- the IVT in disguise.\end{remark}
+\clearpage
+
+\showprob{4}
+\begin{solution}
+\textbf{(a)} $i_x\colon Y\to X\times Y$, $i_x(y)=x\times y$, has coordinate functions the constant $x$ and $\mathrm{id}_Y$, both continuous\why{Thm 18.2(a)}, so $i_x$ is continuous\why{Thm 18.4}. Its image is $x\times Y$, which is therefore connected\why{Thm 23.5}. Likewise $X\times y$ is the image of $x\mapsto x\times y$.
+
+\textbf{(b)} $a,b$ exist because $A\ne X$, $B\neq Y$. If $x\notin A$, then for every $y$, $x\times y\notin A\times B$ (membership needs $x\in A$), so $x\times Y\subset Z$. Symmetrically, $y\notin B\Rightarrow X\times y\subset Z$.
+
+\textbf{(c)} $L_x$: $x\times Y$ and $X\times b$ are connected by (a) and share $x\times b$, so $L_x$ is connected\why{Thm 23.3}. $x\times Y\subset Z$ since $x\notin A$, $X\times b\subset Z$ since $b\notin B$\why{(b)}. $a\times b\in X\times b\subset L_x$. $M_y$: $X\times y$ and $a\times Y$ share $a\times y$; both lie in $Z$ ($y\notin B$, $a\notin A$); $a\times b\in a\times Y\subset M_y$.
+
+\textbf{(d)} ``$\supset$'': all $L_x,M_y\subset Z$ by (c). ``$\subset$'': if $x\times y\in Z$ then $x\notin A$ or $y\notin B$. In the first case $x\times y\in x\times Y\subset L_x$; in the second $x\times y\in X\times y\subset M_y$. So $Z$ is a union of connected subspaces all containing $a\times b$, hence connected\why{Thm 23.3}.
+\care{Continuity of $i_x$ is not ``obvious from the picture'': it is Thm 18.4 applied to two continuous coordinate functions. Also, ``$x\times Y\cong Y$'' is more than you need -- connectedness only requires $x\times Y$ to be a continuous image of $Y$.}
+\end{solution}
+\block{What counts as complete} A reason why slices are connected; the case split ``$x\notin A$ or $y\notin B$'' in (d); a single point common to all the sets fed into Thm 23.3. A frequent incomplete answer only uses the sets $L_x$ and forgets points $x\times y$ with $x\in A$, $y\notin B$.
+\begin{remark}With $X=Y=\R$, $A=B=\{0\}$ this shows $\R^2-\{0\}$ is connected without paths, compare §24 Example 4.\end{remark}
+\clearpage
+
+\showprob{5}
+\begin{solution}
+\textbf{(a)} Each fibre $F_y=p^{-1}(\{y\})$ is a connected subspace of $X$; $U,V$ separate $X$, so $F_y\subset U$ or $F_y\subset V$\why{Lemma 23.2}.
+
+\textbf{(b)} $U\subset p^{-1}(p(U))$ always. Conversely let $x\in p^{-1}(p(U))$: $p(x)=p(u)$ for some $u\in U$, so $x,u\in F_{p(x)}$. This fibre meets $U$ (at $u$), so by (a) and $U\cap V=\emptyset$ it lies in $U$; thus $x\in U$. So $U=p^{-1}(p(U))$; same for $V$.
+
+\textbf{(c)} $p^{-1}(p(U))=U$ is open in $X$, so $p(U)$ is open in $Y$\why{def.\ of quotient map, the ``if'' direction}. Same for $V$.
+
+\textbf{(d)} Nonempty: $U,V\ne\emptyset$. Union: $p(U)\cup p(V)=p(U\cup V)=p(X)=Y$\why{$p$ surjective}. Disjoint: if $y\in p(U)\cap p(V)$ then $F_y$ meets $U$ and $V$, contradicting (a). So $p(U),p(V)$ separate $Y$, contradicting connectedness of $Y$. Hence $X$ is connected.
+\care{Quotient maps are \emph{not} open maps in general (§22 Example 1). ``$p(U)$ is open because $U$ is open'' is false as stated; the correct reason is $p^{-1}(p(U))=U$, which needs saturation, which needs (a). This is the step to write out in full every time.}
+\end{solution}
+\block{What counts as complete} Saturation proved (not asserted), the quotient condition applied to $p^{-1}(p(U))$, and all three of nonempty/disjoint/covering for $p(U),p(V)$, with surjectivity cited for the covering. Omitting disjointness is the most common gap: images of disjoint sets need not be disjoint.
+\begin{remark}This is the converse direction to Thm 23.5 (which gives ``$X$ connected $\Rightarrow$ $Y$ connected'' for free). Typical use: proving a space connected by mapping it onto a known connected space with connected fibres.\end{remark}
+\clearpage
+
+\showprob{6}
+\begin{solution}
+\textbf{(a)} $f(X-S)=Y-f(S)$: ``$\subset$'' because $x\notin S$ and $f(x)=f(s)$ with $s\in S$ would contradict injectivity; ``$\supset$'' because each $y\in Y-f(S)$ is $f(x)$ for some $x$ (surjectivity) and $x\notin S$ (else $y\in f(S)$). So $f'=f|_{X-S}\colon X-S\to Y-f(S)$ is a bijection, continuous by Thm 18.2(d),(e). Its inverse is $f^{-1}|_{Y-f(S)}$ (range in $X-S$), continuous by the same rules.
+
+\textbf{(b)} $P=Z\cap(-\infty,c)$, $Q=Z\cap(c,\infty)$ are open in $Z$\why{subspace topology}, disjoint, nonempty ($z_1\in P$, $z_2\in Q$), and $P\cup Q=Z$ since $c\notin Z$. A separation.
+
+\textbf{(c)} Suppose $f\colon(0,1]\to(0,1)$ is a homeomorphism; $c=f(1)\in(0,1)$. By (a), $(0,1)=(0,1]-\{1\}\cong(0,1)-\{c\}$. The left side is connected\why{Cor 24.2}, so the right side is connected\why{Thm 23.5}. But $Z=(0,1)-\{c\}$ contains $c/2<c<(c+1)/2$, so is disconnected by (b). Contradiction.
+
+\textbf{(d)} Same with $f\colon[0,1]\to(0,1)$ and the point $0$: $(0,1]$ is connected, $(0,1)-\{f(0)\}$ is not.
+
+\textbf{(e)} Let $g\colon[0,1]\to(0,1]$ be a homeomorphism; $g(0)\ne g(1)$ (injective). Let $p<q$ be these two values; $0<p<q\le1$, so $p<1$. By (a), $(0,1)\cong(0,1]-\{p,q\}=:Z$. $(0,1)$ is connected, so $Z$ is. But $z_1=p/2\in Z$, and $(p,1]-\{q\}$ is nonempty (it is an interval minus one point), so pick $z_2$ there; $z_1<p<z_2$, $p\notin Z$: $Z$ disconnected by (b). Contradiction.
+\care{(a) uses \emph{both} injectivity and surjectivity of $f$ to get $f(X-S)=Y-f(S)$; with only injectivity you get ``$\subset$''. And the restriction being a homeomorphism needs the inverse to be the restriction of $f^{-1}$ -- check its range lands in $X-S$.}
+\end{solution}
+\block{What counts as complete} (a) proved, not assumed; (b) proved with open sets \emph{of $Z$}; in each of (c)--(e) the connected side justified by Cor 24.2 + Thm 23.5 and the disconnected side by exhibiting $z_1<c<z_2$. In (e), removing one point needs a case distinction (removing $0$ from $[0,1]$ and $1$ from $(0,1]$ gives connected sets on both sides, so one must choose the point according to where $g$ sends things); removing two points avoids the case split.
+\begin{remark}Once compactness is available, (d) and (e) are immediate: $[0,1]$ is compact (Cor 27.2), $(0,1]$ and $(0,1)$ are not, and compactness is preserved by homeomorphisms (Thm 26.5).\end{remark}
+\clearpage
+
+\showprob{7}
+\begin{solution}
+\textbf{(a)} $a\colon\R^2\to\R^2$, $a(x_1\times x_2)=(-x_1)\times(-x_2)$ has continuous coordinates ($-x_i=0-\pi_i$, Thm 21.5), so is continuous\why{Thm 18.4}. Restricting the domain to $S^1$ is continuous\why{Thm 18.2(d)}; since $\|-x\|=\|x\|=1$, the image lies in $S^1$, so restricting the range gives a continuous $S^1\to S^1$\why{Thm 18.2(e)}.
+
+\textbf{(b)} $f\circ a$ is continuous\why{Thm 18.2(c)}, so $g=f-f\circ a$ is continuous\why{Thm 21.5}. $g(-x)=f(-x)-f(x)=-g(x)$.
+
+\textbf{(c)} $S^1$ is path connected\why{§24 Example 5 with $n=2$}, hence connected\why{§24 p.\,155}.
+
+\textbf{(d)} Fix $x_0\in S^1$. If $g(x_0)=0$, done. Otherwise $g(-x_0)=-g(x_0)$ has the opposite sign, so $0$ lies strictly between $g(x_0)$ and $g(-x_0)$; by the IVT there is $x\in S^1$ with $g(x)=0$, i.e.\ $f(x)=f(-x)$.
+\care{The IVT needs a \emph{connected} domain; $S^1$ is not an interval, so (c) is not optional. And the case $g(x_0)=0$ must be handled separately or covered by ``between'' in the non-strict sense -- say which.}
+\end{solution}
+\block{What counts as complete} Continuity of $x\mapsto-x$ \emph{as a map into $S^1$} (range restriction), continuity of $g$, connectedness of $S^1$ with a reason, and the sign argument. ``$S^1$ is connected'' with no reason is a gap.
+\begin{remark}The same proof works verbatim for any continuous $f\colon S^n\to\R$, $n\ge1$. The genuinely harder statement is the one for maps $S^n\to\R^n$, which needs more than connectedness.\end{remark}
+\clearpage
+
+\showprob{8}
+\begin{solution}
+\textbf{(a)} Let $f\colon[a,b]\to X$ be a path from $x$ to $y$ and $h(t)=a+t(b-a)$, a homeomorphism $[0,1]\to[a,b]$\why{standard}. Then $f\circ h\colon[0,1]\to X$ is continuous\why{Thm 18.2(c)} with $f(h(0))=x$, $f(h(1))=y$. For $[1,2]$ use $s\mapsto f(h(s-1))$.
+
+\textbf{(b)} Given $x\times y$, $x'\times y'$ in $X\times Y$, take paths $\alpha\colon[0,1]\to X$ from $x$ to $x'$ and $\beta\colon[0,1]\to Y$ from $y$ to $y'$ (by (a) both may be taken on $[0,1]$). $\gamma(t)=\alpha(t)\times\beta(t)$ is continuous\why{Thm 18.4} and goes from $x\times y$ to $x'\times y'$.
+
+\textbf{(c)} Given $f(x),f(x')$, take a path $\alpha$ in $X$ from $x$ to $x'$. $f\circ\alpha\colon[a,b]\to Y$ is continuous\why{Thm 18.2(c)} with image in $f(X)$, so it is continuous as a map into $f(X)$\why{Thm 18.2(e)} and is a path in $f(X)$ from $f(x)$ to $f(x')$.
+
+\textbf{(d)} Let $x\in A_\alpha$, $y\in A_\beta$. Take a path $\mu\colon[0,1]\to A_\alpha$ from $x$ to $p$ and $\nu\colon[1,2]\to A_\beta$ from $p$ to $y$ (by (a)). Composing with the inclusions into $X$, they are continuous into $X$\why{Thm 18.2(b),(c)}. $[0,1]$ and $[1,2]$ are closed in $[0,2]$, and $\mu(1)=p=\nu(1)$ on their intersection $\{1\}$, so the pasted $h\colon[0,2]\to X$ is continuous\why{Thm 18.3}. $h([0,2])\subset A_\alpha\cup A_\beta\subset W$, so $h$ is continuous into $W$\why{Thm 18.2(e)}: a path in $W$ from $x$ to $y$.
+\care{Three continuity checks hide in (d): continuity into $X$ after composing with inclusions, the pasting lemma (needs both pieces \emph{closed} and agreement on the overlap), and range restriction to $W$. ``Concatenate the paths'' without these is not a proof. In (c), ``$f\circ\alpha$ is a path in $f(X)$'' needs the range restriction, since $f(X)$ carries the subspace topology.}
+\end{solution}
+\block{What counts as complete} The reparametrisation (otherwise (b) has paths on different intervals and $\alpha(t)\times\beta(t)$ makes no sense); Thm 18.4 for (b); range restriction in (c); the full pasting-lemma hypotheses in (d).
+\begin{remark}Munkres Exercise 24.8(b) -- closure of a path connected set -- is the one with answer ``no''; it is Problem 10.\end{remark}
+\clearpage
+
+\showprob{9}
+\begin{solution}
+\textbf{(a)} $x\mapsto x$ and $x\mapsto\sin(1/x)$ are continuous on $(0,1]$\why{Thm 21.5 for $1/x$, $\sin$ continuous, Thm 18.2(c)}, so $\varphi$ is continuous\why{Thm 18.4}; its image is $S$ by definition. $(0,1]$ is an interval, hence connected\why{Cor 24.2} and path connected (straight-line paths). So $S$ is connected\why{Thm 23.5} and path connected\why{Problem 8(c)}.
+
+\textbf{(b)} For $0\times s$, $0\times s'\in V$: $t\mapsto0\times((1-t)s+ts')$, $t\in[0,1]$, is continuous\why{Thm 18.4, 21.5} with values in $V$ (convexity of $[-1,1]$).
+
+\textbf{(c)} Let $y\in[-1,1]$, $y=\sin\theta$ with $\theta\in[-\pi/2,\pi/2]$, $x_n=1/(\theta+2\pi n)$, $n\ge1$. Then $\theta+2\pi n\ge2\pi-\pi/2>1$, so $x_n\in(0,1)$, and $\sin(1/x_n)=\sin\theta=y$. So $x_n\times y\in S$, and $d(x_n\times y,0\times y)=x_n\to0$. Hence every ball around $0\times y$ meets $S$, i.e.\ $0\times y\in\ol S$\why{Thm 17.5}.
+
+\textbf{(d)} $S\subset T=S\cup V\subset\ol S$ by (c), and $S$ is connected, so $T$ is connected\why{Thm 23.4}.
+\care{In (d) the inclusion $T\subset\ol S$ is the whole content and needs (c). The other inclusion $\ol S\subset T$ (so $T=\ol S$) is asserted by Munkres but is not used on this sheet: Problem 10(e) works with the closure of $S$ \emph{inside $T$}, which by Thm 17.4 is $\ol S\cap T=T$. Know which inclusion your argument uses.}
+\end{solution}
+\block{What counts as complete} Continuity of $\varphi$ with reasons; both ``connected'' and ``path connected'' for $S$ (different facts); an explicit sequence in $S$ converging to each point of $V$ with $x_n\in(0,1]$ checked.
+\begin{remark}$T$ is the standard example separating ``connected'' from ``path connected''; Problem 10 does the hard half.\end{remark}
+\clearpage

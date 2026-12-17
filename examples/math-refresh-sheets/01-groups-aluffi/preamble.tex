@@ -1,0 +1,63 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{tikz-cd}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlist[enumerate]{label=(\alph*),leftmargin=*}
+\setlist[itemize]{leftmargin=*,itemsep=1pt,topsep=2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\emergencystretch=2em
+
+\newtheoremstyle{prob}{10pt}{6pt}{}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{prob}
+\newtheorem{problem}{Problem}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\gen}[1]{\langle #1\rangle}
+\newcommand{\Fab}{F^{ab}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cl}[1]{\overline{#1}}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+
+\newcommand{\block}[1]{\par\medskip\noindent\textbf{#1.}\ }
+\newcommand{\why}[1]{\ \textsf{\small[#1]}}
+\newcommand{\care}[1]{\par\smallskip\noindent\fbox{\parbox{0.97\linewidth}{\small\textbf{Rigour note.} #1}}\par\smallskip}
+\newcommand{\rep}[2]{\item #1 \emph{(full statement: Problem #2)}}
+
+% storage: \setpart{n}{key}{text}; keys: title, source, part, bys, stmt, use, hints, sol, complete, remark
+\newcommand{\setpart}[3]{\expandafter\def\csname prob:#1:#2\endcsname{#3}}
+\newcommand{\getpart}[2]{\csname prob:#1:#2\endcsname}
+\newcommand{\haspart}[2]{\ifcsname prob:#1:#2\endcsname}
+
+\newcommand{\BYS}[1]{%
+  \haspart{#1}{part}\section*{\getpart{#1}{part}}\fi
+  \par\bigskip\noindent\rule{\linewidth}{0.6pt}\par
+  \noindent{\large\textbf{Before you start (Problem #1)}}\par
+  \getpart{#1}{bys}\par}
+\newcommand{\Statement}[1]{%
+  \begin{problem}[\getpart{#1}{title}]\label{p:#1}
+  {\small\textit{Source:} \getpart{#1}{source}}\par\smallskip
+  \getpart{#1}{stmt}
+  \end{problem}}
+\newcommand{\UseHints}[1]{%
+  \block{Use}\getpart{#1}{use}\par
+  \block{Hints}\getpart{#1}{hints}\par}
+\newcommand{\Sol}[1]{%
+  \block{Solution}\getpart{#1}{sol}\par
+  \block{What counts as complete}\getpart{#1}{complete}\par
+  \block{Remark}\getpart{#1}{remark}\par}
+\newcommand{\Defs}{\par\smallskip\noindent\textit{Definitions.}}
+\newcommand{\Res}{\par\smallskip\noindent\textit{Results.}}

@@ -1,0 +1,535 @@
+\input{preamble}
+\input{problems}
+\begin{document}
+\input{intro}
+\paragraph{Solutions document.} Each problem is repeated with its Before-you-start block, followed by a step-by-step solution (justifications in \textsf{[brackets]}), boxed rigour notes, ``What counts as complete'', and a short remark.
+\tableofcontents
+\clearpage
+%% ================= SOLUTIONS PART A =================
+\part*{Part A. Quotient maps}
+\addcontentsline{toc}{section}{Part A. Quotient maps}
+
+\showP{1}
+\block{Solution}
+\textbf{(a) (i)$\Rightarrow$(iv).} Let $U=q^{-1}(V)$. If $x\in U$ then $q(x)\in V$\why{definition of preimage}. If $q(x')=q(x)$ then $q(x')\in V$, so $x'\in q^{-1}(V)=U$.
+
+\textbf{(b) (iv)$\Rightarrow$(ii).} $U\subseteq q^{-1}(q(U))$ always\why{set fact}. Conversely let $x'\in q^{-1}(q(U))$. Then $q(x')\in q(U)$, so $q(x')=q(x)$ for some $x\in U$\why{definition of image}; by (iv), $x'\in U$.
+
+\textbf{(c)} (ii)$\Rightarrow$(i): take $V=q(U)$. (ii)$\Rightarrow$(iii): $q^{-1}(q(U))=\bigcup_{y\in q(U)}q^{-1}(y)$, a union of fibers. (iii)$\Rightarrow$(i): if $U=\bigcup_{y\in S}q^{-1}(y)$ then $U=q^{-1}(S)$\why{preimage commutes with unions}. With (a), (b) all four are equivalent.
+
+\textbf{(d)} If $U=q^{-1}(V)$ then $X\sm U=q^{-1}(Y\sm V)$\why{preimage commutes with complements}, so $X\sm U$ is saturated. For the image: every $y\in Y$ is $q(x)$ for some $x$\why{surjective}, and $x\in U$ or $x\in X\sm U$, so $q(U)\cup q(X\sm U)=Y$. If $y\in q(U)\cap q(X\sm U)$, then $y=q(x')$ with $x'\notin U$ and $y\in q(U)$, so $x'\in q^{-1}(q(U))=U$\why{(ii)}, contradiction. Hence $q(X\sm U)=Y\sm q(U)$.
+\care{Both hypotheses are needed for $q(X\sm U)=Y\sm q(U)$. Without saturation: $\omega([0,\tfrac12))$ and $\omega([\tfrac12,1])$ both contain $1$. Without surjectivity the images do not cover $Y$. Writing ``the image of the complement is the complement of the image'' without saying why is a gap.}
+
+\textbf{(e)} By the $\exp$ fact the fibers of $\omega$ are $\omega^{-1}(1)=\{0,1\}$ and $\omega^{-1}(e^{2\pi is})=\{s\}$ for $0<s<1$. Using (iv): $[0,\tfrac12)$ contains $0$ but not $1$, which has the same image: \emph{not} saturated. $\{0,1\}$ is a fiber: saturated. $(0,1)$ is the union of the singleton fibers $\{s\}$, $0<s<1$: saturated.
+
+\block{What counts as complete}
+A cycle of implications (or pairwise equivalences) covering all four conditions, each with the direction actually proved; the inclusion $q^{-1}(q(U))\subseteq U$ in (b) is the only non-trivial one and must be argued. In (d) the use of saturation \emph{and} surjectivity must be visible. Common gap: proving only (i)$\Leftrightarrow$(ii) and declaring the rest ``clear''.
+\begin{remark}
+Criterion (iv) is the one used in practice: ``if a point is in, everything identified with it is in''. Every later quotient argument on this sheet tests saturation this way.
+\end{remark}
+
+\showP{2}
+\block{Solution}
+\textbf{(a)} $U$ saturated means $U=q^{-1}(q(U))$\why{Ex 3.59 (ii)}. So $q^{-1}(q(U))$ is open, hence $q(U)$ is open\why{definition of quotient map}.
+
+\textbf{(b)} Suppose saturated open sets have open images and $q^{-1}(V)$ is open. The set $q^{-1}(V)$ is saturated\why{definition: it is a preimage}, so $q(q^{-1}(V))$ is open; and $q(q^{-1}(V))=V$\why{$q$ surjective}. So $V$ is open. Conversely if $V$ is open then $q^{-1}(V)$ is open\why{$q$ continuous}. With surjectivity, $q$ is a quotient map\why{definition}.
+\care{Surjectivity is used exactly once, in $q(q^{-1}(V))=V$. For non-surjective $q$ one only gets $q(q^{-1}(V))=V\cap q(X)$, and the argument shows nothing about $V$.}
+
+\textbf{(c)} First, a quotient map detects closed sets: $K$ is closed iff $Y\sm K$ is open iff $q^{-1}(Y\sm K)=X\sm q^{-1}(K)$ is open iff $q^{-1}(K)$ is closed. Now:
+
+($\Rightarrow$) If $C$ is saturated and closed then $C=q^{-1}(q(C))$ is closed, so $q(C)$ is closed by the previous sentence.
+
+($\Leftarrow$) Suppose saturated closed sets have closed images. Let $U$ be saturated open. Then $C=X\sm U$ is saturated\why{Problem 1(d)} and closed, so $q(C)$ is closed, and $q(C)=Y\sm q(U)$\why{Problem 1(d), needs $q$ surjective and $U$ saturated}. Hence $q(U)$ is open, and $q$ is a quotient map by (b).
+
+\block{What counts as complete}
+Both directions of both equivalences. In (b) the identity $q(q^{-1}(V))=V$ must be justified by surjectivity. In (c) the step ``$q(X\sm U)=Y\sm q(U)$'' must cite saturation. A frequent incomplete answer proves (a) and (b) and says ``(c) is analogous'': this is not wrong, but the analogy hides exactly the complement identity, which fails without saturation.
+\begin{remark}
+Prop 3.60 is the working definition of ``quotient map'' between known spaces. Prop 3.67 (open or closed continuous surjections are quotient maps) follows from it at once; the closed map lemma also needs the compactness facts of Problem 6(a).
+\end{remark}
+
+\showP{3}
+\block{Solution}
+\textbf{(a)} $q\circ p$ is surjective (composition of surjections) and continuous. If $(q\circ p)^{-1}(V)=p^{-1}(q^{-1}(V))$ is open in $X$, then $q^{-1}(V)$ is open in $Y$\why{$p$ quotient}, so $V$ is open in $Z$\why{$q$ quotient}. So $q\circ p$ is a quotient map.
+
+\textbf{(b)} $q$ is surjective (quotient map) and injective, so bijective, with inverse $q^{-1}\colon Y\to X$. For $U\subseteq X$ open, $(q^{-1})^{-1}(U)=q(U)$. By injectivity $q^{-1}(q(U))=U$, which is open, so $q(U)$ is open\why{definition of quotient map}. So $q^{-1}$ is continuous and $q$ is a homeomorphism.
+\care{Two different things are written $q^{-1}$: the preimage operation (always defined) and the inverse map (defined because $q$ is bijective). In (b) the identity $(q^{-1})^{-1}(U)=q(U)$ links them; write it out, it is the whole proof.}
+
+\textbf{(c)} $K$ closed $\iff$ $Y\sm K$ open $\iff$ $q^{-1}(Y\sm K)=X\sm q^{-1}(K)$ open $\iff$ $q^{-1}(K)$ closed.
+
+\textbf{(d)} \emph{Continuity and surjectivity.} $q|_U$ is continuous as a map into $Y$\why{Cor 3.10, restricting the domain}, and since it takes values in $q(U)$ it is continuous into the subspace $q(U)$\why{Cor 3.10, restricting the codomain}. It is surjective onto $q(U)$ by definition.
+
+\emph{Quotient property.} Let $V\subseteq q(U)$ with $(q|_U)^{-1}(V)=q^{-1}(V)\cap U$ open in $U$. Since $V\subseteq q(U)$, $q^{-1}(V)\subseteq q^{-1}(q(U))=U$\why{$U$ saturated, Ex 3.59(ii)}, hence $(q|_U)^{-1}(V)=q^{-1}(V)$. It is open in $U$ and $U$ is open in $X$, so $q^{-1}(V)$ is open in $X$\why{open in an open subspace}. Therefore $V$ is open in $Y$\why{$q$ quotient}, and so $V=V\cap q(U)$ is open in $q(U)$\why{subspace topology}. The converse ($V$ open in $q(U)$ $\Rightarrow$ preimage open) is continuity.
+\care{Two hypotheses are used, and Problem 4 shows the first cannot be dropped. (1) \emph{Saturated}: gives $(q|_U)^{-1}(V)=q^{-1}(V)$, i.e.\ no points outside $U$ map into $V$. (2) \emph{Open}: lets you pass from ``open in $U$'' to ``open in $X$''. (In the closed case, closed in $U$ plus $U$ closed gives closed in $X$, and one uses the closed-set version of Prop 3.60.)}
+
+\block{What counts as complete}
+(a): both preimage steps. (b): the inverse map is continuous, via $q^{-1}(q(U))=U$. (d): continuity of the restriction \emph{into the subspace} $q(U)$, the equality $(q|_U)^{-1}(V)=q^{-1}(V)$ with saturation cited, and the passage open-in-$U$ $\Rightarrow$ open-in-$X$. The usual incomplete answer to (d) is ``a restriction of a quotient map is a quotient map onto its image''. That is false in general; Problem 4 is a counterexample.
+\begin{remark}
+Lee uses (d) and (b) together in the proof of Thm 3.79: $q$ restricted to the saturated open set $\Int M\amalg\Int N$ is injective, hence a homeomorphism onto its image. (For orbit spaces such as $\R\to S^1$ no nonempty saturated open set has $q$ injective; there one uses instead that $q$ is an \emph{open} map, and Prop 3.69(a) on open, non-saturated sets.)
+\end{remark}
+
+\showP{4}
+\block{Solution}
+\textbf{(a)} $U=[0,1)=I\cap(-1,1)$ is open in $I$\why{subspace topology}. $\omega(U)=S^1$, since every $z\in S^1$ is $e^{2\pi is}$ for some $s\in[0,1)$\why{$\omega$ surjective and $\omega(1)=\omega(0)$}. $U$ is not saturated for $\omega$: $0\in U$, $\omega(1)=\omega(0)$, but $1\notin U$\why{criterion (iv), Problem 1}.
+
+\textbf{(b)} $W=[0,\tfrac12)=U\cap(-1,\tfrac12)$ is open in $U$. $\omega|_U$ is injective\why{$\exp$ fact}, so all its fibers are singletons, and every subset of $U$ (in particular $W$) is a union of fibers, i.e.\ saturated\why{Problem 1(iii)}.
+
+\textbf{(c)} $\omega(W)=\{e^{2\pi is}:0\le s<\tfrac12\}$ consists of points with $\operatorname{Im}\ge0$. For $0<\delta<\tfrac12$, $z_\delta=e^{-2\pi i\delta}=e^{2\pi i(1-\delta)}$ has $\operatorname{Im}z_\delta=-\sin(2\pi\delta)<0$, so $z_\delta\notin\omega(W)$, and $|z_\delta-1|\to0$ as $\delta\to0$. Given any $\varepsilon>0$, some $z_\delta$ lies in $S^1\cap B_\varepsilon(1)$. So no set $S^1\cap B_\varepsilon(1)$ is contained in $\omega(W)$, although $1=\omega(0)\in\omega(W)$. Hence $\omega(W)$ is not open in $S^1$\why{standard fact on neighbourhoods of $1$}.
+
+\textbf{(d)} $\omega|_U\colon U\to S^1$ is continuous and surjective and takes the saturated open set $W$ to a non-open set, so it is not a quotient map\why{Prop 3.60}.
+
+\block{What counts as complete}
+The example, plus three verifications: $U$ open and $\omega|_U$ surjective; $W$ saturated for the \emph{restricted} map (not for $\omega$, for which it is not saturated); $\omega(W)$ not open with explicit nearby points. Stating ``$\omega|_{[0,1)}$ is a continuous bijection that is not a homeomorphism'' is the same fact in different words. It is acceptable only if you also say why a bijective quotient map would be a homeomorphism (Prop 3.62(b)) \emph{and} prove that $\omega|_{[0,1)}$ is not a homeomorphism (e.g.\ $S^1$ is compact, $[0,1)$ is not).
+\begin{remark}
+This is Lee Example 3.66 read backwards. The general lesson: when a quotient map is restricted, saturation must be checked for the \emph{original} map.
+\end{remark}
+
+\showP{5}
+\block{Solution}
+\textbf{(a)} For $y\in Y$, $y=f(s(y))$, so $f$ is surjective. Let $f^{-1}(V)$ be open. Then $s^{-1}(f^{-1}(V))$ is open\why{$s$ continuous}, and $s^{-1}(f^{-1}(V))=(f\circ s)^{-1}(V)=\Id_Y^{-1}(V)=V$. So $V$ is open; together with continuity of $f$ this makes $f$ a quotient map\why{definition}.
+
+\textbf{(b)} $\omega\circ h=\omega\circ s\circ\omega=\Id_{S^1}\circ\omega=\omega$. So $\omega(h(t))=\omega(t)$, i.e.\ $h(t)$ lies in the fiber $\omega^{-1}(\omega(t))$. For $0<t<1$ that fiber is $\{t\}$\why{$\exp$ fact}, so $h(t)=t$.
+
+\textbf{(c)} $h$ is continuous (composite of continuous maps). $t_n=\tfrac1n\to0$ in $I$, so $h(t_n)\to h(0)$\why{Problem 2-15(a)}; but $h(t_n)=t_n\to0$ for $n\ge2$. Limits in the Hausdorff space $I$ are unique\why{Prop 2.38(b)}, so $h(0)=0$. Likewise with $t_n=1-\tfrac1n$, $h(1)=1$.
+
+\textbf{(d)} $h(0)=s(\omega(0))=s(\omega(1))=h(1)$ since $\omega(0)=\omega(1)=1$. With (c) this gives $0=1$, a contradiction. So no continuous right inverse exists, although $\omega$ is a quotient map\why{Ex 3.66}.
+\care{The tempting argument ``a right inverse would be a continuous injection $S^1\to I$, impossible'' is correct but not complete: it needs an extra argument that $S^1$ does not embed in $I$ (e.g.\ via connectedness after removing a point, plus the closed map lemma). The argument above uses only the fibers of $\omega$ and continuity.}
+
+\block{What counts as complete}
+(a): surjectivity \emph{and} the openness argument via $(f\circ s)^{-1}=\Id^{-1}$. (b)--(d): continuity of $h$ is used (to pass to limits at $0$ and $1$), and the identity $h(0)=h(1)$ comes from $\omega(0)=\omega(1)$. Saying ``$s$ would have to send $1$ to both $0$ and $1$'' is a slogan, not a proof. It becomes one only after (b)--(c), which pin down $s(1)$ in two different ways.
+\begin{remark}
+So ``quotient map'' is strictly weaker than ``has a continuous section''. Local sections are what covering-space theory provides instead (cf.\ Lee Ch.~8).
+\end{remark}
+\clearpage
+%% ================= SOLUTIONS PART B =================
+\part*{Part B. Standard quotients, identified rigorously}
+\addcontentsline{toc}{section}{Part B. Standard quotients}
+
+\showP{6}
+\block{Solution}
+\textbf{(a)} Let $A\subseteq X$ be closed. Then $A$ is compact\why{Prop 4.36(a)}, $F(A)$ is compact\why{Thm 4.32, applied to $F|_A$, continuous by Cor 3.10}, and $F(A)$ is closed in $Y$\why{Prop 4.36(b), $Y$ Hausdorff}.
+
+\textbf{(b)} $F$ is continuous and closed, so Prop 3.69 gives the three statements.
+
+\textbf{(c)} $I$ is compact\why{Heine--Borel: closed and bounded}, $S^1\subseteq\R^2$ is Hausdorff\why{subspace of a metric space}, $\omega$ is continuous and surjective. By (b), $\omega$ is a quotient map.
+
+\textbf{(d)} For $s,s'\in I$: $\omega(s)=\omega(s')$ iff $s=s'$ or $\{s,s'\}=\{0,1\}$\why{$\exp$ fact} iff $s\sim s'$\why{Ex 3.47}. So the projection $q_1\colon I\to I/{\sim}$ and $q_2=\omega$ are quotient maps making the same identifications. By Thm 3.75 there is a homeomorphism $\varphi\colon I/{\sim}\to S^1$ with $\varphi\circ q_1=\omega$, i.e.\ $\varphi([s])=e^{2\pi is}$.
+\care{``Same identifications'' is an \emph{iff}. Showing only $s\sim s'\Rightarrow\omega(s)=\omega(s')$ gives (by Thm 3.73) a continuous \emph{surjection} $I/{\sim}\to S^1$, not a homeomorphism. Injectivity of the induced map is exactly the reverse implication.}
+
+\block{What counts as complete}
+(a) must use that $Y$ is Hausdorff, at the last step and nowhere else. (c) must name all three hypotheses (compact domain, Hausdorff target, continuous surjective). In (d) both directions of ``same identifications'' are needed. Common incomplete answer: ``$\omega$ is a continuous surjection with $\omega(0)=\omega(1)$, so $I/{\sim}\cong S^1$''. This omits that $\omega$ is a quotient map, which was the hard part in Example 3.66, and it omits injectivity on $(0,1)$.
+\begin{remark}
+This replaces the $\varepsilon$-argument of Lee Ex 3.66 with a one-liner. The pattern ``write down an explicit continuous surjection from a compact space onto a Hausdorff model, check fibers, apply Lemma 4.50 + Thm 3.75'' is used in Problems 8--10, 12, 14, 16.
+\end{remark}
+
+\showP{7}
+\block{Solution}
+\textbf{(a)} $\varepsilon(x)=(\cos2\pi x,\sin2\pi x)$ is continuous\why{Thm 3.27, components continuous}; $\varepsilon(\R)\supseteq\varepsilon(I)=\omega(I)=S^1$.
+
+\textbf{(b)} $\omega^{-1}(U)=\{s\in I:\varepsilon(s)\in U\}=\varepsilon^{-1}(U)\cap I$ since $\omega=\varepsilon|_I$. If $\varepsilon^{-1}(U)$ is open in $\R$, then $\varepsilon^{-1}(U)\cap I$ is open in $I$\why{subspace topology}. So $\omega^{-1}(U)$ is open, hence $U$ is open\why{$\omega$ quotient, Problem 6(c)}. With continuity and surjectivity, $\varepsilon$ is a quotient map.
+\care{The general principle: if $q\colon X\to Y$ is continuous and some restriction $q|_S$ is already a quotient map \emph{onto $Y$}, then $q$ is a quotient map. The proof is (b) verbatim. Note the direction: surjectivity of $q|_S$ onto all of $Y$ is essential.}
+
+\textbf{(c)} $\varepsilon(x)=\varepsilon(y)$ iff $x-y\in\Z$ iff $x\sim y$\why{$\exp$ fact}. By Thm 3.75, $[x]\mapsto e^{2\pi ix}$ is a homeomorphism $\R/{\sim}\to S^1$.
+
+\block{What counts as complete}
+The step that needs care is (b): $\R$ is not compact, so Lemma 4.50 does not apply to $\varepsilon$. Either reduce to $I$ as above or show $\varepsilon$ is open. Saying ``$\varepsilon$ is open'' without proof does not count: it is true but needs an argument (images of short intervals are open arcs, which again uses that $\varepsilon$ restricted to a short interval is an embedding).
+\begin{remark}
+This is also the orbit space $\R/\Z$ of the translation action (Lee's notation in Example 3.92). Lee Problem 3-18 warns against confusing it with the collapse $\R/\Z$ of Problem 13.
+\end{remark}
+
+\showP{8}
+\block{Solution}
+\textbf{(a)} The components $x\mapsto2\sqrt{1-|x|^2}\,x_i$ and $x\mapsto2|x|^2-1$ are continuous on $\Bb^n$ ($1-|x|^2\ge0$ there), so $q$ is continuous\why{Thm 3.27}. With $r=|x|$: $|q(x)|^2=4(1-r^2)r^2+(2r^2-1)^2=4r^2-4r^4+4r^4-4r^2+1=1$.
+
+\textbf{(b)} If $|x|=1$ then $q(x)=(0,1)=N$. If $q(x)=N$ then $2|x|^2-1=1$, so $|x|=1$.
+
+\textbf{(c)} Let $x,y\in B^n$ with $q(x)=q(y)$. Last coordinates: $2|x|^2-1=2|y|^2-1$, so $|x|=|y|=:r<1$. First coordinates: $2\sqrt{1-r^2}\,x=2\sqrt{1-r^2}\,y$ with $\sqrt{1-r^2}>0$, so $x=y$.
+
+\textbf{(d)} Let $(z,w)\in S^n$, $z\in\R^n$, $w\in[-1,1)$, so $|z|^2=1-w^2$. Put $x=z/\sqrt{2(1-w)}$. Then $|x|^2=\frac{1-w^2}{2(1-w)}=\frac{1+w}2<1$, so $x\in B^n$; $2|x|^2-1=w$; $1-|x|^2=\frac{1-w}2$; and $2\sqrt{1-|x|^2}\,x=2\sqrt{\tfrac{1-w}2}\cdot\frac{z}{\sqrt{2(1-w)}}=z$. So $q(x)=(z,w)$. Together with (b): $q(B^n)\subseteq S^n\sm\{N\}$, hence $q(B^n)=S^n\sm\{N\}$, and $q$ is surjective onto $S^n$ (using $S^{n-1}\neq\emptyset$ for $N$).
+
+\textbf{(e)} By (b), (c): $q(x)=q(y)$ iff $x=y$ or $x,y\in S^{n-1}$. These are exactly the identifications of $\Bb^n/S^{n-1}$\why{Ex 3.52}. Also $\Bb^n$ is compact\why{Heine--Borel}, $S^n$ is Hausdorff and $q$ is a continuous surjection, so $q$ is a quotient map\why{Lemma 4.50}. By Thm 3.75, $\Bb^n/S^{n-1}\cong S^n$.
+\care{``Same identifications'' needs two directions, and here they are (b) and (c) in combination. (b) alone shows the boundary goes to one point; you also need that no interior point goes to $N$ (also (b)) and that interior points are not identified with each other (c). An answer that checks only ``$q$ is constant on $S^{n-1}$'' proves only that $q$ factors through $\Bb^n/S^{n-1}$.}
+
+\block{What counts as complete}
+Continuity; $q$ lands in $S^n$ (the algebra); the full fiber description (b)+(c); surjectivity (d), with an explicit preimage; then Lemma 4.50 and Thm 3.75. Skipping (d) is the most common gap: without surjectivity $q$ is not a quotient map \emph{onto} $S^n$.
+\begin{remark}
+This is the characteristic map of the $n$-cell in the minimal CW structure $S^n=e^0\cup e^n$ (Lee Ex 5.8(e), Problem 19).
+\end{remark}
+
+\showP{9}
+\block{Solution}
+\textbf{(a)} $F$ is continuous (product of continuous functions), and $|F(x,s)|=s|x|=s\le1$. For $y\in\Bb^{n+1}$, $y\neq0$: $F(y/|y|,|y|)=y$; for $y=0$: $F(x,0)=0$ for any $x$ ($S^n\ne\emptyset$). So $F$ is surjective.
+
+\textbf{(b)} $S^n$ (closed bounded) and $I$ are compact\why{Heine--Borel}, so $S^n\times I$ is compact\why{Prop 4.36(d)}; $\Bb^{n+1}$ is Hausdorff. Hence $F$ is a quotient map\why{Lemma 4.50}.
+
+\textbf{(c)} If $sx=s'x'$, taking norms gives $s=s'$. If $s=0$ both sides are $0$. If $s>0$, dividing gives $x=x'$. Conversely $F(x,0)=0=F(x',0)$. So the non-trivial identifications of $F$ are exactly ``$S^n\times\{0\}$ to one point'', those of $\pi$. By Thm 3.75 there is a homeomorphism $\varphi\colon CS^n\to\Bb^{n+1}$ with $\varphi\circ\pi=F$.
+
+\textbf{(d)} $\varphi(j(x))=\varphi(\pi(x,1))=F(x,1)=x$.
+\care{Statement (d) is what ``identifying $S^n$ with its copy in $CS^n$'' means. The homeomorphism $CS^n\cong\Bb^{n+1}$ is not just abstract: it carries the subspace $S^n\cong S^{n*}\subseteq CS^n$ onto $S^n=\partial\Bb^{n+1}$ by the identity. Without (d), one cannot say ``$(CS^n,S^n)\cong(\Bb^{n+1},S^n)$ as pairs'', which is what cell attachments use.}
+
+\block{What counts as complete}
+Surjectivity, including the cone point; compactness of $S^n\times I$ by Prop 4.36(d); the norm argument in (c), both directions; and (d). Common gap: writing ``$(x,s)\mapsto sx$ is clearly a homeomorphism $CS^n\to\Bb^{n+1}$''. It is not even a map out of $CS^n$ until you have passed to the quotient (Thm 3.73), and it is not a homeomorphism until you have used Lemma 4.50.
+\begin{remark}
+Combined with Problem 8, $\Bb^{n+1}/S^n\cong CS^n/S^n\cong S^{n+1}$. Problem 10 identifies the suspension $SS^n$ (two cones glued) with $S^{n+1}$.
+\end{remark}
+
+\showP{10}
+\block{Solution}
+\textbf{(a)} Continuity: the components are products of continuous functions\why{Thm 3.27}. $|G(x,t)|^2=\sin^2(\pi t)|x|^2+\cos^2(\pi t)=1$ since $|x|=1$.
+
+\textbf{(b)} $G(x,0)=(0,-1)=S$ and $G(x,1)=(0,1)=N$ for every $x$.
+
+\textbf{(c)} For $(z,w)\in S^{n+1}$, $|z|^2+w^2=1$, so $w=\pm1$ iff $z=0$; hence $S^{n+1}\sm\{N,S\}=\{(z,w)\in S^{n+1}:|w|<1\}$. For $0<t<1$: $-\cos(\pi t)\in(-1,1)$, so $G(x,t)\notin\{N,S\}$. \emph{Surjective:} let $(z,w)\in S^{n+1}$, $|w|<1$. Put $t=\frac1\pi\arccos(-w)\in(0,1)$\why{standard $\cos$ fact}, so $-\cos(\pi t)=w$ and $\sin(\pi t)=\sqrt{1-w^2}>0$. Put $x=z/\sqrt{1-w^2}$; then $|x|^2=|z|^2/(1-w^2)=1$, and $G(x,t)=(z,w)$. \emph{Injective:} if $G(x,t)=G(x',t')$ with $t,t'\in(0,1)$, then $\cos(\pi t)=\cos(\pi t')$ gives $t=t'$\why{$\cos$ injective on $[0,\pi]$}, and $\sin(\pi t)x=\sin(\pi t)x'$ with $\sin(\pi t)>0$ gives $x=x'$.
+
+\textbf{(d)} By (b), (c): $G(x,t)=G(x',t')$ iff both $t=t'=0$, or both $t=t'=1$, or $(x,t)=(x',t')$. These are the identifications of $SS^n$. $G$ is surjective by (b), (c). $S^n\times I$ is compact and $S^{n+1}$ is Hausdorff, so $G$ is a quotient map\why{Lemma 4.50}, and $SS^n\cong S^{n+1}$\why{Thm 3.75}.
+\care{(b) shows the two ends go to \emph{different} points. That is what distinguishes $SX$ from $(X\times I)/(X\times\partial I)$ (one point). In the second space the two poles would have to be identified, giving $S^{n+1}$ with $N\sim S$, which is not $S^{n+1}$.}
+
+\block{What counts as complete}
+The three-case fiber description, with surjectivity onto $S^{n+1}\sm\{N,S\}$ shown by an explicit preimage and injectivity there via the monotonicity of $\cos$. Common gap: ``$SS^n$ is two cones $CS^n\cong\Bb^{n+1}$ glued along $S^n$, i.e.\ $S^{n+1}$''. This is a good picture. As a proof it needs the gluing to be identified as an adjunction space plus Problem 16's argument in dimension $n+1$; one map from the compact $S^n\times I$ is shorter.
+\begin{remark}
+Iterating gives $S^kS^0\cong S^k$. Suspension shifts dimension by one, which is the geometric reason for the suspension isomorphisms in homology.
+\end{remark}
+
+\showP{11}
+\block{Solution}
+\textbf{(a)} The fibers of $q$ are $P$ and the singletons $\{x\}$, $x\notin P$. A union of fibers either contains the fiber $P$ or is disjoint from it\why{Ex 3.59(iii)}. Conversely, if $U\cap P=\emptyset$ then $U=\bigcup_{x\in U}\{x\}$, and if $P\subseteq U$ then $U=P\cup\bigcup_{x\in U\sm P}\{x\}$; both are unions of fibers. If $U,V$ are saturated and disjoint and $q(u)=q(v)$ with $u\in U$, $v\in V$, then $u\in q^{-1}(q(V))=V$\why{Ex 3.59(ii)}, contradicting $U\cap V=\emptyset$. So $q(U)\cap q(V)=\emptyset$.
+
+\textbf{(b)} \emph{Case $\alpha\neq\beta$.} $U=X_\alpha\sm\{p_\alpha\}$ is open in $X_\alpha$\why{$\{p_\alpha\}$ closed, Prop 2.38(a)}, hence open in $\coprod X_\beta$\why{Prop 3.42(b)}, and saturated since $U\cap P=\emptyset$. Same for $V=X_\beta\sm\{p_\beta\}$. They are disjoint (different summands), so $q(U)\ni q(x)$ and $q(V)\ni q(y)$ are open\why{Prop 3.60} and disjoint\why{(a)}.
+\emph{Case $\alpha=\beta$.} Choose disjoint open $U\ni x$, $V\ni y$ in $X_\alpha$\why{Hausdorff}. Then $U'=U\sm\{p_\alpha\}$, $V'=V\sm\{p_\alpha\}$ are open (Prop 2.38(a)), still contain $x$, $y$ (neither is $p_\alpha$), miss $P$, and are disjoint. Conclude as before.
+
+\textbf{(c)} Choose disjoint open $U\ni x$, $V\ni p_\alpha$ in $X_\alpha$. Then $p_\alpha\notin U$, so $U$ is saturated. $V'=V\cup\bigcup_{\beta\neq\alpha}X_\beta$ is open in $\coprod X_\beta$ (its intersection with each summand is open) and contains $P$, so it is saturated. $U\cap V'=U\cap V=\emptyset$. So $q(U)\ni q(x)$ and $q(V')\ni*$ are disjoint open sets.
+
+\textbf{(d)} Every point of $W$ is $*$ or $q(x)$ for a unique $x\notin P$ (fibers in (a)). Two distinct points are therefore two non-base points (case (b)), or a non-base point and $*$ (case (c)).
+\care{Openness of $q(U)$ is \emph{not} ``image of an open set''. Quotient maps are not open maps in general. It holds because $U$ is open \emph{and saturated} (Prop 3.60). This is why $p_\alpha$ must be removed in (b) and why $V$ must be enlarged in (c).}
+
+\block{What counts as complete}
+The saturation criterion, used for every set whose image is claimed open; removal of $p_\alpha$ justified by closedness of points; the enlargement of $V$ in (c) to contain all base points. A frequent incomplete answer: ``separate in $X_\alpha$ and project''. It fails exactly when one of the chosen sets contains $p_\alpha$ but not the other base points.
+\begin{remark}
+Collapsing a closed subset of a Hausdorff space can destroy Hausdorffness (Lee Problem 3-17). Problem 14 shows that compactness of the space is enough to prevent this.
+\end{remark}
+
+\showP{12}
+\block{Solution}
+\textbf{(a)} $|f_+(z)-i|=|-iz|=|z|=1$, so $f_+(S^1)\subseteq C_+$. For $p\in C_+$, $z=1+ip$ satisfies $f_+(z)=i-i-i^2p=p$ and $|z|=|i(p-i)|=1$. Since $f_+$ is affine with nonzero linear part it is injective. So $f_+\colon S^1\to C_+$ is bijective, and $f_+(1)=0$. Likewise $f_-(z)=-i+iz$: $|f_-(z)+i|=1$, inverse $p\mapsto1-ip$, $f_-(1)=0$.
+
+\textbf{(b)} If $|p-i|^2=|p+i|^2=1$, subtracting gives $-4\operatorname{Im}p=0$, so $p\in\R$ and $p^2+1=1$, i.e.\ $p=0$. Conversely $0\in C_+\cap C_-$.
+
+\textbf{(c)} $\Phi$ is continuous\why{Thm 3.41: restrictions $f_\pm$ continuous} and surjective onto $E=C_+\cup C_-$ by (a). Let $\Phi(u)=\Phi(v)$, $u\neq v$. Both cannot lie in the same copy\why{$f_\pm$ injective}. Say $u$ is in the first and $v$ in the second copy; then $\Phi(u)\in C_+\cap C_-=\{0\}$, so $f_+(u)=0=f_-(v)$, i.e.\ $u=1$, $v=1$ (base points). Conversely the two base points both map to $0$.
+
+\textbf{(d)} $S^1\amalg S^1$ is compact\why{Ex 4.29: union of the two compact copies} and $E\subseteq\C$ is Hausdorff, so $\Phi$ is a quotient map\why{Lemma 4.50}. It makes the same identifications as the quotient map defining $S^1\vee S^1$ (identify the two base points), so $S^1\vee S^1\cong E$\why{Thm 3.75}.
+
+\block{What counts as complete}
+Bijectivity of $f_\pm$ onto $C_\pm$ (both inclusions), the computation $C_+\cap C_-=\{0\}$, and the fiber description of $\Phi$ in both directions. Compactness of the disjoint union must be said. The common incomplete answer draws the picture and says ``glue at the origin''. Gluing produces a space only after you name a quotient map. The work is to show that the obvious map from $S^1\amalg S^1$ \emph{is} one.
+\begin{remark}
+The same method works for $\bigvee_{k=1}^mS^1$ with finitely many circles. For infinitely many circles the disjoint union is not compact and Lemma 4.50 is unavailable; Problem 13 shows what to do instead.
+\end{remark}
+
+\showP{13}
+\block{Solution}
+\textbf{(a)} $p$ is continuous\why{Thm 3.41} and surjective ($\R=\bigcup[n,n+1]$). Let $C\subseteq D$ be closed. Then $C_n=C\cap I_n$ is closed in $I_n$\why{Prop 3.42(a)}; as $I_n=[n,n+1]$ is closed in $\R$, $p(C_n)=C_n$ is closed in $\R$. Let $y\notin p(C)=\bigcup_nC_n$. The interval $J=(y-1,y+1)$ meets $[n,n+1]$ only if $n\in(y-2,y+1)$, i.e.\ for at most three values $n_1,n_2,n_3$. Then $J\sm(C_{n_1}\cup C_{n_2}\cup C_{n_3})$ is open, contains $y$, and is disjoint from $p(C)$. So $p(C)$ is closed. Hence $p$ is a closed continuous surjection, so a quotient map\why{Prop 3.67}.
+
+\textbf{(b)} $\pi\circ p$ is a quotient map\why{Prop 3.62(a)}. Its fibers: $(\pi\circ p)(u)=(\pi\circ p)(v)$ iff $p(u)=p(v)$ or $p(u),p(v)\in\Z$. The points of $D$ with integer image are exactly the endpoints $n,n+1\in I_n$ (all $n$). So the fibers are $\partial D:=\{\text{all endpoints of all }I_n\}$ and the singletons $\{t\}$, $t\in(n,n+1)\subseteq I_n$. (Note $p$ identifies $n+1\in I_n$ with $n+1\in I_{n+1}$, but this pair lies in $\partial D$ anyway.)
+
+\textbf{(c)} Each $\omega_n$ is a continuous surjection from the compact $I_n$ onto the Hausdorff $S^1_n$, so a quotient map\why{Lemma 4.50}. $\coprod_n\omega_n\colon D\to\coprod_nS^1_n$ is a quotient map\why{Prop 3.62(e)}, and so is $\Omega=c\circ\coprod\omega_n$\why{Prop 3.62(a)}. Fibers: $\omega_n(t)=1$ iff $t\in\{n,n+1\}$, and $\omega_n$ is injective on $(n,n+1)$; $c$ identifies all the base points $1\in S^1_n$ and nothing else. So the fibers of $\Omega$ are $\partial D$ and the singletons $\{t\}$, $t\in(n,n+1)$.
+
+\textbf{(d)} $\pi\circ p$ and $\Omega$ are quotient maps with the same fibers, so there is a homeomorphism $X\to W$ with $\pi(p(t))\mapsto\Omega(t)$\why{Thm 3.75}.
+\care{In (a), ``a union of closed sets is closed'' is false in general ($\bigcup_n\{1/n\}$). What makes it true here is local finiteness: each point has a neighbourhood meeting only finitely many $C_n$. This is precisely the argument of Lee Prop 5.4, condition (W).}
+
+\block{What counts as complete}
+A proof that $p$ is a quotient map: this is the step most answers skip, and $\R$ is not compact. The fiber description of both composites, including the remark that $p$'s own identifications are absorbed into $\partial D$. Explicit citations of 3.62(a), (e). Without (a) the argument proves only that $X$ is a quotient of $D$ \emph{if} $p$ is.
+\begin{remark}
+Lee 3-18(b) continues: the wedge point of $X$ has no countable neighbourhood basis, so this quotient of $\R$ is not first countable. Quotients can be much worse than their sources.
+\end{remark}
+
+\showP{14}
+\block{Solution}
+\textbf{(a)} The fibers of $q$ are $A$ and singletons. If $C\cap A=\emptyset$, then $q^{-1}(q(C))=C$. If $C\cap A\neq\emptyset$, then $q^{-1}(q(C))=C\cup A$. Both are closed ($A$ closed), so $q(C)$ is closed\why{Prop 3.62(c)}. So $q$ is a closed map.
+
+\textbf{(b)} $q$ is a quotient map from a compact Hausdorff space and is closed by (a), so $Z/A$ is Hausdorff\why{Thm 4.57: $q$ closed $\Rightarrow$ $Z/A$ Hausdorff}.
+
+\textbf{(c)} $A\amalg\Bb^n$ is compact\why{Ex 4.29; $\Bb^n$ compact by Heine--Borel}, so its quotient $Z$ is compact\why{Prop 4.36(e)}. $Q|_A$ is an embedding with closed image\why{Prop 3.77(a)}, so we may regard $A$ as a closed subset of $Z$, nonempty. By (b) applied to $(Z,A)$, $Z/A$ is Hausdorff.
+
+\textbf{(d)} $g=q\circ Q\circ\iota_{\Bb^n}$ is continuous. \emph{Fibers.} By Prop 3.77(c), $Z=Q(A)\sqcup Q(B^n)$ with $Q(B^n)=Q(\Bb^n\sm S^{n-1})$. For $b\in S^{n-1}$, $Q(b)=Q(\varphi(b))\in Q(A)$, so $g(b)=*$ (the image of $A$). For $b\in B^n$, $Q(b)\notin Q(A)$, so $g(b)\neq*$. For $b,b'\in B^n$: $g(b)=g(b')$ iff $Q(b)=Q(b')$ ($q$ is injective off $A$) iff $b=b'$\why{Prop 3.77(b)}. So $g(b)=g(b')$ iff $b=b'$ or $b,b'\in S^{n-1}$. \emph{Surjective}: every point of $Z/A$ is $*=g(b)$ for $b\in S^{n-1}\neq\emptyset$, or $q(z)$ with $z\in Q(B^n)$, $z=Q(b)$. Since $\Bb^n$ is compact and $Z/A$ Hausdorff by (c), $g$ is a quotient map\why{Lemma 4.50}. It makes the identifications of $\Bb^n/S^{n-1}$, so $Z/A\cong\Bb^n/S^{n-1}\cong S^n$\why{Thm 3.75, Problem 8}.
+\care{Two Hausdorff statements are in play. The hypothesis ``$Z$ Hausdorff'' is needed for Thm 4.57. (Lee includes Hausdorffness in the definition of a cell complex, and Thm 5.20 proves it for spaces built by attaching cells; here it is simply assumed.) The conclusion ``$Z/A$ Hausdorff'' is what lets you apply the closed map lemma to $g$. Skipping (b) and applying Lemma 4.50 directly is the typical gap: the target of $g$ is a quotient, and quotients need not be Hausdorff.}
+
+\block{What counts as complete}
+(a) with both cases; Thm 4.57 named with the direction used; (c) compactness via 4.36(e); (d) the complete fiber description, which uses Prop 3.77(b), (c) (and (a) in part (c)), plus surjectivity. Common incomplete answer: ``collapsing $A$ kills the boundary of the cell, so we get $\Bb^n/S^{n-1}=S^n$''. That identifies the sets but proves nothing about the topology.
+\begin{remark}
+With several cells the same argument gives $X^n/X^{n-1}\cong\bigvee_\alpha S^n_\alpha$ (Hatcher p.~10) for finite complexes, an identification used later in cellular homology.
+\end{remark}
+\clearpage
+%% ================= SOLUTIONS PART C, D =================
+\part*{Part C. Adjunction spaces}
+\addcontentsline{toc}{section}{Part C. Adjunction spaces}
+
+\showP{15}
+\block{Solution}
+\textbf{(a)} The proposed blocks partition $X\amalg Y$: every $a\in A$ lies in exactly one $f^{-1}(x)$ (namely $x=f(a)$), points of $X$ and of $Y\sm A$ appear once each. The corresponding equivalence relation $\approx$ contains every pair $(a,f(a))$, since $a\in f^{-1}(f(a))$. Each block is forced: in $\{x\}\cup f^{-1}(x)$, $x$ is linked to each $a\in f^{-1}(x)$ by the pair $(a,x)$, and two points $a,a'$ of $f^{-1}(x)$ by the chain $a\sim x\sim a'$. So any equivalence relation containing all $(a,f(a))$ contains $\approx$, and $\approx$ is the generated relation $\sim$\why{standard fact}.
+
+\textbf{(b)} By (a), $Q^{-1}(Q(B))$ is the union of the classes meeting $B$, namely $\bigcup_{x\in B}(\{x\}\cup f^{-1}(x))=B\cup f^{-1}(B)$, with $B\subseteq X$ and $f^{-1}(B)\subseteq A\subseteq Y$. Intersecting with $X$ and $Y$ gives the claim.
+
+\textbf{(c)} Let $B\subseteq X$ be closed. $f^{-1}(B)$ is closed in $A$\why{$f$ continuous}, and $A$ is closed in $Y$, so $f^{-1}(B)$ is closed in $Y$. By (b) and Prop 3.42(a), $Q^{-1}(Q(B))$ is closed in $X\amalg Y$, so $Q(B)$ is closed\why{Prop 3.62(c)}. Hence $Q|_X\colon X\to X\cup_fY$ is a closed map; it is continuous (restriction) and injective (by (a), no two points of $X$ share a class). So $Q|_X$ is an embedding\why{Prop 3.69(a)}, and its image $Q(X)$ is closed (take $B=X$).
+\care{This is where ``$A$ closed in $Y$'' is used. Without it, $f^{-1}(B)$ is only closed \emph{in $A$}, and $Q(X)$ need not be closed. Hatcher's $X_0\sqcup_fX_1$ does not require $A$ closed, so in Lee's conventions every Hatcher attachment must be checked for this hypothesis. In all of Hatcher Ch.~0's examples it holds: $\partial D^n$, $X\times\{1\}$, $A\times I$ with $A$ a subcomplex.}
+
+\textbf{(d)} By (a), every class meets $X$ (classes $\{x\}\cup f^{-1}(x)$) or is a singleton $\{y\}$, $y\in Y\sm A$, and not both. So $X\cup_fY=Q(X)\sqcup Q(Y\sm A)$.
+
+\textbf{(e)} By (a) with $A=\{y_0\}$, $f(y_0)=x_0$: the classes are $\{x_0,y_0\}$ and singletons. That is exactly the partition of the wedge $X\vee Y$ (collapse the set of base points $\{x_0,y_0\}$, Ex 3.54). Both spaces are the quotient of $X\amalg Y$ by the same partition, so they are the same space. ($A=\{y_0\}$ must be closed for $X\cup_fY$ to be defined in Lee's sense; the partition comparison itself does not use it.)
+
+\block{What counts as complete}
+The class description in (a) with an argument that the generated relation is no bigger and no smaller; the closedness of $f^{-1}(B)$ \emph{in $Y$} via closedness of $A$; injectivity of $Q|_X$. Common incomplete answer: ``$Q|_X$ is injective and continuous, hence an embedding''. Continuous injections need not be embeddings; the closed-map step is the content.
+\begin{remark}
+Prop 3.77 lets one treat $X$ as a closed subspace of $X\cup_fY$ and $Y\sm A$ as an open one. Every argument about CW complexes ``cell by cell'' rests on it.
+\end{remark}
+
+\showP{16}
+\block{Solution}
+\textbf{(a)} On each copy $\Gamma$ is continuous (components continuous on $\Bb^2$), so $\Gamma$ is continuous\why{Thm 3.41}. $|\Gamma(x_X)|^2=|x|^2+1-|x|^2=1$, same for $Y$. For $(a,b,c)\in S^2$: if $c\ge0$, then $c=\sqrt{1-a^2-b^2}$ and $(a,b)_X\mapsto(a,b,c)$; if $c\le0$, use $(a,b)_Y$. So $\Gamma$ is surjective.
+
+\textbf{(b)} The first two coordinates of $\Gamma(u)$ are the point of $\Bb^2$ underlying $u$. So $\Gamma(u)=\Gamma(v)$ forces the underlying points to agree, $x$ say. If $u,v$ lie in the same copy then $u=v$. If $u=x_X$, $v=x_Y$, equality of third coordinates reads $\sqrt{1-|x|^2}=-\sqrt{1-|x|^2}$, i.e.\ $|x|=1$. Conversely $\Gamma(x_X)=(x,0)=\Gamma(x_Y)$ for $x\in S^1$.
+
+\textbf{(c)} By Problem 15(a) with $f$ the inclusion, the classes of $\Bb^2\cup_f\Bb^2$ are $\{x_X,x_Y\}$ for $x\in S^1$ ($f^{-1}(x_X)=\{x_Y\}$), the singletons $\{x_X\}$ for $|x|<1$, and $\{y_Y\}$ for $|y|<1$. By (b) these are exactly the fibers of $\Gamma$. $X\amalg Y$ is compact\why{Ex 4.29}, $S^2$ Hausdorff, so $\Gamma$ is a quotient map\why{Lemma 4.50} and $\Bb^2\cup_f\Bb^2\cong S^2$\why{Thm 3.75}.
+
+\block{What counts as complete}
+Surjectivity with both hemispheres; the fiber analysis in (b) in both directions; the class description of the adjunction space, cited from Problem 15(a) rather than guessed; compactness of the disjoint union. Common incomplete answer: ``glue the upper and lower hemispheres along the equator''. That describes $\Gamma$, but proves neither that $\Gamma$ is a quotient map nor that its fibers are right.
+\begin{remark}
+In CW language: $S^2$ is $\Bb^2$ (a $0$-cell, a $1$-cell and a $2$-cell, say) with one more $2$-cell attached by the identity of $S^1$. Compare Lee Ex 5.8(d). It is also the double $D(\Bb^2)$ of Lee Ex 3.80.
+\end{remark}
+
+\clearpage
+\part*{Part D. CW complexes}
+\addcontentsline{toc}{section}{Part D. CW complexes}
+
+\showP{17}
+\block{Solution}
+\textbf{(a)} If $f$ is continuous, so is each $f|_B$\why{Cor 3.10}. Conversely let $U\subseteq Y$ be open. For each $B$, $f^{-1}(U)\cap B=(f|_B)^{-1}(U)$ is open in $B$. By coherence, $f^{-1}(U)$ is open in $X$.
+
+\textbf{(b)} Let $\Psi\colon\coprod_{B}B\to X$ be the inclusion on each summand. It is continuous\why{Thm 3.41: each restriction is the inclusion $B\hookrightarrow X$, continuous} and surjective ($\bigcup\mathcal B=X$). If $V\subseteq X$ and $\Psi^{-1}(V)$ is open, then its intersection with the summand $B$, which is $V\cap B$, is open in $B$\why{definition of disjoint union topology}. By coherence, $V$ is open. So $\Psi$ is a quotient map.
+
+\textbf{(c)} For $x\in X$ pick $B\ni x$ and put $f(x)=f_B(x)$. This does not depend on the choice of $B$ because the $f_B$ agree on overlaps; uniqueness holds because $f|_B=f_B$ determines $f$ on $\bigcup B=X$. Continuity: each $f|_B=f_B$ is continuous, so $f$ is continuous by (a).
+
+\textbf{(d)} Let $C\subseteq X$ with $C\cap A_i$ closed in $A_i$ for all $i$. Each $C\cap A_i$ is closed in $X$\why{closed in the closed subspace $A_i$}. Then $C=\bigcup_{i=1}^k(C\cap A_i)$ is a finite union of closed sets, hence closed. So $X$ is coherent with $\{A_i\}$, and (c) applied to this cover is the closed half of the gluing lemma (Lemma 3.23).
+\care{Finiteness is used in exactly one place: a finite union of closed sets is closed. For infinite closed covers coherence can fail (Lee Problem 3-3; Problem 18 is a closely related failure). Writing ``$X$ is the union of the $A_i$, hence coherent'' is the standard non-proof.}
+
+\block{What counts as complete}
+In (a) and (b) the coherence hypothesis must be invoked by name at the ``if'' direction; the ``only if'' directions are subspace-topology trivialities and should be marked as such. In (c), well-definedness of $f$ from the overlap condition. In (d), the finite union.
+\begin{remark}
+Lee Lemma 5.17 shows that for a CW complex, $\coprod_\alpha D_\alpha\to X$ (all characteristic maps together) is a quotient map. Its proof is 5.2(b) composed with closed-map-lemma quotients $D_\alpha\to\bar e_\alpha$. This is how continuity of maps out of CW complexes is checked cell by cell.
+\end{remark}
+
+\showP{18}
+\block{Solution}
+\textbf{(a)} $L_n=\{(t,t/n):t\in I\}$, so a point $(a,b)$ with $0\le a\le1$ lies on $L_n$ iff $b=a/n$. For $(1/m,1/m^2)$: $1/m^2=(1/m)/n$ iff $n=m$. $L_0=I\times\{0\}$, and $1/m^2\neq0$, so $S\cap L_0=\emptyset$.
+
+\textbf{(b)} The cells are the $0$-cells and the open segments. Their closures in $X$ are the $0$-cells themselves and the segments $L_0$, $L_n$\why{closure of an open segment in $\R^2$ adds its endpoints, which lie in $X$}. By (a), $S\cap L_n=\{(1/n,1/n^2)\}$, $S\cap L_0=\emptyset$, and $S\cap\{\text{point}\}$ is empty or a point. Each is finite, hence closed in the Hausdorff space $\bar e$\why{Prop 2.38(a)}.
+
+\textbf{(c)} $(1/n,1/n^2)\to(0,0)\in X$ and $(0,0)\notin S$. So $(0,0)\in\bar S\sm S$\why{sequence lemma, Lemma 2.48, in the subspace $X\subseteq\R^2$}, and $S$ is not closed in $X$.
+
+\textbf{(d)} (W) would make $S$ closed, by (b); (c) says it is not. So (W) fails. (C) holds: $\bar e$ is a point, or $L_n=\{(0,0)\}\cup e_n\cup\{(1,1/n)\}$ (similarly $L_0$), three cells.
+\care{Every closed cell meets $S$ in a closed set, but $S$ is not closed. This is the precise sense in which (W) is extra information, and why ``$X$ is the union of its closed cells'' does not determine the topology. The $\R^2$-topology on $X$ is strictly \emph{coarser} than the coherent one: in the coherent topology $S$ would be closed, so $(0,0)$ would not be in its closure.}
+
+\block{What counts as complete}
+The exact intersections in (a), including $L_0$; the reason each intersection is closed (finite in Hausdorff); an explicit limit point for (c). A complete answer also checks (C), to show that (W) alone is what fails.
+\begin{remark}
+Lee Problem 7-12 uses this space again: $\{(0,0)\}$ is a strong deformation retract, $\{(1,0)\}$ only a deformation retract. Spaces with bad local structure separate notions that agree for CW complexes.
+\end{remark}
+
+\showP{19}
+\block{Solution}
+\textbf{(a)} $B^n=q^{-1}(e^n)$\why{Problem 8: $q^{-1}(N)=S^{n-1}$}, so $B^n$ is saturated; it is open in $\Bb^n$. Hence $q|_{B^n}\colon B^n\to q(B^n)=e^n$ is a quotient map\why{Prop 3.62(d)}. It is injective\why{Problem 8(c)}, hence a homeomorphism\why{Prop 3.62(b)}. So $e^n$ is an open $n$-cell; $e^0$ is a $0$-cell.
+
+\textbf{(b)} $q\colon\Bb^n\to S^n$ is continuous, $\Bb^n$ is a closed $n$-cell with $\Int\Bb^n=B^n$, $\partial\Bb^n=S^{n-1}$; $q|_{B^n}$ is a homeomorphism onto $e^n$ by (a); $q(S^{n-1})=\{N\}=e^0$, the union of the cells of dimension $<n$. $\{e^0,e^n\}$ partitions $S^n$. So this is a cell decomposition with characteristic map $q$.
+
+\textbf{(c)} $S^n$ is Hausdorff, so this is a cell complex. It is finite, hence locally finite, hence CW\why{Prop 5.4}.
+
+\textbf{(d)} By Problem 15(a), the classes of $\{N\}\cup_c\Bb^n$ are $\{N\}\cup c^{-1}(N)=\{N\}\cup S^{n-1}$ and the singletons $\{b\}$, $b\in B^n$. Let $\Theta\colon\{N\}\amalg\Bb^n\to S^n$ be $N\mapsto N$, $b\mapsto q(b)$. It is continuous\why{Thm 3.41} and surjective; its fibers are $\{N\}\cup S^{n-1}$ and singletons in $B^n$\why{Problem 8}. The domain is compact\why{Ex 4.29}, so $\Theta$ is a quotient map\why{Lemma 4.50}, and $\{N\}\cup_c\Bb^n\cong S^n$\why{Thm 3.75}.
+\care{In (a) the inverse of $q|_{B^n}$ is continuous because $B^n$ is a \emph{saturated} open set. The closed map lemma cannot be applied to $q|_{B^n}$ directly, since $B^n$ is not compact. This is the standard way to show that the interior of a characteristic map is a homeomorphism onto the cell.}
+
+\block{What counts as complete}
+A proof that $q|_{B^n}$ is a homeomorphism onto $S^n\sm\{N\}$ (not just a bijection), the boundary condition, Hausdorffness, and Prop 5.4 for (C) and (W). For (d), the classes of the adjunction space and a quotient map realising them.
+\begin{remark}
+Compare Lee Ex 5.8(d) ($S^n$ with two cells in each dimension). The same space has many cell structures; the minimal one is used for $H_*(S^n)$ via cellular homology.
+\end{remark}
+
+\showP{20}
+\block{Solution}
+\textbf{(a)} $\Phi(D)=\bar e_0$\why{Lee p.~131}, $D$ is compact (homeomorphic to $\Bb^n$), and $\bar e_0$ is Hausdorff (subspace of $X$). So $\Phi\colon D\to\bar e_0$ is a quotient map\why{Lemma 4.50, surjective case}.
+
+\textbf{(b)} $\Phi(\Int D)=e_0$, and $\Phi(\partial D)$ lies in the union of cells of dimension $<n$, which are disjoint from $e_0$ (partition). So $\Phi^{-1}(e_0)=\Int D$, open in $D$. Hence $e_0$ is open in $\bar e_0$\why{definition of quotient map, (a)}.
+
+\textbf{(c)} If $e$ is a $0$-cell, $\bar e=e$ (points are closed in the Hausdorff space $X$, Prop 2.38(a)), so $e_0\cap\bar e=e_0\cap e=\emptyset$. Otherwise $\bar e=\Phi_e(D_e)$ and $\Phi_e(\Int D_e)=e$, so every point of $\bar e\sm e$ is $\Phi_e(d)$ with $d\in D_e\sm\Int D_e=\partial D_e$. Thus $\bar e\sm e\subseteq\Phi_e(\partial D_e)$, which lies in the union of cells of dimension $<\dim e\le n$. Now $e_0\cap e=\emptyset$ (different cells), so $e_0\cap\bar e\subseteq e_0\cap(\bar e\sm e)$. That set lies in the union of cells of dimension $<n$, and $e_0$, of dimension $n$, is not among them, so $e_0\cap\bar e=\emptyset$.
+
+\textbf{(d)} $e_0\cap\bar e_0=e_0$ is open in $\bar e_0$ by (b), and $e_0\cap\bar e=\emptyset$ is open in $\bar e$ for $e\neq e_0$ by (c). By (W), $e_0$ is open in $X$.
+\care{Step (c) uses ``dimension'' as part of the data of the cell decomposition: a cell of dimension $n$ is not one of the cells of dimension $<n$. Lee notes that well-definedness of dimension needs invariance of dimension, which is not used here because the decomposition comes labelled. A proof that skips (c) and says ``$e_0$ is open in its closure, hence open'' confuses open in $\bar e_0$ with open in $X$. (W) is exactly the bridge.}
+
+\block{What counts as complete}
+(a) with all three closed-map-lemma hypotheses; (b) with the disjointness argument for $\Phi^{-1}(e_0)$; (c) the $0$-cell case ($\bar e=e$), the inclusion $\bar e\sm e\subseteq\Phi_e(\partial D_e)$ and the dimension count; (d) the explicit appeal to (W): it is the only step that turns ``open in every closed cell'' into ``open in $X$''.
+\begin{remark}
+Lee Ex 5.19 continues: $X\sm e_0$ is then a closed subcomplex, and $X$ is obtained from it by attaching one $n$-cell. This is the induction step behind most cell-by-cell arguments.
+\end{remark}
+
+\showP{21}
+\block{Solution}
+\textbf{(a)} The map $\R^n\sm\{0\}\to\Pn^n$, $v'\mapsto q(v',0)$, is continuous and constant on the fibers of $q_{n-1}\colon\R^n\sm\{0\}\to\Pn^{n-1}$, since $q(\lambda v',0)=q(\lambda(v',0))=q(v',0)$. So it descends to a continuous $\iota$\why{Thm 3.73}. Injective: if $[(v',0)]=[(w',0)]$ then $(v',0)=\lambda(w',0)$, so $v'=\lambda w'$ and $[v']=[w']$. $\Pn^{n-1}$ is compact\why{Ex 4.54} and $\Pn^n$ Hausdorff\why{Problem 3-14, given}, so $\iota$ is an embedding\why{Lemma 4.50, injective case}.
+
+\textbf{(b)} If $v\sim w$, $w=\lambda v$ with $\lambda\neq0$, then $w_{n+1}=0$ iff $v_{n+1}=0$. So ``$v_{n+1}=0$'' is a property of $[v]$, and by definition of $\Pn^{n-1}\subseteq\Pn^n$ it characterises $\Pn^{n-1}$. $F$ is continuous with values in $\R^{n+1}\sm\{0\}$ ($|F(x)|=1$), so $\Phi=q\circ F$ is continuous. For $|x|=1$, $F(x)=(x,0)$, so $\Phi(x)\in\Pn^{n-1}$.
+
+\textbf{(c)} For $x\in B^n$, $F(x)_{n+1}=\sqrt{1-|x|^2}>0$, so $\Phi(x)\in e^n$ by (b). \emph{Surjective:} if $[v]\in e^n$ then $v_{n+1}\ne0$. Replace $v$ by $u=\operatorname{sgn}(v_{n+1})v/|v|$, so $[u]=[v]$, $|u|=1$, $u_{n+1}>0$. Then $x=u'$ has $|x|^2=1-u_{n+1}^2<1$ and $F(x)=(u',\sqrt{1-|u'|^2})=(u',u_{n+1})=u$. \emph{Injective:} if $\Phi(x)=\Phi(y)$, $F(x)=\lambda F(y)$; both have norm $1$, so $|\lambda|=1$; both have positive last coordinate, so $\lambda=1$; hence $x=y$.
+
+\textbf{(d)} \emph{Well defined:} for $\lambda\neq0$, $G[\lambda v]=\operatorname{sgn}(\lambda v_{n+1})\frac{\lambda v'}{|\lambda||v|}=\operatorname{sgn}(v_{n+1})\frac{\operatorname{sgn}(\lambda)\lambda}{|\lambda|}\frac{v'}{|v|}=G[v]$. \emph{Continuous:} $\tilde U=q^{-1}(e^n)=\{v_{n+1}\neq0\}$ is saturated and open, so $q|_{\tilde U}\colon\tilde U\to e^n$ is a quotient map\why{Prop 3.62(d)}. The map $\tilde g(v)=\operatorname{sgn}(v_{n+1})v'/|v|$ is continuous on $\tilde U$, since $\operatorname{sgn}(v_{n+1})$ is constant on each of the open halves $\{v_{n+1}>0\}$, $\{v_{n+1}<0\}$\why{gluing lemma, open cover}. It is constant on fibers by the computation above, so $G$ is continuous\why{Thm 3.73}. \emph{Inverse:} $G(\Phi(x))=\operatorname{sgn}(\sqrt{1-|x|^2})\,x/1=x$; and $\Phi\circ G=\Id$ because $\Phi$ is bijective onto $e^n$ by (c). So $\Phi|_{B^n}\colon B^n\to e^n$ is a homeomorphism.
+
+\textbf{(e)} The cells of $\Pn^{n-1}$, transported by the embedding $\iota$ (a), are open cells of $\Pn^n$ with characteristic maps $\iota\circ\Phi_k$. Together with $e^n$ (an open $n$-cell by (c), (d)) they partition $\Pn^n$ (by (b)). $\Phi(\partial\Bb^n)\subseteq\Pn^{n-1}$, the union of the lower cells. $\Pn^n$ is Hausdorff and the decomposition is finite, so it is CW\why{Prop 5.4}, with one cell in each dimension $0,\dots,n$ and $k$-skeleton $\Pn^k$ ($k<n$).
+\care{Two well-definedness checks are the heart of this problem. ``$[v]\in\Pn^{n-1}$ iff $v_{n+1}=0$'' must be shown independent of the representative. $G$ must be shown independent of the representative, and $\operatorname{sgn}(v_{n+1})$ is what makes it so: without the sign, $v'/|v|$ is \emph{not} well defined on classes ($v\mapsto-v$ changes it). Also, $G$ is continuous on $e^n$ only via the saturated restriction; $\tilde g$ itself is not even defined on all of $\R^{n+1}\sm0$.}
+
+\block{What counts as complete}
+(a) the inclusion is an embedding, needed so that the cells of $\Pn^{n-1}$ are cells \emph{in $\Pn^n$}; Lee's hint skips this. (b)--(d) both well-definedness checks and the continuity of $G$ through Prop 3.62(d) and Thm 3.73. (e) Hausdorffness and Prop 5.4. An answer exhibiting only $\Phi$ and saying ``clearly a homeomorphism on the interior'' is missing (c) and (d).
+\begin{remark}
+Lee Problem 5-13 is the complex analogue ($\C P^n$, cells in even dimensions), and Hatcher Ex 0.5--0.6 pass to $\R P^\infty$, $\C P^\infty$ (compare Lee Thm 5.20).
+\end{remark}
+\clearpage
+%% ================= SOLUTIONS PART E =================
+\part*{Part E. Homotopies, especially homotopies on quotients}
+\addcontentsline{toc}{section}{Part E. Homotopies on quotients}
+
+\showP{22}
+\block{Solution}
+\textbf{(a)} $H(x,t)=\lambda(x,t)\,x$ with $\lambda(x,t)=(1-t)+t/|x|>0$ (a convex combination of $1$ and $1/|x|>0$). So $H(x,t)\neq0$. $\lambda$ is continuous on $(\R^n\sm0)\times I$ ($|x|\neq0$), hence each component $\lambda x_i$ is continuous, and so is $H$\why{Thm 3.27}.
+
+\textbf{(b)} $H(x,0)=x$; $H(x,1)=x/|x|\in S^{n-1}$; for $|a|=1$, $H(a,t)=(1-t)a+ta=a$ for all $t$.
+
+\textbf{(c)} \emph{Lee}: $r(x)=x/|x|$ is a \emph{strong} deformation retraction of $\R^n\sm\{0\}$ onto $S^{n-1}$, with homotopy $H$ ($\Id\simeq\iota\circ r$ rel $S^{n-1}$). \emph{Hatcher}: $f_t=H(\cdot,t)$ is a \emph{deformation retraction} of $\R^n\sm\{0\}$ onto $S^{n-1}$. In particular $\iota\circ r\simeq\Id$ and $r\circ\iota=\Id_{S^{n-1}}$, so $\iota$ is a homotopy equivalence with homotopy inverse $r$\why{Lee p.~200}.
+\care{The vocabulary clash is real. A Hatcher ``deformation retraction'' always fixes $A$ during the homotopy; a Lee ``deformation retraction'' only at the end. When you cite a Hatcher result in Lee's conventions, add ``strong''. When a Lee result says ``deformation retract'', do not assume $A$ stays fixed (Problem 25 produces a deformation retraction by a homotopy that does not fix $\tilde X$).}
+
+\textbf{(d)} For $0<|x|\le1$, $|H(x,t)|=\lambda|x|=(1-t)|x|+t\in[|x|,1]\subseteq(0,1]$, so $H$ maps $(\Bb^n\sm0)\times I$ into $\Bb^n\sm0$. It is continuous into $\R^n$ (restriction) and hence into the subspace $\Bb^n\sm0$\why{Cor 3.10}. Conditions (b) hold verbatim.
+
+\block{What counts as complete}
+Nonvanishing of $H$ (otherwise it is not a map into $\R^n\sm0$), continuity, the three conditions, and the codomain check in (d). Common gap: verifying $H(x,0)=x$, $H(x,1)\in S^{n-1}$ and stopping. The stationarity $H(a,t)=a$ is what ``strong'' (Hatcher: ``deformation'') means.
+\begin{remark}
+This is Lee Prop 7.37. Lee Cor 7.38 uses it to show that $\R^n\sm\{0\}$ is simply connected for $n\ge3$.
+\end{remark}
+
+\showP{23}
+\block{Solution}
+\textbf{(a)} $f_1\colon X\to X$ is continuous ($F$ restricted to $X\times\{1\}$, composed with $x\mapsto(x,1)$) and $f_1(X)\subseteq A$, so $r\colon X\to A$, $r(x)=f_1(x)$, is continuous\why{Cor 3.10(b)}. $\iota\circ r=f_1$ and $F\colon f_0=\Id_X\simeq f_1$, so $\Id_X\simeq\iota\circ r$ (hence $\iota\circ r\simeq\Id_X$ by symmetry).
+
+\textbf{(b)} $A\times I$ carries the product topology, which equals the subspace topology from $X\times I$\why{Prop 3.31(e)}. So $F|_{A\times I}$ is continuous into $X$\why{Cor 3.10(a)}. Its values lie in $A$, since $f_t(A)\subseteq A$, so $G=F|_{A\times I}\colon A\times I\to A$ is continuous\why{Cor 3.10(b)}. $G(a,0)=a$, $G(a,1)=f_1(a)=r(\iota(a))$. So $\Id_A\simeq r\circ\iota$. With (a), $\iota$ is a homotopy equivalence with homotopy inverse $r$.
+
+\textbf{(c)} $G=r\circ H|_{A\times I}$ is continuous (as in (b), then compose with $r$). $G(a,0)=r(H(a,0))=r(a)=a$\why{$r|_A=\Id_A$}; $G(a,1)=r(x_0)$, a constant. So $\Id_A\simeq$ constant, i.e.\ $A$ is contractible.
+\care{In (b) the homotopy must take values \emph{in $A$}. That is the only use of $f_t(A)\subseteq A$, and it is necessary: the restriction of $F$ to $A\times I$ is a homotopy in $X$, which says nothing about maps $A\to A$. In (c), by contrast, $H(a,t)$ may leave $A$, and composing with $r$ brings it back. That is why (c) needs a retraction, not just a subspace.}
+
+\block{What counts as complete}
+The codomain restrictions (Cor 3.10(b)), explicitly, in (a) and (b); Prop 3.31(e) for the topology on $A\times I$; both homotopies of a homotopy equivalence. Common incomplete answer to (a)--(b): ``$f_1$ is a homotopy inverse of the inclusion''. Correct, but the proof is the two homotopies, one of which lives in $A$.
+\begin{remark}
+Hatcher Ex 6(c) shows that a weak-sense deformation retraction need not be improvable to a true one. For CW pairs it can be, by Hatcher Cor 0.20.
+\end{remark}
+
+\showP{24}
+\block{Solution}
+\textbf{(a)} Let $V_j=\iota_{P_j}(P_j)\times K$. $\iota_{P_j}$ is an embedding with open image\why{Prop 3.42(b)}, so $V_j$ is open in $(P_1\amalg P_2)\times K$, and $V_1,V_2$ cover it. $\iota_{P_j}\times\Id_K\colon P_j\times K\to\iota_{P_j}(P_j)\times K$ is a homeomorphism\why{Prop 3.33, product of homeomorphisms}, where the target carries the product topology, which equals the subspace topology from $(P_1\amalg P_2)\times K$\why{Prop 3.31(e)}. Hence $G|_{V_j}$ is continuous iff $G\circ(\iota_{P_j}\times\Id_K)$ is. Since $\{V_1,V_2\}$ is an open cover, $G$ is continuous iff both $G|_{V_j}$ are\why{Lemma 3.23 (open covers), or Prop 2.19}.
+
+\textbf{(b)} $I$ is compact (hence every point has the neighbourhood $I$ inside the compact set $I$) and Hausdorff, so it is locally compact Hausdorff. $q$ is a quotient map, so $q\times\Id_I$ is a quotient map\why{Lemma 4.72}.
+
+\textbf{(c)} By (a) it suffices to check the two pieces. On $Y\times I$: $(y,t)\mapsto q(\iota_Y(y))$, continuous. On $(X\times I)\times I$: $((x,s),t)\mapsto q(\iota_{X\times I}(m(x,s,t)))$ with $m(x,s,t)=(x,s(1-t))$, continuous\why{Thm 3.27, components $x$ and $s(1-t)$}, and $s(1-t)\in I$.
+
+\textbf{(d)} The fibers of $q\times\Id_I$ are the sets $\kappa\times\{t\}$ with $\kappa$ a class of $Z_f$. For $\kappa=\{(x,s)\}$ ($s>0$) there is nothing to check. For $\kappa=\{y\}\cup f^{-1}(y)\times\{0\}$: $\tilde H(y,t)=[y]$, and for $f(x)=y$, $\tilde H((x,0),t)=[x,0]=[f(x)]=[y]$. So $\tilde H$ is constant on fibers. By (b) and Thm 3.73 there is a unique continuous $H_1\colon Z_f\times I\to Z_f$ with $H_1\circ(q\times\Id_I)=\tilde H$, which is the formula given.
+
+\textbf{(e)} $H_1([x,s],0)=[x,s]$ and $H_1([y],0)=[y]$: $H_1(\cdot,0)=\Id$. $H_1([x,s],1)=[x,0]=[f(x)]\in\tilde Y$ and $H_1([y],1)=[y]$: $H_1(\cdot,1)=R$ with values in $\tilde Y$, and $R$ is the identity on $\tilde Y$. $H_1([y],t)=[y]$ for all $t$: stationary on $\tilde Y$. $R$ is continuous as a map $Z_f\to\tilde Y$, being $H_1(\cdot,1)$ with values in $\tilde Y$\why{Cor 3.10}. So $R$ is a strong deformation retraction of $Z_f$ onto $\tilde Y$ (Lee (7.3)).
+\care{This is the step the whole sheet is built around. \emph{``$H_1$ is continuous because its formula is continuous'' is not a proof}: $H_1$ is defined on $Z_f\times I$, which is not given as a quotient of anything, so there is no formula to be continuous until you know $Z_f\times I$ carries the quotient topology of $q\times\Id_I$. That is Lemma 4.72, and it is not automatic: a product of a quotient map with an identity can fail to be a quotient map. Lee cites Munkres for counterexamples; the hypothesis on $K=I$ is what rules them out. The other two ingredients are routine but must be said: continuity of the lift (Fact D) and constancy on fibers.}
+
+\block{What counts as complete}
+Four items, each named: (1) the lift $\tilde H$ on $(Y\amalg X\times I)\times I$; (2) its continuity, piecewise via Fact D; (3) constancy on the fibers of $q\times\Id_I$, with the identification $(x,0)\sim f(x)$ checked; (4) Lemma 4.72 plus Thm 3.73. Then the three conditions of a strong deformation retraction. Lee's own proof is two lines because it cites 4.72 and leaves (1)--(3) implicit. A complete answer at this level writes them out.
+\begin{remark}
+In Hatcher's convention ($M_f$, glued at $s=1$) the same homotopy is $(x,s)\mapsto(x,s+t(1-s))$. Hatcher (p.~2) says its continuity ``can be verified using Proposition A.17'' on quotients and products; Lee Lemma 4.72 plays that role here.
+\end{remark}
+
+\showP{25}
+\block{Solution}
+\textbf{(a)} The classes meeting $X\times\{1\}$ are the singletons $\{(x,1)\}$ (only $s=0$ points are identified), so $X\times\{1\}$ is saturated. It is closed in $X\times I$ and disjoint from $Y$, so closed in $Y\amalg X\times I$\why{Prop 3.42(a)}. Hence $q|\colon X\times\{1\}\to\tilde X$ is a quotient map\why{Prop 3.62(d), closed case}, injective, so a homeomorphism\why{Prop 3.62(b)}. Composing with the homeomorphism $X\to X\times\{1\}$, $x\mapsto(x,1)$\why{Prop 3.31(b)} gives $X\cong\tilde X$.
+
+\textbf{(b)} Lift: $\tilde H_2(y,t)=q(F(y,1-t))$, $\tilde H_2((x,s),t)=q(F(f(x),1-t))$. Both pieces are continuous (composites of continuous maps), so $\tilde H_2$ is continuous\why{Fact D, Problem 24(a)}. Fibers of $q\times\Id_I$: at $(x,0)$ with $f(x)=y$, $\tilde H_2((x,0),t)=q(F(f(x),1-t))=q(F(y,1-t))=\tilde H_2(y,t)$. So $\tilde H_2$ is constant on fibers and descends to a continuous $H_2$ on $Z_f\times I$\why{Lemma 4.72 via Problem 24(b), Thm 3.73}.
+
+\textbf{(c)} $t=0$: $H_2([x,s],0)=[F(f(x),1)]=[f(x)]=[x,0]=R[x,s]$ and $H_2([y],0)=[F(y,1)]=[y]=R[y]$. $t=1$: $H_2([y],1)=[F(y,0)]=[f(g(y))]=[g(y),0]=B[y]$, since $[x',0]=[f(x')]$ with $x'=g(y)$. And $H_2([x,s],1)=[f(g(f(x)))]=[g(f(x)),0]=B[x,s]$.
+
+\textbf{(d)} Lift: $\tilde H_3(y,t)=q(g(y),t)$, $\tilde H_3((x,s),t)=q(G(x,st),t)$. Continuous on both pieces ($(x,s,t)\mapsto(G(x,st),t)\in X\times I$ is continuous), so continuous by Fact D. At $(x,0)$ with $f(x)=y$: $\tilde H_3((x,0),t)=q(G(x,0),t)=q(g(f(x)),t)=q(g(y),t)=\tilde H_3(y,t)$. So it descends to $H_3$. $t=0$: $H_3([x,s],0)=[G(x,0),0]=[g(f(x)),0]=B[x,s]$; $H_3([y],0)=[g(y),0]=B[y]$. $t=1$: $H_3=C$.
+
+\textbf{(e)} $C$ takes values in $\tilde X$ and $C[x,1]=[G(x,1),1]=[x,1]$, so $C\colon Z_f\to\tilde X$ (continuous by Cor 3.10(b)) is a retraction. $H_1\colon\Id\simeq R$, $H_2\colon R\simeq B$, $H_3\colon B\simeq C$, so $\Id_{Z_f}\simeq\iota_{\tilde X}\circ C$\why{Prop 7.1, transitivity}. Hence $\tilde X$ is a deformation retract of $Z_f$ in Lee's sense.
+\care{Two different well-definedness checks occur. $H_2$ \emph{ignores} $s$, so the identification at $s=0$ is harmless as soon as the $Y$-formula at $f(x)$ agrees. $H_3$ \emph{uses} $s$, and the identification at $s=0$ works only because $G(\cdot,0)=g\circ f$: the formula is designed so that the $s=0$ end of the cylinder over $x$ goes where $[f(x)]$ goes. Without that, $H_3$ would not be defined on $Z_f$. Continuity of $H_2$ and $H_3$ again rests on Lemma 4.72, not on the formulas.}
+
+\block{What counts as complete}
+For each of $H_2,H_3$: the lift, its continuity, the fiber check at $(x,0)\sim f(x)$, and the descent via 4.72 + 3.73; the endpoint computations, with the identity $[x',0]=[f(x')]$ used explicitly; and the conclusion via transitivity. This argument proves only Lee's (non-strong) sense: the concatenated homotopy is not rel $\tilde X$ (already $H_1$ moves $[x,1]$ to $[x,1-t]$). That $\tilde X$ is in fact a strong deformation retract needs more; see the Remark (Hatcher Cor 0.21).
+\begin{remark}
+Hatcher Cor 0.21 gets the strong version (his ``deformation retraction'') by combining this with the HEP of $(M_f,X)$ and Cor 0.20.
+\end{remark}
+
+\showP{26}
+\block{Solution}
+\textbf{(a)} $\phi(x,t)=|x|-1+t/2$ is continuous, and $P_1=\phi^{-1}((-\infty,0])$, $P_2=\phi^{-1}([0,\infty))$ are closed, with union everything. On $P_1$: $2-t\ge1>0$, so $2x/(2-t)$ is continuous. On $P_2$: $|x|\ge1-t/2\ge\tfrac12>0$, so $x/|x|$ and $(2-t)/|x|$ are continuous. Both formulas are continuous into $\R^n\times\R$\why{Thm 3.27}.
+
+\textbf{(b)} On $P_1\cap P_2$, $|x|=1-t/2=(2-t)/2$. First formula: $(2x/(2-t),0)=(x/|x|,0)$. Second: $(x/|x|,2-(2-t)/|x|)=(x/|x|,2-2)=(x/|x|,0)$. They agree, so $r$ is continuous on $\Bb^n\times I$\why{Lemma 3.23, finite closed cover}.
+
+\textbf{(c)} On $P_1$: $|2x/(2-t)|\le2(1-t/2)/(2-t)=1$, so $r(x,t)\in\Bb^n\times\{0\}$. On $P_2$: $|x/|x||=1$, and $1-t/2\le|x|\le1$ gives $(2-t)\le(2-t)/|x|\le(2-t)/(1-t/2)=2$, so $0\le2-(2-t)/|x|\le t\le1$. So $r(x,t)\in S^{n-1}\times I$.
+
+\textbf{(d)} For $(x,0)$, $|x|\le1=1-0/2$, so $(x,0)\in P_1$ and $r(x,0)=(2x/2,0)=(x,0)$. For $(x,t)$ with $|x|=1$: $|x|\ge1-t/2$, so it is in $P_2$ and $r(x,t)=(x,2-(2-t))=(x,t)$. So $r|_T=\Id_T$; by Cor 3.10(b), $r\colon\Bb^n\times I\to T$ is a retraction.
+
+\textbf{(e)} $\Bb^n\times I\subseteq\R^{n+1}$ is convex, so $r_s(z)=(1-s)z+s\,r(z)$ lies in it and $(z,s)\mapsto r_s(z)$ is continuous\why{Ex 7.4}. $r_0=\Id$, $r_1=r$ has values in $T$, and for $z\in T$, $r_s(z)=(1-s)z+sz=z$. So $T$ is a strong deformation retract of $\Bb^n\times I$.
+\care{The gluing lemma for \emph{closed} sets needs (i) a finite closed cover, (ii) continuity on each closed piece, (iii) agreement on the overlap. All three are checked above. The usual non-proof writes the two formulas and says ``continuous since the pieces match''; the overlap computation is the proof. Note also that $r$ is continuous into $\R^{n+1}$ \emph{and} lands in $T$; only both together give a map into $T$.}
+
+\block{What counts as complete}
+Closedness of $P_1,P_2$; no division by zero; agreement on $P_1\cap P_2$ by computation; landing in $T$ with the inequalities; $r|_T=\Id$ on both parts of $T$; the straight-line homotopy with convexity cited.
+\begin{remark}
+This is the only geometric input to Hatcher Prop 0.16 (CW pairs have the HEP), applied once per cell. Problems 27 and 29 use it.
+\end{remark}
+
+\showP{27}
+\block{Solution}
+\textbf{(a)} $f_0\colon X\to T$, $x\mapsto(x,0)$, is continuous into $X\times I$ (components $x$, $0$) with values in $T$, so continuous into $T$\why{Cor 3.10(b)}. The inclusion $h\colon A\times I\hookrightarrow T$ is continuous, and $h(a,0)=(a,0)=f_0(a)$. The HEP gives $H\colon X\times I\to T$ with $H(x,0)=(x,0)$ and $H(a,t)=(a,t)$: so $H|_T=\Id_T$, and $H$ is a retraction.
+
+\textbf{(b)} \emph{Closed pieces.} $X\times\{0\}$ is closed in $X\times I$, and $A\times I$ is closed because its complement $(X\sm A)\times I$ is open. So both are closed in $T$ and cover it. \emph{Well defined}: on the overlap $A\times\{0\}$, $f_0(a)=h(a,0)$. \emph{Continuous on the pieces}: on $X\times\{0\}$, $k=f_0\circ\mathrm{pr}_X$; on $A\times I$, $k=h$ (with the subspace topology, Prop 3.31(e)). By Lemma 3.23, $k$ is continuous. $H=k\circ\rho$ is continuous, $H(x,0)=k(x,0)=f_0(x)$ and $H(a,t)=k(a,t)=h(a,t)$, since $\rho$ fixes $T$.
+
+\textbf{(c)} $S^{n-1}$ is closed in $\Bb^n$, and $T_{\Bb^n,S^{n-1}}$ is a retract of $\Bb^n\times I$ by Problem 26. By (b), $(\Bb^n,S^{n-1})$ has the HEP.
+\care{(b) is where ``$A$ closed'' is used: the gluing lemma needs \emph{closed} pieces. Hatcher removes this hypothesis by a harder argument in his Appendix; the sheet does not need it. Also, $k$ is defined on $T$, not on $X\times I$. Composing with the retraction is what extends it.}
+
+\block{What counts as complete}
+In (a), $f_0$ as a continuous map \emph{into $T$}. In (b), closedness of both pieces, the overlap condition, and continuity on each piece. (c) needs both Problem 26 and the closedness of $S^{n-1}$.
+\begin{remark}
+Hatcher Prop 0.16 builds such a retraction for every CW pair, cell by cell from (c), and concatenates the steps on time-intervals $[1/2^{n+1},1/2^n]$. Continuity at $t=0$ there is a coherent-topology argument (Problem 17).
+\end{remark}
+
+\showP{28}
+\block{Solution}
+\textbf{(a)} $h=\iota_A\circ c\colon A\times I\to X$ is continuous with $h(a,0)=a=\Id_X(a)$. The HEP gives $F\colon X\times I\to X$ with $F(x,0)=x$ and $F(a,t)=c(a,t)\in A$. In particular $F(A\times\{t\})\subseteq A$ and $F(a,1)=a_0$ for all $a$.
+
+\textbf{(b)} The fibers of $q\times\Id_I$ are $\{(x,t)\}$ for $x\notin A$ and $A\times\{t\}$. On $A\times\{t\}$, $q(F(a,t))=q(c(a,t))=*$ (the image of $A$), independent of $a$. So $q\circ F$ is constant on fibers. It is continuous, $q\times\Id_I$ is a quotient map\why{Lemma 4.72, $I$ locally compact Hausdorff}, so there is a unique continuous $\bar F$ with $\bar F\circ(q\times\Id_I)=q\circ F$\why{Thm 3.73}.
+
+\textbf{(c)} $F(\cdot,1)\colon X\to X$ is continuous and constant ($=a_0$) on $A$, the only non-singleton fiber of $q$. By Thm 3.73 there is a continuous $g\colon X/A\to X$ with $g\circ q=F(\cdot,1)$.
+
+\textbf{(d)} $g\circ q=F(\cdot,1)\simeq F(\cdot,0)=\Id_X$ via $F$. For $q\circ g$: $q(g(q(x)))=q(F(x,1))=\bar F(q(x),1)$ for every $x$, and $q$ is surjective, so $q\circ g=\bar F(\cdot,1)$. Also $\bar F(q(x),0)=q(F(x,0))=q(x)$, so $\bar F(\cdot,0)=\Id_{X/A}$. Thus $\bar F\colon\Id_{X/A}\simeq q\circ g$, and $q$ is a homotopy equivalence with homotopy inverse $g$.
+\care{Hatcher writes ``Denoting the latter map by $\bar f_t$ \dots via $\bar f_t$'' and moves on. As a family of maps each $\bar f_t$ is continuous by Thm 3.73, but a homotopy must be \emph{jointly} continuous on $(X/A)\times I$, and that needs $q\times\Id_I$ to be a quotient map: Lemma 4.72. This is the most common hidden gap in Chapter 0. Note also the order of quantifiers in (b): constancy on fibers of $q\times\Id_I$ means for each fixed $t$, which is what $F(A\times\{t\})\subseteq A$ provides.}
+
+\block{What counts as complete}
+The HEP application with the correct $f_0$ and $h$; the fiber check $F(A\times\{t\})\subseteq A$; joint continuity of $\bar F$ by Lemma 4.72; the descent of $F(\cdot,1)$ to $g$; both homotopies, including the identities $\bar F(\cdot,0)=\Id$ and $\bar F(\cdot,1)=q\circ g$ checked on points $q(x)$ using surjectivity of $q$.
+\begin{remark}
+With Hatcher Prop 0.16 this gives: for a CW pair with $A$ contractible, $X\to X/A$ is a homotopy equivalence. This is the engine behind Hatcher's Examples 0.7--0.10 and 0.13 (collapsing edges of graphs, etc.).
+\end{remark}
+
+\showP{29}
+\block{Solution}
+Classes (Problem 15(a)): in $Y_f$, $\{x\}\cup f^{-1}(x)$ and $\{b\}$ ($|b|<1$); in $W$, $\{x\}\cup F^{-1}(x)$ and $\{(b,t)\}$ ($|b|<1$).
+
+\textbf{(a)} $\tilde H$ is continuous on $X\times I$ ($Q\circ\iota_X\circ\mathrm{pr}$) and on $(\Bb^n\times I)\times I$ ($Q\circ\iota\circ R_\bullet$, $R_\bullet$ continuous by Problem 26), hence continuous\why{Fact D}. Fibers of $Q\times\Id_I$: for $(b,t)\in F^{-1}(x)\subseteq S^{n-1}\times I\subseteq T$, $R_s(b,t)=(b,t)$, so $\tilde H((b,t),s)=Q(b,t)=Q(F(b,t))=Q(x)=\tilde H(x,s)$. By Lemma 4.72 (Problem 24(b)) and Thm 3.73, $\tilde H$ descends to a continuous $H\colon W\times I\to W$. $R_0=\Id$ gives $H(\cdot,0)=\Id_W$.
+
+\textbf{(b)} The map $X\amalg\Bb^n\to W$, $x\mapsto Q(x)$, $b\mapsto Q(b,0)$ is continuous\why{Thm 3.41}. On a class $\{x\}\cup f^{-1}(x)$ of $Y_f$: for $b\in f^{-1}(x)$, $Q(b,0)=Q(F(b,0))=Q(f(b))=Q(x)$. So it descends to a continuous $j\colon Y_f\to W$\why{Thm 3.73}.
+
+\textbf{(c)} $\Bb^n\times\{0\}$ and $S^{n-1}\times I$ are closed in $\Bb^n\times I$, hence in $T$, and cover $T$. On $\Bb^n\times\{0\}$, $\kappa_0(b,0)=p(b)$ is continuous; on $S^{n-1}\times I$, $\kappa_0=p\circ\iota_X\circ F$ is continuous. On the overlap $S^{n-1}\times\{0\}$: $p(b)=p(f(b))=p(F(b,0))$, since $b\sim f(b)$ in $Y_f$. By Lemma 3.23, $\kappa_0$ is well defined and continuous.
+
+\textbf{(d)} $\tilde k(x)=p(x)$, $\tilde k(b,t)=\kappa_0(R(b,t))$ is continuous\why{Thm 3.41; $R\colon\Bb^n\times I\to T$ continuous}. On a class $\{x\}\cup F^{-1}(x)$: for $(b,t)\in F^{-1}(x)$, $R(b,t)=(b,t)$, so $\tilde k(b,t)=\kappa_0(b,t)=p(F(b,t))=p(x)$. So it descends to a continuous $k\colon W\to Y_f$\why{Thm 3.73}.
+
+\textbf{(e)} $k(j(p(x)))=k(Q(x))=p(x)$; $k(j(p(b)))=k(Q(b,0))=\kappa_0(R(b,0))=\kappa_0(b,0)=p(b)$. So $k\circ j=\Id_{Y_f}$ ($p$ surjective). Next, $j(k(Q(x)))=j(p(x))=Q(x)=H(Q(x),1)$. For $Q(b,t)$, let $R(b,t)=(b',t')$. If $t'=0$: $j(k(Q(b,t)))=j(p(b'))=Q(b',0)=Q(R(b,t))$. If $(b',t')\in S^{n-1}\times I$: $j(p(F(b',t')))=Q(F(b',t'))=Q(b',t')=Q(R(b,t))$. (On the overlap both computations agree.) In both cases this is $H(Q(b,t),1)$. So $j\circ k=H(\cdot,1)\simeq H(\cdot,0)=\Id_W$, and $j$ is a homotopy equivalence with homotopy inverse $k$.
+
+\textbf{(f)} $\tau$ is a homeomorphism of $\Bb^n\times I$ with $\tau^2=\Id$. $(z,s)\mapsto\tau(R_s(\tau(z)))$ is a homotopy rel $\tau(T)$ from $\Id$ to $\iota\circ(\tau R\tau)$, so $\tau R\tau$ is a strong deformation retraction onto $\tau(T)=\Bb^n\times\{1\}\cup S^{n-1}\times I$. Repeat (a)--(e) with $\Bb^n\times\{1\}$ in place of $\Bb^n\times\{0\}$, $g=F(\cdot,1)$ in place of $f=F(\cdot,0)$, $j_g(b)=Q(b,1)$, and $\kappa_0'(b,1)=p_g(b)$. Every identity used ($Q(b,1)=Q(g(b))$, $p_g(b)=p_g(F(b,1))$) holds for the same reasons. This gives $Y_g\simeq W$. By Prop 7.35, $Y_f\simeq W\simeq Y_g$.
+\care{Four maps out of quotients are defined here ($H$, $j$, $\kappa_0$, $k$). Each needs (i) a continuous lift and (ii) constancy on the fibers of the relevant quotient map. For $H$ the quotient map is $Q\times\Id_I$, so (iii) Lemma 4.72 is also needed. $\kappa_0$ is the only place the gluing lemma (closed pieces) enters, and its overlap condition is exactly the identification $b\sim f(b)$ in $Y_f$. Hiding any of these behind ``clearly well defined'' is the typical incomplete proof of Lee 7-13. The verification ``$j\circ k=H(\cdot,1)$'' must be done on representatives and split by where $R(b,t)$ lands.}
+
+\block{What counts as complete}
+All four well-definedness checks, with the specific identity used in each: $R_s$ fixes $S^{n-1}\times I$; $F(\cdot,0)=f$; $b\sim f(b)$; $R$ fixes $S^{n-1}\times I$. Continuity of each lift; Lemma 4.72 for $H$; both composites in (e) computed on representatives; the symmetric argument and transitivity. An answer that proves only ``$Y_f$ and $Y_g$ embed in $W$'' has not shown homotopy equivalence; (e) is the content.
+\begin{remark}
+Hatcher Prop 0.18 gives more: the equivalence is rel $X$. One can check that $H$, $j$, $k$ above are all the identity on (the images of) $X$. Example 0.11 (sphere with two points identified $\simeq S^1\vee S^2$) is a typical use.
+\end{remark}
+\end{document}

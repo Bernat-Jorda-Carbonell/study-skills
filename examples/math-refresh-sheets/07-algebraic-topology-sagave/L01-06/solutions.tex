@@ -1,0 +1,322 @@
+\input{preamble}
+\input{problems}
+
+\title{Algebraic Topology, Lectures 1--6\\[2pt]\large Solved problems}
+\author{Source: S.~Sagave, \emph{Algebraic Topology} lecture notes (2023 version), Lectures 1--6}
+\date{}
+
+\begin{document}
+\maketitle
+
+\meta{\textbf{How to read this.} Twelve problems, chosen so that solving them forces you through every load-bearing definition and theorem of Lectures 1--6: linearization and chain complexes (L1--2), $H_0$ and $\pi_1$ vs $H_1$ (L2--3), exact sequences, the long exact sequence and relative homology (L4), chain homotopy (L5), reduced homology, degree, Mayer--Vietoris and excision (L6). Each problem states where it comes from and what it is testing. Numbered references (``Thm 4.11'') point to the lecture notes. Problem provenance: eight are from Sagave's own 2017 exercise sheets for this course, four from Hatcher, \emph{Algebraic Topology}, \S\S2.1--2.2; nothing is invented, though a few sub-parts were added to glue things together and are marked \emph{derived here}.}
+
+\meta{\textbf{Conventions.} $A$ is an abelian group, $H_n(X)=H_n(X;\Z)$, $\rH_n$ is reduced homology (Def 6.1). $\iota\colon\Delta^1\to[0,1]$, $(1-t,t)\mapsto t$ (Lecture 3). For a chain complex $C$: $Z_n=\ker\partial_n$, $B_n=\im\partial_{n+1}$.}
+
+%--------------------------------------------------------------------
+\begin{problem}[Linearization and homology of direct sums]\label{p:lin}
+\ProbLinearization
+\end{problem}
+\src{Sagave, sheet 1 (2017), ex.\ 1.2 and 1.5(ii); (c) is the ``Exercise 2.2'' cited in the proof of Lemma 2.14.}
+\tests{the definition of $A[M]$ (Def 1.10) as a free object; that homology of a chain complex (Def 2.7) is computed levelwise; functoriality of $H_n$ (Lemma 2.11). Part (b) is exactly what the proof of Lemma 2.14 (homology of disjoint unions) needs.}
+
+\begin{solution}
+(a) Every element of $\Z[M]$ is a function $M\to\Z$ with finite support, hence can be written uniquely as $\sum_{x\in M}a_x\,x$ with $a_x\in\Z$ almost all zero (namely $a_x=$ the value at $x$). Define $\tilde f(\sum a_x x)=\sum a_x f(x)$; this is a finite sum in $B$, well defined by uniqueness of the coefficients. It is additive because addition in $\Z[M]$ is pointwise: $(\sum a_x x)+(\sum b_x x)=\sum(a_x+b_x)x$, and $\sum(a_x+b_x)f(x)=\sum a_xf(x)+\sum b_x f(x)$. Clearly $\tilde f(x)=f(x)$. Uniqueness: if $g\colon\Z[M]\to B$ is a homomorphism with $g(x)=f(x)$, then $g(\sum a_x x)=\sum a_x g(x)=\sum a_x f(x)=\tilde f(\sum a_xx)$.
+
+(b) Write $C=\bigoplus_j C^j$, so $C_n=\bigoplus_j C^j_n$ and $\partial(c_j)_j=(\partial^j c_j)_j$. Then $\partial\partial(c_j)_j=(\partial^j\partial^jc_j)_j=0$, so $C$ is a chain complex. Kernels and images of a direct sum of maps are the direct sums of the kernels and images: $(c_j)_j\in\ker\partial_n$ iff $\partial^jc_j=0$ for all $j$, so $Z_n(C)=\bigoplus_jZ_n(C^j)$; and $(c_j)_j=\partial(d_j)_j$ iff $c_j=\partial^jd_j$ for all $j$, so $B_n(C)=\bigoplus_jB_n(C^j)$. Hence
+\[H_n(C)=\frac{\bigoplus_j Z_n(C^j)}{\bigoplus_j B_n(C^j)}\cong\bigoplus_j\frac{Z_n(C^j)}{B_n(C^j)}=\bigoplus_jH_n(C^j),\]
+where the middle isomorphism sends $[(z_j)_j]\mapsto([z_j])_j$: it is well defined and injective because $(z_j)_j\in\bigoplus B_n(C^j)$ iff each $z_j\in B_n(C^j)$, and surjective since the $z_j$ can be chosen independently. Under this isomorphism the map induced by the inclusion $C^j\to C$ is the inclusion of the $j$-th summand, as claimed.
+
+(c) If $g\colon C\to D$ is an isomorphism of chain complexes with inverse $h$ (which is automatically a chain map: $\partial h=h g\partial h=h\partial gh=h\partial$), then by functoriality (the remark after Lemma 2.11) $H_n(g)H_n(h)=H_n(gh)=H_n(\id)=\id$ and likewise $H_n(h)H_n(g)=\id$.
+\end{solution}
+
+\begin{remark}
+(a) says $\Z[M]$ is the \emph{free abelian group} on $M$; it is why one must linearize before taking alternating sums (Lecture 1, motivating example). Part (b) is also the step hidden in Lemma 2.14.
+\end{remark}
+
+%--------------------------------------------------------------------
+\begin{problem}[Computing homology of chain complexes; Euler characteristic]\label{p:chain}
+\ProbChainComputation
+\end{problem}
+\src{Sagave, sheet 2 (2017), ex.\ 2.3 and 2.1.}
+\tests{the bare definition $H_n=\ker\partial_n/\im\partial_{n+1}$, $H_0=C_0/\im\partial_1$ (Def 2.7), and that the answer depends on the coefficient ring. The alternating-sum identity is the algebraic heart of ``Euler characteristic is a homotopy invariant''.}
+
+\begin{solution}
+(a) The complex is $\cdots\xrightarrow{\;2\;}C_2\xrightarrow{\;0\;}C_1\xrightarrow{\;2\;}C_0\to0$.
+
+\emph{$R=\Z$.} $H_0=\Z/\im(2)=\Z/2$. For $n$ odd, $\partial_n=2$ is injective, so $Z_n=0$ and $H_n=0$. For $n\ge2$ even, $Z_n=\ker 0=\Z$ and $B_n=\im\partial_{n+1}=2\Z$, so $H_n=\Z/2$. Thus $H_n(C)=\Z/2$ for even $n$ and $0$ for odd $n$.
+
+\emph{$R=\Z/2$.} Multiplication by $2$ is the zero map, so all differentials vanish and $H_n(C)=C_n=\Z/2$ for all $n\ge0$.
+
+\emph{$R=\Q$.} Multiplication by $2$ is an isomorphism. $H_0=\Q/\Q=0$; for $n$ odd $Z_n=0$; for $n\ge 2$ even, $Z_n=\Q=\im\partial_{n+1}$. So $H_n(C)=0$ for all $n$.
+
+(b) Put $\partial_0=0$, so $Z_0=C_0$, and $B_{-1}=0$. Rank--nullity for $\partial_n\colon C_n\to C_{n-1}$ gives $\dim C_n=\dim Z_n+\dim B_{n-1}$. Also $\dim H_n=\dim Z_n-\dim B_n$, and $B_N=\im\partial_{N+1}=0$. Hence
+\begin{align*}\sum_{n=0}^N(-1)^n\dim C_n&=\sum_{n=0}^N(-1)^n\dim Z_n+\sum_{n=0}^N(-1)^n\dim B_{n-1}\\
+&=\sum_{n=0}^N(-1)^n\dim Z_n-\sum_{m=0}^{N}(-1)^{m}\dim B_m=\sum_{n=0}^N(-1)^n\dim H_n,\end{align*}
+where in the middle we substituted $m=n-1$ (the term $m=-1$ is $0$, and the term $m=N$ is $0$).
+\end{solution}
+
+\begin{remark}
+Check (b) against (a) truncated at $N$ even over $\Z/2$: left side $\sum_{n=0}^N(-1)^n=1$, right side also $1$. Over $\Q$ the truncated complex is no longer exact at the top (the truncated $Z_N=\Q$ has nothing mapping onto it), and both sides equal $1$ as well.
+\end{remark}
+
+%--------------------------------------------------------------------
+\begin{problem}[Relative $H_0$]\label{p:h0}
+\ProbRelativeHZero
+\end{problem}
+\src{(a) derived here; (b) Hatcher, \S2.1 ex.\ 16(a).}
+\tests{Theorem 2.16 ($H_0=A[\pi_0]$) together with its \emph{naturality} (Lemma 2.15); the tail $H_0(X')\to H_0(X)\to H_0(X,X')\to0$ of the long exact sequence of a pair (Cor 4.14).}
+
+\begin{solution}
+(a) By Corollary 4.14 the sequence $H_0(X';A)\xrightarrow{i_*}H_0(X;A)\xrightarrow{j_*}H_0(X,X';A)\to0$ is exact, so $j_*$ is surjective with kernel $\im i_*$. It remains to identify $\im i_*$ under $\psi_X$.
+
+\emph{Naturality of $\psi$.} Let $i\colon X'\to X$ be the inclusion. For $x\in X'$ the singular $0$-simplex $\tilde x$ in $X'$ is sent by $i_*\colon C_0(X';A)\to C_0(X;A)$ to $i\circ\tilde x=\widetilde{i(x)}$. Hence the square
+\[\begin{tikzcd}
+A[X']\ar[r,"A{[i]}"]\ar[d,"\phi_{X'}"'] & A[X]\ar[d,"\phi_X"]\\
+H_0(X';A)\ar[r,"i_*"'] & H_0(X;A)
+\end{tikzcd}\]
+commutes, where $\phi$ is the map of Lecture 2 (``Homology in degree 0'') and $A[i]$ is the induced map on linearizations. Since $\phi_{X'}$ factors as $A[X']\twoheadrightarrow A[\pi_0(X')]\xrightarrow{\psi_{X'}}H_0(X';A)$ (Lemma 2.15), and $A[X']\to A[\pi_0(X')]$ is surjective, the same square with $\psi$ in place of $\phi$ and $A[\pi_0(i)]\colon A[\pi_0(X')]\to A[\pi_0(X)]$ on top commutes too. By Theorem 2.16 both $\psi$'s are isomorphisms, so under them $i_*$ \emph{is} $A[\pi_0(i)]$.
+
+\emph{Image.} $A[\pi_0(i)]$ sends $\sum a_c\,c$ to $\sum a_c\,[c]$ where $[c]$ is the path component of $X$ containing $c$. Its image consists of all finite sums $\sum_{s\in S}b_s\,s$, i.e.\ it is $A[S]\subseteq A[\pi_0(X)]$ (every $s\in S$ is hit, and nothing outside $A[S]$ is). Therefore $\ker j_*=\psi_X(A[S])$ and
+\[H_0(X,X';A)\cong A[\pi_0(X)]/A[S]\cong A[\pi_0(X)\setminus S],\]
+the last isomorphism because $A[\pi_0(X)]=A[S]\oplus A[\pi_0(X)\setminus S]$ (split a finitely supported function according to where its support lies).
+
+(b) $A[T]=0$ iff $T=\emptyset$ (for $A\ne0$). So $H_0(X,X';A)=0$ iff $\pi_0(X)\setminus S=\emptyset$ iff every path component of $X$ meets $X'$.
+\end{solution}
+
+%--------------------------------------------------------------------
+\begin{problem}[$H_1(\R,\Q)$]\label{p:RQ}
+\ProbRQ
+\end{problem}
+\src{Hatcher, \S2.1 ex.\ 18.}
+\tests{the long exact sequence of a pair in low degrees; $H_0=A[\pi_0]$ for a totally path-disconnected space; contractibility (Example 1.5, Cor 4.19); reading off the connecting homomorphism on an explicit $1$-simplex.}
+
+\begin{solution}
+The long exact sequence of the pair $(\R,\Q)$ (Cor 4.14) contains
+\[H_1(\R)\to H_1(\R,\Q)\xrightarrow{\ \delta\ }H_0(\Q)\xrightarrow{\ i_*\ }H_0(\R).\]
+$\R$ is contractible (the homotopy $(x,t)\mapsto(1-t)x$ shows $\{0\}\to\R$ is a homotopy equivalence, as in Example 1.5(i)), so $H_1(\R)\cong H_1(\ast)=0$ by Cor 4.19 and Lemma 2.9. Hence $\delta$ is injective and $H_1(\R,\Q)\cong\ker i_*$.
+
+\emph{Path components of $\Q$.} If $\gamma\colon[0,1]\to\Q$ is continuous, then composing with $\Q\hookrightarrow\R$ gives a continuous map into $\R$ whose image is connected, i.e.\ an interval. An interval containing two distinct points contains an irrational number, so the image is a single point. Thus the path components of $\Q$ are the singletons, $\pi_0(\Q)=\Q$ as a set, and $H_0(\Q)\cong\Z[\Q]$ by Theorem 2.16. Since $\R$ is path connected, $H_0(\R)\cong\Z$, and by naturality of $\psi$ (Problem~\ref{p:h0}) the map $i_*$ is $\Z[\pi_0(i)]$, i.e.\ the augmentation $\Z[\Q]\to\Z$, $\sum a_q\,q\mapsto\sum a_q$.
+
+\emph{The kernel.} $\ker i_*=\{\sum a_q q:\sum a_q=0\}$. Enumerate $\Q=\{q_0,q_1,q_2,\dots\}$. The elements $e_n=q_n-q_0$ ($n\ge1$) form a basis of $\ker i_*$: given $\sum a_qq$ with $\sum a_q=0$ we have $a_{q_0}=-\sum_{n\ge1}a_{q_n}$, so $\sum a_qq=\sum_{n\ge1}a_{q_n}(q_n-q_0)$; and if $\sum_{n\ge1}c_ne_n=0$ then comparing the coefficient of $q_n$ ($n\ge1$) gives $c_n=0$. So $H_1(\R,\Q)$ is free abelian of countably infinite rank.
+
+\emph{Explicit cycles.} Let $\sigma_n\colon\Delta^1\to\R$, $\sigma_n(1-t,t)=(1-t)q_0+tq_n$, the affine path from $q_0$ to $q_n$. Then $\partial\sigma_n=\sigma_n\circ\delta_0-\sigma_n\circ\delta_1=\tilde q_n-\tilde q_0\in C_0(\Q)$, so $\sigma_n$ is a relative cycle, i.e.\ a cycle in $C(\R)/C(\Q)$. By the construction of the connecting homomorphism (before Lemma 4.9), $\delta[\sigma_n]=[\partial\sigma_n]=[\tilde q_n-\tilde q_0]$, which corresponds to $e_n$. Since $\delta$ is injective, $\{[\sigma_n]\}_{n\ge1}$ is a basis of $H_1(\R,\Q)$.
+\end{solution}
+
+\begin{remark}
+Nothing here used anything specific to $\Q$ beyond ``totally path-disconnected and countable''. The content is: a relative $1$-class is a path between points of $X'$, and $\delta$ remembers only its endpoints.
+\end{remark}
+
+%--------------------------------------------------------------------
+\begin{problem}[The Five Lemma, and what it does not say]\label{p:five}
+\ProbFiveLemma
+\end{problem}
+\src{(a),(b) Sagave, sheet 3 (2017), ex.\ 3.1 (= Lemma 4.6, left as an exercise in the notes); (c) Hatcher, \S2.1 ex.\ 31.}
+\tests{diagram chasing with exactness (Def 4.1); the exact hypotheses of Lemma 4.6, which is what the two-out-of-three property (Lemma 4.16) and the proof of Theorem 6.15 rest on.}
+
+\begin{solution}
+(a) Let $x\in A_3$ with $f_3(x)=0$. Then $f_4\alpha_3(x)=\beta_3f_3(x)=0$, so $\alpha_3(x)=0$ as $f_4$ is injective. By exactness at $A_3$, $x=\alpha_2(y)$ for some $y\in A_2$. Then $\beta_2f_2(y)=f_3\alpha_2(y)=f_3(x)=0$, so by exactness at $B_2$, $f_2(y)=\beta_1(z)$ for some $z\in B_1$. As $f_1$ is surjective, $z=f_1(w)$ with $w\in A_1$. Now $f_2(\alpha_1(w))=\beta_1f_1(w)=\beta_1(z)=f_2(y)$, and $f_2$ injective gives $y=\alpha_1(w)$. Hence $x=\alpha_2\alpha_1(w)=0$ by exactness at $A_2$ ($\im\alpha_1=\ker\alpha_2$, so $\alpha_2\alpha_1=0$).
+
+(b) Let $b\in B_3$. Since $f_4$ is surjective, $\beta_3(b)=f_4(a)$ for some $a\in A_4$. Then $f_5\alpha_4(a)=\beta_4f_4(a)=\beta_4\beta_3(b)=0$, so $\alpha_4(a)=0$ as $f_5$ is injective, and by exactness at $A_4$, $a=\alpha_3(x)$ for some $x\in A_3$. Now $\beta_3(b-f_3(x))=\beta_3(b)-f_4\alpha_3(x)=\beta_3(b)-f_4(a)=0$, so by exactness at $B_3$, $b-f_3(x)=\beta_2(c)$ with $c\in B_2$. As $f_2$ is surjective, $c=f_2(y)$, and $b-f_3(x)=\beta_2f_2(y)=f_3\alpha_2(y)$. Thus $b=f_3(x+\alpha_2(y))$.
+
+(c) Take the rows
+\[\begin{tikzcd}[column sep=small]
+0\ar[r]\ar[d] & 0\ar[r]\ar[d] & \Z\ar[r,"\id"]\ar[d,"\id"] & \Z\ar[r]\ar[d] & 0\ar[d]\\
+0\ar[r] & \Z\ar[r,"\id"'] & \Z\ar[r] & 0\ar[r] & 0
+\end{tikzcd}\]
+with all vertical maps zero except $f_3=\id_\Z$. Both rows are exact: in the top row $\ker(\id)=0=\im(0\to\Z)$ and $\im(\id)=\Z=\ker(\Z\to0)$; similarly in the bottom row. All four squares commute: in every square each composite either has source or target $0$, or is $\id\circ0=0$. So the four outer maps are zero while $f_3$ is an isomorphism.
+\end{solution}
+
+\begin{remark}
+(c) shows the Five Lemma is a one-way street: the outer maps say nothing about $f_3$ unless the hypotheses in (a)/(b) hold: here $f_4\colon\Z\to0$ is not injective and $f_2\colon0\to\Z$ is not surjective, so neither (a) nor (b) applies. In the notes the lemma is used only through part (iii) (Lemma 4.16, the ``two-out-of-three'' property), where all four outer maps are isomorphisms.
+\end{remark}
+
+%--------------------------------------------------------------------
+\begin{problem}[Retracts split the long exact sequence]\label{p:retract}
+\ProbRetract
+\end{problem}
+\src{(a) Hatcher, \S2.1 ex.\ 11; (b) Sagave, sheet 3 (2017), ex.\ 3.4(iii); (c) Sagave, sheet 5 (2017), ex.\ 5.4(i).}
+\tests{functoriality of $H_n$ (Cor 2.13 and the remark after it); how an injective map in a long exact sequence forces a connecting map to vanish (Example 4.3); splitting a short exact sequence; $H_n(S^m)$ (Thm 4.24 / Cor 6.5).}
+
+\begin{solution}
+(a) $r_*i_*=(r\circ i)_*=(\id_{X'})_*=\id$ by functoriality. A map with a left inverse is injective, so $i_*$ is injective; a map with a right inverse is surjective, so $r_*$ is surjective.
+
+(b) In the long exact sequence of the pair (Cor 4.14)
+\[\cdots\to H_{n+1}(X,X';A)\xrightarrow{\ \delta\ }H_n(X';A)\xrightarrow{\ i_*\ }H_n(X;A)\xrightarrow{\ j_*\ }H_n(X,X';A)\xrightarrow{\ \delta\ }H_{n-1}(X';A)\to\cdots\]
+we have $\im\delta=\ker i_*=0$ in every degree by (a), i.e.\ every connecting map is zero. Exactness then gives $\ker i_*=0$ and $\im j_*=\ker\delta=H_n(X,X';A)$, so
+\[0\to H_n(X';A)\xrightarrow{i_*}H_n(X;A)\xrightarrow{j_*}H_n(X,X';A)\to0\]
+is a short exact sequence. It splits because $r_*$ retracts $i_*$: define
+\[\Theta\colon H_n(X;A)\to H_n(X';A)\oplus H_n(X,X';A),\qquad u\mapsto(r_*u,\ j_*u).\]
+\emph{Injective:} if $r_*u=0$ and $j_*u=0$, then $u=i_*v$ for some $v$ by exactness, and $v=r_*i_*v=r_*u=0$, so $u=0$. \emph{Surjective:} given $(v,w)$, pick $u$ with $j_*u=w$ and set $u'=u-i_*r_*u+i_*v$. Then $j_*u'=w-0+0=w$ (as $j_*i_*=0$ by exactness) and $r_*u'=r_*u-r_*u+v=v$. So $\Theta$ is an isomorphism.
+
+(c) Suppose $r\colon D^m\to S^{m-1}$ is a retraction. Reduced homology is also functorial (Lecture 6, after Def 6.1), so $r_*i_*=\id$ on $\rH_{m-1}(S^{m-1})\cong\Z$ (Cor 6.5). But $D^m$ is contractible, so $\rH_{m-1}(D^m)=0$ (Cor 6.3), and $\id_\Z$ would factor through $0$, which is absurd.
+\end{solution}
+
+\begin{remark}
+Reduced homology is used in (c) only to handle $m=1$ uniformly: for $m\ge2$ one can use $H_{m-1}$ directly; for $m=1$, $H_0(S^0)=\Z^2\to H_0(D^1)=\Z$ is the augmentation, not injective, which contradicts (a).
+\end{remark}
+
+%--------------------------------------------------------------------
+\begin{problem}[$\pi_1$ versus $H_1$]\label{p:hur}
+\ProbHurewicz
+\end{problem}
+\src{(a),(b) derived here from Theorem 3.6 (the examples after it compute $H_1(S^1)$ and $H_1(\R P^n)$ in the same way); (c) derived here from Lemma 3.1 and Cor 3.4.}
+\tests{Theorem 3.6 ($\pi_1^{\mathrm{ab}}\cong H_1$), the definition of abelianization, and that $\phi\colon\pi_1\to H_1$ (Lemma 3.1, Cor 3.4) is a homomorphism that kills commutators.}
+
+\begin{solution}
+We use the following standard fact about presentations: if $G=\langle S\mid R\rangle=F(S)/N$ with $N$ the normal closure of $R$, then $G^{\mathrm{ab}}\cong\Z[S]/\langle\bar r:r\in R\rangle$, where $\bar r\in\Z[S]$ is the exponent-sum vector of the word $r$. Proof: the composite $F(S)\to\Z[S]\to\Z[S]/\langle\bar r\rangle$ is a homomorphism to an abelian group killing $R$, hence killing $N$ and $[F,F]$, so it factors through $G^{\mathrm{ab}}$; conversely $F(S)\to G\to G^{\mathrm{ab}}$ kills $[F,F]$, hence factors through $\Z[S]=F(S)^{\mathrm{ab}}$, and kills each $\bar r$. The two induced maps are mutually inverse because both are the identity on the images of the generators $s\in S$.
+
+(a) By Theorem 3.6, $H_1(X)\cong\pi_1(X,x_0)^{\mathrm{ab}}$ for path-connected $X$ (all three spaces are path connected).
+\begin{itemize}[leftmargin=*]
+\item $S^1\vee S^1$: $\pi_1=\langle a,b\mid\ \rangle$, so $H_1(S^1\vee S^1)\cong\Z[\{a,b\}]=\Z^2$.
+\item $S^1\times S^1$: $\pi_1\cong\Z^2$ is already abelian, so $H_1(S^1\times S^1)\cong\Z^2$.
+\item $K$: the relator $abab^{-1}$ has exponent sums $(2,0)$, so $H_1(K)\cong\Z^2/\langle(2,0)\rangle\cong\Z/2\oplus\Z$.
+\end{itemize}
+
+(b) If $\pi_1(X,x_0)=[\pi_1,\pi_1]$ then $\pi_1^{\mathrm{ab}}=0$, hence $H_1(X)=0$ by Theorem 3.6.
+
+(c) Let $f$ be the loop $a\ast b\ast a^{-1}\ast b^{-1}$ (any representative of the commutator $[a][b][a]^{-1}[b]^{-1}\in\pi_1(S^1\vee S^1)$). It is not null-homotopic because its class in the free group $F(a,b)$ is the reduced word $aba^{-1}b^{-1}\ne1$. On the other hand, $\phi\colon\pi_1\to H_1$ is a group homomorphism (Cor 3.4) into an abelian group, so $\phi([f])=\phi([a])+\phi([b])-\phi([a])-\phi([b])=0$. By definition of $\phi$ (Lemma 3.1), $\phi([f])=[f\circ\iota]$, so the $1$-cycle $f\circ\iota$ represents $0$ in $H_1=Z_1/B_1$, i.e.\ it is a boundary.
+\end{solution}
+
+\begin{remark}
+(c) is the whole content of the ``second obstruction'' discussed before Theorem 3.6: $H_1$ cannot see non-commutativity. The theorem says this and path-connectedness are the \emph{only} things it cannot see.
+\end{remark}
+
+%--------------------------------------------------------------------
+\begin{problem}[Brouwer's fixed point theorem; invariance of dimension]\label{p:brouwer}
+\ProbBrouwerDimension
+\end{problem}
+\src{(a) Sagave, sheet 5 (2017), ex.\ 5.4(ii); (b),(c) Sagave, sheet 4 (2017), ex.\ 4.1 (with (b) isolated as a step).}
+\tests{Problem~\ref{p:retract}(c); the \emph{excision theorem} (Thm 4.17) in its typical use---replacing a pair by a local one; the long exact sequence in reduced form (Lecture 6); $S^{m-1}\simeq\R^m\setminus\{0\}$ (Example 1.5(ii)); functoriality of relative homology for maps of pairs. This is the local version of Cor 1.9.}
+
+\begin{solution}
+(a) Suppose $f(x)\ne x$ for all $x\in D^m$. For $x\in D^m$ let $v=x-f(x)\ne0$ and let $r(x)$ be the point where the ray $\{x+tv:t\ge0\}$ leaves $D^m$: $r(x)=x+t(x)v$ with
+\[t(x)=\frac{-\langle x,v\rangle+\sqrt{\langle x,v\rangle^2+|v|^2(1-|x|^2)}}{|v|^2}\ \ge 0,\]
+the nonnegative root of $|x+tv|^2=1$ (the radicand is $\ge\langle x,v\rangle^2\ge0$ because $|x|\le1$). Since $v$ depends continuously on $x$ and never vanishes, $t$ and hence $r\colon D^m\to S^{m-1}$ are continuous. If $|x|=1$ then $1-|x|^2=0$ and $\langle x,v\rangle=1-\langle x,f(x)\rangle\ge1-|f(x)|\ge0$, so $t(x)=0$ and $r(x)=x$. Thus $r$ is a retraction $D^m\to S^{m-1}$, contradicting Problem~\ref{p:retract}(c).
+
+(b) Apply excision (Thm 4.17) to the pair $(X,X')=(\R^m,\R^m\setminus\{x\})$ and $Y=\R^m\setminus U$: $Y$ is closed (as $U$ is open) and does not contain $x$, so $\closure(Y)=Y\subseteq\R^m\setminus\{x\}=\interior(X')$ (as $X'$ is open). Since $X\setminus Y=U$ and $X'\setminus Y=U\setminus\{x\}$, excision gives
+\[H_k(U,U\setminus\{x\};A)\cong H_k(\R^m,\R^m\setminus\{x\};A).\]
+Now use the long exact sequence of reduced homology of the pair $(\R^m,\R^m\setminus\{x\})$ (Lecture 6, after Lemma 6.2; note $\R^m\setminus\{x\}\ne\emptyset$ since $m\ge1$):
+\[\rH_k(\R^m;A)\to H_k(\R^m,\R^m\setminus\{x\};A)\xrightarrow{\ \delta\ }\rH_{k-1}(\R^m\setminus\{x\};A)\to\rH_{k-1}(\R^m;A).\]
+$\R^m$ is contractible, so its reduced homology vanishes (Cor 6.3) and $\delta$ is an isomorphism for $k\ge1$; for $k=0$ the sequence ends with $\rH_0(\R^m;A)\to\rH_0(\R^m,\R^m\setminus\{x\};A)\to0$, so $H_0(\R^m,\R^m\setminus\{x\};A)=\rH_0(\cdots)=0$. Finally, translation by $-x$ is a homeomorphism $\R^m\setminus\{x\}\cong\R^m\setminus\{0\}$, and $S^{m-1}\hookrightarrow\R^m\setminus\{0\}$ is a homotopy equivalence (Example 1.5(ii)), so by Cor 4.19 and Cor 6.5
+\[H_k(U,U\setminus\{x\};A)\cong\rH_{k-1}(S^{m-1};A)\cong\begin{cases}A&k-1=m-1\\0&\text{else.}\end{cases}\]
+
+(c) Let $h\colon U\to V$ be a homeomorphism and $x\in U$. Then $h$ is a morphism of pairs $(U,U\setminus\{x\})\to(V,V\setminus\{h(x)\})$ with inverse of pairs $h^{-1}$, so it induces isomorphisms of chain complexes $C(U;A)/C(U\setminus\{x\};A)\to C(V;A)/C(V\setminus\{h(x)\};A)$ (the chain maps induced by $h$ and $h^{-1}$ on the quotient complexes are mutually inverse), hence isomorphisms on relative homology (Problem~\ref{p:lin}(c)). Taking $A=\Z$ and $k=m$ in (b): $\Z\cong H_m(U,U\setminus\{x\})\cong H_m(V,V\setminus\{h(x)\})$, and the right-hand side is $\Z$ if $m=n$ and $0$ otherwise. So $m=n$.
+\end{solution}
+
+\begin{remark}
+Cor 1.9 proved $\R^m\cong\R^n\Rightarrow m=n$ without excision, because $\R^m\setminus\{0\}$ is globally a sphere. For arbitrary open sets the sphere only exists locally, and excision is exactly the tool that makes ``locally'' sufficient.
+\end{remark}
+
+%--------------------------------------------------------------------
+\begin{problem}[The long exact sequence of a triple]\label{p:triple}
+\ProbTriple
+\end{problem}
+\src{Sagave, sheet 4 (2017), ex.\ 4.2; (b) derived here.}
+\tests{building a short exact sequence of chain complexes by hand (Def 4.7, Example 4.8) and feeding it to Theorem 4.11; the \emph{naturality} of the connecting homomorphism (Lemma 4.9), used to identify $\delta$.}
+
+\begin{solution}
+(a) The inclusions give levelwise injective chain maps $C(X'';A)\subseteq C(X';A)\subseteq C(X;A)$ (a singular simplex of $X''$ is one of $X'$ is one of $X$). Consider
+\[0\to C(X';A)/C(X'';A)\xrightarrow{\ \bar\imath\ }C(X;A)/C(X'';A)\xrightarrow{\ \bar p\ }C(X;A)/C(X';A)\to0\]
+with $\bar\imath$ induced by the inclusion $C(X')\subseteq C(X)$ and $\bar p$ the quotient map. These are chain maps because they are induced on quotients by chain maps (as in Example 4.8). Levelwise exactness: $\bar\imath$ is injective since a chain $c\in C_n(X')$ that lies in $C_n(X'')$ after passing to $C_n(X)/C_n(X'')$ already lies in $C_n(X'')$; $\bar p$ is surjective since $C_n(X)\to C_n(X)/C_n(X')$ is; and $\ker\bar p=C_n(X')/C_n(X'')=\im\bar\imath$. By Theorem 4.11 we get a long exact sequence of homology groups, and by Definition 4.13, $H_n(C(X')/C(X''))=H_n(X',X'';A)$, $H_n(C(X)/C(X''))=H_n(X,X'';A)$, $H_n(C(X)/C(X'))=H_n(X,X';A)$. The maps $\bar\imath_*$, $\bar p_*$ are induced by the inclusions of pairs $(X',X'')\to(X,X'')\to(X,X')$. The sequence ends with $H_0(X,X'';A)\to H_0(X,X';A)\to0$ by Theorem 4.11.
+
+(b) The diagram of short exact sequences of chain complexes
+\[\begin{tikzcd}[column sep=normal]
+0\ar[r] & C(X')\ar[r]\ar[d,"q"'] & C(X)\ar[r]\ar[d,"q'"'] & C(X)/C(X')\ar[r]\ar[d,"\id"] & 0\\
+0\ar[r] & C(X')/C(X'')\ar[r,"\bar\imath"'] & C(X)/C(X'')\ar[r,"\bar p"'] & C(X)/C(X')\ar[r] & 0
+\end{tikzcd}\]
+commutes, where $q,q'$ are the quotient maps (left square: both composites send $c\in C_n(X')$ to its class in $C_n(X)/C_n(X'')$; right square: both send $c\in C_n(X)$ to its class in $C_n(X)/C_n(X')$). Naturality of the connecting homomorphism (Lemma 4.9) applied to this diagram says $\delta\circ\id_*=q_*\circ\delta'$, i.e.\ $\delta=q_*\circ\delta'$ where $q_*\colon H_{n-1}(X';A)\to H_{n-1}(X',X'';A)$ is induced by the inclusion of pairs $(X',\emptyset)\to(X',X'')$.
+\end{solution}
+
+%--------------------------------------------------------------------
+\begin{problem}[Mayer--Vietoris computations]\label{p:mv}
+\ProbMV
+\end{problem}
+\src{(a) Sagave, sheet 6 (2017), ex.\ 6.2; (b) Sagave, sheet 6 (2017), ex.\ 6.5 (there via the square with identified edges; here via the product).}
+\tests{the Mayer--Vietoris sequence (Cor 6.16) including its hypothesis $X=\interior U\cup\interior V$; computing the maps in it, not just the groups, via homotopy invariance (Cor 4.19) and $H_n$ of disjoint unions (Lemma 2.14); $H_0=A[\pi_0]$; and that an exact sequence alone does not always determine a group (extension problem).}
+
+\begin{solution}
+(a) Let $p$ be the wedge point, $p_m\in S^m$ and $p_n\in S^n$ its preimages, and let $D_m=\{y\in S^m:\langle y,p_m\rangle>0\}$, $D_n=\{y\in S^n:\langle y,p_n\rangle>0\}$ be the open hemispheres around them. Set $U=S^m\cup D_n$ and $V=D_m\cup S^n$ inside $X=S^m\vee S^n$. Both are open (their preimages in $S^m\sqcup S^n$ are open), and $U\cup V=X$, so $X=\interior U\cup\interior V$ and Cor 6.16 applies.
+
+\emph{Homotopy types.} $D_n$ deformation retracts onto $p_n$: $H(y,t)=\bigl((1-t)y+tp_n\bigr)/|(1-t)y+tp_n|$ is well defined since $\langle(1-t)y+tp_n,p_n\rangle=(1-t)\langle y,p_n\rangle+t>0$, and $H(p_n,t)=p_n$. Extending by the identity on $S^m$ gives a homotopy $U\times[0,1]\to U$ from $\id_U$ to a retraction $U\to S^m$ that is constant on the subspace $S^m$; so the inclusion $S^m\to U$ is a homotopy equivalence. (Continuity of the extended homotopy on $U\times[0,1]$ uses that $U\times[0,1]$ carries the quotient topology from $(S^m\sqcup D_n)\times[0,1]$: the restriction of the quotient map $S^m\sqcup S^n\to X$ to the saturated open subset $S^m\sqcup D_n$ is again a quotient map, and a product with $[0,1]$ preserves quotient maps because $[0,1]$ is compact Hausdorff; the notes make the same point in the proof of Prop 6.4.) Likewise $S^n\to V$ is a homotopy equivalence, and $U\cap V=D_m\vee D_n$ is contractible by the same homotopy applied on both hemispheres at once.
+
+\emph{The sequence.} By Cor 4.19, Cor 6.3 and Thm 4.24, $H_k(U\cap V;A)=0$ for $k\ge1$, $H_0(U\cap V;A)\cong A$, $H_k(U;A)\cong H_k(S^m;A)$, $H_k(V;A)\cong H_k(S^n;A)$. For $k\ge2$, Mayer--Vietoris reads $0\to H_k(U)\oplus H_k(V)\to H_k(X)\to0$, so $H_k(X;A)\cong H_k(S^m;A)\oplus H_k(S^n;A)$. For $k=1$:
+\[0\to H_1(U)\oplus H_1(V)\to H_1(X)\to H_0(U\cap V)\xrightarrow{(i^U_*,i^V_*)}H_0(U)\oplus H_0(V)\to\cdots\]
+and $(i^U_*,i^V_*)\colon A\to A\oplus A$ is $a\mapsto(a,a)$ (all spaces involved are path connected, so by naturality of $\psi$, Problem~\ref{p:h0}, each $i_*$ is $\id_A$ under $H_0\cong A$). It is injective, so $H_1(X;A)\cong H_1(S^m;A)\oplus H_1(S^n;A)$ as well. Finally $X$ is path connected, so $H_0(X;A)\cong A$. Altogether, for $k\ge1$,
+\[H_k(S^m\vee S^n;A)\cong H_k(S^m;A)\oplus H_k(S^n;A)=\begin{cases}A\oplus A& k=m=n\\ A & k\in\{m,n\},\ m\ne n\\ 0&\text{otherwise},\end{cases}\]
+and $H_0\cong A$.
+
+(b) $U$ and $V$ are open with $U\cup V=S^1\times S^1=:T$. Write $I_+=\{z\in S^1:\operatorname{Im}z>0\}$ and $I_-=\{z:\operatorname{Im}z<0\}$, so $U\cap V=S^1\times(I_+\sqcup I_-)=C_+\sqcup C_-$ with $C_\pm=S^1\times I_\pm$ open in $U\cap V$. Each of $S^1\setminus\{1\}$, $S^1\setminus\{-1\}$, $I_\pm$ is homeomorphic to an open interval, hence contractible, so the projections $\pr\colon U\to S^1$, $V\to S^1$, $C_\pm\to S^1$ to the first factor are homotopy equivalences (if $J$ is contractible, $S^1\times\{j_0\}\to S^1\times J$ is a homotopy equivalence with inverse $\pr$, via the product of $\id_{S^1}$ with a contracting homotopy of $J$). Hence, by Cor 4.19, Thm 4.24 and Lemma 2.14,
+\[H_k(U)\cong H_k(V)\cong\Z\ (k=0,1),\qquad H_k(U\cap V)\cong H_k(C_+)\oplus H_k(C_-)\cong\Z^2\ (k=0,1),\]
+all zero for $k\ge2$, and we fix these identifications via $\pr_*$.
+
+\emph{The maps.} For the inclusion $i^U\colon U\cap V\to U$ we have $\pr\circ i^U|_{C_\pm}=\pr|_{C_\pm}$, so under the identifications, $i^U_*\colon H_k(C_+)\oplus H_k(C_-)\to H_k(U)$ is $(a_+,a_-)\mapsto a_++a_-$ for $k=0,1$ (Lemma 2.14 says $H_k(U\cap V)\cong H_k(C_+)\oplus H_k(C_-)$ via the inclusions, and $i^U\circ(\text{incl}_{C_\pm})$ is $i^U|_{C_\pm}$). The same holds for $i^V$. So in degrees $0$ and $1$,
+\[\Phi_k=(i^U_*,i^V_*)\colon\Z^2\to\Z^2,\qquad(a_+,a_-)\mapsto(a_++a_-,\ a_++a_-)\qquad(k=0,1),\]
+with $\ker\Phi_k=\{(a,-a)\}\cong\Z$ and $\coker\Phi_k=\Z^2/\{(a,a)\}\cong\Z$ (via $(b,c)\mapsto b-c$).
+
+\emph{Reading off.} Mayer--Vietoris (Cor 6.16):
+\begin{multline*}0\to H_2(T)\xrightarrow{\partial}H_1(U\cap V)\xrightarrow{\Phi_1}H_1(U)\oplus H_1(V)\to H_1(T)\\
+\xrightarrow{\partial}H_0(U\cap V)\xrightarrow{\Phi_0}H_0(U)\oplus H_0(V)\to H_0(T)\to0,\end{multline*}
+and $H_k(T)$ sits between zeros for $k\ge3$, so $H_k(T)=0$ for $k\ge3$. From the left: $H_2(T)\cong\ker\Phi_1\cong\Z$ (the $0$ on the left is $H_2(U)\oplus H_2(V)$). In the middle, exactness gives a short exact sequence
+\[0\to\coker\Phi_1\to H_1(T)\to\ker\Phi_0\to0,\qquad\text{i.e.}\qquad 0\to\Z\to H_1(T)\to\Z\to0,\]
+which splits because $\Z$ is free (choose a preimage of a generator of the right-hand $\Z$). Hence $H_1(T)\cong\Z^2$. Finally $H_0(T)\cong\Z$ as $T$ is path connected (or: $\coker\Phi_0$). Summary: $H_0(T)=\Z$, $H_1(T)=\Z^2$, $H_2(T)=\Z$, $H_k(T)=0$ for $k\ge3$.
+\end{solution}
+
+\begin{remark}
+With coefficients in an arbitrary $A$ the same computation gives $H_2(T;A)\cong A$ and a short exact sequence $0\to A\to H_1(T;A)\to A\to0$. It does split (so $H_1(T;A)\cong A^2$), but Mayer--Vietoris alone does not show this: one needs an extra argument (e.g.\ a geometric splitting, or universal coefficients, not covered in L1--6). This is the ``extension problem'', and the reason (b) was stated with $\Z$-coefficients.
+\end{remark}
+
+%--------------------------------------------------------------------
+\begin{problem}[Degree]\label{p:deg}
+\ProbDegree
+\end{problem}
+\src{(a) Hatcher, \S2.2, property (b) of the degree (stated there without being an exercise); (b),(c) Hatcher, \S2.2 ex.\ 3; (d) Hatcher, \S2.2 ex.\ 4 (the construction below differs from Hatcher's hint).}
+\tests{Def 6.6 and Lemma 6.7 (homotopy invariance and multiplicativity of the degree), Cor 6.9--6.10 (reflections and the antipodal map), the straight-line homotopy trick of Lemma 6.12, and Cor 6.3.}
+
+\begin{solution}
+(a) Pick $p\notin f(S^n)$. Then $f$ factors as $S^n\xrightarrow{g}S^n\setminus\{p\}\xrightarrow{j}S^n$. The space $S^n\setminus\{p\}$ is contractible: the homotopy $G(y,t)=\bigl((1-t)y-tp\bigr)/|(1-t)y-tp|$ is well defined on $(S^n\setminus\{p\})\times[0,1]$ (the vector $(1-t)y-tp$ vanishes only if $y=p$ and $t=\tfrac12$), stays in $S^n\setminus\{p\}$ (its value is $p$ only if $(1-t)y-tp$ is a positive multiple of $p$, which forces $y=p$), and goes from $\id$ to the constant map $-p$. So $\rH_n(S^n\setminus\{p\})=0$ by Cor 6.3, and $f_*=j_*g_*$ factors through $0$ on $\rH_n$. Hence $f_*=0$ and $\deg f=0$.
+
+(b) Suppose $f(x)\ne x$ for all $x$. Then $(1-t)f(x)-tx\ne0$ for all $x\in S^n$, $t\in[0,1]$: it vanishes only if $(1-t)f(x)=tx$, and taking norms $1-t=t$, $t=\frac12$, $f(x)=x$. So
+\[G(x,t)=\frac{(1-t)f(x)-tx}{|(1-t)f(x)-tx|}\]
+is a homotopy from $f$ to the antipodal map $-\id$, and $\deg f=\deg(-\id)=(-1)^{n+1}\ne0$ by Lemma 6.7(i) and Cor 6.10, contradicting $\deg f=0$. Similarly, if $f(x)\ne-x$ for all $x$, then $F(x,t)=\bigl((1-t)f(x)+tx\bigr)/|(1-t)f(x)+tx|$ is a homotopy from $f$ to $\id$ (the denominator vanishes only if $f(x)=-x$), so $\deg f=1\ne0$. Hence both an $x$ with $f(x)=x$ and a $y$ with $f(y)=-y$ exist.
+
+(c) Define $g\colon D^n\to S^{n-1}$ by $g(x)=F(x)/|F(x)|$ and $f=g|_{S^{n-1}}\colon S^{n-1}\to S^{n-1}$. Then $f=g\circ i$ with $i\colon S^{n-1}\to D^n$ the inclusion, so $f_*=g_*i_*$ factors through $\rH_{n-1}(D^n)=0$ (Cor 6.3), whence $\deg f=0$. By (b) applied to $f$ (with $n-1$ in place of $n$; see the remark for $n=1$) there are $x,y\in S^{n-1}$ with $f(x)=x$, i.e.\ $F(x)=|F(x)|\,x$ points radially outward, and $f(y)=-y$, i.e.\ $F(y)=-|F(y)|\,y$ points radially inward.
+
+(d) Write points of $S^n$ as $(\cos\theta\,u,\sin\theta)$ with $u\in S^{n-1}$ and $\theta\in[-\pi/2,\pi/2]$ (``latitude''); the map $\kappa\colon S^{n-1}\times[-\pi/2,\pi/2]\to S^n$, $(u,\theta)\mapsto(\cos\theta\,u,\sin\theta)$, is a continuous surjection from a compact space to a Hausdorff space, hence a quotient map, and it identifies exactly the points with $\theta=\pi/2$ (resp.\ $\theta=-\pi/2$) among themselves. Let $\psi\colon[-\pi/2,\pi/2]\to[-\pi/2,\pi/2]$, $\psi(\theta)=\pi/2-2|\theta|$, and define
+\[f(\cos\theta\,u,\sin\theta)=(\cos\psi(\theta)\,u,\ \sin\psi(\theta)).\]
+This is well defined and continuous: the right-hand side is continuous in $(u,\theta)$, and it is constant on the fibres of $\kappa$ because $\psi(\pm\pi/2)=-\pi/2$ makes $\cos\psi(\pm\pi/2)=0$, so $u$ drops out. It is surjective since $\psi$ is onto $[-\pi/2,\pi/2]$ and $u$ is arbitrary. (Geometrically: each meridian is run from the south pole up to the north pole and back down.) Let $\rho(\cos\theta\,u,\sin\theta)=(\cos\theta\,u,-\sin\theta)$ be the reflection in the equatorial hyperplane, which has degree $-1$ (Cor 6.9). Since $\psi(-\theta)=\psi(\theta)$, we have $f\circ\rho=f$, so by Lemma 6.7(ii)
+\[\deg f=\deg(f\circ\rho)=\deg f\cdot\deg\rho=-\deg f,\]
+and $2\deg f=0$ in $\Z$ forces $\deg f=0$.
+\end{solution}
+
+\begin{remark}
+In (c) with $n=1$ the sphere is $S^0=\{\pm1\}$ and (b) still holds (the homotopies in (b) make sense for $n=0$, and $\deg(-\id)=-1$ by Prop 6.8); concretely, $\deg f=0$ for $f\colon S^0\to S^0$ means $f$ is constant, and a constant map has both a fixed point and an ``antipodal'' point. For (d), note that $f$ is also null-homotopic (shrink $\psi$ to the constant $-\pi/2$), which gives $\deg f=0$ a second way; the reflection argument is just shorter. Hatcher's intended construction instead collapses the equator to get $S^n\to S^n\vee S^n$ and then uses $\id\vee(-\id)$.
+\end{remark}
+
+%--------------------------------------------------------------------
+\begin{problem}[Chain homotopy; simplicial sets]\label{p:ch}
+\ProbChainHomotopy
+\end{problem}
+\src{(a) Hatcher, \S2.1 ex.\ 12; (b),(c) derived here; (d) the claim ``one can check that $(\sdelta^1)_m$ has $m+2$ elements'' from Lecture 5.}
+\tests{Def 5.11 (chain homotopy) with its signs, Prop 5.12, the explicit shape of $C(\ast;A)$ (Lemma 2.9), and Def 5.1/5.6 (the category $\Delta$ and the simplicial sets $\sdelta^k$).}
+
+\begin{solution}
+Recall (Def 5.11): $P$ is a chain homotopy from $f_0$ to $f_1$ if $\partial^D_{n+1}P_n+P_{n-1}\partial^C_n=(f_1)_n-(f_0)_n$ for all $n$ (with $P_{-1}=0$).
+
+(a) \emph{Reflexive:} $P=0$ is a chain homotopy from $f$ to $f$. \emph{Symmetric:} if $P$ is a chain homotopy from $f_0$ to $f_1$, then $-P$ is one from $f_1$ to $f_0$. \emph{Transitive:} if $P$ goes from $f_0$ to $f_1$ and $Q$ from $f_1$ to $f_2$, then $\partial(P+Q)+(P+Q)\partial=(f_1-f_0)+(f_2-f_1)=f_2-f_0$, so $P+Q$ goes from $f_0$ to $f_2$.
+
+(b) By Prop 5.12, chain homotopic maps induce the same map on homology, and $H_n$ is functorial. Thus $H_n(g)H_n(f)=H_n(gf)=H_n(\id_C)=\id$ and $H_n(f)H_n(g)=H_n(fg)=\id$, so $H_n(f)$ is an isomorphism with inverse $H_n(g)$.
+
+(c) By the proof of Lemma 2.9, $C_n=A$ for all $n\ge0$ and $\partial_n=\sum_{i=0}^n(-1)^i\id$ equals $0$ for $n$ odd and $\id$ for $n\ge2$ even:
+\[\cdots\xrightarrow{\ 0\ }C_4\xrightarrow{\ \id\ }C_3\xrightarrow{\ 0\ }C_2\xrightarrow{\ \id\ }C_1\xrightarrow{\ 0\ }C_0.\]
+Define $\eta\colon D\to C$ by $\eta_0=\id_A$, $\eta_n=0$ for $n\ge1$. Both $\varepsilon$ and $\eta$ are chain maps: the only square to check in each case involves $\partial_1=0$ and $\partial^D_1=0$, so both composites are $0$. Clearly $\varepsilon\eta=\id_D$. The composite $\eta\varepsilon\colon C\to C$ is $\id$ in degree $0$ and $0$ in degrees $\ge1$, so we need $P_n\colon C_n\to C_{n+1}$ with $\partial_{n+1}P_n+P_{n-1}\partial_n=\id_{C_n}-(\eta\varepsilon)_n$, i.e.\ $=0$ for $n=0$ and $=\id_A$ for $n\ge1$. Take
+\[P_n=\begin{cases}\id_A & n\text{ odd}\\ 0 & n\text{ even.}\end{cases}\]
+Check: for $n=0$, $\partial_1P_0+0=0$. For $n$ odd, $\partial_{n+1}P_n+P_{n-1}\partial_n=\id\circ\id+0\circ\partial_n=\id$ ($n+1$ even so $\partial_{n+1}=\id$; $n-1$ even so $P_{n-1}=0$). For $n\ge2$ even, $\partial_{n+1}P_n+P_{n-1}\partial_n=0+\id\circ\id=\id$ ($n$ even so $P_n=0$ and $\partial_n=\id$; $n-1$ odd so $P_{n-1}=\id$). So $\eta\varepsilon$ is chain homotopic to $\id_C$, and $\varepsilon$ is a chain homotopy equivalence. In particular (b) recovers Lemma 2.9: $H_n(\ast;A)\cong H_n(D)$, which is $A$ in degree $0$ and $0$ otherwise.
+
+(d) By Def 5.6, $(\sdelta^1)_m=\Hom_\Delta([m],[1])$ is the set of order-preserving maps $\gamma\colon\{0<1<\dots<m\}\to\{0<1\}$. Such a $\gamma$ is determined by the set $\gamma^{-1}(0)$, which must be an initial segment $\{0,\dots,k-1\}$ for some $k\in\{0,1,\dots,m+1\}$ (if $\gamma(i)=0$ and $j<i$ then $\gamma(j)\le\gamma(i)=0$). Conversely each $k$ gives the order-preserving map $\gamma_k(i)=0$ for $i<k$, $\gamma_k(i)=1$ for $i\ge k$. So there are exactly $m+2$ of them: $\gamma_0$ (constantly $1$), $\gamma_{m+1}$ (constantly $0$), and $m$ maps that take both values. The two constant ones are the images of the two $0$-simplices $j_1,j_0\colon[0]\to[1]$ (the ``endpoints''); for $m=1$ the remaining map $\gamma_1=\id_{[1]}$ is the non-degenerate edge.
+\end{solution}
+
+\begin{remark}
+(c) is the smallest instance of the strategy of Lecture 5: homotopies at the level of spaces or simplicial sets become chain homotopies, and chain homotopies are invisible to homology (Prop 5.12). The point of writing $P$ out is to see the sign bookkeeping in Def 5.11 at work once.
+\end{remark}
+
+\end{document}

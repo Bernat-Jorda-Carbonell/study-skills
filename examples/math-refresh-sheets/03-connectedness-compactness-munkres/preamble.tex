@@ -1,0 +1,56 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{tikz-cd}
+\usepackage[hidelinks]{hyperref}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\setlist[enumerate]{label=(\alph*),leftmargin=*}
+
+\newtheoremstyle{prob}{10pt}{6pt}{}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{prob}
+\newtheorem{problem}{Problem}
+\theoremstyle{definition}
+\newtheorem*{solution}{Solution}
+\newtheorem*{definition}{Definition}
+\newtheorem*{theorem}{Theorem}
+\newtheorem*{lemma}{Lemma}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\interior}{interior}
+\DeclareMathOperator{\closure}{closure}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\pr}{pr}
+\DeclareMathOperator{\conv}{conv}
+\newcommand{\rH}{\widetilde{H}}
+\newcommand{\sS}{\mathcal{S}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\sdelta}{\underline{\Delta}}
+\newcommand{\meta}[1]{\begin{quote}\small #1\end{quote}}
+\newcommand{\src}[1]{\par\noindent{\small\textit{Source:} #1}}
+\newcommand{\tests}[1]{\par\noindent{\small\textit{What this tests:} #1}}
+\usepackage{xcolor}
+\newcommand{\why}[1]{\ \textsf{\small[#1]}}
+\newcommand{\care}[1]{\par\smallskip\noindent\fbox{\parbox{0.97\linewidth}{\small\textbf{Rigour note.} #1}}\par\smallskip}
+\newcommand{\block}[1]{\par\medskip\noindent\textbf{#1.}\ }
+\newcommand{\bys}[2]{\par\medskip\noindent\textbf{Before you start.}\par\smallskip\noindent\textit{Definitions.}\begin{itemize}[leftmargin=*,nosep,label=--]#1\end{itemize}\smallskip\noindent\textit{Results.}\begin{itemize}[leftmargin=*,nosep,label=--]#2\end{itemize}}
+\newcommand{\defprob}[2]{\expandafter\long\expandafter\def\csname prob#1\endcsname{#2}}
+\newcommand{\showprob}[1]{\csname prob#1\endcsname}
+\newcommand{\source}[1]{\par\noindent{\small\textit{Source:} #1}\par\smallskip}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\Bd}{\operatorname{Bd}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\Rl}{\R_\ell}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}

@@ -1,0 +1,51 @@
+\input{preamble}
+\input{problems}
+\newcommand{\sheetproblem}[1]{%
+  \csname bys#1\endcsname
+  \begin{problem}[\csname title#1\endcsname]\label{p:#1}
+  \csname src#1\endcsname
+  \csname stmt#1\endcsname
+  \end{problem}
+  \csname use#1\endcsname
+  \csname hint#1\endcsname
+  \clearpage}
+
+\title{Algebraic Topology, Lectures 7--11\\[2pt]\large Exercise sheet (easy, scaffolded)}
+\author{\small Primary source: S.~Sagave, \emph{Algebraic Topology} lecture notes (2023), Lectures 7--11.\\
+\small Problem pools: 2017 course exercise sheets; Hatcher, \emph{Algebraic Topology};\\
+\small Lee, \emph{Introduction to Topological Manifolds} (2nd ed.)}
+\date{}
+
+\begin{document}
+\maketitle
+
+\meta{\textbf{How to use.} 24 problems in lecture order: L7 (1--5), L8 (6--12), L9 (13--14), L10 (15--18), L11 (19--24). Each problem begins with a \emph{Before you start} block that states, in full and with the notes' numbering, every definition and result the steps need. Reading that block is the refresh; the steps are the check. An item already stated in full earlier is repeated in one line with a pointer. Each lettered step should take at most about 5 minutes, so a problem takes 10--25 minutes. Do the steps using only the Before-you-start block. Then read \emph{Use} (which items each step needs), and \emph{Hints} only if stuck. Afterwards compare with the solutions document, especially its rigour notes.}
+
+\meta{\textbf{Conventions (the notes').} $A$ is an abelian group, $H_n(X)=H_n(X;\Z)$. \emph{Compact} means quasi-compact \emph{and} Hausdorff (Def 8.1). $D^n\subseteq\R^n$ is the unit disk, $\partial D^n=S^{n-1}$, $\Dint^n$ is the open disk, $D^0$ is a point and $\partial D^0=\emptyset$. Chain homotopy ``from $f_0$ to $f_1$'' means $\partial P+P\partial=f_1-f_0$ (Def 5.11). Problems taken from a pool book have been translated into these conventions; the Source line says so.}
+
+\clearpage
+\sheetproblem{A}
+\sheetproblem{B}
+\sheetproblem{C}
+\sheetproblem{D}
+\sheetproblem{E}
+\sheetproblem{F}
+\sheetproblem{G}
+\sheetproblem{H}
+\sheetproblem{I}
+\sheetproblem{J}
+\sheetproblem{K}
+\sheetproblem{L}
+\sheetproblem{M}
+\sheetproblem{N}
+\sheetproblem{O}
+\sheetproblem{P}
+\sheetproblem{Q}
+\sheetproblem{R}
+\sheetproblem{S}
+\sheetproblem{T}
+\sheetproblem{U}
+\sheetproblem{V}
+\sheetproblem{W}
+\sheetproblem{X}
+\end{document}

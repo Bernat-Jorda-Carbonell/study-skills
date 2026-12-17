@@ -1,0 +1,145 @@
+% ---------- Solution 11 ----------
+\soldef{11}{
+\textbf{(a)} Each $U_z$ is open in $S^1$ and contains $z$, so $\{f^{-1}(U_z):z\in S^1\}$ is an open cover of $I$\why{continuity of $f$; $t\in f^{-1}(U_{f(t)})$}. $I$ is a compact metric space, so it has a Lebesgue number $\delta$\why{Lebesgue number lemma}. Take $m$ with $1/m<\delta$ and $t_i=i/m$: $[t_{i-1},t_i]$ has diameter $<\delta$, so it lies in some $f^{-1}(U_z)$, and call this arc $U_i$.
+
+\textbf{(b)} Start with $\lift f(0)=\xt_0$ on $[0,t_0]=\{0\}$. Suppose $\lift f$ is a lift on $[0,t_{i-1}]$. Since $p\lift f(t_{i-1})=f(t_{i-1})\in U_i$, the point $\lift f(t_{i-1})$ lies in $p^{-1}(U_i)$, hence in exactly one sheet $\lift U_i$\why{sheets disjoint, cover $p^{-1}(U_i)$}. $s_i=(p|_{\lift U_i})^{-1}:U_i\to\lift U_i$ is continuous\why{inverse of a homeomorphism}, so $s_if$ is continuous on $[t_{i-1},t_i]$. At $t_{i-1}$: $s_if(t_{i-1})$ is the \emph{unique} point of $\lift U_i$ over $f(t_{i-1})$, and $\lift f(t_{i-1})$ is such a point, so they agree. The extension is continuous on $[0,t_i]$\why{pasting lemma, two closed pieces} and $ps_if=f$. After $m$ steps $\lift f$ is a lift on $I$ starting at $\xt_0$.
+
+\textbf{(c)} Use the partition of (a) for $f$. Assume $\lift f=\lift f'$ on $[0,t_{i-1}]$. The set $\lift f([t_{i-1},t_i])$ is connected\why{continuous image of an interval} and lies in $p^{-1}(U_i)$\why{$p\lift f=f$}, a union of pairwise disjoint open sheets; so it lies in a single sheet, namely the one containing $\lift f(t_{i-1})$\why{connectedness fact}. The same holds for $\lift f'$, and $\lift f'(t_{i-1})=\lift f(t_{i-1})$, so both images lie in the same sheet $\lift U$. For $t\in[t_{i-1},t_i]$, $p\lift f(t)=f(t)=p\lift f'(t)$ and $p$ is injective on $\lift U$, so $\lift f(t)=\lift f'(t)$. By induction $\lift f=\lift f'$.
+\care{The step ``lies in one sheet'' needs the sheets to be open \emph{and} pairwise disjoint, and the image to be connected. Writing ``by continuity $\lift f$ stays in one sheet'' is the right idea but not a proof; the connectedness argument is the proof.}
+
+\textbf{(d)} $\lift\omega_n(s)=ns$ is continuous, $p(ns)=(\cos2\pi ns,\sin2\pi ns)=\omega_n(s)$, and $\lift\omega_n(0)=0$. By uniqueness it is the lift; its endpoint is $n$.
+}
+{(a) with the Lebesgue number lemma named; (b) with the agreement at $t_{i-1}$ and the reason the sheet is unique; (c) with the connectedness argument and the use of injectivity on one sheet. Common gaps: choosing the sheet in (b) without saying why $\lift f(t_{i-1})$ lies in some sheet; in (c), forgetting that both lifts must be in the \emph{same} sheet.}
+{This is the prototype for every lifting proof in \S1.3: cut into small pieces, use evenly covered sets, glue (existence); connected pieces stay in one sheet (uniqueness). Prop.~1.30 does the same with an extra parameter $y\in Y$.}
+
+% ---------- Solution 12 ----------
+\soldef{12}{
+\textbf{(a)} $p(\lift f(1))=f(1)=x_0$, so $\lift f(1)\in p^{-1}(x_0)=\{s:\cos2\pi s=1\}=\Z$.
+
+\textbf{(b)} Let $f_t$ be a homotopy of loops from $f$ to $g$. By fact (b) it lifts to a homotopy of paths $\lift f_t$ starting at $0$, and $\lift f_t(1)$ is independent of $t$. By uniqueness in fact (a), $\lift f_0$ and $\lift f_1$ are the lifts of $f$ and $g$ starting at $0$. So $\lift f(1)=\lift g(1)$.
+\care{Uniqueness of path lifts is what identifies the two ends of the lifted homotopy with the lifts used to \emph{define} $\deg$. Without it, the lifted homotopy might connect some other lifts.}
+
+\textbf{(c)} Let $m=\lift f(1)$ and $L(s)=\lift f(2s)$ for $s\le\frac12$, $L(s)=\lift g(2s-1)+m$ for $s\ge\frac12$. At $s=\frac12$ both give $m$; $L$ is continuous\why{pasting lemma}; $pL=f\cdot g$\why{$p(x+m)=p(x)$}; $L(0)=0$. So $L$ is the lift of $f\cdot g$ from $0$\why{fact (a), uniqueness} and $\deg([f][g])=L(1)=\lift g(1)+m=\deg[f]+\deg[g]$.
+
+\textbf{(d)} $\deg[\omega_n]=n$\why{Problem 11(d)}, so $\deg$ is surjective. If $\deg[f]=0$, then $\lift f$ is a loop at $0$; $\lift F(s,t)=(1-t)\lift f(s)$ is continuous with $\lift F(0,t)=\lift F(1,t)=0$, and $p\lift F$ is a homotopy of loops at $x_0$ from $f$ to the constant loop. So $\ker\deg$ is trivial and $\deg$ is injective\why{homomorphism}. Hence $\deg:\pione(S^1,x_0)\to\Z$ is an isomorphism, with $\deg[\omega]=1$, which is Thm 1.7.
+
+\textbf{(e)} $\varphi_k(z)=z^k$ is continuous (for $k\ge0$ polynomial in the coordinates; for $k<0$, on $S^1$, $z^k=\bar z^{|k|}$, again polynomial), maps $S^1$ to $S^1$ and $1$ to $1$; $\varphi_k(\omega(s))=e^{2\pi iks}=\omega_k(s)$. So $\varphi_{k*}[\omega]=[\omega_k]$, which has degree $k$, i.e.\ $\varphi_{k*}[\omega]=[\omega]^k$. A homomorphism $\alpha:\pione(S^1)\to\pione(S^1)$ is determined by $\alpha[\omega]$, which is $[\omega]^k$ for some $k$ (cyclic group); then $\alpha$ and $\varphi_{k*}$ agree on the generator, so $\alpha=\varphi_{k*}$.
+}
+{Integer endpoint; well-definedness through the lifted homotopy plus uniqueness; the explicit lift of $f\cdot g$ with the continuity check at $\frac12$; surjectivity and injectivity (kernel). Common gap: showing $\deg$ is a bijection of sets but never that it is a homomorphism, then calling it an isomorphism of groups.}
+{Thm 1.7 is the first nontrivial $\pione$; all later computations (van Kampen, coverings) reduce to it.}
+
+% ---------- Solution 13 ----------
+\soldef{13}{
+\textbf{(a)} $|x+\lambda u|^2=|u|^2\lambda^2+2\langle x,u\rangle\lambda+|x|^2-1$, so $a=|u|^2>0$, $b=2\langle x,u\rangle$, $c=|x|^2-1\le0$. Then $b^2-4ac\ge0$, the roots are real, their product $c/a\le0$, and the larger root $\lambda(x)=\frac{-b+\sqrt{b^2-4ac}}{2a}$ is $\ge0$. So $r(x)=x+\lambda(x)u(x)$ satisfies $|r(x)|=1$: it is where the ray from $h(x)$ through $x$ leaves $D^2$.
+
+\textbf{(b)} $u=\id-h$ is continuous; $a,b,c$ are continuous; $a\neq0$ everywhere; $b^2-4ac\ge0$ and $\sqrt{\cdot}$ is continuous on $[0,\infty)$. So $\lambda$ and $r$ are continuous\why{sums, products, quotients, compositions}, and $r(D^2)\subset S^1$ by (a).
+
+\textbf{(c)} For $|x|=1$: $c=0$, the roots are $0$ and $-b/a$. Also $\langle x,u\rangle=|x|^2-\langle x,h(x)\rangle=1-\langle x,h(x)\rangle\ge0$\why{Cauchy--Schwarz, $|h(x)|\le1$}, so $-b/a\le0$ and the larger root is $0$. Hence $\lambda(x)=0$ and $r(x)=x$.
+\care{Hatcher says continuity of $r$ is ``clear''. The formula shows exactly where the hypotheses enter: $u\neq0$ (no fixed point) makes the denominator nonzero; $|x|\le1$ makes the square root real; $|h(x)|\le1$ makes $r$ fix $S^1$. A picture of the ray is not a proof of continuity.}
+
+\textbf{(d)} $r$ is a retraction of $D^2$ onto $S^1$, so $i_*:\pione(S^1)\to\pione(D^2)$ is injective\why{Prop.~1.17}. But $\pione(S^1)\cong\Z$\why{Thm 1.7} and $\pione(D^2)=0$\why{convex}. Contradiction; so $h$ has a fixed point.
+}
+{Explicit $\lambda$ with the sign argument; continuity with the role of $u\neq0$; $r|_{S^1}=\id$ via Cauchy--Schwarz; the retraction contradiction. Common gap: taking ``the'' root of the quadratic without choosing which, then not being able to show $r(x)=x$ on $S^1$.}
+{Lee's proof (Problem 8-6) uses $\varphi(x)=(x-f(x))/|x-f(x)|$ instead and shows $\varphi|_{S^1}\simeq\id$; same idea, different route.}
+
+% ---------- Solution 14 ----------
+\soldef{14}{
+\textbf{(a)} $Q$ is a continuous surjection from compact $S^1\times I$ to Hausdorff $D^2$, so a quotient map\why{closed map lemma}. If $Q(z,t)=Q(z',t')$ then either the points are equal or $t=t'=1$, and then $F(z,1)=F(z',1)$ is the constant value. So $g(Q(z,t)):=F(z,t)$ defines a function $g$ on $D^2$, with $gQ=F$ continuous; hence $g$ is continuous\why{quotient property}. $g(z)=g(Q(z,0))=F(z,0)=f(z)$ for $z\in S^1$.
+\care{Two separate checks: \emph{well defined} (the value does not depend on which preimage under $Q$ is used: this is where the constant end of the homotopy matters) and \emph{continuous} (via the quotient property, which needs $Q$ to be a quotient map: closed map lemma).}
+
+\textbf{(b)} $e$ is a quotient map\why{closed map lemma}, $e(s)=e(s')$ iff $s=s'$ or $\{s,s'\}=\{0,1\}$, and $\gamma(0)=\gamma(1)$; so $f(e(s)):=\gamma(s)$ is well defined and continuous\why{quotient property}, with $fe=\gamma$. Extend $f$ to $g$ by (B). $G(s,t)=g((1-t)e(s)+t(1,0))$ is defined\why{$D^2$ convex}, continuous, $G(\cdot,0)=fe=\gamma$, $G(\cdot,1)=g(1,0)=x_0$, $G(0,t)=G(1,t)=g(1,0)=x_0$. So $[\gamma]=1$, for every $x_0$.
+
+\textbf{(c)} $x_0=f(1,0)$ and $fe$ is a loop at $x_0$. By (C) there is a homotopy of loops $G$ from $fe$ to $c_{x_0}$. $e\times\id_I$ is a continuous surjection from compact $I\times I$ to Hausdorff $S^1\times I$, hence a quotient map\why{closed map lemma}; its fibres identify only $(0,t)$ and $(1,t)$, where $G(0,t)=G(1,t)=x_0$. So $F(e(s),t):=G(s,t)$ is well defined and continuous\why{quotient property}; $F(\cdot,0)=f$, $F(\cdot,1)=x_0$.
+\care{Here one cannot just say ``$e\times\id$ is a product of quotient maps'': products of quotient maps need not be quotient maps. The closed map lemma applied to $e\times\id_I$ directly avoids this.}
+
+\textbf{(d)} ($\Rightarrow$) If $X$ is simply-connected it is nonempty and path-connected, and (C) holds, so every map is homotopic to a constant (by (c)); constants $c_x,c_y$ are homotopic via $F(z,t)=\delta(t)$ for a path $\delta$ from $x$ to $y$. By transitivity all maps $S^1\to X$ are homotopic. ($\Leftarrow$) Every map is homotopic to a constant, so (A), hence (C) by (a),(b). For $x,y\in X$, a homotopy $F$ from $c_x$ to $c_y$ gives the path $t\mapsto F((1,0),t)$. So $X$ is path-connected, hence simply-connected.
+}
+{Each implication with both a well-definedness and a continuity check for maps out of quotients; in (b) a \emph{based} homotopy (endpoint check). Common gaps: in (b) shrinking to the centre $0$ (moves the basepoint); in (c) asserting continuity of $F$ ``because $G$ is continuous''.}
+{(B) is the form used for cell complexes: if $Y$ is obtained from a path-connected $Z$ by attaching 2-cells, a loop in $Z$ becomes trivial in $\pione(Y)$ iff it lies in the normal subgroup generated by the attaching loops (Prop.~1.26(a)).}
+
+% ---------- Solution 15 ----------
+\soldef{15}{
+\textbf{(a)} $U_1$ and $U_2$ are open\why{given} and $U_1\cup U_2=X$ (as $y\in e^n$). $U_2\cong$ open disk is path-connected. $U_1$ is path-connected: $A$ is, and each $x\in U_1$ is joined to $r_1(x)\in A$ by $t\mapsto r_t(x)$, continuous as a restriction of the deformation retraction. $U_1\cap U_2=e^n\setminus\{y\}\cong$ open disk minus a point, path-connected for $n\ge2$\why{given homeomorphism, restricted}. Take $x_1\in U_1\cap U_2$.
+
+\textbf{(b)} By Lemma 1.15, a loop at $x_1$ is homotopic to $f_1\cdot\ldots\cdot f_k$, each $f_i$ a loop at $x_1$ in $U_1$ or in $U_2$. $\pione(U_2,x_1)=0$\why{homeomorphic to a convex set; Problem 7(c)}, so each $f_i$ in $U_2$ is nullhomotopic in $U_2$, hence in $X$\why{compose the homotopy with the inclusion}. Dropping these factors, $[f]$ is a product of images of classes in $\pione(U_1,x_1)$, so lies in the image of $j_*:\pione(U_1,x_1)\to\pione(X,x_1)$ (a subgroup).
+
+\textbf{(c)} Let $k$ be a path in $U_1$ from $a$ to $x_1$. By naturality $j_*\beta_k=\beta_k j_*$ (with $\beta_k$ on the left taken in $U_1$, on the right in $X$)\why{Problem 7(d)}, and both $\beta_k$ are isomorphisms\why{Prop.~1.5}. So $j_*:\pione(U_1,a)\to\pione(X,a)$ equals $\beta_k\,j_*\,\beta_k^{-1}$ and is surjective by (b). The inclusion $A\hookrightarrow U_1$ induces an isomorphism on $\pione$ at $a$\why{Prop.~1.17, deformation retract}. The composite $A\hookrightarrow U_1\hookrightarrow X$ is the inclusion, so $\pione(A,a)\to\pione(X,a)$ is surjective\why{functoriality}.
+\care{Lemma 1.15 needs a basepoint in \emph{every} set of the cover, and $x_1\in U_2=e^n$, which is disjoint from $A$, so $x_1\notin A$; the change of basepoint in (c) is not optional. Its validity rests on naturality of $\beta$.}
+
+\textbf{(d)} Attaching $D^2$ to $S^1$ by the constant map at the wedge point gives $S^1\vee S^2$\why{given: attaching a cell by a constant map}. By (c), $\pione(S^1)\to\pione(S^1\vee S^2)$ is surjective. Collapsing $S^2$ to the wedge point is a retraction $\rho:S^1\vee S^2\to S^1$ (continuous by the quotient property), so the map is also injective\why{Prop.~1.17}. Hence $\pione(S^1\vee S^2)\cong\Z$\why{Thm 1.7}.
+}
+{Openness and path-connectedness of $U_1,U_2,U_1\cap U_2$ (with $n\ge2$ used); the reduction of loops in $U_2$; the basepoint transfer by naturality; in (d) both surjectivity and injectivity. Common gap: applying Lemma 1.15 with basepoint in $A$, which is not in $U_2$.}
+{This is the surjectivity part of Prop.~1.26(a),(b): attaching cells of dimension $\ge2$ creates no new generators. Prop.~1.26 also computes the kernel: 2-cells add exactly the attaching relations, cells of dimension $\ge3$ add none.}
+
+% ---------- Solution 16 ----------
+\soldef{16}{
+Write $\pi_G,\pi_H,\pi_\ast$ for the abelianization maps of $G$, $H$, $G\ast H$.
+
+\textbf{(a)} Define $\hat\varphi$ on \emph{all} finite words by $\hat\varphi(g_1\cdots g_n)=\varphi_{\alpha_1}(g_1)\cdots\varphi_{\alpha_n}(g_n)$. A reduction move either merges adjacent $g,g'\in G_\alpha$ into $gg'$ (value unchanged since $\varphi_\alpha(gg')=\varphi_\alpha(g)\varphi_\alpha(g')$) or deletes $e$ (unchanged since $\varphi_\alpha(e)=e$). So $\hat\varphi$ is constant on all words with the same reduced form. Since the product $xy$ in $G\ast H$ is the reduced form of the concatenation, $\varphi(xy)=\hat\varphi(\text{concatenation})=\varphi(x)\varphi(y)$. Uniqueness: a reduced word is the product of its one-letter words, so any homomorphism extending the $\varphi_\alpha$ is given by the formula.
+\care{This is a well-definedness argument: the formula is written on representatives (words), and one must check invariance under the moves that relate representatives of the same element.}
+
+\textbf{(b)} The maps $G\to G\ab\oplus H\ab$, $g\mapsto(\pi_Gg,0)$, and $H\to G\ab\oplus H\ab$, $h\mapsto(0,\pi_Hh)$, are homomorphisms; by (a) they extend to $\Phi_0:G\ast H\to G\ab\oplus H\ab$. The target is abelian, so $\Phi_0=\Phi\pi_\ast$ for a unique homomorphism $\Phi$\why{univ.\ prop.\ of $\ab$}.
+
+\textbf{(c)} $\pi_\ast\circ(G\hookrightarrow G\ast H)$ has abelian target, so it factors as $u\pi_G$ with $u:G\ab\to(G\ast H)\ab$, $u(\pi_Gg)=\pi_\ast g$\why{univ.\ prop.\ of $\ab$}. Similarly $v$ for $H$. Then $\Psi(x,y)=u(x)+v(y)$\why{univ.\ prop.\ of $\oplus$}.
+
+\textbf{(d)} $\Phi\Psi(\pi_Gg,0)=\Phi\pi_\ast g=\Phi_0(g)=(\pi_Gg,0)$, and similarly for $(0,\pi_Hh)$. These elements generate $G\ab\oplus H\ab$ ($\pi_G,\pi_H$ surjective), so $\Phi\Psi=\id$. $\Psi\Phi(\pi_\ast g)=\Psi(\pi_Gg,0)=\pi_\ast g$ and likewise for $h$; $(G\ast H)\ab$ is generated by $\pi_\ast(G)\cup\pi_\ast(H)$ ($G\ast H$ is generated by $G\cup H$, $\pi_\ast$ surjective). So $\Psi\Phi=\id$.
+
+\textbf{(e)} $\Z\ab=\Z$. A free group of rank $n$ is $F_{n-1}\ast\Z$ (free products are associative up to isomorphism, standard), so by (d) and induction $F_n\ab\cong\Z^{n-1}\oplus\Z=\Z^n$. If a free group has finite bases of sizes $n$ and $m$, then $F_n\cong F_m$; the isomorphism induces an isomorphism $F_n\ab\cong F_m\ab$ (apply the universal property to it and to its inverse), so $\Z^n\cong\Z^m$ and $n=m$. (Not needed for the statement: the same argument with infinitely many factors shows that an infinite basis $A$ gives abelianization $\bigoplus_A\Z$, which is not finitely generated; so a finitely generated free group has only finite bases, and its rank is well defined.)
+}
+{(a) phrased as invariance under reduction moves; $\Phi$ and $\Psi$ constructed only from universal properties (no formula on elements of $(G\ast H)\ab$ that is not justified); both compositions checked on generators with the generation claims justified. Common gap: defining $\Psi$ by ``$(\bar g,\bar h)\mapsto\overline{gh}$'' without checking it is well defined and additive.}
+{This is the algebra behind ``abelianize to compare'': Problem 21 and Hatcher's argument that rank of a free group is well defined (\S1.2).}
+
+% ---------- Solution 17 ----------
+\soldef{17}{
+\textbf{(a)} $|2j-2k|=2|j-k|$. If $z\in C_j\cap C_k$ then $|2j-2k|\le|z-2j|+|z-2k|=2$, so $|j-k|\le1$. If $k=j+1$, equality holds in the triangle inequality, so $z$ is on the segment from $2j$ to $2k$ at distance 1 from $2j$: $z=2j+1=p_j$, and $p_j$ is on both circles. With $p=p_{n-2}=2n-3$: for $k\le n-3$ and $z\in C_k$, $|z-p|\ge|p-2k|-1=2n-4-2k\ge2>\frac12$, so $X_{n-1}\cap B=C_{n-2}\cap B$.
+
+\textbf{(b)} $C_{n-1}\cap X_{n-1}=\{p\}\subset B$ by (a). Hence $X_n\setminus U=C_{n-1}\setminus B$ and $X_n\setminus V=X_{n-1}\setminus B$. Both are intersections of closed subsets of $\C$ ($C_{n-1}$, $X_{n-1}$, $\C\setminus B$), so closed in $\C$, hence closed in $X_n$\why{subspace topology}. So $U,V$ are open in $X_n$.
+
+\textbf{(c)} $U$, $V$, $U\cap V$ are path-connected (each deformation retracts onto a path-connected set; each point moves along a path to it) and contain $p$. With two sets the triple intersections are $U\cap V$ again. By Thm 1.20, $\Phi:\pione(U,p)\ast\pione(V,p)\to\pione(X_n,p)$ is surjective with kernel $N$ generated by elements $i_{UV}(\omega)i_{VU}(\omega)^{-1}$, $\omega\in\pione(U\cap V,p)$. $\pione(U\cap V,p)=0$\why{Prop.~1.17, deformation retract onto a point}, so $N=1$ and $\Phi$ is an isomorphism. By Prop.~1.17, $\pione(X_{n-1},p)\cong\pione(U,p)$ and $\pione(C_{n-1},p)\cong\pione(V,p)$ via inclusions, and $\pione(C_{n-1},p)\cong\Z$\why{Thm 1.7}. So the map $\pione(X_{n-1},p)\ast\pione(C_{n-1},p)\to\pione(X_n,p)$ induced by the inclusions is an isomorphism.
+\care{The hypotheses of Thm 1.20 are about \emph{open} sets; $X_{n-1}$ and $C_{n-1}$ themselves are not open in $X_n$. That is why the thickened $U,V$ are used and Prop.~1.17 brings the answer back to $X_{n-1}$ and $C_{n-1}$.}
+
+\textbf{(d)} Claim $P(n)$: $\pione(X_n,1)$ is free on $[a_0],\dots,[a_{n-1}]$ with $a_0=\ell_0$ once around $C_0$ from $1$ and, for $1\le k\le n-1$, $a_k=\delta_k\cdot\ell_k\cdot\inv{\delta_k}$ ($\delta_1$ constant). $P(1)$ is Thm 1.7. For the step, $\delta:=\delta_{n-1}$ runs in $X_{n-1}$ from $1$ to $p$. $\beta_\delta$ is an isomorphism (in $X_{n-1}$ and in $X_n$)\why{Prop.~1.5} commuting with inclusions\why{Problem 7(d)}, and $\beta_\delta[\ell_{n-1}]=[a_{n-1}]$. Composing the isomorphism of (c) with these, the homomorphism $\pione(X_{n-1},1)\ast\Z\to\pione(X_n,1)$ given by the inclusion on the first factor and $1\mapsto[a_{n-1}]$ is an isomorphism. By $P(n-1)$ the first factor is free on $[a_0],\dots,[a_{n-2}]$; a free product of free groups is free on the union of the bases. So $P(n)$ holds.
+}
+{(a) with the triangle-inequality argument; (b) by identifying the complements; (c) with all hypotheses of Thm 1.20 named and $N$ shown trivial; (d) a genuine induction with the basepoint move justified. Common gaps: applying van Kampen to $X_{n-1}$ and $C_{n-1}$ directly (not open); stating the generators without saying how basepoints are connected.}
+{Lee's $X_2$ is the figure eight; the same thickening trick proves Hatcher's Ex.~1.21 for wedge sums.}
+
+% ---------- Solution 18 ----------
+\soldef{18}{
+\textbf{(a)} $0\in L$, so $x\in Y$ has $|x|>0$ and $r_t(x)=\lambda_tx$ with $\lambda_t=1-t+t/|x|>0$. $L$ is a union of lines through $0$, so it is closed under multiplication by nonzero scalars; if $\lambda_tx\in L$ then $x=\lambda_t^{-1}(\lambda_tx)\in L$, impossible. So $r_t(x)\in Y$. $(x,t)\mapsto r_t(x)$ is continuous on $Y\times I$\why{$|x|\neq0$}. $r_0=\id$, $r_1(x)=x/|x|\in S^2\setminus L$, and for $x\in S^2\setminus L$, $|x|=1$ gives $r_t(x)=x$. So $r_t$ is a deformation retraction.
+
+\textbf{(b)} A line $\R v$ with $|v|=1$ meets $S^2$ in $\{v,-v\}$. Two distinct lines through $0$ share only $0\notin S^2$. So $|S^2\cap L|=2n$.
+
+\textbf{(c)} $\pione(Y,x_0)\cong\pione(S^2\setminus L,x_0)$\why{Prop.~1.17, $x_0\in S^2\setminus L$}. Stereographic projection from one of the $2n$ points restricts to a homeomorphism from $S^2\setminus L$ onto $\R^2$ minus $2n-1$ points\why{given; restriction of a homeomorphism}, which deformation retracts onto a wedge of $2n-1$ circles\why{given}. So $\pione(Y,x_0)$ is free of rank $2n-1$\why{Problem 7(c), Prop.~1.17, Ex.~1.21; Prop.~1.5 to move the basepoint to the wedge point}, with abelianization $\Z^{2n-1}$\why{Problem 16(e)}.
+
+\textbf{(d)} $n=1$: rank $1$, i.e.\ $\Z$. Directly, after a rotation: $\R^3\setminus\R e_3\cong(\R^2\setminus\{0\})\times\R$ has $\pione\cong\pione(\R^2\setminus\{0\})\times0\cong\Z$\why{Problem 8; $\R^2\setminus\{0\}$ deformation retracts onto $S^1$}. Consistent.
+}
+{(a) must check $r_t(x)\in Y$ (the only nonobvious point) and the ``rel'' condition. (b) must check the $2n$ points are distinct. Common gap: computing $\pione(S^2$ minus $2n$ points$)$ as free of rank $2n$ (forgetting that one puncture is used up by the projection to $\R^2$).}
+{Lee 10-5 ($n=3$): free of rank $5$.}
+
+% ---------- Solution 19 ----------
+\soldef{19}{
+\textbf{(a)} Identifying the 0-cells $N,S$ gives a cell structure on $X$ with one 0-cell $v$, one 1-cell $a$ (both ends now at $v$), and one 2-cell attached along $a\cdot\inv a$\why{given}.
+
+\textbf{(b)} $X^1$ is a one-vertex, one-edge graph, a circle; $\pione(X^1,v)\cong\Z$ generated by $[a]$\why{Thm 1.7}.
+
+\textbf{(c)} With one 0-cell, take $\gamma$ constant; the attaching loop is $a\cdot\inv a$ and $[a\cdot\inv a]=[a][a]^{-1}=1$\why{Problem 3}. So $N=\{1\}$ and $\pione(X)\cong\pione(X^1)/N\cong\Z$\why{Prop.~1.26(a)}, generated by the image of a meridian from $N$ to $S$, a loop in $X$.
+\care{The attaching word is $a\inv a$ (go down the meridian and back up), not $a^2$: the 2-cell's boundary is read on the original sphere, where $a$ goes from $N$ to $S$. Writing $a^2$ would give $\Z_2$, which is wrong.}
+
+\textbf{(d)} Attaching a 2-cell along a nullhomotopic loop does not change $\pione$; same group as $S^1\vee S^2$ (Problem 15(d)).
+}
+{Correct cells and attaching word, $\pione(X^1)$, the class of the attaching loop computed in $\pione(X^1)$, and the conclusion via Prop.~1.26(a). Common gap: computing $N$ in the wrong group (it is a normal subgroup of $\pione(X^1)$).}
+{In fact $X\simeq S^1\vee S^2$: Hatcher Examples 0.8 and 0.11 prove that a sphere with two points identified is homotopy equivalent to $S^1\vee S^2$.}
+
+% ---------- Solution 20 ----------
+\soldef{20}{
+\textbf{(a)} Use the given structure on $T$ (1-cells $a=S^1\times\{x_0\}$, $b$) and on $T'$ (1-cells $a$, $c$), with the common 0-cell $(x_0,x_0)$. Gluing along the subcomplex consisting of the 0-cell and $a$ gives one 0-cell, 1-cells $a,b,c$, and 2-cells attached along $aba^{-1}b^{-1}$ and $aca^{-1}c^{-1}$.
+
+\textbf{(b)} $X^1=S^1\vee S^1\vee S^1$ with $\pione$ free on $a,b,c$\why{Ex.~1.21}; one 0-cell, so the $\gamma_\alpha$ are constant. By Prop.~1.26(a), $\pione(X)\cong\prs{a,b,c}{[a,b],[a,c]}$.
+
+\textbf{(c)} The relators abelianize to $a+b-a-b=0$ and $0$, so $\pione(X)\ab\cong\Z^3/0=\Z^3$\why{presentations (ii)}.
+
+\textbf{(d)} In $F(b,c)$: $[1,b]=1$ and $[1,c]=1$, so there is a unique homomorphism $\theta$ with $a\mapsto1,b\mapsto b,c\mapsto c$\why{presentations (i)}. If $bc=cb$ in $\pione(X)$, then $\theta(b)\theta(c)=\theta(c)\theta(b)$, i.e.\ $bc=cb$ in $F(b,c)$; but these are distinct reduced words. So $\pione(X)$ is nonabelian.
+\care{To define a homomorphism out of a presented group, one must check the relators go to $1$; that is the whole content of ``well defined'' here. The abelianization $\Z^3$ alone cannot detect non-commutativity.}
+}
+{Cell structure with both attaching words; the presentation via Prop.~1.26(a); abelianization via exponent sums; in (d) the relator check. Common gap: concluding $\pione(X)\cong\Z^3$ from the abelianization.}
+{In fact $\pione(X)\cong\Z\times F(b,c)$ ($a$ is central), as one expects from $X\cong S^1\times(S^1\vee S^1)$.}

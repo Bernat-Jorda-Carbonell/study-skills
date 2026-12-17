@@ -1,0 +1,90 @@
+% ============================ PART A solutions
+\partheading{Part A. Topologies and bases}
+
+\showprob{1}
+\block{Solution}
+\textbf{(a)} Let $y\in\bigcup_{x\in A}U_x$. By definition of union there is some $x\in A$ with $y\in U_x$. Since $U_x\subseteq A$ by the choice of $U_x$, $y\in A$.\why{definition of union; choice of $U_x$}
+
+\textbf{(b)} Let $x\in A$. Then $x\in U_x$\why{choice of $U_x$}, so $x\in\bigcup_{y\in A}U_y$. Together with (a): $A=\bigcup_{x\in A}U_x$.
+
+\textbf{(c)} $\{U_x\}_{x\in A}$ is a family of open sets indexed by the set $A$, so its union is open\why{axiom (2) of a topology}. By (b) this union is $A$. If $A=\emptyset$ the family is empty and its union is $\emptyset$, which is open\why{axiom (1)}; alternatively, $\emptyset$ is open directly by axiom (1).
+
+\care{Two things are being used that a one-line answer usually hides. First, a \emph{choice}: for each $x$ we fix one $U_x$ (there may be many); the index set of the union is $A$ itself. Second, axiom (2) is about \emph{arbitrary} unions; if you had only finite unions (as for closed sets), the argument would fail for infinite $A$. ``$A$ is a union of open sets, hence open'' is a proof only after you have shown both inclusions (a) and (b).}
+
+\textbf{(d)} If $A$ is open and $x\in A$, then $U=A$ is an open set with $x\in U\subseteq A$, i.e.\ a neighbourhood of $x$ contained in $A$.\why{definition of neighbourhood: an open set containing $x$}
+
+\block{What counts as complete}
+Both inclusions $\bigcup U_x\subseteq A$ and $A\subseteq\bigcup U_x$, an explicit appeal to axiom (2) (arbitrary unions), and the converse. A common incomplete answer: ``each point has an open neighbourhood in $A$, so $A$ is open'' --- that \emph{is} the statement to be proved. Another: proving only $A\subseteq\bigcup U_x$; then you have shown $A$ is contained in an open set, which says nothing.
+
+\block{Remark}
+This is the form in which openness is checked in practice (``every point has a neighbourhood inside''); it is used implicitly in almost every later problem, e.g.\ Problems 12, 13 and 17.
+
+%-------------------------------------------------------------------
+\showprob{2}
+\block{Solution}
+\textbf{(a)} $X-\emptyset=X$, which is ``all of $X$'', so $\emptyset\in\cT_c$. $X-X=\emptyset$, which is countable (finite), so $X\in\cT_c$.\why{definition of $\cT_c$}
+
+\textbf{(b)} If $U_\alpha=\emptyset$ for all $\alpha$ (or $J=\emptyset$), then $\bigcup U_\alpha=\emptyset\in\cT_c$ by (a). Otherwise pick $\beta$ with $U_\beta\ne\emptyset$. Then $X-U_\beta\ne X$, so $X-U_\beta$ is countable\why{$U_\beta\in\cT_c$}. By De Morgan,
+\[X-\bigcup_\alpha U_\alpha=\bigcap_\alpha(X-U_\alpha)\subseteq X-U_\beta,\qquad\text{\why{set identities}}\]
+so $X-\bigcup U_\alpha$ is countable\why{subset of a countable set}. Hence $\bigcup U_\alpha\in\cT_c$.
+
+\care{The defining condition has two branches (``countable \emph{or} all of $X$''). Each step must say which branch it is in. Here the empty sets $U_\alpha$ are the ones whose complement is ``all of $X$'' and possibly uncountable; you must avoid them by choosing $\beta$ with $U_\beta\neq\emptyset$. Writing ``$X-\bigcup U_\alpha=\bigcap(X-U_\alpha)$ is an intersection of countable sets'' is false as stated if some $U_\alpha=\emptyset$ and $X$ is uncountable.}
+
+\textbf{(c)} If some $U_i=\emptyset$, then $U_1\cap\dots\cap U_n=\emptyset\in\cT_c$. Otherwise each $X-U_i$ is countable\why{$U_i\in\cT_c$, $U_i\ne\emptyset$}, and
+\[X-\bigcap_{i=1}^nU_i=\bigcup_{i=1}^n(X-U_i)\qquad\text{\why{De Morgan}}\]
+is a finite union of countable sets, hence countable\why{standard}. So $\bigcap U_i\in\cT_c$.
+With (a)--(c), $\cT_c$ satisfies the three axioms, so it is a topology on $X$.
+
+\textbf{(d)} Let $U_1=(-\infty,0)$, $U_2=(0,\infty)$. Then $\R-U_1=[0,\infty)$ and $\R-U_2=(-\infty,0]$ are infinite, so $U_1,U_2\in\cT_\infty$. But $U_1\cup U_2=\R-\{0\}$ and $\R-(U_1\cup U_2)=\{0\}$, which is neither infinite, nor empty, nor all of $\R$. So $U_1\cup U_2\notin\cT_\infty$, and axiom (2) fails: $\cT_\infty$ is not a topology on $\R$.\why{definition of $\cT_\infty$; axiom (2)}
+
+\care{To show something is \emph{not} a topology you need one concrete failure of one axiom, with the membership of the given sets \emph{and} the non-membership of the result both checked against the definition.}
+
+\textbf{(e)} If $X$ is finite, no subset of $X$ is infinite, so $U\in\cT_\infty$ iff $X-U=\emptyset$ or $X-U=X$, i.e.\ iff $U=X$ or $U=\emptyset$. So $\cT_\infty=\{\emptyset,X\}$, the indiscrete topology, which is a topology (any union or intersection of copies of $\emptyset$ and $X$ is $\emptyset$ or $X$).
+
+\block{What counts as complete}
+All three axioms checked for $\cT_c$, with the empty-set cases handled (they are exactly where the ``or all of $X$'' branch enters); a specific counterexample for $\cT_\infty$ with both memberships verified. The most common gap is in (b): applying ``countable'' to complements of empty sets.
+
+\block{Remark}
+Munkres §12 Example 3 (finite-complement topology) is the same argument with ``finite'' in place of ``countable''.
+
+%-------------------------------------------------------------------
+\showprob{3}
+\block{Solution}
+\textbf{(a)} Each $(a,b)\in\cB$ is a basis element of the standard topology, hence open in $\R$\why{Def.\ §13: basis elements are open}. Now let $U\subseteq\R$ be open and $x\in U$. There is a basis element $(c,d)$ of the standard topology with $x\in(c,d)\subseteq U$\why{definition of the topology generated by a basis}. Since $c<x$ there is a rational $a$ with $c<a<x$, and since $x<d$ a rational $b$ with $x<b<d$\why{density of $\Q$}. Then $a<b$, $(a,b)\in\cB$, and $x\in(a,b)\subseteq(c,d)\subseteq U$. By Lemma 13.2, $\cB$ is a basis for the standard topology.
+
+\care{Lemma 13.2 has \emph{two} hypotheses: the members of $\cB$ are open in the given topology, and the ``$x\in C\subseteq U$'' condition. Students often check only the second; without the first, $\cB$ could generate a strictly finer topology (e.g.\ $\{[a,b)\}$ satisfies the second condition for the standard topology but is not made of open sets).}
+
+\textbf{(b)} \emph{Covering:} for $x\in\R$ pick integers (hence rationals) $a\le x<b$, e.g.\ $a=\lfloor x\rfloor$, $b=a+1$; then $x\in[a,b)\in\cC$. \emph{Intersection:} let $x\in[a,b)\cap[c,d)$ with $a,b,c,d\in\Q$. Then $[a,b)\cap[c,d)=[\max(a,c),\min(b,d))$, and since it contains $x$, $\max(a,c)\le x<\min(b,d)$, so $\max(a,c)<\min(b,d)$. The endpoints are rational, so this set is in $\cC$; take $B_3$ to be it.\why{definition of basis}
+
+\textbf{(c)} Let $W\in\cT_\cC$. By Lemma 13.1 (applied to the basis $\cC$ of $\cT_\cC$), $W$ is a union of elements of $\cC$. Each element of $\cC$ is of the form $[a,b)$ with $a<b$, hence a basis element of $\Rl$, hence in $\cT_\ell$\why{basis elements are open}. A union of elements of $\cT_\ell$ is in $\cT_\ell$\why{axiom (2)}. So $W\in\cT_\ell$, i.e.\ $\cT_\cC\subseteq\cT_\ell$.
+
+\textbf{(d)} $[\sqrt2,3)$ is a basis element of $\Rl$, so it is in $\cT_\ell$. Suppose $[\sqrt2,3)\in\cT_\cC$. Then for the point $\sqrt2$ there is $[a,b)\in\cC$ with $\sqrt2\in[a,b)\subseteq[\sqrt2,3)$\why{definition of the topology generated by $\cC$}. From $\sqrt2\in[a,b)$: $a\le\sqrt2$. From $a\in[a,b)\subseteq[\sqrt2,3)$: $a\ge\sqrt2$. So $a=\sqrt2$, contradicting $a\in\Q$\why{$\sqrt2$ irrational}. Hence $[\sqrt2,3)\notin\cT_\cC$, and $\cT_\cC\subsetneq\cT_\ell$.
+
+\care{``$\cT_\cC\ne\cT_\ell$'' needs one \emph{specific} set in one and not the other. The proof of non-membership must use the definition of the generated topology at a \emph{specific point} (here $\sqrt2$); ``$[\sqrt2,3)$ is not a union of rational intervals'' is the claim, not its proof.}
+
+\block{What counts as complete}
+(a) both hypotheses of Lemma 13.2; (b) both basis axioms, with the observation that the intersection has rational endpoints; (c) an inclusion of topologies proved for an \emph{arbitrary} $\cT_\cC$-open set; (d) one set plus a pointwise argument. Common gap: in (d), arguing ``$\sqrt2$ is not rational, so $[\sqrt2,3)$ isn't in $\cC$'' --- not being a basis element is not the same as not being open.
+
+\block{Remark}
+Part (a) shows the standard topology has a countable basis (second countability), a property used repeatedly later. Part (d) shows the analogous statement fails for $\Rl$ with this basis --- in fact $\Rl$ has no countable basis at all (standard; not proved in this unit).
+
+%-------------------------------------------------------------------
+\showprob{4}
+\block{Solution}
+\textbf{(a)} $x\in B(p,r)$ means $d(x,p)<r$, so $s=r-d(x,p)>0$. If $q\in B(x,s)$ then
+\[d(q,p)\le d(q,x)+d(x,p)<s+d(x,p)=r,\qquad\text{\why{triangle inequality}}\]
+so $q\in B(p,r)$. Hence $B(x,s)\subseteq B(p,r)$.
+
+\textbf{(b)} Let $S=(x_1-\tfrac s2,x_1+\tfrac s2)\times(x_2-\tfrac s2,x_2+\tfrac s2)$; clearly $x\in S$ and $S\in\cB'$. For $q\in S$, $|q_i-x_i|<s/2$, so $d(q,x)^2<(s/2)^2+(s/2)^2=s^2/2<s^2$, hence $q\in B(x,s)\subseteq B(p,r)$. So: for every $x$ and every disc $B(p,r)\ni x$ there is a rectangle $S\in\cB'$ with $x\in S\subseteq B(p,r)$. By Lemma 13.3 ((2)$\Rightarrow$(1), with $\cB$ the basis of $\cT$ and $\cB'$ that of $\cT'$), $\cT'\supseteq\cT$.
+
+\care{Lemma 13.3 must be applied to an \emph{arbitrary} basis element containing an \emph{arbitrary} point --- here an arbitrary disc $B(p,r)$, not only discs centred at $x$. That is why step (a) is there: it reduces a disc around $x$ with some other centre to one centred at $x$. Skipping (a) is the typical gap.}
+
+\textbf{(c)} $s>0$ because $x_1\in(a_1,b_1)$ and $x_2\in(a_2,b_2)$ make all four numbers positive. Let $q\in B(x,s)$. Then $|q_1-x_1|\le d(q,x)<s\le\min(x_1-a_1,b_1-x_1)$\why{$|q_i-x_i|\le d(q,x)$}, so $a_1<q_1<b_1$; likewise $a_2<q_2<b_2$. Hence $q\in R$ and $x\in B(x,s)\subseteq R$. Since $R\in\cB'$ and $x\in R$ were arbitrary, Lemma 13.3 (now with $\cB'$ in the role of ``$\cB$'' and $\cB$ in the role of ``$\cB'$'') gives $\cT\supseteq\cT'$.
+
+\textbf{(d)} By (b) and (c), $\cT\subseteq\cT'\subseteq\cT$, so $\cT=\cT'$. Lemma 13.3 compares topologies in one direction only (it characterises ``finer''), so equality needs it twice, once in each direction.
+
+\block{What counts as complete}
+Both inclusions, each via Lemma 13.3 applied to an \emph{arbitrary} basis element and an \emph{arbitrary} point of it, with the inequalities written. Common incomplete answers: drawing the picture (Munkres' Figure 13.4) without estimates; handling only discs centred at the point.
+
+\block{Remark}
+The rectangle basis $\cB'$ is the basis of the product topology on $\R\times\R$ (Munkres §15, Example 1, via Theorem 15.1), so this problem shows the ``metric'' topology of $\R^2$ is the product topology; the general version is Munkres Theorem 20.3 (metric topology, outside this sheet).

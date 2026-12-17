@@ -1,0 +1,130 @@
+% ================= Solutions 10-17 =================
+\showprob{10}
+\begin{solution}
+\textbf{(a)} $V=\pi_1^{-1}(\{0\})\cap\pi_2^{-1}([-1,1])$ is closed in $\R^2$, so $V=V\cap T$ is closed in $T$; $B=f^{-1}(V)$ is closed in $[a,c]$\why{Thm 18.1}, hence closed in $\R$\why{Thm 17.3, $[a,c]$ closed in $\R$}. $B\ni a$, and $B\subset[a,c]$ is bounded above, so $b=\sup B\in B$\why{standard}. $f(c)\in S$ and $S\cap V=\emptyset$ (points of $S$ have first coordinate $>0$), so $c\notin B$, hence $b<c$.
+
+\textbf{(b)} $f|_{[b,c]}$ is continuous\why{Thm 18.2(d)}; reparametrise to $[0,1]$\why{Problem 8(a)}, keeping the name $f$; now $f(0)\in V$ and $f(t)\notin V$ for $t>0$ (as $b$ was the largest element of $B$). Since $T=S\cup V$, $f(t)\in S$ for $t>0$. Coordinates $x=\pi_1\circ f$, $y=\pi_2\circ f$ are continuous\why{Thm 18.4}. $f(0)\in V$ gives $x(0)=0$; $f(t)\in S$ gives $x(t)>0$ and $y(t)=\sin(1/x(t))$.
+
+\textbf{(c)} $x(1/n)>0$. Choose $k\equiv n\pmod2$ with $\frac{\pi}{2}+k\pi>1/x(1/n)$ and set $u_n=1/(\tfrac{\pi}{2}+k\pi)$. Then $0<u_n<x(1/n)$ and $\sin(1/u_n)=\sin(\tfrac{\pi}{2}+k\pi)=(-1)^k=(-1)^n$.
+
+\textbf{(d)} $[0,1/n]$ is connected\why{Cor 24.2}, $x$ is continuous on it, and $x(0)=0<u_n<x(1/n)$, so $x(t_n)=u_n$ for some $t_n\in[0,1/n]$\why{Thm 24.3}; $t_n\ne0,1/n$ since $x(0)=0\ne u_n\ne x(1/n)$. As $t_n>0$, $y(t_n)=\sin(1/x(t_n))=\sin(1/u_n)=(-1)^n$.
+
+\textbf{(e)} $0<t_n<1/n$, so $t_n\to0$. Continuity of $y$ gives $y(t_n)\to y(0)$\why{Thm 21.3}, but $y(t_n)=(-1)^n$ does not converge. Contradiction: no path in $T$ joins a point of $V$ to a point of $S$. Since $S,V\neq\emptyset$, $T$ is not path connected.
+Closure of $S$ in the space $T$: it equals $\ol S\cap T$\why{Thm 17.4}, and $T\subset\ol S$\why{Problem 9(c): $S\subset\ol S$ and $V\subset\ol S$}, so it is $T$. Thus $S$ is a path-connected subspace of $T$ whose closure in $T$ is not path connected.
+
+\textbf{(f)} \emph{Components}: $T$ is connected (Problem 9), so it lies in a single component\why{Thm 25.1}: the only component is $T$. \emph{Path components}: $S$ is path connected and nonempty, so it lies in one path component $P_S$\why{Thm 25.2}; likewise $V\subset P_V$. By (e) no point of $S$ is path-related to a point of $V$, so $P_S\cap V=\emptyset$ and $P_V\cap S=\emptyset$. As $T=S\sqcup V$: $P_S=S$, $P_V=V$. Two path components.
+\care{(a) needs $c\notin B$ to get $b<c$; without it, $[b,c]$ could be a single point. In (b), the claim ``$f(t)\in S$ for $t>0$'' uses that $b$ is the \emph{largest} element of $B$ -- this is why one passes to $\sup B$ instead of working on $[a,c]$. In (d), the IVT is applied to the real function $x$ on an interval, not to $f$. In (e), ``$T\subset\ol S$, so closures of path-connected sets need not be path connected'' is \emph{not} an argument: $T$ is not shown to be the closure of $S$ in $\R^2$. Work in the space $T$ and use Thm 17.4.}
+\end{solution}
+\block{What counts as complete} Closedness of $B$ with a reason; $b<c$; the restriction-and-reparametrisation; $u_n$ explicitly chosen; $t_n$ via the IVT with connectedness of $[0,1/n]$ cited; the sequential continuity contradiction; the closure taken in $T$. In (f), components \emph{and} path components, the latter justified via Thm 25.2 and (d), not by picture.
+\begin{remark}So ``connected'' does not imply ``path connected''; Problem 11 gives the condition (local path connectedness) under which it does.\end{remark}
+\clearpage
+
+\showprob{11}
+\begin{solution}
+\textbf{(a)} Let $x\in U$ and $W$ a neighbourhood of $x$ in $U$. $W$ is open in $U$, $U$ open in $X$, so $W$ is open in $X$\why{Lemma 16.2}. By local path connectedness of $X$ there is a path-connected neighbourhood $P$ of $x$ in $X$ with $P\subset W$. $P$ is open in $X$ and $P\subset U$, so $P=P\cap U$ is open in $U$\why{subspace topology}. $P$ is path connected as a subspace of $U$ (same topology as a subspace of $X$\why{subspace of subspace}). So $U$ is locally path connected at $x$.
+
+\textbf{(b)} Apply Thm 25.5 to the space $U$: components of $U$ = path components of $U$. $U$ nonempty and connected $\Rightarrow$ $U$ has exactly one component, $U$ itself (the component of any $x\in U$ contains the connected set $U$). Hence one path component, i.e.\ $U$ is path connected.
+
+\textbf{(c)} Let $x\in\R^n$, $W$ a neighbourhood. There is $\varepsilon>0$ with $B(x,\varepsilon)\subset W$ (metric topology); $B(x,\varepsilon)$ is open and path connected\why{§24 Example 3}.
+
+\textbf{(d)} By (c), (a), (b) with $X=\R^2$.
+
+\textbf{(e)} If $T$ were locally path connected, its components and path components would coincide\why{Thm 25.5}. But $T$ has one component and two path components (Problem 10(f)). So $T$ is not locally path connected.
+\care{Two quiet points. (i) Thm 25.5 must be applied to the \emph{space $U$}, so you need $U$ locally path connected, which is (a); ``$X$ is locally path connected'' alone does not let you apply 25.5 to $U$. (ii) In Munkres ``neighbourhood'' means open set, so in (a) you must check $P$ is \emph{open in $U$}, not just $P\subset U$.}
+\end{solution}
+\block{What counts as complete} (a) with openness in $U$ checked; Thm 25.5 applied to $U$; a reason $\R^2$ is locally path connected (balls path connected). (e) as a deduction, not a picture.
+\begin{remark}Manifolds are locally path connected (Lee Prop.\,4.17), so for manifolds connected and path connected coincide -- this is why the distinction is invisible in most of differential topology.\end{remark}
+\clearpage
+
+\showprob{12}
+\begin{solution}
+\textbf{(a)} $[y,\infty)=\bigcup_{n\ge1}[y,y+n)$ and $(-\infty,y)=\bigcup_{n\ge1}[y-n,y)$ are unions of basis elements, hence open in $\Rl$.
+
+\textbf{(b)} $C\cap(-\infty,y)$ and $C\cap[y,\infty)$ are open in $C$\why{(a), subspace topology}, disjoint, cover $C$, and contain $x$ resp.\ $y$. A separation of $C$. So connected subspaces of $\Rl$ have at most one point; for each $x$, the component of $x$ is connected\why{Thm 25.1}, contains $x$, hence equals $\{x\}$.
+
+\textbf{(c)} The path component of $x$ lies in the component of $x$, which is $\{x\}$\why{Thm 25.5}; it contains $x$, so it is $\{x\}$.
+
+\textbf{(d)} $f(\R)$ is connected\why{Cor 24.2, Thm 23.5}, so by (b) it has one point: $f$ is constant.
+
+\textbf{(e)} No. Each basis element $[a,b)$ containing $0$ contains $[0,b)$, an infinite set, so no basis element is contained in $\{0\}$; $\{0\}$ is not open. Components being singletons does not make a space discrete.
+\care{In (b) the complement of $(-\infty,y)$ is $[y,\infty)$, and \emph{both} must be shown open -- the second is the one that fails in the standard topology. In (d) the codomain topology matters: $f$ continuous into $\Rl$ is a much stronger condition than into $\R$ (Lemma 13.4: $\Rl$ is strictly finer).}
+\end{solution}
+\block{What counts as complete} Explicit unions in (a); a separation of any two-point-containing $C$ in (b); (c) via Thm 25.5 (or directly); (d) via connectedness of $f(\R)$. A common slip: arguing (d) with the $\varepsilon$--$\delta$ definition, which is not available (the codomain is not a metric space in its given form).
+\begin{remark}$\Rl$ is ``totally disconnected'' (§23 Exercise 5) without being discrete -- like $\Q$.\end{remark}
+\clearpage
+
+\showprob{13}
+\begin{solution}
+\textbf{(a)} Let $\mathcal A$ cover $A_1\cup\dots\cup A_n$ by sets open in $X$. Then $\mathcal A$ covers each $A_i$ by sets open in $X$; $A_i$ compact gives a finite $\mathcal A_i\subset\mathcal A$ covering $A_i$\why{Lemma 26.1, ``$\Rightarrow$''}. $\mathcal A_1\cup\dots\cup\mathcal A_n$ is finite and covers the union. So the union is compact\why{Lemma 26.1, ``$\Leftarrow$''}.
+
+\textbf{(b)} $\mathcal C=\{C_n\}$ has the FIP: for $n_1,\dots,n_k$ with $m=\max n_j$, nestedness gives $C_{n_1}\cap\dots\cap C_{n_k}=C_m\neq\emptyset$. Each $C_n$ is closed and $X$ compact, so $\bigcap_nC_n\neq\emptyset$\why{Thm 26.9}.
+
+\textbf{(c)} (i) $[n,\infty)$ are closed, nonempty, nested in $\R$, but $\bigcap_n[n,\infty)=\emptyset$ (any $x$ fails for $n>x$); $\R$ is not compact. (ii) $(0,1/n)$ are nonempty and nested in the compact $[0,1]$, but $\bigcap_n(0,1/n)=\emptyset$ (for $x>0$ take $n>1/x$); they are not closed in $[0,1]$: $0$ is a limit point of $(0,1/n)$ not belonging to it.
+\care{Lemma 26.1 is what lets you use covers by sets open in $X$ rather than in the subspace; without it you would have to translate open sets of $A_i$ into open sets of the union, which is exactly what the lemma does. In (b), FIP is about \emph{every} finite subcollection, not just consecutive ones.}
+\end{solution}
+\block{What counts as complete} (a): both directions of Lemma 26.1 used, finiteness of the union of finitely many finite collections stated. (b): the FIP verified, closedness cited. (c): both intersections computed.
+\begin{remark}(b) is used by Munkres to prove $\R$ uncountable (Thm 27.7) and later Baire.\end{remark}
+\clearpage
+
+\showprob{14}
+\begin{solution}
+\textbf{(a)} Let $X$ be $\mathcal T'$-compact and $\mathcal A$ a $\mathcal T$-open covering. Its members are $\mathcal T'$-open\why{$\mathcal T\subset\mathcal T'$}, so a finite subcollection covers. Converse fails: $[0,1]$ is compact in the standard topology\why{Cor 27.2}, but in the discrete topology $\{\{x\}:x\in[0,1]\}$ is an open covering with no finite subcover ($[0,1]$ is infinite).
+
+\textbf{(b)} $\mathrm{id}\colon(X,\mathcal T')\to(X,\mathcal T)$ is continuous: for $U\in\mathcal T$, $\mathrm{id}^{-1}(U)=U\in\mathcal T'$. It is bijective, the domain is compact, the codomain Hausdorff, so it is a homeomorphism\why{Thm 26.6}. Continuity of the inverse $\mathrm{id}\colon(X,\mathcal T)\to(X,\mathcal T')$ says every $\mathcal T'$-open set is $\mathcal T$-open: $\mathcal T'\subset\mathcal T$. So $\mathcal T=\mathcal T'$.
+
+\textbf{(c)} If $\mathcal T''\supsetneq\mathcal T$ were compact, it would also be Hausdorff (the disjoint $\mathcal T$-open sets separating two points are $\mathcal T''$-open), so by (b) $\mathcal T''=\mathcal T$: contradiction. If $\mathcal T''\subsetneq\mathcal T$ were Hausdorff, it would be compact by (a), so by (b) equal to $\mathcal T$: contradiction.
+\care{Write down which identity map you use and verify its continuity from the inclusion $\mathcal T\subset\mathcal T'$; the identity in the other direction is generally \emph{not} continuous. Thm 26.6 is used with domain the \emph{finer} topology (compact because hypothesised) and codomain the \emph{coarser} (Hausdorff because hypothesised).}
+\end{solution}
+\block{What counts as complete} The right direction of the identity, its continuity checked, Thm 26.6 with both hypotheses named, and the translation ``inverse continuous $\Leftrightarrow$ reverse inclusion of topologies''.
+\begin{remark}Compact Hausdorff is a ``Goldilocks'' condition: compactness wants few open sets, Hausdorff wants many, and together they pin the topology down. This rigidity is what drives every use of Thm 26.6.\end{remark}
+\clearpage
+
+\showprob{15}
+\begin{solution}
+\textbf{(a)} For $b\in B$: $b\notin A$ (disjoint), $A$ compact in Hausdorff $X$, so there are disjoint open $U_b\supset A$, $V_b\ni b$\why{Lemma 26.4 with $Y=A$, $x_0=b$}.
+
+\textbf{(b)} $\{V_b\}_{b\in B}$ covers $B$ by sets open in $X$; $B$ compact gives $b_1,\dots,b_n$ with $B\subset\bigcup_iV_{b_i}$\why{Lemma 26.1}.
+
+\textbf{(c)} $U=\bigcap_{i=1}^nU_{b_i}$ is open (finite intersection) and contains $A$; $V=\bigcup_iV_{b_i}$ is open and contains $B$. If $z\in U\cap V$, then $z\in V_{b_i}$ for some $i$ and $z\in U_{b_i}$, contradicting $U_{b_i}\cap V_{b_i}=\emptyset$.
+
+\textbf{(d)} Finite sets are compact (any open covering: one set per point). Nonempty open $U\ni0$, $V\ni1$ have finite complements, so $X-(U\cap V)=(X-U)\cup(X-V)$ is finite, and $\R$ is infinite: $U\cap V\neq\emptyset$.
+\care{The finiteness from (b) is exactly what makes $U$ open: an infinite intersection $\bigcap_{b\in B}U_b$ need not be open. That is the role of compactness of $B$; compactness of $A$ was used inside Lemma 26.4.}
+\end{solution}
+\block{What counts as complete} Lemma 26.4 with roles of point and compact set stated, compactness of $B$ used to get finitely many, openness of $U$ justified by finiteness, disjointness checked index by index.
+\begin{remark}With $B$ a point this is Lemma 26.4; with $A$, $B$ closed in a compact Hausdorff space it says compact Hausdorff spaces are normal (Munkres Thm 32.3).\end{remark}
+\clearpage
+
+\showprob{16}
+\begin{solution}
+\textbf{(a)} $A$ closed in $X$ $\Rightarrow$ $A$ compact\why{Thm 26.2} $\Rightarrow$ $f(A)$ compact\why{Thm 26.5, applied to $f|_A$} $\Rightarrow$ $f(A)$ closed in $Y$\why{Thm 26.3}.
+
+\textbf{(b)} Let $B\subset Y$. If $B$ is closed, $f^{-1}(B)$ is closed (continuity). Conversely, if $f^{-1}(B)$ is closed, then $f(f^{-1}(B))$ is closed by (a), and $f(f^{-1}(B))=B$ \emph{because $f$ is surjective}. So $B$ closed $\Leftrightarrow$ $f^{-1}(B)$ closed; with complements, the same for open sets. With surjectivity, $f$ is a quotient map. (This is the §22 remark ``surjective continuous closed $\Rightarrow$ quotient''.)
+
+\textbf{(c)} $f^{-1}\colon Y\to X$ exists. For $A$ closed in $X$, $(f^{-1})^{-1}(A)=f(A)$ is closed by (a), so $f^{-1}$ is continuous\why{Thm 18.1(3)}.
+
+\textbf{(d)} $f'\colon X\to f(X)$ (range restricted) is continuous\why{Thm 18.2(e)} and bijective. $f(X)$ is Hausdorff\why{Thm 17.11}. By (c), $f'$ is a homeomorphism, i.e.\ $f$ is an imbedding.
+
+\textbf{(e)} (i) Continuous: the only indiscrete-open sets are $\emptyset$, $[0,1]$, with open preimages. Not a homeomorphism: $\mathrm{id}^{-1}$ would have to send the standard-open $[0,\tfrac12)$ to an indiscrete-open set. Failing hypothesis: the codomain is not Hausdorff. (Also $f$ is not closed: $\{0\}$ is closed in $[0,1]_\text{std}$ but not in $[0,1]_\text{indiscrete}$.)
+(ii) $S^1$ is closed (preimage of $\{1\}$ under the continuous norm) and bounded in $\R^2$, so compact\why{Thm 27.3}. If $g^{-1}$ were continuous, $[0,1)=g^{-1}(S^1)$ would be compact\why{Thm 26.5}, hence closed in $\R$\why{Thm 26.3}; but $1\in\ol{[0,1)}-[0,1)$. Failing hypothesis: the domain is not compact.
+\care{In (b), the equality $f(f^{-1}(B))=B$ is \emph{false} without surjectivity (one only has $\subset$). In (c), continuity of $f^{-1}$ is checked through \emph{closed} sets: $(f^{-1})^{-1}(A)=f(A)$ -- a set identity that uses bijectivity. In (d), Hausdorffness of $f(X)$ must be cited: Thm 26.6 is applied to $X\to f(X)$, not to $X\to Y$.}
+\end{solution}
+\block{What counts as complete} All three of Thm 26.2, 26.5, 26.3 in (a); surjectivity used visibly in (b); the closed-set criterion in (c); range restriction plus Hausdorff subspace in (d); and in (e), for each example, a proof that it is not a homeomorphism \emph{and} the named missing hypothesis.
+\begin{remark}This is the most-used lemma of the chapter: it converts ``continuous bijection'' into ``homeomorphism'' and ``continuous surjection'' into ``quotient map'' with no $\varepsilon$'s (Problems 17, 25).\end{remark}
+\clearpage
+
+\showprob{17}
+\begin{solution}
+\textbf{(a)} The coordinates $t\mapsto\cos2\pi t$, $\sin2\pi t$ are continuous (composites of continuous maps, Thm 18.2(c)), so $g\colon[0,1]\to\R^2$ is continuous\why{Thm 18.4}; its values have norm $1$, so it is continuous into $S^1$\why{Thm 18.2(e)}. Surjective: $z=(\cos\theta,\sin\theta)$ with $\theta\in[0,2\pi)$, so $z=g(\theta/2\pi)$\why{standard trig}.
+
+\textbf{(b)} $[0,1]$ is compact\why{Cor 27.2}; $S^1\subset\R^2$ is Hausdorff\why{metric $\Rightarrow$ Hausdorff, Thm 17.11}. By Problem 16(b), the continuous surjection $g$ is a quotient map.
+
+\textbf{(c)} $g(s)=g(t)$ iff $s-t\in\Z$\why{trig}; for $s,t\in[0,1]$, $|s-t|\le1$, so $s=t$ or $\{s,t\}=\{0,1\}$. Fibres: $\{0,1\}$ (over $1\times0$) and $\{t\}$ for $0<t<1$. So $X^*=\{\{0,1\}\}\cup\{\{t\}:0<t<1\}$.
+
+\textbf{(d)} Cor 22.3(a): $g$ induces $f\colon X^*\to S^1$, $f(p(t))=g(t)$. Well defined: an element of $X^*$ is a fibre of $g$, on which $g$ is constant by definition; so $f(\text{fibre})=$ the common value is unambiguous. $f$ is bijective and continuous (Cor 22.3), and a homeomorphism \emph{because $g$ is a quotient map} -- the hypothesis verified in (b). So $[0,1]/(0\sim1)\cong S^1$.
+
+\textbf{(e)} $[0,1]^2$ is compact\why{Thm 26.7}; $S^1\times S^1$ is Hausdorff\why{Thm 17.11}. $G$ is continuous\why{Thm 18.4: coordinates $g\circ\pi_1$, $g\circ\pi_2$} and surjective ($g$ is), so $G$ is a quotient map\why{Problem 16(b)}. By (c) applied coordinatewise, $G(s\times t)=G(s'\times t')$ iff ($s=s'$ or $\{s,s'\}=\{0,1\}$) and ($t=t'$ or $\{t,t'\}=\{0,1\}$). Fibres: single interior points; pairs $\{0\times t,1\times t\}$ and $\{s\times0,s\times1\}$ for $0<s,t<1$; and the four corners as one fibre. By Cor 22.3 the square with opposite sides glued is homeomorphic to $S^1\times S^1$.
+\care{Without (b), Cor 22.3 only gives a continuous \emph{bijection} $X^*\to S^1$; proving its inverse continuous by hand means checking that $g$ maps saturated open sets to open sets, e.g.\ that $g([0,\varepsilon)\cup(1-\varepsilon,1])$ is open in $S^1$ -- doable here, painful on the torus. Compact domain + Hausdorff target is what makes this free. Also: ``$f$ is well defined'' is a genuine check (constancy on fibres), not a formality.}
+\end{solution}
+\block{What counts as complete} Continuity and surjectivity of $g$; both compactness of the domain and Hausdorffness of the target named in (b); an exact list of the fibres; the induced map named with its well-definedness; for the torus, the corner fibre identified (four points).
+\begin{remark}This is how one proves all ``polygon with edges glued $\cong$ surface'' statements: find a map from the polygon onto a Hausdorff model that makes exactly the right identifications.\end{remark}
+\clearpage

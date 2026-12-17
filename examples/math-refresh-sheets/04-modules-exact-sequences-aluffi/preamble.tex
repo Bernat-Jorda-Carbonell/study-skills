@@ -1,0 +1,44 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz-cd}
+\usepackage[colorlinks=true,linkcolor=blue!50!black]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist{nosep,leftmargin=*}
+\setlist[enumerate,1]{label=(\alph*),leftmargin=2em}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+
+\newcommand{\why}[1]{\ \textsf{\small[#1]}}
+\newcommand{\care}[1]{\par\smallskip\noindent\fbox{\parbox{0.97\linewidth}{\small\textbf{Rigour note.} #1}}\par\smallskip}
+\newcommand{\block}[1]{\par\medskip\noindent\textbf{#1.}\ }
+
+% problem storage: \defprob{name}{content}, \useprob{name}
+\newcommand{\defprob}[2]{\expandafter\newcommand\csname P@#1\endcsname{#2}}
+\makeatletter
+\newcommand{\useprob}[1]{\csname P@#1\endcsname}
+\makeatother
+\newcommand{\bys}[1]{\par\medskip\noindent{\large\textbf{Before you start}}\par\nopagebreak #1}
+\newcommand{\probhead}[3]{\par\medskip\noindent{\large\textbf{Problem #1 \ (#2)}}\par\nopagebreak\noindent{\small[Source: #3]}\par\nopagebreak}
+\newcommand{\partsec}[1]{\clearpage\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\showprob}[1]{\bys{\useprob{#1-bys}}\probhead{#1}{\useprob{#1-title}}{\useprob{#1-src}}\useprob{#1-stmt}}
+\newcommand{\sheetprob}[1]{\showprob{#1}\block{Use}\useprob{#1-use}\block{Hints}\useprob{#1-hint}\par\bigskip\hrule\par}
+\newtheorem*{remark}{Remark}

@@ -1,0 +1,152 @@
+\input{preamble}
+\input{problems}
+
+\title{Algebraic Topology, Lectures 1--6\\[2pt]\large Exercise sheet}
+\author{Source: S.~Sagave, \emph{Algebraic Topology} lecture notes (2023 version), Lectures 1--6}
+\date{}
+
+\begin{document}
+\maketitle
+
+\meta{\textbf{How to use.} Twelve problems, roughly in the order of the lectures. Everything you need is in the \emph{Toolkit} at the end (Section~\ref{sec:toolkit}): it lists exactly the definitions and results the solutions use, with the numbering of the notes. Do the problems with the toolkit only; open the notes only if a toolkit entry itself is unclear. Hints are in Section~\ref{sec:hints}; read a hint only after being stuck for a while. Rough times: short problems (1, 2, 5, 9, 12) 10--15 min each; the rest 20--30 min. Then compare with the solutions document.}
+
+\meta{\textbf{Conventions.} $A$ is an abelian group, $H_n(X)=H_n(X;\Z)$, $\rH_n$ is reduced homology. $\iota\colon\Delta^1\to[0,1]$, $(1-t,t)\mapsto t$. $Z_n=\ker\partial_n$, $B_n=\im\partial_{n+1}$.}
+
+\section*{Problems}
+
+\begin{problem}[Linearization and homology of direct sums]\label{p:lin}
+\ProbLinearization
+\end{problem}
+
+\begin{problem}[Computing homology of chain complexes; Euler characteristic]\label{p:chain}
+\ProbChainComputation
+\end{problem}
+
+\begin{problem}[Relative $H_0$]\label{p:h0}
+\ProbRelativeHZero
+\end{problem}
+
+\begin{problem}[$H_1(\R,\Q)$]\label{p:RQ}
+\ProbRQ
+\end{problem}
+
+\begin{problem}[The Five Lemma, and what it does not say]\label{p:five}
+\ProbFiveLemma
+\end{problem}
+
+\begin{problem}[Retracts split the long exact sequence]\label{p:retract}
+\ProbRetract
+\end{problem}
+
+\begin{problem}[$\pi_1$ versus $H_1$]\label{p:hur}
+\ProbHurewicz
+\end{problem}
+
+\begin{problem}[Brouwer's fixed point theorem; invariance of dimension]\label{p:brouwer}
+\ProbBrouwerDimension
+\end{problem}
+
+\begin{problem}[The long exact sequence of a triple]\label{p:triple}
+\ProbTriple
+\end{problem}
+
+\begin{problem}[Mayer--Vietoris computations]\label{p:mv}
+\ProbMV
+\end{problem}
+
+\begin{problem}[Degree]\label{p:deg}
+\ProbDegree
+\end{problem}
+
+\begin{problem}[Chain homotopy; simplicial sets]\label{p:ch}
+\ProbChainHomotopy
+\end{problem}
+
+\newpage
+\section{Toolkit}\label{sec:toolkit}
+
+Numbers refer to the lecture notes. Only what the solutions actually use is listed.
+
+\subsection*{Lecture 1: homotopy, linearization, simplices}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Def 1.3, 1.4.} $f_0\simeq f_1\colon X\to Y$ if there is a continuous $H\colon X\times[0,1]\to Y$ with $H|_{X\times\{i\}}=f_i$. $f\colon X\to Y$ is a \emph{homotopy equivalence} if there is $g\colon Y\to X$ with $gf\simeq\id_X$, $fg\simeq\id_Y$. $X$ is \emph{contractible} if $X\to\ast$ is a homotopy equivalence.
+\item \textbf{Example 1.5.} $\{0\}\to D^n$ and $S^n\to\R^{n+1}\setminus\{0\}$ are homotopy equivalences (homotopies $(x,t)\mapsto(1-t)x$ and $(x,t)\mapsto(1-t)x/|x|+tx$). Same argument: $\{p\}\to\R^n$ and $\{p\}\to$ any convex set, and $\{p\}\to U$ for $U$ star-shaped around $p$.
+\item \textbf{Def 1.10.} For a set $M$, $A[M]=\{f\colon M\to A\mid f^{-1}(A\setminus\{0\})\text{ finite}\}$ with pointwise addition; elements are written $\sum a_x\,x$. A map of sets $\gamma\colon M\to N$ induces $\gamma_*\colon A[M]\to A[N]$, $\sum a_xx\mapsto\sum a_x\gamma(x)$. If $k$ is a field, $k[M]$ is a $k$-vector space with basis $M$.
+\item \textbf{Def 1.11, 1.12, Lemma 1.13.} $\Delta^n=\{(t_0,\dots,t_n)\in\R^{n+1}:t_i\ge0,\sum t_i=1\}$; $\delta_i\colon\Delta^{n-1}\to\Delta^n$ inserts a $0$ in position $i$; $\delta_i\delta_j=\delta_j\delta_{i-1}$ for $j<i$.
+\end{itemize}
+
+\subsection*{Lecture 2: singular homology}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Def 2.1--2.4.} $\sS(X)_n=\{\sigma\colon\Delta^n\to X\text{ continuous}\}$, $C_n(X;A)=A[\sS(X)_n]$, $d_i(\sigma)=\sigma\circ\delta_i$, $\partial_n=\sum_{i=0}^n(-1)^id_i$. A map $f\colon X\to Y$ induces $f_*\colon C_n(X;A)\to C_n(Y;A)$, $\sigma\mapsto f\circ\sigma$. Singular $0$-simplices are points $\tilde x$; a singular $1$-simplex $\sigma$ has $\partial\sigma=\sigma(0,1)-\sigma(1,0)$ (endpoint minus start point, via $\iota$).
+\item \textbf{Def 2.6, 2.7.} A chain complex: abelian groups $C_n$ ($n\ge0$) with $\partial_n\colon C_n\to C_{n-1}$, $\partial\partial=0$. $H_n(C)=\ker\partial_n/\im\partial_{n+1}$ for $n\ge1$ and $H_0(C)=C_0/\im\partial_1$. $H_n(X;A)=H_n(C(X;A))$.
+\item \textbf{Lemma 2.9.} $C(\ast;A)$ is $\cdots A\xrightarrow{0}A\xrightarrow{\id}A\xrightarrow{0}A$ (i.e.\ $\partial_n=\id$ for $n\ge2$ even, $0$ for $n$ odd). $H_0(\ast;A)\cong A$ via $A\cong C_0(\ast;A)\to H_0$, and $H_n(\ast;A)=0$ for $n\ge1$.
+\item \textbf{Def 2.10, Lemma 2.11.} A chain map $g\colon C\to D$ is a family $g_n\colon C_n\to D_n$ with $\partial g=g\partial$; it induces $H_n(g)\colon H_n(C)\to H_n(D)$, $[x]\mapsto[g_n(x)]$. \textbf{Functoriality:} $H_n(gh)=H_n(g)H_n(h)$, $H_n(\id)=\id$. In particular continuous maps induce $f_*\colon H_n(X;A)\to H_n(Y;A)$ with $(gf)_*=g_*f_*$, $\id_*=\id$ (Lemma 2.12, Cor 2.13).
+\item \textbf{Lemma 2.14.} If $(X_j)_{j\in J}$ are the path components of $X$ (or any decomposition of $X$ into subsets each of which is a union of path components), the inclusions induce an isomorphism $\bigoplus_jH_n(X_j;A)\to H_n(X;A)$.
+\item \textbf{Lemma 2.15, Theorem 2.16.} The map $\phi_X\colon A[X]\to H_0(X;A)$, $\sum a_x x\mapsto[\sum a_x\tilde x]$, factors through $A[X]\to A[\pi_0(X)]$ and induces an \emph{isomorphism} $\psi_X\colon A[\pi_0(X)]\to H_0(X;A)$ ($X\ne\emptyset$). If $X$ is path connected, the \emph{augmentation} $\varepsilon\colon H_0(X;A)\to H_0(\ast;A)\cong A$, induced by $X\to\ast$, is an isomorphism.
+\end{itemize}
+
+\subsection*{Lecture 3: $\pi_1$ and $H_1$}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Lemma 3.1, Cor 3.4.} For a loop $f\colon I\to X$ at $x_0$, $f\circ\iota$ is a $1$-cycle, and $\phi([f])=[f\circ\iota]$ is a well-defined \emph{group homomorphism} $\phi\colon\pi_1(X,x_0)\to H_1(X)$.
+\item \textbf{Lemma 3.3, Cor 3.5.} For paths $f,g$ with $f(1)=g(0)$: $(g\circ\iota)+(f\circ\iota)-((f\ast g)\circ\iota)$ is a boundary. For a $1$-simplex $\omega$, $\omega+\bar\omega$ is a boundary where $\bar\omega(t,1-t)=\omega(1-t,t)$.
+\item \textbf{Abelianization.} $[G,G]$ is the smallest normal subgroup containing all $ghg^{-1}h^{-1}$; $G^{\mathrm{ab}}=G/[G,G]$; every homomorphism from $G$ to an abelian group factors uniquely through $G^{\mathrm{ab}}$.
+\item \textbf{Theorem 3.6.} If $X$ is path connected, $\phi^{\mathrm{ab}}\colon\pi_1(X,x_0)^{\mathrm{ab}}\to H_1(X)$ is an isomorphism.
+\end{itemize}
+
+\subsection*{Lecture 4: exact sequences, relative homology}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Def 4.1, Examples 4.2--4.5.} $\cdots\to A_{i+1}\xrightarrow{f_{i+1}}A_i\xrightarrow{f_i}A_{i-1}\to\cdots$ is exact at $A_i$ if $\im f_{i+1}=\ker f_i$. $A\xrightarrow{f}B\to0$ exact iff $f$ surjective; $0\to A\xrightarrow{f}B$ exact iff $f$ injective; in an exact $0\to A\xrightarrow{f}B\to0$, $f$ is an isomorphism. If $A_{i+1}\to A_i\to A_{i-1}\to A_{i-2}\to A_{i-3}$ is exact with the first map surjective and the last injective, then $A_{i-1}=0$.
+\item \textbf{Def 4.7, Example 4.8.} A short exact sequence of chain complexes $0\to C'\xrightarrow{i}C\xrightarrow{p}\bar C\to0$ is one that is short exact in each degree. If $i\colon C'\to C$ is a chain map that is injective in each degree, then $\bar C=C/C'$ ($\bar C_n=C_n/i_n(C'_n)$) is a chain complex with the induced differential, and $0\to C'\to C\to C/C'\to0$ is short exact.
+\item \textbf{Connecting homomorphism, Lemma 4.9, Def 4.10.} Given such a sequence, $\delta\colon H_n(\bar C)\to H_{n-1}(C')$ is defined by: represent $[\bar x]$ by a cycle $\bar x\in\bar C_n$, lift to $x\in C_n$ with $p(x)=\bar x$, then $\partial x=i(x')$ for a unique $x'\in C'_{n-1}$, and $\delta[\bar x]=[x']$. It is well defined and \emph{natural}: for a commutative diagram of short exact sequences of chain complexes with vertical maps $f\colon C'\to D'$, $g\colon C\to D$, $h\colon\bar C\to\bar D$, one has $\delta\circ h_*=f_*\circ\delta$.
+\item \textbf{Theorem 4.11.} A short exact sequence $0\to C'\to C\to\bar C\to0$ of chain complexes gives a long exact sequence $\cdots\to H_n(C')\xrightarrow{i_*}H_n(C)\xrightarrow{p_*}H_n(\bar C)\xrightarrow{\delta}H_{n-1}(C')\to\cdots\to H_0(C')\to H_0(C)\to H_0(\bar C)\to0$.
+\item \textbf{Def 4.12, 4.13.} A pair $(X,X')$ is a space with a subspace; a morphism of pairs $(X,X')\to(Y,Y')$ is a continuous $f\colon X\to Y$ with $f(X')\subseteq Y'$. $C(X,X';A)=C(X;A)/C(X';A)$ (the inclusion $C(X')\to C(X)$ is injective in each degree); $H_n(X,X';A)=H_n(C(X,X';A))$. Morphisms of pairs induce chain maps of quotient complexes, hence maps on relative homology, functorially.
+\item \textbf{Cor 4.14 (LES of a pair).} There is a long exact sequence $\cdots\to H_n(X';A)\xrightarrow{i_*}H_n(X;A)\xrightarrow{j_*}H_n(X,X';A)\xrightarrow{\delta}H_{n-1}(X';A)\to\cdots$, ending with $H_0(X;A)\to H_0(X,X';A)\to0$; it is natural in morphisms of pairs (the squares in (4.2) commute).
+\item \textbf{Theorem 4.17 (Excision).} If $Y\subseteq X'\subseteq X$ with $\closure(Y)\subseteq\interior(X')$, then $(X\setminus Y,X'\setminus Y)\to(X,X')$ induces isomorphisms $H_n(X\setminus Y,X'\setminus Y;A)\cong H_n(X,X';A)$ for all $n$.
+\item \textbf{Theorem 4.18 / 5.14, Cor 4.19.} Homotopic maps induce the same map on $H_n(-;A)$; homotopy equivalences induce isomorphisms.
+\item \textbf{Theorem 4.24.} For $m,n>0$: $H_n(S^m;A)\cong H_n(D^m,S^{m-1};A)\cong A$ if $m=n$ and $0$ otherwise. Also $H_0(S^m;A)\cong A$ for $m>0$ and $H_k(S^0;A)=0$ for $k>0$, $H_0(S^0;A)\cong A\oplus A$.
+\end{itemize}
+
+\subsection*{Lecture 5: chain homotopy, simplicial sets}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Def 5.1, 5.2, 5.6.} $\Delta$ has objects $[n]=\{0<\dots<n\}$ and morphisms the (weakly) order-preserving maps. A simplicial set is a functor $\Delta^{\mathrm{op}}\to\mathrm{Set}$. $\sdelta^k$ is the simplicial set with $(\sdelta^k)_m=\Hom_\Delta([m],[k])$ and $\alpha^*(\gamma)=\gamma\circ\alpha$. The maps $j_0,j_1\colon[0]\to[1]$, $0\mapsto 0$ resp.\ $1$, give the ``endpoints'' $\sdelta^0\to\sdelta^1$.
+\item \textbf{Def 5.11.} For chain maps $f_0,f_1\colon C\to D$, a chain homotopy from $f_0$ to $f_1$ is a family $P_n\colon C_n\to D_{n+1}$ with $\partial^D_{n+1}P_n+P_{n-1}\partial^C_n=(f_1)_n-(f_0)_n$ for all $n$ (with $P_{-1}=0$).
+\item \textbf{Prop 5.12.} Chain homotopic chain maps induce the same map on homology.
+\end{itemize}
+
+\subsection*{Lecture 6: reduced homology, degree, Mayer--Vietoris}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Def 6.1, Lemma 6.2.} For $X\ne\emptyset$: $\rH_0(X;A)=\ker(H_0(X;A)\to H_0(\ast;A))$ and $\rH_n=H_n$ for $n>0$; functorial in $X$. For a pair with $X'\ne\emptyset$, $\rH_n(X,X';A)=H_n(X,X';A)$ and there is a long exact sequence $\cdots\to\rH_n(X';A)\to\rH_n(X;A)\to\rH_n(X,X';A)\to\rH_{n-1}(X';A)\to\cdots\to\rH_0(X,X';A)\to0$.
+\item \textbf{Cor 6.3, Cor 6.5.} $X$ contractible $\Rightarrow$ $\rH_n(X;A)=0$ for all $n$. For $m,n\ge0$: $\rH_n(S^m;A)\cong A$ if $m=n$, else $0$.
+\item \textbf{Def 6.6, Lemma 6.7.} For $f\colon S^m\to S^m$ ($m\ge0$), $\deg f\in\Z$ is defined by $f_*(a)=\deg f\cdot a$ on $\rH_m(S^m)\cong\Z$. $f\simeq f'\Rightarrow\deg f=\deg f'$; $\deg(gf)=\deg g\cdot\deg f$; $\deg\id=1$.
+\item \textbf{Prop 6.8, Cor 6.9, 6.10, 6.11, Lemma 6.12.} Any reflection $(x_0,\dots,x_i,\dots,x_m)\mapsto(x_0,\dots,-x_i,\dots,x_m)$ has degree $-1$; the antipodal map has degree $(-1)^{m+1}$, hence is not homotopic to $\id$ for $m$ even. For $m$ even every $f\colon S^m\to S^m$ has an $x$ with $f(x)=x$ or $f(x)=-x$ (proof: otherwise $t\,f(x)+(1-t)x$ and $-tx+(1-t)f(x)$ never vanish, giving homotopies $\id\simeq f\simeq-\id$).
+\item \textbf{Cor 6.16 (Mayer--Vietoris).} If $U,V\subseteq X$ with $X=\interior(U)\cup\interior(V)$, there is a long exact sequence
+\[\cdots\to H_n(U\cap V;A)\xrightarrow{(i^U_*,\,i^V_*)}H_n(U;A)\oplus H_n(V;A)\xrightarrow{j^U_*-j^V_*}H_n(X;A)\xrightarrow{\partial}H_{n-1}(U\cap V;A)\to\cdots\]
+ending in $H_0(X;A)\to0$, where $i^U,i^V,j^U,j^V$ are the inclusions.
+\end{itemize}
+
+\subsection*{Point-set facts used}
+\begin{itemize}[leftmargin=*]
+\item A continuous surjection from a compact space to a Hausdorff space is a quotient map (closed map).
+\item If $q\colon Y\to Z$ is a quotient map, so is $q\times\id\colon Y\times[0,1]\to Z\times[0,1]$ (used tacitly in the notes, proof of Prop 6.4). The restriction of a quotient map to a saturated open subset (a union of fibres) is again a quotient map onto its image.
+\item The continuous image of a connected space is connected; the connected subsets of $\R$ are the intervals.
+\item A product of a space with a contractible space $J$ is homotopy equivalent to the space: $X\times\{j_0\}\to X\times J$ is a homotopy equivalence.
+\end{itemize}
+
+\newpage
+\section{Hints}\label{sec:hints}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*]
+\item (b) Kernels and images of a direct sum of maps are direct sums. (c) Functoriality, nothing else.
+\item (a) Write the complex out; keep track of which $\partial_n$ is $2$ and which is $0$, and what ``$2$'' does in each ring. (b) Rank--nullity for each $\partial_n$, then shift the index of one sum.
+\item Which end of the long exact sequence of the pair has a $0$? To identify $i_*\colon H_0(X')\to H_0(X)$, check that $\phi$ commutes with maps of spaces on $0$-simplices.
+\item Reduce to a kernel inside $H_0(\Q)$ using the LES and contractibility. What are the path components of $\Q$? A $1$-simplex with endpoints in $\Q$ is a relative cycle; what is $\delta$ of it?
+\item (a) Start with $x\in\ker f_3$, push it right, pull it back. (b) Start with $b\in B_3$, push it right, correct it. (c) Put the identity $\Z\to\Z$ in the middle; make the rows exact by placing $\Z\xrightarrow{\id}\Z$ one step to the left in the bottom row.
+\item (a) $r_*i_*=\id$. (b) Injectivity of $i_*$ kills every connecting map; then produce the splitting from $r_*$ by hand. (c) Use reduced homology of $S^{m-1}$ and $D^m$.
+\item (a) The abelianization of $\langle S\mid R\rangle$ is $\Z[S]$ modulo the exponent-sum vectors of the relators. (c) A commutator.
+\item (a) No fixed point $\Rightarrow$ a retraction $D^m\to S^{m-1}$: follow the ray from $f(x)$ through $x$. (b) Excise $\R^m\setminus U$ from the pair $(\R^m,\R^m\setminus\{x\})$, then use the reduced LES and $\R^m\setminus\{x\}\simeq S^{m-1}$. (c) A homeomorphism is a morphism of pairs with inverse.
+\item (a) Write down the obvious short exact sequence of quotient complexes and check exactness levelwise. (b) Naturality of $\delta$ for the map from the SES of $(X,X')$ to the SES of (a).
+\item (a) Thicken each sphere by an open cap of the other; $U\cap V$ is contractible. (b) $U,V\simeq S^1$ and $U\cap V\simeq S^1\sqcup S^1$. Compute the map $H_1(U\cap V)\to H_1(U)\oplus H_1(V)$ by comparing with the projection to the first factor. The extension you get for $H_1(T)$ splits because $\Z$ is free.
+\item (a) Factor through $S^n\setminus\{p\}$. (b) Straight-line homotopies as in Lemma 6.12. (c) Normalize $F$ and apply (a)/(b) to the restriction to $\partial D^n$ -- what is the degree of a map that extends over $D^n$? (d) Find a map invariant under a reflection; or run each meridian up and back down.
+\item (c) $\eta$ is the inclusion of $A$ in degree $0$; the chain homotopy is $\id_A$ in odd degrees and $0$ in even degrees. (d) An order-preserving map to $\{0<1\}$ is determined by where it jumps.
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,390 @@
+% solsrc.tex -- solutions, completeness criteria, remarks
+%% ================= Solutions, Part I =================
+
+\setpart{1}{sol}{%
+\textbf{(a)} $\iota$ is a homomorphism iff for all $g,h\in G$: $\iota(gh)=\iota(g)\iota(h)$, i.e.\ $(gh)^{-1}=g^{-1}h^{-1}$\why{Def.~II.3.1}. Since $(gh)^{-1}=h^{-1}g^{-1}$\why{inverse of a product}, the condition is
+\[(\ast)\qquad h^{-1}g^{-1}=g^{-1}h^{-1}\quad\text{for all }g,h\in G.\]
+\textbf{(b)} If $G$ is commutative, $(\ast)$ holds (apply commutativity to $h^{-1},g^{-1}$).
+
+\textbf{(c)} Assume $(\ast)$. Let $a,b\in G$. Put $g=a^{-1}$, $h=b^{-1}$; then $g^{-1}=a$, $h^{-1}=b$\why{$(z^{-1})^{-1}=z$}, and $(\ast)$ reads $ba=ab$. As $a,b$ were arbitrary, $G$ is commutative.
+\care{The step ``choose $g=a^{-1}$'' is what turns a statement about \emph{inverses} into one about \emph{all} elements. It is legitimate because every $a$ is the inverse of something (inversion is surjective). Writing ``$(\ast)$ says inverses commute, so everything commutes'' skips exactly this.}
+
+\textbf{(d)} $s$ is a homomorphism iff $(gh)^2=g^2h^2$ for all $g,h$, i.e.\ $ghgh=gghh$. If $G$ is commutative, $ghgh=g(hg)h=g(gh)h=gghh$. Conversely, from $g(hg)h=g(gh)h$ cancel $g$ on the left and then $h$ on the right\why{Prop.~II.1.8 twice} to get $hg=gh$ for all $g,h$.
+\care{``$ghgh=gghh$, so $hg=gh$'' is a cancellation \emph{on both sides}; it is valid in a group (Prop.~II.1.8), but say it: in a monoid without inverses the same step is false.}}
+\setpart{1}{complete}{Both directions for both maps. For $\iota$, the converse must produce $ab=ba$ for \emph{arbitrary} $a,b$ (the substitution $g=a^{-1}$, $h=b^{-1}$). Common incomplete answers: proving only ``commutative $\Rightarrow$ homomorphism''; or writing $(gh)^{-1}=g^{-1}h^{-1}$ as if it were an identity in every group.}
+\setpart{1}{remark}{In Ab, inversion $a\mapsto -a$ is always a homomorphism; this is one of the reasons $\Hom_{\mathrm{Ab}}(G,H)$ is again an abelian group (\S II.4.4), while $\Hom_{\mathrm{Grp}}(G,H)$ is not a group in general.}
+
+\setpart{2}{sol}{%
+\textbf{(a)} Suppose $[a]_n=[a']_n$, i.e.\ $n\mid a'-a$\why{definition of $\Z/n\Z$}. Since $m\mid n$ and divisibility is transitive, $m\mid a'-a$, i.e.\ $[a]_m=[a']_m$. So the value $[a]_m$ depends only on the class $[a]_n$, not on the representative $a$: $\pi^n_m$ is well defined\why{Claim I.5.5 applied to $\pi_m\colon\Z\to\Z/m\Z$}.
+\care{The rule ``$[a]_n\mapsto[a]_m$'' is written in terms of a representative $a$. Until (a) is done, it is not a function on $\Z/n\Z$ at all. ``Clearly well defined'' is not a proof: (d) shows the same rule fails for $m\nmid n$.}
+
+\textbf{(b)} $(\pi^n_m\circ\pi_n)(a)=\pi^n_m([a]_n)=[a]_m=\pi_m(a)$ for all $a\in\Z$.
+
+\textbf{(c)} $\pi^n_m([a]_n+[b]_n)=\pi^n_m([a+b]_n)=[a+b]_m=[a]_m+[b]_m=\pi^n_m([a]_n)+\pi^n_m([b]_n)$\why{definition of $+$ in $\Z/n\Z$ and in $\Z/m\Z$}.
+\care{Here the computation is on representatives; it is legitimate only because (a) already showed the result does not depend on them. This is the order of a correct proof: well defined first, then homomorphism.}
+
+\textbf{(d)} If $m\nmid n$: $[0]_n=[n]_n$, but $[0]_m\ne[n]_m$ because $m\nmid n-0$. The rule would assign two different values to one element, so it does not define a function.
+
+\textbf{(e)} The group $\Z/n\Z$ of \S II.2.3 is the quotient group of $\Z$ by $n\Z$, and $\ker\pi_m=m\Z$\why{\S II.7.5}. $n\Z\subseteq m\Z$ iff $m\mid n$. Then Thm.~II.7.12 (every subgroup of $\Z$ is normal since $\Z$ is commutative) gives a unique homomorphism $\tilde\pi_m\colon\Z/n\Z\to\Z/m\Z$ with $\tilde\pi_m\circ\pi_n=\pi_m$; evaluating at $a$ gives $\tilde\pi_m([a]_n)=[a]_m$, so $\tilde\pi_m=\pi^n_m$. Well-definedness, the homomorphism property and (b) all come out of the theorem; the only thing checked by hand is $n\Z\subseteq\ker\pi_m$.}
+\setpart{2}{complete}{(a) with an explicit divisibility argument; (c) after (a); a concrete counterexample in (d); in (e), the inclusion $n\Z\subseteq\ker\pi_m$ named as \emph{the} hypothesis of Thm.~II.7.12. Incomplete: checking the homomorphism property on representatives without first proving well-definedness; saying in (e) ``by the universal property'' without stating which kernel contains which subgroup.}
+\setpart{2}{remark}{Part (e) is the template for every ``map out of a quotient'' on this sheet: produce a homomorphism out of $G$, check it kills $N$, and Thm.~II.7.12 does the rest.}
+
+\setpart{3}{sol}{%
+\textbf{(a)} $\pi^{mn}_m$ and $\pi^{mn}_n$ are homomorphisms (Problem 2, since $m\mid mn$, $n\mid mn$). By Prop.~II.3.4 there is a unique homomorphism $\varphi\colon\Z/mn\Z\to\Z/m\Z\times\Z/n\Z$ whose composites with the two projections are $\pi^{mn}_m,\pi^{mn}_n$; explicitly $\varphi([a]_{mn})=([a]_m,[a]_n)$.
+
+\textbf{(b)} $[a]_{mn}\in\ker\varphi\iff([a]_m,[a]_n)=([0]_m,[0]_n)\iff m\mid a\text{ and }n\mid a\iff mn\mid a$\why{divisibility fact, $\gcd(m,n)=1$; ``$\Leftarrow$'' is trivial}$\iff[a]_{mn}=[0]_{mn}$. So $\ker\varphi=\{[0]_{mn}\}$.
+
+\textbf{(c)} $\varphi$ is injective\why{Prop.~II.6.12}. Both groups have $mn$ elements, so the injective map $\varphi$ is bijective\why{finite sets}.
+\care{``Injective + same size $\Rightarrow$ bijective'' uses finiteness. For infinite groups it fails (e.g.\ $\Z\to\Z$, $a\mapsto 2a$). Say ``both sides are finite of size $mn$''.}
+
+\textbf{(d)} A bijective homomorphism is an isomorphism\why{Prop.~II.4.3}.
+
+\textbf{(e)} $\varphi([a]_6)=([a]_2,[a]_3)$; we need $a$ odd and $3\mid a$: $a=3$. So $\varphi^{-1}([1]_2,[0]_3)=[3]_6$.
+
+\textbf{(f)} $[1]_4$ has order 4 in $\Z/4\Z$ ($[1],[2],[3]\neq[0]$, $4[1]=[0]$). In $\Z/2\Z\times\Z/2\Z$ every $u=([a]_2,[b]_2)$ has $2u=([2a]_2,[2b]_2)=0$, so every element has order $1$ or $2$. An isomorphism would preserve orders\why{Prop.~II.4.8}, so none exists. (Thus $\gcd(m,n)=1$ is needed: with $m=n=2$, $\gcd=2$.)}
+\setpart{3}{complete}{The map must come from the product property (or be checked to be well defined and a homomorphism directly). The kernel computation must use $\gcd(m,n)=1$ at an identified step. Bijectivity needs a reason (counting, or an explicit inverse). Incomplete: ``$\varphi$ is clearly bijective''; or computing the kernel without saying where coprimality enters (it is exactly in $m\mid a,n\mid a\Rightarrow mn\mid a$).}
+\setpart{3}{remark}{Problem 20(e) recovers the same isomorphism from the quotient side: $\Z/(2\Z\cap3\Z)\cong\Z/2\Z\times\Z/3\Z$.}
+
+\setpart{4}{sol}{%
+\textbf{(a)} $i_G(a+a')=(a+a',0)=(a,0)+(a',0)=i_G(a)+i_G(a')$\why{componentwise operation, $0+0=0$}; likewise $i_H$.
+
+\textbf{(b)} For $(a,b),(a',b')\in G\times H$:
+\begin{align*}
+\sigma((a,b)+(a',b'))&=\sigma(a+a',b+b')=f(a+a')+g(b+b')\\
+&=f(a)+f(a')+g(b)+g(b')\why{$f,g$ homomorphisms}\\
+&=f(a)+g(b)+f(a')+g(b')\why{$K$ commutative: $f(a')+g(b)=g(b)+f(a')$}\\
+&=\sigma(a,b)+\sigma(a',b').
+\end{align*}
+\care{The swap $f(a')+g(b)=g(b)+f(a')$ is the \emph{only} place the hypothesis ``$K$ abelian'' enters. Problem 5 shows that without it no such $\sigma$ need exist. An answer that does not point to this step has not explained why the statement is about Ab and not Grp.}
+
+\textbf{(c)} $\sigma(i_G(a))=\sigma(a,0)=f(a)+g(0)=f(a)+0=f(a)$\why{Prop.~II.3.2: $g(0)=0$}; similarly $\sigma\circ i_H=g$.
+
+\textbf{(d)} For every $(a,b)$: $(a,b)=(a,0)+(0,b)=i_G(a)+i_H(b)$, so
+$\tau(a,b)=\tau(i_G(a))+\tau(i_H(b))=f(a)+g(b)=\sigma(a,b)$\why{$\tau$ homomorphism, hypotheses on $\tau$}. Hence $\tau=\sigma$.}
+\setpart{4}{complete}{Existence (b)--(c) \emph{and} uniqueness (d). Incomplete: giving $\sigma$ without proving it is a homomorphism; proving it is a homomorphism without naming where commutativity of $K$ is used; omitting uniqueness (the universal property says \emph{unique}).}
+\setpart{4}{remark}{So in Ab the same object $G\oplus H$ is both product and coproduct (\S II.3.5). In Grp it is not (Problem 5); the coproduct in Grp is the free product, e.g.\ $\Z*\Z=F(\{x,y\})$ (Problem 8).}
+
+\setpart{5}{sol}{%
+\textbf{(a)} $u$: the only products to check in $C_2$ are those involving $c$; $u(c\cdot c)=u(e)=e=x^2=u(c)u(c)$, and products with $e$ are trivial. $v$: $v(d^ad^b)=v(d^{a+b})$ where the exponent is reduced mod 3; since $y^3=e$, $y^{k}$ depends only on $k$ mod 3, so $v(d^{a+b})=y^{a+b}=y^ay^b$. Injective: $x\ne e$; $y,y^2\ne e$ and $y\ne y^2$ (six distinct elements of $S_3$).
+\care{For $v$, the rule $d^k\mapsto y^k$ is well defined on exponents mod 3 only because $y^3=e$; that is the same check as Problem 2(a), in multiplicative dress.}
+
+\textbf{(b)} The coproduct property applied to $K=S_3$, $u$, $v$ gives a homomorphism $\sigma\colon C_2\times C_3\to S_3$ with $\sigma\circ i_2=u$, $\sigma\circ i_3=v$.
+
+\textbf{(c)} If $xy=yx$ then $xy=yx=xy^2$, and cancelling $x$\why{Prop.~II.1.8} gives $y=y^2$, so $y=e$ (cancel $y$), contradicting that $y$ has order 3.
+
+\textbf{(d)} $C_2\times C_3$ is commutative\why{Prop.~II.3.4, componentwise operation}, so $i_2(c)i_3(d)=i_3(d)i_2(c)$. Applying $\sigma$:
+$xy=u(c)v(d)=\sigma(i_2(c))\sigma(i_3(d))=\sigma(i_2(c)i_3(d))=\sigma(i_3(d)i_2(c))=v(d)u(c)=yx$, contradicting (c). Hence $C_2\times C_3$, with \emph{any} choice of $i_2,i_3$, is not a coproduct of $C_2,C_3$ in Grp.
+\care{Being ``a coproduct'' is a property of an object \emph{together with} maps $i_2,i_3$. The argument above never used what $i_2,i_3$ are, only that their images commute; so it rules out every choice. An answer that only treats $i_2(c)=(c,e)$, $i_3(d)=(e,d)$ proves less.}}
+\setpart{5}{complete}{Both $u,v$ checked to be homomorphisms (with the well-definedness of $v$ mod 3), the contradiction derived from commutativity of the product, and $xy\ne yx$ proved from the relations. Incomplete: ``$S_3$ is not abelian'' without proof; arguing only for the standard inclusions.}
+\setpart{5}{remark}{By Problem 3, $C_2\times C_3\cong C_6$, and by Problem 4 it is the coproduct in Ab. The coproduct in Grp is $(x,y\mid x^2,y^3)$ (Problem 24), an infinite group.}
+
+\setpart{6}{sol}{%
+\textbf{(a)} $\gamma_g(ab)=gabg^{-1}=gag^{-1}gbg^{-1}=\gamma_g(a)\gamma_g(b)$\why{$g^{-1}g=e$, associativity}.
+
+\textbf{(b)} $(\gamma_g\circ\gamma_h)(a)=g(hah^{-1})g^{-1}=(gh)a(gh)^{-1}=\gamma_{gh}(a)$\why{$(gh)^{-1}=h^{-1}g^{-1}$}; $\gamma_e(a)=a$. Hence $\gamma_g\circ\gamma_{g^{-1}}=\gamma_e=\id_G=\gamma_{g^{-1}}\circ\gamma_g$: $\gamma_g$ has a two-sided inverse, so it is bijective, and being a homomorphism it is an automorphism\why{Prop.~II.4.3}.
+
+\textbf{(c)} $\gamma(gh)=\gamma_{gh}=\gamma_g\circ\gamma_h=\gamma(g)\circ\gamma(h)$, and $\circ$ is the operation of $\Aut(G)$.
+\care{The equality $\gamma_{gh}=\gamma_g\circ\gamma_h$ is an equality of \emph{functions}; it is proved by evaluating at an arbitrary $a$, as in (b). Also note the order: $\gamma_g\circ\gamma_h$ means ``first $\gamma_h$''. With the other convention you would get an anti-homomorphism.}
+
+\textbf{(d)} $\gamma(g)=\id_G$ for all $g$ $\iff$ $gag^{-1}=a$ for all $g,a$ $\iff$ $ga=ag$ for all $g,a$ (multiply on the right by $g$, resp.\ by $g^{-1}$).
+
+\textbf{(e)} $g\in\ker\gamma\iff\gamma_g=\id_G\iff gag^{-1}=a\ \forall a\iff ga=ag\ \forall a\iff g\in Z(G)$.}
+\setpart{6}{complete}{(a)--(c) each as a computation at an arbitrary element; bijectivity of $\gamma_g$ via an explicit inverse (not ``conjugation is clearly invertible''); (d) as two implications. Incomplete: forgetting to show $\gamma_g$ is bijective (a homomorphism $G\to G$ need not be in $\Aut(G)$).}
+\setpart{6}{remark}{By (e) and Lemma~II.7.2, $Z(G)$ is a normal subgroup; Problem 18 uses this. Conjugation also makes normality checks short: $N$ is normal iff $\gamma_g(N)\subseteq N$ for all $g$ (Aluffi Ex.~II.7.10); Problem 25 uses this for the commutator subgroup.}
+%% ================= Solutions, Part II =================
+
+\setpart{7}{sol}{%
+\textbf{(a)} Suppose $j(a)=j(b)$. For any group $G$ and function $f\colon A\to G$, let $\varphi$ be the homomorphism with $\varphi\circ j=f$\why{universal property, existence}. Then $f(a)=\varphi(j(a))=\varphi(j(b))=f(b)$. So if $a\ne b$ and some $f$ has $f(a)\ne f(b)$, then $j(a)\ne j(b)$. Hence $j$ is injective under the stated assumption.
+
+\textbf{(b)} $G=\Z/2\Z$, $f(a)=[1]_2$, $f(c)=[0]_2$ for $c\ne a$. Then $f(b)=[0]_2\ne[1]_2=f(a)$.
+
+\textbf{(c)} By (a) and (b), $j$ is injective.
+\care{The proof never looks inside $F(A)$. That is the point: with the reduced-word model (Prop.~II.5.2) injectivity looks obvious, but ``obvious from the model'' depends on the model being correct, while the argument above works for \emph{any} pair $(j,F)$ satisfying the universal property. Also note only \emph{existence} of $\varphi$ was needed, not uniqueness.}}
+\setpart{7}{complete}{The reduction in (a) stated as an implication and proved by applying a homomorphism to $j(a)=j(b)$; an explicit $f$ in (b). Incomplete: ``$j$ is the inclusion of letters into words, hence injective'' (this uses a model, not the universal property, and is what the exercise asks you to avoid).}
+\setpart{7}{remark}{So we may regard $A$ as a subset of $F(A)$. The same argument (with $G=\Z/2\Z$ abelian) shows $j\colon A\to F^{ab}(A)$ is injective.}
+
+\setpart{8}{sol}{%
+\textbf{(a)} Define $f(x)=\varphi_1(1)$, $f(y)=\varphi_2(1)$. The universal property of $F$ gives a unique homomorphism $\sigma\colon F\to G$ with $\sigma\circ j=f$, i.e.\ $\sigma(x)=\varphi_1(1)$, $\sigma(y)=\varphi_2(1)$.
+
+\textbf{(b)} $\sigma\circ i_1$ is a homomorphism $\Z\to G$ (composite of homomorphisms) with $(\sigma\circ i_1)(1)=\sigma(x^1)=\sigma(x)=\varphi_1(1)$. Two homomorphisms $\Z\to G$ agreeing at $1$ are equal\why{homomorphisms out of $\Z$}, so $\sigma\circ i_1=\varphi_1$. Same for $i_2$.
+
+\textbf{(c)} $\sigma'(j(x))=\sigma'(i_1(1))=\varphi_1(1)=f(x)$ and similarly $\sigma'(j(y))=f(y)$; so $\sigma'\circ j=f$. By the \emph{uniqueness} in the universal property of $F$, $\sigma'=\sigma$.
+\care{The step ``$\sigma'\circ j=f$, hence $\sigma'=\sigma$'' is the uniqueness clause of the free group's universal property; it is not ``the two maps agree on generators, so they agree''. (Those are the same thing, but only once you know $j(A)$ generates $F$, which is a \emph{consequence} of the universal property, not part of it.) Cite the uniqueness clause.}}
+\setpart{8}{complete}{Existence and uniqueness. In (b), the reduction ``agree at 1 $\Rightarrow$ equal'' must be stated. In (c), the hypothesis on $\sigma'$ must be converted into $\sigma'\circ j=f$ before invoking uniqueness. Incomplete: ``$\sigma$ is determined by where it sends $x$ and $y$'' with no reference to the universal property.}
+\setpart{8}{remark}{The same proof shows $F(A\sqcup B)$ is the coproduct $F(A)*F(B)$ (Aluffi Ex.~II.5.8): free constructions turn coproducts of sets into coproducts of groups.}
+
+\setpart{9}{sol}{%
+\textbf{(a)} $\varphi(j(a))=f(a)=x$, $\varphi(j(b))=f(b)=y$\why{$\varphi\circ j=f$}. (Such $f$ exists because $a\neq b$, so the definition is unambiguous.)
+
+\textbf{(b)} $\varphi(j(a)j(b))=xy$ and $\varphi(j(b)j(a))=yx$\why{$\varphi$ homomorphism}. Since $xy\ne yx$\why{Problem 5(c)}, the elements $j(a)j(b)$ and $j(b)j(a)$ have different images under the function $\varphi$, so they are different. Hence $F(A)$ is not commutative.
+\care{``Different images $\Rightarrow$ different elements'' is just that $\varphi$ is a function. The converse direction (same image $\Rightarrow$ same element) would need injectivity, which $\varphi$ does not have; make sure your argument only uses the safe direction.}}
+\setpart{9}{complete}{An explicit target group in which the images do not commute, and a proof that they do not commute. Incomplete: ``$ab$ and $ba$ are different reduced words'' (correct, but this uses the reduced-word model and its uniqueness of reduced form, which the problem deliberately avoids).}
+\setpart{9}{remark}{For $|A|=1$, $F(A)\cong\Z$ is commutative (Aluffi Example II.5.3). Free \emph{abelian} groups are the abelianizations of free groups (Problem 26).}
+
+\setpart{10}{sol}{%
+\textbf{(a)} $\sum_im_ie_i$ has $k$-th coordinate $\sum_im_i\delta_{ik}=m_k$\why{componentwise addition and multiples}. So $(m_1,\dots,m_n)=\sum m_ie_i$, and the coefficients are the coordinates, hence determined by the element. (Since $\varphi$ in (b) is defined directly on tuples, no well-definedness question arises; (a) is what makes (c) work: a homomorphism is pinned down by its values on the $e_i$.)
+
+\textbf{(b)} $\varphi(m+m')=\sum_i(m_i+m'_i)f(i)=\sum_i\bigl(m_if(i)+m'_if(i)\bigr)=\sum_im_if(i)+\sum_im'_if(i)=\varphi(m)+\varphi(m')$\why{multiples in an abelian group; reordering a finite sum uses commutativity of $G$}. And $\varphi(j(i))=\varphi(e_i)=1\cdot f(i)=f(i)$.
+
+\textbf{(c)} If $\psi\colon\Z^{\oplus n}\to G$ is a homomorphism with $\psi(e_i)=f(i)$, then $\psi(\sum m_ie_i)=\sum m_i\psi(e_i)=\sum m_if(i)=\varphi(m)$\why{homomorphisms preserve sums and multiples}.
+
+\textbf{(d)} Commutativity of $G$ was used to regroup $\sum(m_if(i)+m'_if(i))$ as $\sum m_if(i)+\sum m'_if(i)$. For $G=S_3$: any homomorphism $\psi\colon\Z^{\oplus2}\to S_3$ satisfies $\psi(e_1)\psi(e_2)=\psi(e_1+e_2)=\psi(e_2+e_1)=\psi(e_2)\psi(e_1)$, so it cannot send $e_1\mapsto x$, $e_2\mapsto y$ since $xy\ne yx$. The universal property for \emph{all} groups fails; that is why $F^{ab}$ only tests abelian $G$.
+\care{Had $\varphi$ been defined by ``$\varphi(\sum m_ie_i)=\sum m_if(i)$'', the uniqueness of coefficients in (a) would be needed to make it a function; defined on tuples, it is a function outright. Know which of the two you are doing. In (b), with $G$ written additively, ``$\sum$'' over $i=1..n$ in a fixed order is fine; rearranging it is where commutativity is used.}}
+\setpart{10}{complete}{(a) as the expansion used in (c); homomorphism property with the regrouping justified; $\varphi\circ j=f$; uniqueness. Incomplete: defining $\varphi$ and declaring it ``obviously linear''; skipping uniqueness.}
+\setpart{10}{remark}{With Prop.~I.5.4 this gives $F^{ab}(\{1,\dots,n\})\cong\Z^{\oplus n}$; Prop.~II.5.6 is the version for arbitrary $A$.}
+
+\setpart{11}{sol}{%
+\textbf{(a)} $d\colon F\to F$, $d(g)=2g$, is a homomorphism\why{$2(g+g')=2g+2g'$ in an abelian group}, and $2F=\im d$ is a subgroup\why{image of a homomorphism}. $f\sim f'\iff f-f'\in2F$; it is reflexive ($0\in2F$), symmetric ($2F$ closed under negatives) and transitive ($2F$ closed under $+$). Compatible: if $f-f'\in2F$ then $(g+f)-(g+f')=f-f'\in2F$, and the same on the right.
+
+\textbf{(b)} $\rho$ is a homomorphism because each coordinate $\pi_2\colon\Z\to\Z/2\Z$ is (Problem 2 / \S II.7.5) and the operations are componentwise. Surjective: $([a_1]_2,\dots,[a_n]_2)=\rho(a_1,\dots,a_n)$. Kernel: $\rho(m)=0\iff$ every $m_i$ is even $\iff m=2(m_1/2,\dots,m_n/2)\in2F$; conversely $\rho(2g)=0$.
+
+\textbf{(c)} By Cor.~II.8.2, $F/2F\cong(\Z/2\Z)^{\oplus n}$, which has $2^n$ elements. $f'\sim f\iff f'-f\in2F\iff f'\in f+2F$, so the $\sim$-class of $f$ is the coset $f+2F$, and $[f]+[g]=[f+g]$ matches $(f+2F)+(g+2F)=(f+g)+2F$. Hence $F/{\sim}=F/2F$ as groups.
+
+\textbf{(d)} Write $F=\Z^{\oplus n}$, $F'=\Z^{\oplus m}$, $p\colon F\to F/2F$, $p'\colon F'\to F'/2F'$. For $g\in F$, $\alpha(2g)=2\alpha(g)\in2F'$\why{homomorphisms preserve multiples}, so $2F\subseteq\ker(p'\circ\alpha)$. Thm.~II.7.12 gives $\bar\alpha\colon F/2F\to F'/2F'$ with $\bar\alpha(g+2F)=\alpha(g)+2F'$. Likewise $\overline{\alpha^{-1}}(h+2F')=\alpha^{-1}(h)+2F$. Then $\bar\alpha\circ\overline{\alpha^{-1}}(h+2F')=\alpha\alpha^{-1}(h)+2F'=h+2F'$ and symmetrically, so $\bar\alpha$ is an isomorphism and $2^n=|F/2F|=|F'/2F'|=2^m$, i.e.\ $n=m$.
+\care{(d) needs \emph{both} induced maps. ``$\alpha$ is an isomorphism, so it induces an isomorphism on quotients'' is true here but only because $\alpha$ maps $2F$ \emph{onto} $2F'$; an isomorphism $G\to G'$ mapping $N$ merely \emph{into} $N'$ need not induce an isomorphism $G/N\to G'/N'$. Producing the inverse from $\alpha^{-1}$ avoids having to think about this.}}
+\setpart{11}{complete}{(a) subgroup + equivalence + compatibility; (b) homomorphism, surjectivity, kernel (both inclusions); (c) the citation of Cor.~II.8.2; (d) the inclusion $\alpha(2F)\subseteq2F'$, both induced maps, and the check that they are inverse. Incomplete: ``$F/2F$ is clearly $(\Z/2)^n$''; in (d), asserting $\bar\alpha$ is bijective without an argument.}
+\setpart{11}{remark}{So the rank of a finitely generated free abelian group is well defined. With Problem 26 ($F(A)^{ab}\cong F^{ab}(A)$) this gives the same for free groups (Aluffi Ex.~II.7.13).}
+%% ================= Solutions, Part III =================
+
+\setpart{12}{sol}{%
+\textbf{(a)} $e_G\in\varphi^{-1}(H')$ since $\varphi(e_G)=e_{G'}\in H'$\why{Prop.~II.3.2}; so it is nonempty. For $a,b\in\varphi^{-1}(H')$: $\varphi(ab^{-1})=\varphi(a)\varphi(b)^{-1}\in H'$\why{homomorphism, Prop.~II.3.2; $H'$ subgroup}. So $ab^{-1}\in\varphi^{-1}(H')$; it is a subgroup\why{Prop.~II.6.2}.
+
+\textbf{(b)} $\{e_{G'}\}$ is a subgroup of $G'$ and $\ker\varphi=\varphi^{-1}(\{e_{G'}\})$.
+
+\textbf{(c)} $e_{G'}=\varphi(e_G)\in\im\varphi$. For $\varphi(a),\varphi(b)\in\im\varphi$: $\varphi(a)\varphi(b)^{-1}=\varphi(ab^{-1})\in\im\varphi$. Prop.~II.6.2.
+
+\textbf{(d)} $\Rightarrow$: if $g\in\ker\varphi$, then $\varphi(g)=e_{G'}=\varphi(e_G)$, so $g=e_G$ by injectivity. $\Leftarrow$: if $\varphi(a)=\varphi(b)$, then $\varphi(a^{-1}b)=\varphi(a)^{-1}\varphi(b)=e_{G'}$, so $a^{-1}b\in\ker\varphi=\{e_G\}$, so $a=b$.
+\care{``$\ker\varphi$ trivial $\Rightarrow$ injective'' is \emph{not} the definition of injective: injectivity is about \emph{every} pair of points with equal image, the kernel only about points mapping to $e$. The translation step is $\varphi(a)=\varphi(b)\iff a^{-1}b\in\ker\varphi$, which uses the group structure. For a mere function (or a map of pointed sets) the implication is false.}}
+\setpart{12}{complete}{Nonemptiness in each subgroup check (the criterion requires it); the computation $\varphi(ab^{-1})=\varphi(a)\varphi(b)^{-1}$ with Prop.~II.3.2 named; both directions of (d). Incomplete: checking closure under products and inverses but not nonemptiness; in (d) only the easy direction.}
+\setpart{12}{remark}{(d) is Prop.~II.6.12, which also says injective $\iff$ monomorphism in Grp. Problem 3(c) and every ``compute the kernel'' step on this sheet rely on it.}
+
+\setpart{13}{sol}{%
+\textbf{(a)} Reflexive: $a^{-1}a=e\in H$. Symmetric: if $a^{-1}b\in H$ then $(a^{-1}b)^{-1}=b^{-1}a\in H$\why{inverse of a product; $H$ closed under inverses}. Transitive: if $a^{-1}b,b^{-1}c\in H$ then $a^{-1}c=(a^{-1}b)(b^{-1}c)\in H$.
+
+\textbf{(b)} $(ga)^{-1}(gb)=a^{-1}g^{-1}gb=a^{-1}b$, so $a\sim_Lb\Rightarrow ga\sim_Lgb$.
+
+\textbf{(c)} $b$ is in the class of $a$ $\iff a\sim_Lb\iff a^{-1}b=h\in H\iff b=ah$ for some $h\in H\iff b\in aH$. So the class of $a$ is $aH$, and $aH=bH\iff$ (same class) $\iff a\sim_Lb\iff a^{-1}b\in H$.
+
+\textbf{(d)} $\subseteq$: $\iota(ah)=(ah)^{-1}=h^{-1}a^{-1}\in Ha^{-1}$. $\supseteq$: for $h\in H$, $ha^{-1}=(ah^{-1})^{-1}=\iota(ah^{-1})$ with $ah^{-1}\in aH$.
+
+\textbf{(e)} By (d), $\iota$ sends each left coset to a right coset, so $L(X)=\iota(X)$ is a function defined directly on the \emph{set} $X$: no representative is involved, so there is nothing to check. The same computation (mirror of (d)) shows $\iota(Ha)=a^{-1}H$, so $R(Y)=\iota(Y)$ maps right cosets to left cosets, and $R\circ L(X)=\iota(\iota(X))=X$, $L\circ R=\id$; $L$ is a bijection.
+
+If one defines $L(aH)=Ha^{-1}$ via a representative, one must check: $aH=bH\Rightarrow Ha^{-1}=Hb^{-1}$. Indeed $aH=bH\Rightarrow a^{-1}b\in H\Rightarrow$ ($a^{-1}=(a^{-1}b)b^{-1}\in Hb^{-1}$) $\Rightarrow Ha^{-1}=Hb^{-1}$ (right cosets that meet are equal).
+\care{The tempting map $aH\mapsto Ha$ (no inverse) is \emph{not} well defined in general: in $S_3$ with $H=\{e,x\}$, $yH=yxH$ ($y^{-1}yx=x\in H$) but $Hy=\{y,xy\}\ne\{yx,xyx\}=Hyx$ since $yx=xy^2\notin\{y,xy\}$. Defining a map on cosets via a representative always needs the check.}}
+\setpart{13}{complete}{(a)--(c) with each axiom checked; (d) both inclusions; (e) a reason why $L$ is well defined (set-level definition, or the representative check) and a reason why it is bijective (explicit inverse). Incomplete: ``$aH\mapsto Ha^{-1}$ is a bijection'' with no well-definedness check.}
+\setpart{13}{remark}{(c) is the bridge between ``quotient by an equivalence relation'' (Ch.~I) and ``cosets'' (Ch.~II): $G/H=G/{\sim_L}$ (Prop.~II.7.7). (e) is why $[G:H]$ may be computed with right cosets.}
+
+\setpart{14}{sol}{%
+\textbf{(a)} $H\cap K$ is a subgroup of $G$\why{Lemma II.6.3}, contained in $H$ and in $K$, hence a subgroup of each. By Lagrange\why{Cor.~II.8.14}, $|H\cap K|$ divides $|H|$ and $|K|$, hence divides $\gcd(|H|,|K|)=1$. So $|H\cap K|=1$, i.e.\ $H\cap K=\{e\}$.
+
+\textbf{(b)} Choose $u,v$ with $uk+vn=1$\why{Bézout}. Given $h$, put $g=h^u$. Then $g^k=h^{uk}=h^{1-vn}=h\cdot(h^n)^{-v}=h\cdot e=h$\why{exponents; $h^n=e$ by Example II.8.15}.
+
+\textbf{(c)} $p_k$ is a surjective map from the finite set $G$ to itself, so it is bijective. It is \emph{not} a homomorphism in general: $|S_3|=6$, $\gcd(5,6)=1$, and $g^5=g^6g^{-1}=g^{-1}$\why{$g^6=e$, Example II.8.15}, so $p_5$ is inversion, which is not a homomorphism on $S_3$\why{Problem 1(c), $xy\ne yx$}.
+\care{The bijectivity of $p_k$ is a statement about a \emph{function}; no homomorphism property is claimed or needed. Answers that try to compute $\ker p_k$ are using a tool that does not apply.}
+
+\textbf{(d)} If $|G|$ is odd, $\gcd(2,|G|)=1$, so $p_2$ is surjective: every $h$ is $g^2$ for some $g$.}
+\setpart{14}{complete}{(a) must say why $H\cap K$ is a subgroup of $H$ and of $K$ before applying Lagrange. (b) must exhibit $g$ and verify $g^k=h$ using $h^n=e$. Incomplete: ``$\gcd(k,n)=1$ so $g\mapsto g^k$ is invertible'' without a construction; in (c), proving injectivity via a kernel.}
+\setpart{14}{remark}{(b) gives an explicit inverse: $p_u\circ p_k=\id$ when $uk\equiv1\pmod n$. The same Bézout trick proves Fermat/Euler-type statements (Aluffi Example II.8.17).}
+
+\setpart{15}{sol}{%
+\textbf{(a)} $H=eH$ is a left coset. Since $[G:H]=2$ there is exactly one other left coset $X$. Cosets partition $G$, so $X\cap H=\varnothing$ and $X\cup H=G$; hence $X=G\smallsetminus H$.
+
+\textbf{(b)} By Problem 13(e) there are also exactly two right cosets; one is $He=H$, and the same partition argument gives that the other is $G\smallsetminus H$.
+\care{(b) is \emph{not} a repetition of (a): the hypothesis $[G:H]=2$ counts \emph{left} cosets, and you need the number of \emph{right} cosets. That is what Problem 13(e) is for. Without it, (b) has a gap.}
+
+\textbf{(c)} If $g\in H$: $gH=H=Hg$ ($H$ is closed under multiplication and $h\mapsto gh$, $h\mapsto hg$ are onto $H$). If $g\notin H$: $gH\ne H$ (as $g=ge\in gH$ but $g\notin H$), so $gH=G\smallsetminus H$; likewise $Hg=G\smallsetminus H$. So $gH=Hg$ for all $g$, and $H$ is normal\why{Prop.~II.7.10}.
+
+\textbf{(d)} For $n\in H$: $gn\in gH=Hg$, so $gn=n'g$ for some $n'\in H$, hence $gng^{-1}=n'\in H$.}
+\setpart{15}{complete}{The identification of both the left and the right cosets, with a reason for the number of right cosets; the case split $g\in H$ / $g\notin H$; the final passage to normality (either via Prop.~II.7.10 or the direct computation). Incomplete: ``there are only two cosets so left = right''.}
+\setpart{15}{remark}{Example: $\gen y=\{e,y,y^2\}$ has index $6/3=2$ in $S_3$, so it is normal (used in Problem 16). Index 3 does not suffice: $\{e,x\}$ has index 3 in $S_3$ and is not normal.}
+%% ================= Solutions, Part IV =================
+
+\setpart{16}{sol}{%
+\textbf{(a)} $|e|=1$. $|x|=2$. $y\ne e$, $y^2\ne e$, $y^3=e$: $|y|=3$, and $|y^2|=3$ ($(y^2)^2=y^4=y\ne e$, $(y^2)^3=e$). $(xy)^2=x(yx)y=x(xy^2)y=x^2y^3=e$ and $xy\ne e$: $|xy|=2$. $(xy^2)^2=x(y^2x)y^2$; $y^2x=y(yx)=y(xy^2)=(yx)y^2=xy^4=xy$, so $(xy^2)^2=x(xy)y^2=x^2y^3=e$: $|xy^2|=2$.
+
+\textbf{(b)} Order 1: $\{e\}$. Order 6: $S_3$. Order 2: a subgroup of order 2 is $\{e,g\}$ with $|g|=2$; so $\gen x$, $\gen{xy}$, $\gen{xy^2}$. Order 3: cyclic, generated by any non-identity element\why{Example II.8.16}, which must have order 3; the only such are $y,y^2$, and $\gen y=\gen{y^2}=\{e,y,y^2\}$. Orders 4, 5 are impossible\why{Lagrange}. Six subgroups in total.
+
+\textbf{(c)} $\{e\}$ and $S_3$ are normal. $\gen y$ has index 2, so it is normal\why{Problem 15}. Conjugating by $y$ (with $y^{-1}=y^2$): $yxy^2=(yx)y^2=xy^4=xy\notin\gen x$; $y(xy)y^2=(yx)y^3=xy^2\notin\gen{xy}$; $y(xy^2)y^2=(yx)y^4=xy^2\cdot y=xy^3=x\notin\gen{xy^2}$. So $\gen x,\gen{xy},\gen{xy^2}$ are not normal.
+\care{To show a subgroup is \emph{not} normal, one explicit pair $(g,n)$ with $gng^{-1}\notin H$ suffices, but you must compute $gng^{-1}$ exactly, via the relations. ``Reflections don't commute with rotations'' is a picture, not a proof.}
+
+\textbf{(d)} The inclusion $\gen x\hookrightarrow S_3$ is a homomorphism with image $\gen x$, which is not normal (Aluffi Ex.~II.7.2: images need not be normal). Since kernels are normal\why{Lemma II.7.2}, $\gen x$ is not the kernel of any homomorphism $S_3\to G'$.}
+\setpart{16}{complete}{All six orders computed from the relations; the list of subgroups with a reason it is complete (Lagrange + structure of groups of order 2 and 3); for each non-normal subgroup an explicit conjugate outside it. Incomplete: listing subgroups without arguing there are no others; claiming $\gen y$ normal ``because it is the rotations''.}
+\setpart{16}{remark}{The normal subgroups of $S_3$ are $\{e\}$, $\gen y$, $S_3$; Problem 29(a) will show $\gen y$ is the commutator subgroup.}
+
+\setpart{17}{sol}{%
+\textbf{(a)} $p\colon G\to G$, $g\mapsto g^n$, is a homomorphism because $(gh)^n=g^nh^n$ in a commutative group. $G^n=\im p$ is a subgroup\why{Problem 12(c)}.
+
+\textbf{(b)} $a\sim b\iff ab^{-1}\in G^n$. Reflexive: $aa^{-1}=e=e^n$. Symmetric: $ba^{-1}=(ab^{-1})^{-1}\in G^n$. Transitive: $ac^{-1}=(ab^{-1})(bc^{-1})\in G^n$\why{$G^n$ subgroup}.
+
+\textbf{(c)} If $a\sim a'$: $(ga)(ga')^{-1}=gaa'^{-1}g^{-1}=aa'^{-1}\in G^n$\why{commutativity}; similarly $(ag)(a'g)^{-1}=aa'^{-1}$. So $\sim$ is compatible and $G/{\sim}$ is a group with $\pi$ a homomorphism\why{Prop.~II.7.3}.
+
+\textbf{(d)} $a\sim e\iff a\in G^n$; so the class of $e$ is $G^n$. Condition $(\dagger)$ holds by the left half of (c), so by Prop.~II.7.4, $a\sim b\iff a^{-1}b\in G^n$, i.e.\ the classes are the cosets $aG^n$ and $G/{\sim}=G/G^n$.
+\care{Prop.~II.7.4 characterizes $\sim$ by $a^{-1}b\in H$, while our definition uses $ab^{-1}$. In a commutative group these agree ($a^{-1}b=(ab^{-1})^{-1}$ up to order). In a non-commutative group the relation $ab^{-1}\in H$ is the \emph{right}-coset relation; do not silently swap them.}
+
+\textbf{(e)} In $(\Z,+)$: $a\sim b\iff a-b\in n\Z$; $G^n=n\Z$ and the quotient is $\Z/n\Z$.}
+\setpart{17}{complete}{(a) with the homomorphism $g\mapsto g^n$ (needs commutativity); the three axioms; compatibility on both sides; the identification of the class of $e$. Incomplete: skipping compatibility and treating $G/{\sim}$ as a group anyway (Prop.~II.7.3 says compatibility is \emph{exactly} what is needed).}
+\setpart{17}{remark}{Without commutativity, $\sim$ need not even be an equivalence relation (Aluffi Ex.~II.7.6, first bullet), because the set of $n$-th powers need not be a subgroup (Ex.~II.6.5).}
+
+\setpart{18}{sol}{%
+\textbf{(a)} $Z=\ker\gamma$ (Problem 6(e)) is normal\why{Lemma II.7.2}, so $G/Z$ is a group\why{Def.~II.7.11}.
+
+\textbf{(b)} Let $g\in G$. Since $xZ$ generates $G/Z$, $gZ=(xZ)^a$ for some $a\in\Z$, and $(xZ)^a=x^aZ$\why{powers in the quotient}. So $gZ=x^aZ$, i.e.\ $z:=x^{-a}g\in Z$\why{cosets}, and $g=x^az$.
+\care{From ``$gZ=x^aZ$'' one may \emph{not} conclude $g=x^a$; only that they differ by an element of $Z$. That element $z$ is what makes (c) work, and it is the step usually skipped.}
+
+\textbf{(c)} $gh=x^azx^bw=x^ax^bzw=x^{a+b}zw$ ($z$ central). $hg=x^bwx^az=x^bx^awz=x^{a+b}wz=x^{a+b}zw$ ($w$ central; $w$ commutes with $z$). So $gh=hg$.
+
+\textbf{(d)} By (c) $G$ is commutative, so every element is central: $Z(G)=G$ and $G/Z(G)$ is trivial.}
+\setpart{18}{complete}{Normality of $Z$ (so the quotient makes sense); the decomposition $g=x^az$ derived from the coset equality; the commutation computation using centrality at the named places. Incomplete: ``$G/Z$ cyclic so $G$ is generated by $x$ and $Z$, hence abelian'' (the generation statement is (b) and needs proof).}
+\setpart{18}{remark}{So $G/Z(G)$ can never be a non-trivial cyclic group. The proof is a model of how to use a quotient: information about cosets ($gZ=x^aZ$) is turned into information about elements ($g=x^az$) and only then used.}
+
+\setpart{19}{sol}{%
+\textbf{(a)} $p_B(a,b)=b$ is a homomorphism (Prop.~II.3.4) and surjective ($b=p_B(e_A,b)$). $p_B(a,b)=e_B\iff b=e_B$, so $\ker p_B=A\times\{e_B\}$. By Lemma II.7.2 it is normal, and by Cor.~II.8.2, $(A\times B)/(A\times\{e_B\})\cong B$.
+
+\textbf{(b)} $\delta((a,b)+(a',b'))=(a+a')-(b+b')=(a-b)+(a'-b')$\why{$A$ commutative} $=\delta(a,b)+\delta(a',b')$. Surjective: $\delta(a,0)=a$. Kernel: $a-b=0\iff a=b$, so $\ker\delta=\Delta$. Lemma II.7.2 and Cor.~II.8.2 give the rest.
+
+\textbf{(c)} $(x,e)(y,y)(x,e)^{-1}=(xyx^{-1},y)=(xyx,y)$. Now $xyx=x(yx)=x(xy^2)=y^2$. Since $y^2\ne y$, $(y^2,y)\notin\Delta$. So $\Delta$ is not normal.
+
+\textbf{(d)} The candidate map $(a,b)\mapsto ab^{-1}$ is not a homomorphism when $A$ is not commutative (the regrouping in (b) needs $b^{-1}$ to commute with $a'b'^{-1}$; already with $b'=e$ this is $b^{-1}a'=a'b^{-1}$, which fails in $S_3$; compare Problem 1). In fact (c) shows that \emph{no} homomorphism out of $S_3\times S_3$ has kernel $\Delta$.
+\care{In (b), the conclusion ``$\Delta$ is normal'' comes for free once $\Delta$ is a kernel; checking normality by hand is unnecessary but would also be fine. What is \emph{not} fine is assuming normality and then quotienting: (c) shows the diagonal is genuinely not normal for non-abelian $A$.}}
+\setpart{19}{complete}{Surjectivity and kernel for each map, with the use of Cor.~II.8.2; in (b) the use of commutativity named; in (c) an exact computation. Incomplete: ``the quotient is clearly $B$'' with no map.}
+\setpart{19}{remark}{(a) is Aluffi's Example II.8.5. The pattern ``write down a surjection whose kernel is the subgroup'' is the default way to identify a quotient; Problems 20--23 and 28--29 all follow it.}
+
+\setpart{20}{sol}{%
+\textbf{(a)} $\rho_i\colon G_1\times G_2\to G_i\to G_i/H_i$ are homomorphisms (composites). The product property (Prop.~II.3.4) gives a unique homomorphism $\pi$ with components $\rho_1,\rho_2$: $\pi(g_1,g_2)=(g_1H_1,g_2H_2)$.
+
+\textbf{(b)} Surjective: every $(g_1H_1,g_2H_2)$ is $\pi(g_1,g_2)$. $\pi(g_1,g_2)=(H_1,H_2)\iff g_1\in H_1$ and $g_2\in H_2$\why{$gH=H\iff g\in H$}; so $\ker\pi=H_1\times H_2$.
+
+\textbf{(c)} Lemma II.7.2 and Cor.~II.8.2.
+
+\textbf{(d)} $\psi$ is the homomorphism given by the product property from the two projections $G\to G/M$, $G\to G/N$. $\ker\psi=\{g:gM=M,\ gN=N\}=M\cap N$. Surjective: let $a,b\in G$. Since $G=MN$, write $a^{-1}b=mn$ ($m\in M,n\in N$) and set $g=am$. Then $g=bn^{-1}$ as well (from $a^{-1}b=mn$). So $gM=amM=aM$ and $gN=bn^{-1}N=bN$, i.e.\ $\psi(g)=(aM,bN)$.
+\care{Surjectivity onto a product of quotients is \emph{not} automatic, even when each component is surjective: $G\to G/M$ and $G\to G/N$ are both onto, but $\psi$ is onto only because $G=MN$. (For $G=\Z$, $M=N=2\Z$, $\psi\colon\Z\to\Z/2\times\Z/2$ is not onto.) The element $g=am$ has to be produced.}
+
+\textbf{(e)} By Cor.~II.8.2, $G/(M\cap N)\cong G/M\times G/N$. For $\Z$: $2\Z+3\Z\ni3-2=1$, so $2\Z+3\Z=\Z$ (in additive notation $MN$ is $M+N$); $2\Z\cap3\Z=6\Z$ by Problem 3's divisibility fact. Hence $\Z/6\Z\cong\Z/2\Z\times\Z/3\Z$.}
+\setpart{20}{complete}{The map built from the universal property (or checked to be a homomorphism directly), surjectivity, kernel (both inclusions), and the citation of Cor.~II.8.2. In (d), an explicit preimage for every pair. Incomplete: ``$\psi$ is surjective since both components are''.}
+\setpart{20}{remark}{(e) recovers Problem 3 from the quotient side: this is the group-theoretic form of the Chinese remainder theorem.}
+
+\setpart{21}{sol}{%
+\textbf{(a)} $\ker\pi_N=N\supseteq H$\why{$gN=N\iff g\in N$, Problem 13(c)}, so Thm.~II.7.12 gives a unique homomorphism $\varphi\colon G/H\to G/N$ with $\varphi\circ\pi_H=\pi_N$, i.e.\ $\varphi(gH)=gN$. By hand: $gH=g'H\Rightarrow g^{-1}g'\in H\subseteq N\Rightarrow gN=g'N$.
+\care{The hand check uses $H\subseteq N$ and nothing else; that is precisely the hypothesis $H\subseteq\ker\pi_N$ of Thm.~II.7.12. If you prefer the hand version you must still also check the homomorphism property; the theorem gives both at once.}
+
+\textbf{(b)} Surjective: $gN=\varphi(gH)$. $\varphi(gH)=N\iff gN=N\iff g\in N$; so $\ker\varphi=\{gH:g\in N\}=N/H$.
+
+\textbf{(c)} $N/H=\ker\varphi$ is normal in $G/H$\why{Lemma II.7.2}, and $(G/H)/(N/H)\cong G/N$\why{Cor.~II.8.2}.
+
+\textbf{(d)} $(gH)(nH)(gH)^{-1}=(gng^{-1})H$\why{operation in $G/H$}, and $gng^{-1}\in N$ since $N$ is normal; so it lies in $N/H$.
+
+\textbf{(e)} $(gH)(nH)(gH)^{-1}=(gng^{-1})H\in N/H$, so $(gng^{-1})H=n'H$ for some $n'\in N$, i.e.\ $gng^{-1}\in n'H$. As $H\subseteq N$ and $N$ is a subgroup, $n'H\subseteq N$; so $gng^{-1}\in N$.
+\care{``$(gng^{-1})H\in N/H$, hence $gng^{-1}\in N$'' hides a step: an element of $N/H$ is a coset $n'H$, and a coset can be written with many representatives, not all of which need be in $N$ a priori. The step is valid only because $H\subseteq N$ forces the whole coset $n'H$ into $N$.}
+
+\textbf{(f)} $N/H=4\Z/12\Z=\{[0]_{12},[4]_{12},[8]_{12}\}$. By (c), $(\Z/12\Z)/(4\Z/12\Z)\cong\Z/4\Z$, via $[a]_{12}+N/H\mapsto[a]_4$.}
+\setpart{21}{complete}{The hypothesis of Thm.~II.7.12 named; kernel and surjectivity; the citations; in (e) the use of $H\subseteq N$. Incomplete: (a) without saying which kernel contains which subgroup; (e) ending at ``$(gng^{-1})H\in N/H$''.}
+\setpart{21}{remark}{Aluffi's point (\S II.8.1): the isomorphism theorems are each one application of Thm.~II.7.12 plus Cor.~II.8.2. Problem 22 is the second one.}
+
+\setpart{22}{sol}{%
+\textbf{(a)} $e=ee\in HK$. For $h_1k_1,h_2k_2\in HK$ put $k=k_1k_2^{-1}\in K$:
+$(h_1k_1)(h_2k_2)^{-1}=h_1k_1k_2^{-1}h_2^{-1}=h_1(kh_2^{-1}k^{-1})k$. Since $H$ is normal, $kh_2^{-1}k^{-1}\in H$, so this is (element of $H$)$\cdot k\in HK$. By Prop.~II.6.2, $HK$ is a subgroup. $H\subseteq HK$ (take $k=e$) and $gHg^{-1}\subseteq H$ for all $g\in G$, in particular for $g\in HK$: $H$ is normal in $HK$.
+
+\textbf{(b)} $\varphi$ is the inclusion $K\hookrightarrow HK$ followed by the projection $HK\to HK/H$: a homomorphism. Surjective: an element of $HK/H$ is $(hk)H$, and $(hk)^{-1}k=k^{-1}h^{-1}k\in H$ ($H$ normal), so $(hk)H=kH=\varphi(k)$.
+
+\textbf{(c)} $\varphi(k)=H\iff kH=H\iff k\in H$; so $\ker\varphi=H\cap K$.
+
+\textbf{(d)} Lemma II.7.2 and Cor.~II.8.2: $H\cap K$ is normal in $K$ and $K/(H\cap K)\cong HK/H$.
+
+\textbf{(e)} In additive notation $HK=a\Z+b\Z=d\Z$ and $H\cap K=l\Z$ (both subgroups, Prop.~II.6.9, with $d,l>0$ because they contain $a$, resp.\ $ab$, which are $\ne0$). $a\Z\subseteq d\Z\Rightarrow d\mid a$ and $l\Z\subseteq b\Z\Rightarrow b\mid l$. By (d), $d\Z/a\Z\cong b\Z/l\Z$, and counting: $a/d=l/b$, i.e.\ $ab=dl$.
+\care{The count uses that the two quotients are \emph{finite} with the stated sizes; that is the ``index in $\Z$'' fact, which needs $d\mid a$ and $b\mid l$. Both divisibilities come from the inclusions of subgroups, not from knowing $d=\gcd$, $l=\mathrm{lcm}$ (which is the usual identification and is not needed here).}}
+\setpart{22}{complete}{(a) with nonemptiness and the normality step; (b) surjectivity with the coset computation (not ``clearly''); (c) both inclusions; (e) the divisibilities justified from inclusions. Incomplete: ``$HK$ is a subgroup since $H$ is normal'' with no computation.}
+\setpart{22}{remark}{Aluffi proves (a) differently: $HK=\pi^{-1}(\pi(K))$ for $\pi\colon G\to G/H$, a preimage of a subgroup (Problem 12(a)). Both proofs use normality of $H$.}
+
+\setpart{23}{sol}{%
+\textbf{(a)} For $M\in\GL_n(\R)$, $\det M\ne0$, so $\det M\in\R^\times$: the map lands in the target. $\det(MN)=\det M\det N$: homomorphism.
+
+\textbf{(b)} For $t\ne0$, $D_t=\mathrm{diag}(t,1,\dots,1)$ has $\det D_t=t\ne0$, so $D_t\in\GL_n(\R)$ and $\det D_t=t$.
+
+\textbf{(c)} $\ker\det=\{M:\det M=1\}=\SL_n(\R)$. Lemma II.7.2: normal. Cor.~II.8.2: $\GL_n(\R)/\SL_n(\R)\cong\R^\times$.
+
+\textbf{(d)} $M\SL_n=M'\SL_n\iff\det(M^{-1}M')=1\iff\det M'=\det M$. So the coset of $M$ is the set of all invertible matrices with the same determinant as $M$.}
+\setpart{23}{complete}{The check that $\det$ lands in $\R^\times$; a preimage for every $t$; the kernel; the citations. Incomplete: forgetting that surjectivity needs $D_t$ to be invertible (it is, since $t\ne0$).}
+\setpart{23}{remark}{The same proof gives $\GL_n(K)/\SL_n(K)\cong K^\times$ for any field $K$.}
+%% ================= Solutions, Part V =================
+
+\setpart{24}{sol}{%
+\textbf{(a)} The exponential map $k\mapsto\bar x^k$ is a homomorphism $\Z\to G$. Since $x^2\in R$, $\bar x^2=\pi(x^2)=e_G$, so $2\Z$ lies in its kernel. Thm.~II.7.12 (the group $\Z/2\Z$ is the quotient of $\Z$ by $2\Z$, \S II.7.5) gives a homomorphism $i_2\colon\Z/2\Z\to G$, $i_2([k]_2)=\bar x^k$. Likewise $i_3([k]_3)=\bar y^k$, using $\bar y^3=e$.
+
+\textbf{(b)} Universal property of $F$ applied to $f(x)=\varphi_2([1]_2)$, $f(y)=\varphi_3([1]_3)$.
+
+\textbf{(c)} $\Phi(x^2)=\Phi(x)^2=\varphi_2([1]_2)\varphi_2([1]_2)=\varphi_2([2]_2)=\varphi_2([0]_2)=e_K$ (the operation of $\Z/2\Z$ is written $+$), and likewise $\Phi(y^3)=\varphi_3([3]_3)=e_K$. So $x^2,y^3\in\ker\Phi$. $\ker\Phi$ is a normal subgroup\why{Lemma II.7.2} containing $\{x^2,y^3\}$; $R$ is the intersection of all such, so $R\subseteq\ker\Phi$. Thm.~II.7.12 gives $\sigma\colon G\to K$ with $\sigma\circ\pi=\Phi$.
+\care{``$R\subseteq\ker\Phi$'' needs both facts: $\ker\Phi$ is \emph{normal}, and $R$ is the \emph{smallest} normal subgroup containing the relators. Checking $\Phi(x^2)=e$ alone shows only that the \emph{subgroup generated} by $x^2,y^3$ is in the kernel; $R$ is bigger (it contains all conjugates such as $yx^2y^{-1}$).}
+
+\textbf{(d)} $\sigma(i_2([1]_2))=\sigma(\bar x)=\sigma(\pi(x))=\Phi(x)=\varphi_2([1]_2)$. Both $\sigma\circ i_2$ and $\varphi_2$ are homomorphisms out of $\Z/2\Z$ agreeing at $[1]_2$, hence equal. Same for $i_3$.
+
+\textbf{(e)} Let $\sigma'\colon G\to K$ satisfy $\sigma'\circ i_k=\varphi_k$. Then $(\sigma'\circ\pi)(x)=\sigma'(i_2([1]_2))=\varphi_2([1]_2)=\Phi(x)$ and similarly at $y$. So $\sigma'\circ\pi$ and $\Phi$ are homomorphisms $F\to K$ with the same composite with $j$; by uniqueness in the universal property of $F$, $\sigma'\circ\pi=\Phi=\sigma\circ\pi$. Since $\pi$ is surjective, $\sigma'=\sigma$.}
+\setpart{24}{complete}{(a) the maps $i_2,i_3$ constructed with their well-definedness (via Thm.~II.7.12 or by hand); (c) the normal-closure argument; (d) agreement on $[1]$ plus the reason that suffices; (e) uniqueness via \emph{both} uniqueness clauses (free group, surjectivity of $\pi$). Incomplete: ``define $\sigma(\bar w)=\Phi(w)$'' without checking it is well defined; uniqueness omitted.}
+\setpart{24}{remark}{Not a single element of $G$ was written in normal form. This is the sense in which presentations are ``defined by a universal property'': a homomorphism out of $(A\mid\cR)$ is the same as a choice of images of $A$ satisfying the relators. Aluffi Ex.~II.8.7 is the same proof for arbitrary presentations.}
+
+\setpart{25}{sol}{%
+\textbf{(a)} $\varphi([g,h])=\varphi(g)\varphi(h)\varphi(g^{-1})\varphi(h^{-1})=\varphi(g)\varphi(h)\varphi(g)^{-1}\varphi(h)^{-1}=[\varphi(g),\varphi(h)]$\why{homomorphism; Prop.~II.3.2}. An element of $[G_1,G_1]$ is $c_1^{\pm1}\cdots c_k^{\pm1}$ with $c_i$ commutators\why{\S II.6.3}; its image $\varphi(c_1)^{\pm1}\cdots\varphi(c_k)^{\pm1}$ is a product of commutators of $G_2$ and their inverses, so lies in $[G_2,G_2]$.
+
+\textbf{(b)} $\gamma_g$ is a homomorphism $G\to G$ (Problem 6), so by (a) $gng^{-1}=\gamma_g(n)\in N$ for $n\in N$.
+\care{It is not enough to check $g[a,b]g^{-1}\in N$ for single commutators unless you also say why that suffices: $N$ also contains products and inverses of commutators. Part (a) handles all of them at once; that is why it is proved for arbitrary elements of $[G_1,G_1]$.}
+
+\textbf{(c)} $(gN)(hN)(gN)^{-1}(hN)^{-1}=[g,h]N=N$ since $[g,h]\in N$. Multiplying on the right by $(hN)(gN)$ gives $(gN)(hN)=(hN)(gN)$.
+
+\textbf{(d)} $\alpha([g,h])=[\alpha(g),\alpha(h)]=e_A$ as $A$ is commutative. So all commutators lie in the subgroup $\ker\alpha$, hence so does the subgroup they generate: $N\subseteq\ker\alpha$. Thm.~II.7.12 gives a unique $\bar\alpha$ with $\bar\alpha\circ\pi=\alpha$, i.e.\ $\bar\alpha(gN)=\alpha(g)$.
+
+\textbf{(e)} If $G/M$ is commutative, apply (d) to $G\to G/M$: $N\subseteq\ker(G\to G/M)=M$. Conversely if $N\subseteq M$, then $[gM,hM]=[g,h]M=M$ as in (c), so $G/M$ is commutative.
+
+\textbf{(f)} By (e), $N\subseteq A$ and $N\subseteq B$, so $N\subseteq A\cap B$. $A\cap B$ is normal (if $n\in A\cap B$ then $gng^{-1}\in A$ and $\in B$). By (e) again, $G/(A\cap B)$ is commutative.}
+\setpart{25}{complete}{(a) including the statement about the whole subgroup; normality from (a) (not only for single commutators); commutativity of $G/N$ by a coset computation; in (d) the passage from ``commutators in the kernel'' to ``$N$ in the kernel''. Incomplete: (d) as ``$\alpha$ kills commutators so it factors''; (f) without checking that $A\cap B$ is normal (otherwise $G/(A\cap B)$ is not a group).}
+\setpart{25}{remark}{(d) says $G\to G^{ab}=G/[G,G]$ is initial among homomorphisms from $G$ to commutative groups; this is Prop.~IV.3.8 and the definition of the abelianization (\S IV.3.3). Problems 26--29 are applications.}
+
+\setpart{26}{sol}{%
+\textbf{(a)} Let $\varphi\colon F\to G$ be the homomorphism with $\varphi\circ j=f$\why{universal property of $F$}. Since $G$ is commutative, $N\subseteq\ker\varphi$\why{Problem 25(d)}, and Thm.~II.7.12 gives $\bar\varphi$ with $\bar\varphi\circ p=\varphi$. Then $\bar\varphi\circ k=\bar\varphi\circ p\circ j=\varphi\circ j=f$.
+
+\textbf{(b)} If $\bar\psi\colon F/N\to G$ is a homomorphism with $\bar\psi\circ k=f$, then $(\bar\psi\circ p)\circ j=f$, so $\bar\psi\circ p=\varphi$\why{uniqueness, universal property of $F$} $=\bar\varphi\circ p$, hence $\bar\psi=\bar\varphi$\why{$p$ surjective}.
+
+\textbf{(c)} $F/N$ is commutative\why{Problem 25(c)}, so $(k,F/N)$ is an object of $\mathsf F^{ab}_A$; (a)--(b) say that for every object $(f,G)$ there is exactly one morphism $(k,F/N)\to(f,G)$. So it is initial.
+
+\textbf{(d)} $(j^{ab},F^{ab}(A))$ is also initial (definition). By Prop.~I.5.4 there is a unique isomorphism $F/N\to F^{ab}(A)$ in $\mathsf F^{ab}_A$, i.e.\ a group isomorphism sending $k(a)\mapsto j^{ab}(a)$. By Prop.~II.5.6, $F^{ab}(A)\cong\Z^{\oplus A}$.
+\care{Prop.~I.5.4 gives an isomorphism \emph{in the category $\mathsf F^{ab}_A$}, which is more than an abstract group isomorphism: it is compatible with the maps from $A$. Problem 27 has the same shape: its isomorphism matches $q(\bar a)$ with $e_a+L$.}}
+\setpart{26}{complete}{Existence through the two universal properties (free group, quotient); uniqueness with both reasons; the observation that $F/N$ is abelian (so it is an object of the right category); the appeal to Prop.~I.5.4. Incomplete: exhibiting a bijection $F/N\to\Z^{\oplus A}$ by ``counting exponents'' without proving it is well defined and injective.}
+\setpart{26}{remark}{This is the case $\cR=\varnothing$ of Problem 27, and it is how Aluffi deduces the rank invariance for free groups (Ex.~II.7.13) from Problem 11.}
+
+\setpart{27}{sol}{%
+\textbf{(a)} $\rho\circ\epsilon\colon F(A)\to\Z^{\oplus A}/L$ is a homomorphism. For $r\in\cR$, $\epsilon(r)\in L$, so $\rho\epsilon(r)=0$. $\ker(\rho\epsilon)$ is normal (Lemma II.7.2) and contains $\cR$, so it contains the normal closure $R$. Thm.~II.7.12 gives $\Psi\colon G\to\Z^{\oplus A}/L$ with $\Psi\circ\pi=\rho\circ\epsilon$, i.e.\ $\Psi(\bar w)=\epsilon(w)+L$.
+
+\textbf{(b)} $\Z^{\oplus A}/L$ is commutative, so $[G,G]\subseteq\ker\Psi$\why{Problem 25(d)}, giving $\bar\Psi$ with $\bar\Psi\circ q=\Psi$.
+
+\textbf{(c)} $G^{ab}$ is commutative\why{Problem 25(c)}, so $\Theta$ exists\why{universal property of $\Z^{\oplus A}$, Problem 10 / Prop.~II.5.6}. $\Theta\circ\epsilon$ and $q\circ\pi$ are homomorphisms $F(A)\to G^{ab}$ with $\Theta\epsilon(j(a))=\Theta(e_a)=q(\bar a)$ and $q\pi(j(a))=q(\bar a)$. By uniqueness in the universal property of $F(A)$ they are equal.
+
+\textbf{(d)} For $r\in\cR$: $\Theta(\epsilon(r))=q(\pi(r))=q(e)=e$, since $r\in R=\ker\pi$. So $\epsilon(\cR)\subseteq\ker\Theta$, hence $L\subseteq\ker\Theta$ ($\ker\Theta$ is a subgroup, $L$ the smallest subgroup containing $\epsilon(\cR)$). $L$ is normal ($\Z^{\oplus A}$ is abelian), and Thm.~II.7.12 gives $\bar\Theta$ with $\bar\Theta\circ\rho=\Theta$.
+
+\textbf{(e)} $\bar\Psi\bar\Theta\rho(e_a)=\bar\Psi(\Theta(e_a))=\bar\Psi(q(\bar a))=\Psi(\bar a)=e_a+L=\rho(e_a)$. Both $\bar\Psi\bar\Theta\rho$ and $\rho$ are homomorphisms $\Z^{\oplus A}\to\Z^{\oplus A}/L$ agreeing on the $e_a$, so they are equal (uniqueness in the universal property of $\Z^{\oplus A}$); since $\rho$ is surjective, $\bar\Psi\bar\Theta=\id$. Similarly $\bar\Theta\bar\Psi q\pi(j(a))=\bar\Theta(e_a+L)=\Theta(e_a)=q(\bar a)=q\pi(j(a))$, so $\bar\Theta\bar\Psi\circ q\pi=q\pi$ (universal property of $F(A)$) and, $q\pi$ being surjective, $\bar\Theta\bar\Psi=\id$. Hence $G^{ab}\cong\Z^{\oplus A}/L$ with $q(\bar a)\leftrightarrow e_a+L$.
+\care{The subgroup $L$ is generated by $\epsilon(\cR)$ \emph{only}; one does not need to add $\epsilon$ of conjugates of relators, because $\epsilon(grg^{-1})=\epsilon(r)$ in the abelian target. This is exactly why abelianizing a presentation is a finite linear-algebra problem.}}
+\setpart{27}{complete}{Four maps, each with the reason it exists (which universal property, which kernel containment), and the two identity checks done via uniqueness plus surjectivity. Incomplete: ``abelianizing the relations gives the abelianization'' with no maps; producing only one of $\bar\Psi$, $\bar\Theta$ (a surjection one way does not give an isomorphism).}
+\setpart{27}{remark}{In TDA terms: $\Z^{\oplus A}/L$ is the cokernel of the integer matrix whose columns are the vectors $\epsilon(r)$; its Smith normal form gives $G^{ab}$ as a product of cyclic groups. For a CW complex with one $0$-cell, the same matrix computes $H_1$ from the $2$-cells' attaching words (standard; not in Aluffi).}
+
+\setpart{28}{sol}{%
+\textbf{(a)} $2u=([4]_4,[4]_4)=0$ and $u\ne0$, so the multiples of $u$ are $0$ and $u$: $N=\{0,u\}$. By Lagrange, $|Q|=[P:N]=|P|/|N|=16/2=8$.
+
+\textbf{(b)} $([a],[b])=a([1],[0])+b([0],[1])$, so its class is $a\bar x+b\bar y$. If $b\in\{2,3\}$, then $([a],[b])-u=([a-2],[b-2])$ is in the same coset with second coordinate in $\{0,1\}$. So every element of $Q$ is $a\bar x+b\bar y$ with $0\le a\le3$, $0\le b\le1$. There are 8 such expressions and $|Q|=8$, so they are distinct.
+\care{Distinctness by counting is legitimate only because $|Q|=8$ was established independently in (a). Otherwise one must check directly that the difference of two representatives is never $u$.}
+
+\textbf{(c)} $k\bar x=0\iff([k],[0])\in N\iff[k]_4=0$ (it cannot equal $u$, whose second coordinate is $[2]\ne[0]$); so $|\bar x|=4$. Symmetrically $|\bar y|=4$. $k(\bar x+\bar y)=0\iff([k],[k])\in N\iff[k]_4\in\{[0],[2]\}$; so $|\bar x+\bar y|=2$. For every $p\in P$, $4p=0$, hence $4\xi=0$ for every $\xi\in Q$; so $Q$ has no element of order 8, while $[1]_8\in\Z/8\Z$ does. By Prop.~II.4.8, $Q\not\cong\Z/8\Z$.
+
+\textbf{(d)} Well defined: if $[a]_4=[a']_4$ and $[b]_4=[b']_4$, then $4\mid(a-b)-(a'-b')$ and $2\mid b-b'$ (since $2\mid4$; Problem 2). Homomorphism: both coordinates are additive in $(a,b)$. Kernel: $[a-b]_4=0$ and $[b]_2=0$ $\iff$ $b$ even and $a\equiv b\pmod4$ $\iff([a],[b])\in\{([0],[0]),([2],[2])\}=N$.
+
+\textbf{(e)} Surjective: $\psi([c+d]_4,[d]_4)=([c]_4,[d]_2)$ for all $c,d$. By Cor.~II.8.2 with $\ker\psi=N$, $Q=P/N\cong\Z/4\Z\oplus\Z/2\Z$.}
+\setpart{28}{complete}{$|N|$ and $|Q|$ with Lagrange; the representatives with a reason they are distinct; orders via ``$k\xi=0\iff kp\in N$''; well-definedness of $\psi$ (the coordinate $[b]_4\mapsto[b]_2$ is the reduction map); the kernel; surjectivity by an explicit preimage. Incomplete: guessing $\Z/4\times\Z/2$ from the orders alone (orders of a few elements do not determine a group without a classification result).}
+\setpart{28}{remark}{By Problem 27 this is the abelianization of $(x,y\mid x^4,y^4,xyx^{-1}y^{-1},x^2y^2)$, i.e.\ $\Z^2/\gen{(4,0),(0,4),(2,2)}$; the map $\psi$ is a change of basis of $\Z^2$ in disguise.}
+
+\setpart{29}{sol}{%
+\textbf{(a)} $\epsilon(x^2)=(2,0)$, $\epsilon(y^3)=(0,3)$, $\epsilon(xyxy)=(2,2)$. In $L$: $(0,2)=(2,2)-(2,0)$, then $(0,1)=(0,3)-(0,2)$. So $(2,0),(0,1)\in L$; conversely the three generators lie in $\gen{(2,0),(0,1)}$. Hence $L=2\Z\oplus\Z$\why{same subgroup} and $S_3^{ab}\cong\Z^2/(2\Z\oplus\Z)\cong\Z/2\Z\oplus\Z/\Z\cong\Z/2\Z$\why{Claim II.8.4}. So $[S_3:[S_3,S_3]]=2$, $|[S_3,S_3]|=3$\why{Lagrange}, and $[S_3,S_3]=\gen y$, the only subgroup of order 3\why{Problem 16(b)}.
+
+\textbf{(b)} $\epsilon$-vectors: $(2,0),(0,2),(n,n)$. \emph{$n$ even}: $(n,n)=\frac n2(2,0)+\frac n2(0,2)$, so $L=2\Z\oplus2\Z$ and $D_{2n}^{ab}\cong\Z/2\Z\oplus\Z/2\Z$\why{Claim II.8.4}. \emph{$n$ odd}: $(1,1)=(n,n)-\frac{n-1}2\bigl((2,0)+(0,2)\bigr)\in L$, and $(0,2)=2(1,1)-(2,0)$, $(n,n)=n(1,1)$, so $L=\gen{(2,0),(1,1)}$. $\theta(u,v)=[u-v]_2$ is a surjective homomorphism $\Z^2\to\Z/2\Z$; $\theta(2,0)=\theta(1,1)=0$, so $L\subseteq\ker\theta$; conversely if $u-v$ is even, $(u,v)=v(1,1)+\frac{u-v}2(2,0)\in L$. So $\ker\theta=L$ and $D_{2n}^{ab}\cong\Z/2\Z$\why{Cor.~II.8.2}.
+
+\textbf{(c)} $\epsilon(a^2b^{-2})=(2,-2)$, $\epsilon(a^{-1}bab)=(-1+1,\,1+1)=(0,2)$. $(2,0)=(2,-2)+(0,2)$ and conversely $(2,-2)=(2,0)-(0,2)$, so $L=\gen{(2,0),(0,2)}=2\Z\oplus2\Z$\why{same subgroup} and $Q_8^{ab}\cong\Z/2\Z\oplus\Z/2\Z$\why{Claim II.8.4}.
+
+\textbf{(d)} $L=\gen{(2,-3)}$. $\theta(u,v)=3u+2v$ is a homomorphism, surjective since $\theta(1,-1)=1$. If $3u+2v=0$ then $2\mid3u$, so $2\mid u$\why{Euclid's lemma, $\gcd(2,3)=1$}; write $u=2t$, then $v=-3t$, i.e.\ $(u,v)=t(2,-3)$. Conversely $\theta(2,-3)=0$. So $\ker\theta=L$ and $G^{ab}\cong\Z$\why{Cor.~II.8.2}.
+\care{In every part the claim ``$L=\dots$'' needs \emph{both} inclusions; producing $(0,1)\in L$ shows only $\supseteq$. And identifying $\Z^2/L$ needs a reason (Claim II.8.4 for a ``diagonal'' $L$, or an explicit surjection with kernel $L$ and Cor.~II.8.2); ``clearly $\Z/2$'' is not one.}}
+\setpart{29}{complete}{Exponent-sum vectors computed; $L$ simplified with both inclusions; the quotient identified by a cited result; in (a) the deduction of $[S_3,S_3]$ via the index. Incomplete: reading off the answer from the relations (``$x$ has order 2 and $y$ dies, so $\Z/2$'') without the linear algebra; in (b) not separating the parity cases.}
+\setpart{29}{remark}{The group in (d) is not commutative although its abelianization is $\Z$: the assignment $x\mapsto x$, $y\mapsto y\in S_3$ kills $x^2y^{-3}$ (as $x^2=e=y^3$ in $S_3$), so by the argument of Problem 24(c) it induces a homomorphism $G\to S_3$ whose image contains $x,y$, which do not commute; hence $\bar x\bar y\ne\bar y\bar x$ in $G$ (derived here). The abelianization only sees exponent sums.}

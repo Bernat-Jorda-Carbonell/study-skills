@@ -1,0 +1,97 @@
+% Problem statements shared by solutions.tex and sheet.tex.
+% Conventions: A is an abelian group; H_n(X) means H_n(X;Z).
+
+\newcommand{\ProbLinearization}{\leavevmode
+\begin{enumerate}
+\item Let $M$ be a set and $B$ an abelian group. Show that every map of sets $f\colon M\to B$ extends uniquely to a group homomorphism $\tilde f\colon \Z[M]\to B$ with $\tilde f(x)=f(x)$ for all $x\in M$ (where $x\in M$ is identified with the function that is $1$ at $x$ and $0$ elsewhere).
+\item Let $(C^j)_{j\in J}$ be a family of chain complexes. Show that the levelwise direct sum $\bigoplus_j C^j$ (with levelwise differential) is a chain complex, and that the inclusions $C^j\to\bigoplus_j C^j$ induce an isomorphism $\bigoplus_j H_n(C^j)\to H_n\bigl(\bigoplus_j C^j\bigr)$ for every $n$.
+\item Show that an isomorphism of chain complexes induces isomorphisms on all homology groups.
+\end{enumerate}}
+
+\newcommand{\ProbChainComputation}{\leavevmode
+\begin{enumerate}
+\item For $R\in\{\Z,\ \Z/2,\ \Q\}$ let $C$ be the chain complex with $C_n=R$ for all $n\ge 0$ and differential
+\[\partial_n=\begin{cases}\text{multiplication by }2 & n \text{ odd}\\ 0 & n\text{ even}\end{cases}\qquad(n\ge 1)\]
+Compute $H_n(C)$ for all $n\ge 0$, for each of the three choices of $R$.
+\item Let $k$ be a field and let $C$ be a chain complex of finite-dimensional $k$-vector spaces with $C_n=0$ for $n>N$. Show
+\[\sum_{n\ge 0}(-1)^n\dim_k C_n=\sum_{n\ge 0}(-1)^n\dim_k H_n(C).\]
+\end{enumerate}}
+
+\newcommand{\ProbRelativeHZero}{%
+Let $(X,X')$ be a pair of spaces and $A$ an abelian group. Write $S\subseteq\pi_0(X)$ for the set of path components of $X$ that meet $X'$.
+\begin{enumerate}
+\item Show that the composite $A[\pi_0(X)]\xrightarrow{\ \psi_X\ }H_0(X;A)\to H_0(X,X';A)$ is surjective with kernel $A[S]$, so that $H_0(X,X';A)\cong A[\pi_0(X)\setminus S]$.
+\item Deduce that for $A\neq 0$: $H_0(X,X';A)=0$ if and only if $X'$ meets every path component of $X$.
+\end{enumerate}}
+
+\newcommand{\ProbRQ}{%
+Consider $\Q\subset\R$ with the subspace topology. Show that $H_1(\R,\Q)$ is a free abelian group and find a basis. Describe explicit relative $1$-cycles representing your basis elements.}
+
+\newcommand{\ProbFiveLemma}{%
+Let
+\[\begin{tikzcd}[column sep=small,ampersand replacement=\&]
+A_1 \ar[r,"\alpha_1"]\ar[d,"f_1"'] \& A_2\ar[r,"\alpha_2"]\ar[d,"f_2"'] \& A_3\ar[r,"\alpha_3"]\ar[d,"f_3"'] \& A_4\ar[r,"\alpha_4"]\ar[d,"f_4"'] \& A_5\ar[d,"f_5"]\\
+B_1 \ar[r,"\beta_1"'] \& B_2\ar[r,"\beta_2"'] \& B_3\ar[r,"\beta_3"'] \& B_4\ar[r,"\beta_4"'] \& B_5
+\end{tikzcd}\]
+be a commutative diagram of abelian groups with exact rows.
+\begin{enumerate}
+\item Show: if $f_2,f_4$ are injective and $f_1$ is surjective, then $f_3$ is injective.
+\item Show: if $f_2,f_4$ are surjective and $f_5$ is injective, then $f_3$ is surjective.
+\item Give an example of such a diagram, with all groups equal to $\Z$ or $0$, in which $f_1,f_2,f_4,f_5$ are all zero but $f_3$ is nonzero.
+\end{enumerate}}
+
+\newcommand{\ProbRetract}{%
+Let $X'\subseteq X$ be a retract: there is a continuous $r\colon X\to X'$ with $r\circ i=\id_{X'}$, where $i\colon X'\to X$ is the inclusion. Let $A$ be an abelian group.
+\begin{enumerate}
+\item Show that $i_*\colon H_n(X';A)\to H_n(X;A)$ is injective and $r_*$ is surjective for all $n$.
+\item Show that $H_n(X;A)\cong H_n(X';A)\oplus H_n(X,X';A)$ for all $n$.
+\item Deduce that for $m\ge 1$ there is no retraction $D^m\to S^{m-1}=\partial D^m$.
+\end{enumerate}}
+
+\newcommand{\ProbHurewicz}{%
+You may use the following facts from the theory of the fundamental group: $\pi_1(S^1\vee S^1)$ is free on two generators $a,b$; $\pi_1(S^1\times S^1)\cong\Z^2$; the Klein bottle $K$ has $\pi_1(K)\cong\langle a,b\mid abab^{-1}\rangle$.
+\begin{enumerate}
+\item Compute $H_1(S^1\vee S^1)$, $H_1(S^1\times S^1)$ and $H_1(K)$.
+\item Let $X$ be path connected with $\pi_1(X,x_0)$ perfect, i.e.\ equal to its own commutator subgroup. Show $H_1(X)=0$.
+\item Give a loop $f$ in $S^1\vee S^1$ that is not null-homotopic (as a based loop) but whose associated $1$-cycle $f\circ\iota$ is a boundary. Justify both claims.
+\end{enumerate}}
+
+\newcommand{\ProbBrouwerDimension}{\leavevmode
+\begin{enumerate}
+\item (Brouwer) Show that every continuous map $f\colon D^m\to D^m$ ($m\ge 1$) has a fixed point.
+\item Let $m\ge1$, $U\subseteq\R^m$ open and $x\in U$. Show that for every abelian group $A$ and $k\ge 0$ one has $H_k(U,U\setminus\{x\};A)\cong A$ if $k=m$ and $H_k(U,U\setminus\{x\};A)=0$ if $k\ne m$.
+\item Deduce: if nonempty open subsets $U\subseteq\R^m$ and $V\subseteq\R^n$ are homeomorphic, then $m=n$.
+\end{enumerate}}
+
+\newcommand{\ProbTriple}{%
+Let $X''\subseteq X'\subseteq X$ be spaces and $A$ an abelian group.
+\begin{enumerate}
+\item Show that there is a long exact sequence
+\begin{multline*}\cdots\to H_n(X',X'';A)\to H_n(X,X'';A)\to H_n(X,X';A)\xrightarrow{\ \delta\ }H_{n-1}(X',X'';A)\to\cdots\\
+\cdots\to H_0(X,X'';A)\to H_0(X,X';A)\to 0,\end{multline*}
+where the unlabelled maps are induced by the inclusions of pairs.
+\item Show that $\delta$ equals the composite $H_n(X,X';A)\xrightarrow{\delta'}H_{n-1}(X';A)\to H_{n-1}(X',X'';A)$, where $\delta'$ is the connecting homomorphism of the pair $(X,X')$ and the second map is induced by the inclusion of pairs $(X',\emptyset)\to(X',X'')$.
+\end{enumerate}}
+
+\newcommand{\ProbMV}{\leavevmode
+\begin{enumerate}
+\item Let $m,n\ge 1$. Compute $H_k(S^m\vee S^n;A)$ for all $k\ge 0$. (Here $S^m\vee S^n$ is the wedge: the quotient of $S^m\sqcup S^n$ identifying one chosen point of each sphere.)
+\item Compute $H_k(S^1\times S^1)$ (integer coefficients) for all $k\ge0$ using the open cover $U=S^1\times(S^1\setminus\{1\})$, $V=S^1\times(S^1\setminus\{-1\})$, where $S^1\subset\C$.
+\end{enumerate}}
+
+\newcommand{\ProbDegree}{%
+Let $n\ge 1$ and $f\colon S^n\to S^n$ continuous.
+\begin{enumerate}
+\item If $f$ is not surjective, then $\deg f=0$.
+\item If $\deg f=0$, then there exist $x,y\in S^n$ with $f(x)=x$ and $f(y)=-y$.
+\item Let $F\colon D^n\to\R^n$ be a continuous vector field with $F(x)\neq 0$ for all $x\in D^n$. Show that there is a point of $\partial D^n=S^{n-1}$ where $F$ points radially outward (i.e.\ $F(x)=\lambda x$ with $\lambda>0$) and a point where it points radially inward.
+\item For every $n\ge 1$ construct a \emph{surjective} map $S^n\to S^n$ of degree $0$.
+\end{enumerate}}
+
+\newcommand{\ProbChainHomotopy}{\leavevmode
+\begin{enumerate}
+\item Show that ``chain homotopic'' is an equivalence relation on the set of chain maps $C\to D$.
+\item Call a chain map $f\colon C\to D$ a \emph{chain homotopy equivalence} if there is a chain map $g\colon D\to C$ with $g\circ f$ chain homotopic to $\id_C$ and $f\circ g$ chain homotopic to $\id_D$. Show that a chain homotopy equivalence induces isomorphisms on all homology groups.
+\item Let $C=C(\ast;A)$ be the singular chain complex of a point and let $D$ be the chain complex with $D_0=A$ and $D_n=0$ for $n\ge1$. Let $\varepsilon\colon C\to D$ be the identity $A\to A$ in degree $0$ and zero in positive degrees. Show that $\varepsilon$ is a chain homotopy equivalence by writing down explicit maps and verifying the identities.
+\item Show that the simplicial set $\sdelta^1$ has exactly $m+2$ $m$-simplices, and describe them.
+\end{enumerate}}

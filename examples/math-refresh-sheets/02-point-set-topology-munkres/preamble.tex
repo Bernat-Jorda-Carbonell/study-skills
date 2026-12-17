@@ -1,0 +1,57 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{tikz-cd}
+\usepackage[hidelinks]{hyperref}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\setlist[enumerate]{label=(\alph*),leftmargin=*,itemsep=2pt}
+\setlist[itemize]{leftmargin=*,itemsep=1pt,topsep=2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Zp}{\mathbb{Z}_+}
+\newcommand{\Rl}{\mathbb{R}_\ell}
+\newcommand{\RK}{\mathbb{R}_K}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cU}{\mathcal{U}}
+\DeclareMathOperator{\Int}{Int}
+\DeclareMathOperator{\Bd}{Bd}
+\DeclareMathOperator{\id}{id}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\inv}[1]{#1^{-1}}
+
+% --- skill macros ---
+\newcommand{\why}[1]{\ \textsf{\small[#1]}}
+\newcommand{\care}[1]{\par\smallskip\noindent\fbox{\parbox{0.97\linewidth}{\small\textbf{Rigour note.} #1}}\par\smallskip}
+\newcommand{\block}[1]{\par\medskip\noindent\textbf{#1.}\ }
+
+% --- problem storage: \defprob{n}{title}{source}{before-you-start}{statement}{use}{hints}
+\newcommand{\defprob}[7]{%
+  \expandafter\newcommand\csname pT#1\endcsname{#2}%
+  \expandafter\newcommand\csname pS#1\endcsname{#3}%
+  \expandafter\newcommand\csname pB#1\endcsname{#4}%
+  \expandafter\newcommand\csname pP#1\endcsname{#5}%
+  \expandafter\newcommand\csname pU#1\endcsname{#6}%
+  \expandafter\newcommand\csname pH#1\endcsname{#7}}
+\newcommand{\Defs}{\par\smallskip\noindent\textit{Definitions.}}
+\newcommand{\Ress}{\par\smallskip\noindent\textit{Results.}}
+\newcommand{\showprob}[1]{%
+  \par\bigskip\noindent\rule{\linewidth}{0.6pt}\par
+  \phantomsection\addcontentsline{toc}{subsection}{Problem #1: \csname pT#1\endcsname}%
+  \noindent{\large\bfseries Problem #1: \csname pT#1\endcsname}\par
+  \noindent{\small\textit{Source:} \csname pS#1\endcsname}\par
+  \block{Before you start}\csname pB#1\endcsname
+  \block{Problem #1}\csname pP#1\endcsname
+  \block{Use}\csname pU#1\endcsname
+  \block{Hints}\csname pH#1\endcsname\par}
+\newcommand{\partheading}[1]{\clearpage\section*{#1}\addcontentsline{toc}{section}{#1}}

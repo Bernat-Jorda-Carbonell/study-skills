@@ -1,0 +1,75 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+% --- skill macros ---
+\newcommand{\why}[1]{\ \textsf{\small[#1]}}
+\newcommand{\care}[1]{\par\smallskip\noindent\fbox{\parbox{0.97\linewidth}{\small\textbf{Rigour note.} #1}}\par\smallskip}
+\newcommand{\block}[1]{\par\medskip\noindent\textbf{#1.}\ }
+
+% --- notation ---
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\pione}{\pi_1}
+\newcommand{\inv}[1]{\overline{#1}}
+\newcommand{\Xt}{\widetilde{X}}
+\newcommand{\xt}{\widetilde{x}}
+\newcommand{\lift}[1]{\widetilde{#1}}
+\newcommand{\RP}{\mathbb{R}P}
+\newcommand{\ab}{^{\mathrm{ab}}}
+\newcommand{\id}{\mathbb{1}}
+\DeclareMathOperator{\Homeo}{Homeo}
+\newcommand{\prs}[2]{\langle #1 \mid #2\rangle}
+
+% --- problem storage ---
+% \probdef{n}{title}{source}{before}{statement}{use}{hints}
+\makeatletter
+\newcommand{\probdef}[7]{%
+  \expandafter\gdef\csname ptitle@#1\endcsname{#2}%
+  \expandafter\gdef\csname psource@#1\endcsname{#3}%
+  \expandafter\long\expandafter\gdef\csname pbefore@#1\endcsname{#4}%
+  \expandafter\long\expandafter\gdef\csname pstate@#1\endcsname{#5}%
+  \expandafter\long\expandafter\gdef\csname puse@#1\endcsname{#6}%
+  \expandafter\long\expandafter\gdef\csname phints@#1\endcsname{#7}}
+% \soldef{n}{solution}{complete}{remark}
+\newcommand{\soldef}[4]{%
+  \expandafter\long\expandafter\gdef\csname psol@#1\endcsname{#2}%
+  \expandafter\long\expandafter\gdef\csname pcomp@#1\endcsname{#3}%
+  \expandafter\long\expandafter\gdef\csname prem@#1\endcsname{#4}}
+\newcommand{\probhead}[1]{%
+  \subsection*{Problem #1: \csname ptitle@#1\endcsname}%
+  \addcontentsline{toc}{subsection}{#1\quad \csname ptitle@#1\endcsname}%
+  {\small\textit{Source: \csname psource@#1\endcsname}}\par}
+\newcommand{\beforeblock}[1]{%
+  \par\smallskip\noindent\colorbox{black!6}{\parbox{0.975\linewidth}{%
+  \textbf{Before you start.}\par\small \csname pbefore@#1\endcsname}}\par}
+\newcommand{\showsheet}[1]{%
+  \probhead{#1}\beforeblock{#1}%
+  \block{Problem}\csname pstate@#1\endcsname
+  \block{Use}{\small\csname puse@#1\endcsname}
+  \block{Hints}{\small\csname phints@#1\endcsname}
+  \par\bigskip\hrule\par}
+\newcommand{\showsol}[1]{%
+  \probhead{#1}\beforeblock{#1}%
+  \block{Problem}\csname pstate@#1\endcsname
+  \block{Solution}\csname psol@#1\endcsname
+  \block{What counts as complete}\csname pcomp@#1\endcsname
+  \block{Remark}\csname prem@#1\endcsname
+  \par\bigskip\hrule\par}
+\makeatother
+\newcommand{\defs}{\textbf{Definitions.}\ }
+\newcommand{\ress}{\par\textbf{Results.}\ }
+\newcommand{\partheader}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}

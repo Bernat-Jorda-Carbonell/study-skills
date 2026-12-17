@@ -1,0 +1,150 @@
+% ---------- Solution 1 ----------
+\soldef{1}{
+\textbf{(a)} $F$ is a homotopy of paths from $x_0$ to $x_1$, so $f_t(1)=x_1$ for all $t$\why{def.\ homotopy of paths, (1)}. Likewise $g_t(0)=x_1$ for all $t$. Hence $f_t(1)=g_t(0)$ and $f_t\cdot g_t$ is defined for every $t$\why{def.\ product}.
+
+\textbf{(b)} $H(s,t)=F(2s,t)$ for $(s,t)\in[0,\frac12]\times I$ and $H(s,t)=G(2s-1,t)$ for $(s,t)\in[\frac12,1]\times I$\why{def.\ product, $f_t(u)=F(u,t)$}.
+
+\textbf{(c)} On $A=[0,\frac12]\times I$, $H$ is $F\circ(s,t)\mapsto(2s,t)$, continuous\why{compositions}; similarly on $B=[\frac12,1]\times I$. Both sets are closed in $I\times I$ and cover it. On $A\cap B=\{\frac12\}\times I$ the two formulas give $F(1,t)=x_1$ and $G(0,t)=x_1$\why{(a)}, so $H$ is a single well-defined function, and it is continuous\why{pasting lemma}.
+\care{Two separate things are checked at $s=\frac12$: that the two formulas \emph{agree} (otherwise $H$ is not a function at all), and that the pieces are \emph{closed} (the pasting lemma needs closed, or open, pieces; for arbitrary pieces it is false). ``$f_t\cdot g_t$ is clearly a homotopy'' skips both.}
+
+\textbf{(d)} $H(0,t)=F(0,t)=x_0$ and $H(1,t)=G(1,t)=x_2$ for all $t$\why{$F,G$ homotopies of paths}. So $H$ is a homotopy of paths from $f_0\cdot g_0$ to $f_1\cdot g_1$. For loops at $x_0$: if $f_0,f_1\in[f]$ and $g_0,g_1\in[g]$, then $f_0\cdot g_0\simeq f_1\cdot g_1$, so $[f_0\cdot g_0]=[f_1\cdot g_1]$: the class $[f\cdot g]$ does not depend on the chosen representatives\why{def.\ well defined}.
+\care{``Well defined'' is a claim about \emph{all} choices of representatives of \emph{both} factors. Varying both at once is fine here because $H$ moves both simultaneously.}
+
+\textbf{(e)} $K(s,t)=F(s,2t)$ for $t\le\frac12$, $K(s,t)=F'(s,2t-1)$ for $t\ge\frac12$. Both pieces continuous\why{compositions}; on $t=\frac12$: $F(s,1)=f_1(s)=F'(s,0)$, so $K$ is well defined; $I\times[0,\frac12]$, $I\times[\frac12,1]$ closed, so $K$ is continuous\why{pasting lemma}. Endpoints: $K(0,t)\in\{F(0,2t),F'(0,2t-1)\}=\{x_0\}$, same at $s=1$. $K(\cdot,0)=f_0$, $K(\cdot,1)=f_2$.
+}
+{A complete answer gives the explicit $H$, names the two closed pieces, checks agreement on $s=\frac12$ \emph{using} (a), checks both endpoints for all $t$, and states the representative-independence in words. Common gaps: proving only $f_0\cdot g\simeq f_1\cdot g$ (one factor) and not saying why both can move; omitting the agreement check; checking continuity ``in $s$ and in $t$ separately'' (separate continuity does not imply joint continuity).}
+{This is where one checks that the operation is defined on classes at all; associativity, identity and inverses (Problems 2--3) then each need one explicit homotopy of representatives, with its own continuity check.}
+
+% ---------- Solution 2 ----------
+\soldef{2}{
+\textbf{(a)} $\varphi_t(s)=(1-t)\varphi(s)+ts$ is a convex combination of $\varphi(s),s\in I$, hence in $I$\why{convexity of $I$}. $(s,t)\mapsto\varphi_t(s)$ is built from continuous functions by sums and products, so it is continuous, and so is $(s,t)\mapsto f(\varphi_t(s))$\why{compositions}. $\varphi_t(0)=0$, $\varphi_t(1)=1$, so the endpoints $f(0),f(1)$ are fixed. $t=0$ gives $f\varphi$, $t=1$ gives $f$. So $f\varphi\simeq f$.
+\care{The check $\varphi_t(s)\in I$ is needed for $f\circ\varphi_t$ to be defined at all, because $f$ is only defined on $I$.}
+
+\textbf{(b)} $((f\cdot g)\cdot h)(u)=f(4u)$ on $[0,\frac14]$, $g(4u-1)$ on $[\frac14,\frac12]$, $h(2u-1)$ on $[\frac12,1]$. $(f\cdot(g\cdot h))(s)=f(2s)$ on $[0,\frac12]$, $g(4s-2)$ on $[\frac12,\frac34]$, $h(4s-3)$ on $[\frac34,1]$\why{def.\ product, twice}.
+
+\textbf{(c)} $\varphi(s)=s/2$ on $[0,\frac12]$, $s-\frac14$ on $[\frac12,\frac34]$, $2s-1$ on $[\frac34,1]$. At $s=\frac12$ both adjacent formulas give $\frac14$; at $s=\frac34$ both give $\frac12$; so $\varphi$ is continuous\why{pasting lemma}, $\varphi(0)=0$, $\varphi(1)=1$. Each piece maps into the matching piece: $[0,\frac12]\to[0,\frac14]$, $[\frac12,\frac34]\to[\frac14,\frac12]$, $[\frac34,1]\to[\frac12,1]$. Hence on the pieces: $f(4\cdot\frac s2)=f(2s)$; $g(4(s-\frac14)-1)=g(4s-2)$; $h(2(2s-1)-1)=h(4s-3)$. So $f\cdot(g\cdot h)=((f\cdot g)\cdot h)\circ\varphi$.
+\care{Checking that $\varphi$ sends each piece into the matching piece is what allows you to use the right branch of the piecewise formula. At the break points both branches agree, so it does not matter which one is used there.}
+
+\textbf{(d)} $([f][g])[h]=[(f\cdot g)\cdot h]=[f\cdot(g\cdot h)]=[f]([g][h])$\why{(a),(c)}. The expressions $[f][g]$ etc.\ are meaningful only because the product on classes is well defined\why{Problem 1(d)}.
+}
+{Needed: $\varphi_t(s)\in I$; continuity of the homotopy as a function of two variables; endpoints; an explicit $\varphi$ with the continuity and branch checks. Common gap: drawing the graph of $\varphi$ and saying ``reparametrization'' without verifying $f\cdot(g\cdot h)=((f\cdot g)\cdot h)\varphi$ on each piece.}
+{The same lemma handles the identity laws (Problem 3(a),(b)) and makes the $n$-fold products $h\cdot f\cdot\inv h$ unambiguous up to homotopy (used for $\beta_h$).}
+
+% ---------- Solution 3 ----------
+\soldef{3}{
+\textbf{(a)} $\varphi(s)=\min(2s,1)$ is continuous with $\varphi(0)=0,\varphi(1)=1$. For $s\le\frac12$: $f\varphi(s)=f(2s)$; for $s\ge\frac12$: $f\varphi(s)=f(1)=c(2s-1)$. So $f\cdot c=f\varphi\simeq f$\why{Problem 2(a)}.
+
+\textbf{(b)} $\varphi(s)=\max(0,2s-1)$: for $s\le\frac12$, $f\varphi(s)=f(0)=c(2s)$; for $s\ge\frac12$, $f\varphi(s)=f(2s-1)$. So $c\cdot f\simeq f$\why{Problem 2(a)}.
+
+\textbf{(c)} For $s\in[0,\frac12]$, $\min(2s,1-t)\in I$; for $s\in[\frac12,1]$, $\min(2-2s,1-t)\in I$, so $H$ is defined. Each piece is continuous\why{compositions, $\min$ continuous}; at $s=\frac12$ both give $f(\min(1,1-t))=f(1-t)$, so $H$ is continuous\why{pasting lemma}. $t=0$: $H(s,0)=f(2s)$ for $s\le\frac12$ and $f(2-2s)=\inv f(2s-1)$ for $s\ge\frac12$, i.e.\ $f\cdot\inv f$. $t=1$: $H(s,1)=f(0)=x_0$. $s=0$ or $s=1$: the argument is $\min(0,1-t)=0$, so $H=x_0$. Hence $f\cdot\inv f\simeq c_{x_0}$ as paths.
+\care{The homotopy must fix the endpoints for \emph{all} $t$ (a homotopy of paths, not just of maps). Here this is the computation $\min(0,1-t)=0$. Without it you only get a free homotopy, which says nothing in $\pione$.}
+
+\textbf{(d)} Apply (c) to $\inv f$ (a path from $x_1$ to $x_0$, with $\inv{\inv f}=f$): $\inv f\cdot f\simeq c_{x_1}$. For loops at $x_0$: the product of classes is well defined (Problem 1), associative (Problem 2), $[c]$ is a two-sided identity by (a),(b), and $[\inv f]$ is a two-sided inverse of $[f]$ by (c),(d). So $\pione(X,x_0)$ is a group.
+}
+{Needed: explicit $\varphi$'s for both identity laws, the formula for $H$ with continuity (pieces, agreement, closedness), the four boundary checks ($t=0$, $t=1$, $s=0$, $s=1$), and both sides of the inverse law. Common gap: proving only $f\cdot\inv f\simeq c$ and then asserting the other side ``similarly'' without noting that it is (c) applied to $\inv f$.}
+{Problems 1--3 together are Hatcher's Prop.~1.3. They hold for paths, not only loops; that is what Problems 4--5 use.}
+
+% ---------- Solution 4 ----------
+\soldef{4}{
+\textit{Endpoints.} $f_0\cdot g_0$ defined gives $f_0(1)=g_0(0)$; $g_0\simeq g_1$ gives $g_0(0)=g_1(0)=:x_1$ and $g_0(1)=g_1(1)$; $f_1\cdot g_1$ defined gives $f_1(1)=x_1$. Homotopic paths have equal endpoints, so $f_0(0)=f_1(0)=:x_0$. Thus $f_0,f_1$ go from $x_0$ to $x_1$, $\inv{g_0}$ from $g_0(1)$ to $x_1$, and every product in the chain is defined.
+
+\textbf{(a)} $g_0\cdot\inv{g_0}\simeq c_{x_1}$\why{Problem 3(c)}, so $f_0\cdot(g_0\cdot\inv{g_0})\simeq f_0\cdot c_{x_1}$\why{Problem 1, constant homotopy on $f_0$}$\simeq f_0$\why{Problem 3(a)}.
+
+\textbf{(b)} Associativity for paths\why{Problem 2(a),(c)}.
+
+\textbf{(c)} $f_0\cdot g_0\simeq f_1\cdot g_1$ (hypothesis) and $\inv{g_0}\simeq\inv{g_0}$ (constant homotopy) give the claim\why{Problem 1}.
+
+\textbf{(d)} Associativity\why{Problem 2(a),(c)}.
+
+\textbf{(e)} $g_1\simeq g_0$\why{hypothesis, symmetry in Prop.~1.2}, so $g_1\cdot\inv{g_0}\simeq g_0\cdot\inv{g_0}$\why{Problem 1}, then multiply on the left by $f_1$\why{Problem 1}.
+
+\textbf{(f)} As in (a), with $f_1$.
+
+By transitivity\why{Prop.~1.2} $f_0\simeq f_1$.
+}
+{The endpoint bookkeeping, and a named reason for every link. The common shortcut ``cancel $g$ in the fundamental groupoid'' is fine \emph{if} you say which groupoid laws are being used (Problems 1--3 for paths, not loops); a gap is to quote the group axioms of $\pione$, which do not apply because $f_0,g_0$ are not loops.}
+{This is the statement that path classes form a groupoid in which every arrow can be cancelled.}
+
+% ---------- Solution 5 ----------
+\soldef{5}{
+\textbf{(a)} If $f_t$ is a homotopy of loops at $x_1$, then $(h\cdot f_t)\cdot\inv h$ is a homotopy of loops at $x_0$\why{Problem 1 twice, constant homotopies on $h$, $\inv h$}. So $[h\cdot f_0\cdot\inv h]=[h\cdot f_1\cdot\inv h]$.
+
+\textbf{(b)} $\beta_h([f][g])=[h\cdot f\cdot g\cdot\inv h]=[h\cdot f\cdot c\cdot g\cdot\inv h]=[h\cdot f\cdot\inv h\cdot h\cdot g\cdot\inv h]=\beta_h[f]\,\beta_h[g]$\why{Problem 3(b): $c\cdot g\simeq g$; Problem 3(d): $\inv h\cdot h\simeq c_{x_1}$; Problem 1; Problem 2 for brackets}.
+
+\textbf{(c)} $\inv h$ is a path from $x_1$ to $x_0$, so $\beta_{\inv h}:\pione(X,x_0)\to\pione(X,x_1)$ and $\beta_{\inv h}\beta_h[f]=[\inv h\cdot h\cdot f\cdot\inv h\cdot h]=[c\cdot f\cdot c]=[f]$\why{$\inv{\inv h}=h$, Problem 3}. Symmetrically $\beta_h\beta_{\inv h}=\id$. A homomorphism with a two-sided inverse is an isomorphism (Prop.~1.5).
+
+\textbf{(d)} Let $h_t$ be a homotopy $h\simeq h'$. Then $\inv{h_t}$ is a homotopy $\inv h\simeq\inv{h'}$\why{Problem 4, Before block}, and $h_t\cdot f\cdot\inv{h_t}$ is a homotopy of loops at $x_0$\why{Problem 1}. So $\beta_h[f]=\beta_{h'}[f]$ for every $[f]$.
+
+\textbf{(e)} First, $\inv{h\cdot k}=\inv k\cdot\inv h$ exactly: for $s\le\frac12$, $(h\cdot k)(1-s)=k(1-2s)=\inv k(2s)$; for $s\ge\frac12$, $(h\cdot k)(1-s)=h(2-2s)=\inv h(2s-1)$. Then $\beta_h\beta_k[f]=[h\cdot k\cdot f\cdot\inv k\cdot\inv h]=[(h\cdot k)\cdot f\cdot\inv{h\cdot k}]=\beta_{h\cdot k}[f]$\why{Problem 2}.
+\care{Order matters: $\beta_k:\pione(X,x_2)\to\pione(X,x_1)$ comes first. In Lee's convention $\Phi_g=\beta_{\inv g}$ goes the other way, which is why Lee's formula reads $\Phi_{g\cdot h}=\Phi_h\circ\Phi_g$.}
+}
+{Well-definedness (a) must come before (b)--(e). In (b) the insertion of $\inv h\cdot h$ must be justified by Problem 3 and Problem 1 (homotopies of the factors), not by ``cancelling''. Common gap: in (d), forgetting that one also needs $\inv h\simeq\inv{h'}$.}
+{Prop.~1.5 lets one write $\pione(X)$ for path-connected $X$, but the isomorphism depends on $[h]$; Problem 6 says exactly when it does not.}
+
+% ---------- Solution 6 ----------
+\soldef{6}{
+\textbf{(a)} $\beta_{h'}^{-1}=\beta_{\inv{h'}}$\why{Prop.~1.5}, and $\beta_h\beta_{\inv{h'}}=\beta_{h\cdot\inv{h'}}$\why{Problem 5(e)}. With $\gamma=h\cdot\inv{h'}$, a loop at $x_0$: $\beta_\gamma[g]=[\gamma\cdot g\cdot\inv\gamma]=[\gamma][g][\gamma]^{-1}$\why{Problem 3: $[\inv\gamma]=[\gamma]^{-1}$}.
+
+\textbf{(b)} If $\pione(X,x_0)$ is abelian, conjugation is the identity, so $\beta_h\beta_{h'}^{-1}=\id$ and $\beta_h=\beta_{h'}$. For other points $y_0,y_1$: $\pione(X,y_0)\cong\pione(X,x_0)$\why{Prop.~1.5, $X$ path-connected}, so $\pione(X,y_0)$ is abelian and the same argument applies with $y_0$ in place of $x_0$.
+
+\textbf{(c)} Let $\gamma,g$ be loops at $x_0$. Both $\gamma$ and the constant path $c$ go from $x_0$ to $x_0$, so by assumption $\beta_\gamma=\beta_c$. Now $\beta_c=\id$\why{Problem 3(a),(b)} and $\beta_\gamma[g]=[\gamma][g][\gamma]^{-1}$. So $[\gamma][g][\gamma]^{-1}=[g]$, i.e.\ $[\gamma][g]=[g][\gamma]$.
+\care{In (c) the hypothesis is applied with $x_1=x_0$; this is allowed because ``endpoints'' means the pair $(x_0,x_1)$, and nothing requires $x_0\neq x_1$.}
+}
+{(a) with justification; both directions; in (b) the transfer to other basepoints. Common gap: proving only one direction, or using in (c) two different paths between two \emph{different} points, which needs an extra conjugation step.}
+{So for abelian $\pione$ there is a canonical identification of all $\pione(X,x)$; compare $H_1(X)\cong\pione(X)\ab$ (unit 07), which is basepoint-free.}
+
+% ---------- Solution 7 ----------
+\soldef{7}{
+\textbf{(a)} If $F$ is a homotopy of loops $f_0\simeq f_1$ at $x_0$, then $\varphi\circ F$ is continuous\why{compositions} and $\varphi F(0,t)=\varphi F(1,t)=\varphi(x_0)=y_0$. So $\varphi f_0\simeq\varphi f_1$ and $[\varphi f]$ depends only on $[f]$.
+
+\textbf{(b)} For $s\le\frac12$ both $\varphi(f\cdot g)(s)$ and $((\varphi f)\cdot(\varphi g))(s)$ equal $\varphi(f(2s))$; for $s\ge\frac12$ both equal $\varphi(g(2s-1))$. So $\varphi_*([f][g])=[\varphi(f\cdot g)]=[(\varphi f)\cdot(\varphi g)]=\varphi_*[f]\varphi_*[g]$.
+
+\textbf{(c)} $(\varphi\psi)_*[f]=[\varphi\psi f]=\varphi_*[\psi f]=\varphi_*\psi_*[f]$\why{associativity of composition}; $\id_*[f]=[f]$. If $\varphi$ is a homeomorphism with inverse $\psi$ (continuous), then $\varphi_*\psi_*=(\varphi\psi)_*=\id$ and $\psi_*\varphi_*=\id$, so $\varphi_*$ is an isomorphism.
+
+\textbf{(d)} For a loop $g$ at $x_1$: $\varphi_*\beta_h[g]=[\varphi\circ(h\cdot g\cdot\inv h)]=[(\varphi h)\cdot(\varphi g)\cdot(\varphi\inv h)]$\why{(b) for three factors}, and $\varphi\inv h(s)=\varphi(h(1-s))=\inv{\varphi h}(s)$. So this is $\beta_{\varphi h}[\varphi g]=\beta_{\varphi h}\varphi_*[g]$.
+
+\textbf{(e)} $G(s,t)=\Phi(f(s),t)$ is the composite of $(s,t)\mapsto(f(s),t)$ and $\Phi$, so continuous\why{compositions}. $G(0,t)=\varphi_t(x_0)=y_0=G(1,t)$, $G(\cdot,0)=\varphi_0f$, $G(\cdot,1)=\varphi_1f$. So $\varphi_{0*}[f]=\varphi_{1*}[f]$.
+\care{(e) uses that $\Phi$ is continuous on $X\times I$ jointly. A family of maps $\varphi_t$ each continuous in $x$, varying ``continuously'' in some vague sense, is not enough.}
+}
+{All five parts, with (a) before (b). In (d), the identity $\varphi\inv h=\inv{\varphi h}$ must be stated. In (e), the endpoint check uses the basepoint-preserving hypothesis; without it one only gets Lemma 1.19.}
+{(c) is what makes $\pione$ a topological invariant; (d) is used in Problem 15(c) to move surjectivity between basepoints.}
+
+% ---------- Solution 8 ----------
+\soldef{8}{
+\textbf{(a)} $p_{1*}$ and $p_{2*}$ are well-defined homomorphisms\why{Problem 7(a),(b)}; a pair of homomorphisms into $G$ and $K$ is a homomorphism into $G\times K$ (componentwise multiplication).
+
+\textbf{(b)} Given loops $g$ at $x_0$ and $h$ at $y_0$, $f(s)=(g(s),h(s))$ is continuous\why{product topology criterion}, $f(0)=f(1)=(x_0,y_0)$, and $p_1f=g$, $p_2f=h$. So $\Psi[f]=([g],[h])$.
+
+\textbf{(c)} Suppose $\Psi[f]=(1,1)$: $G$ is a homotopy of loops from $p_1f$ to $c_{x_0}$ and $H$ one from $p_2f$ to $c_{y_0}$. Then $F(s,t)=(G(s,t),H(s,t))$ is continuous\why{product topology criterion}, $F(\cdot,0)=(p_1f,p_2f)=f$, $F(\cdot,1)$ is constant at $(x_0,y_0)$, and $F(0,t)=F(1,t)=(x_0,y_0)$. So $[f]=1$. A homomorphism with trivial kernel is injective.
+
+\textbf{(d)} $\Psi$ is an isomorphism, so $\pione(S^1\times S^1)\cong\Z\times\Z$\why{Thm 1.7}. $(1,0)$ is $[s\mapsto(\omega(s),x_0)]$ and $(0,1)$ is $[s\mapsto(x_0,\omega(s))]$. Path-connectedness was not used: the based statement holds for all $X,Y$; Hatcher assumes it only to write $\pione(X)$ without basepoint.
+}
+{(a) must establish the homomorphism property, otherwise the kernel argument in (c) is not available. (b),(c) must cite the product-topology criterion for continuity of $f$ and $F$. Common gap: proving injectivity by ``$f$ is determined by its components'' without producing the homotopy $F$.}
+{This is Ex.~1.1.14: the abstract isomorphism of Prop.~1.12 is the map induced by the projections.}
+
+% ---------- Solution 9 ----------
+\soldef{9}{
+\textbf{(a)} $ri=\id_A$, so $r_*i_*=(ri)_*=\id$\why{functoriality}. If $i_*u=i_*v$ then $u=r_*i_*u=r_*i_*v=v$.
+
+\textbf{(b)} $\pione(S^1\times D^2)\cong\pione(S^1)\times\pione(D^2)\cong\Z\times0$ and $\pione(S^1\times S^1)\cong\Z\times\Z$\why{Problem 8, Thm 1.7, $D^2$ convex}. The loop $\lambda(s)=(z_0,\omega(s))$ corresponds to $(0,1)\neq0$ in $\pione(A)$. In $X$, $K(s,t)=(z_0,(1-t)\omega(s)+t(1,0))$ lies in $S^1\times D^2$\why{$D^2$ convex}, is continuous, and $K(0,t)=K(1,t)=(z_0,(1,0))$: a homotopy of loops from $\lambda$ to the constant loop. So $i_*[\lambda]=1$ and $i_*$ is not injective; by (a) there is no retraction.
+
+\textbf{(c)} Each branch is the composite of a continuous map into $[0,1]\times[-1,1]$ with the quotient map $q$, hence continuous. At $s=\frac12$ the branches give $[1,1]$ and $[0,-1]$, equal because $(0,-1)\sim(1,1)$; so $\gamma$ is continuous\why{pasting lemma}. $\gamma(0)=[0,1]=[1,-1]=\gamma(1)$, so $\gamma$ is a loop, with image $\partial M$. Then $r_1\gamma(s)=[2s,0]$ for $s\le\frac12$ and $[2s-1,0]$ for $s\ge\frac12$, which is $c\cdot c$.
+
+\textbf{(d)} Let $j:C\hookrightarrow M$. Then $r_1j=\id_C$ and $jr_1\simeq\id_M$ via $r_t$\why{given deformation retraction}, so $r_1$ is a homotopy equivalence and $r_{1*}:\pione(M,b)\to\pione(C,[0,0])$ is an isomorphism\why{Prop.~1.18}. Also $r_{1*}i_*[\gamma]=[r_1\gamma]=[c]^2$\why{functoriality, (c)}. Put $u=r_{1*}^{-1}[c]$, a generator of $\pione(M,b)\cong\Z$; then $i_*[\gamma]=u^2$. If $\rho:M\to\partial M$ were a retraction, $\rho i=\id$ gives $[\gamma]=\rho_*i_*[\gamma]=\rho_*(u)^2$, so the generator $[\gamma]$ of $\pione(\partial M)\cong\Z$ would be twice an element. Impossible.
+\care{The basepoint $b=[0,1]$ is not on $C$, so Prop.~1.17 alone (which compares $\pione(C,x)$ and $\pione(M,x)$ at $x\in C$) does not directly give $\pione(M,b)$. Using that $r_1$ is a homotopy equivalence (Prop.~1.18), or a change of basepoint, fixes this. Saying ``$\partial M$ wraps twice around the core, so no retraction'' is the idea, not the proof.}
+}
+{(a) from functoriality. (b): identification of both groups, an explicit based nullhomotopy in $X$ of a loop nontrivial in $A$. (c): continuity of $\gamma$ including the gluing check. (d): the basepoint issue handled, $i_*[\gamma]=u^2$, and the divisibility contradiction. Common gap in (b): the homotopy $(1-t)\omega(s)$ shrinks to the centre and moves the basepoint, so it is not a homotopy of loops.}
+{Retraction arguments are the standard way to show a subspace is ``essential''; Problem 13 (Brouwer) is the same argument for $S^1\subset D^2$.}
+
+% ---------- Solution 10 ----------
+\soldef{10}{
+\textbf{(a)} $h(t)=F(x_0,t)$ where $F(x,t)=f_t(x)$ is continuous on $X\times I$; $t\mapsto(x_0,t)$ is continuous, so $h$ is continuous. $h(0)=f_0(x_0)=x_0$, $h(1)=f_1(x_0)=x_0$.
+
+\textbf{(b)} Lemma 1.19 with $Y=X$, $\varphi_t=f_t$: $\varphi_{0*}=\beta_h\varphi_{1*}$ as maps $\pione(X,x_0)\to\pione(X,x_0)$. Both $\varphi_0,\varphi_1$ are $\id_X$, so both induced maps are $\id$\why{functoriality}, and $\beta_h=\id$: $[g]=[h\cdot g\cdot\inv h]=[h][g][h]^{-1}$ for every loop $g$ at $x_0$.
+
+\textbf{(c)} Multiply on the right by $[h]$: $[g][h]=[h][g]$ for all $[g]$, so $[h]\in Z(\pione(X,x_0))$.
+
+\textbf{(d)} $f_t(z)=e^{2\pi it}z$ is continuous in $(z,t)$, $f_0=f_1=\id$, and $h(t)=e^{2\pi it}=\omega(t)$. $[\omega]$ generates $\pione(S^1)\cong\Z$; central, as it must be in an abelian group.
+}
+{Continuity of $h$ from joint continuity of $F$; the precise form of Lemma 1.19 including the direction of $\beta_h$; the conclusion for \emph{all} $[g]$. Common gap: writing ``$f_t$ fixes the basepoint, so ...'': it does not; $h$ is a nontrivial loop in general, which is the point.}
+{Applied to a topological group with $f_t(x)=\gamma(t)x$ for a loop $\gamma$ at $1$, this shows every element is central, i.e.\ $\pione$ of a topological group is abelian (Lee (2nd ed.) Problem 7-5).}

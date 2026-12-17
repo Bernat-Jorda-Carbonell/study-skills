@@ -1,0 +1,146 @@
+% ============================ PART E (first half): quotient maps (Problems 21-25)
+
+% Source: Munkres Ex. 22.1 ("Check the details of Example 3", §22) + Lee Exercise 3.8
+% (quotient topology is a topology). Lee's quotient map = surjective continuous map with the
+% quotient topology on the target, which is Munkres' definition; no translation of conventions needed.
+% Step (b) uniqueness: Munkres §22 asserts it in the definition of the quotient topology; proof derived here.
+% Step (d): derived here.
+\defprob{21}{The quotient topology, and a three-point quotient of $\R$}{Munkres, Ex.\ 22.1 (details of §22 Example 3) together with Lee, Exercise 3.8 (translated: Lee's definition of quotient map agrees with Munkres'). Step (d) \emph{derived here}.}
+{\Defs
+\begin{itemize}
+\DtopR
+\DstdRR
+\DhausR
+\Dquot
+\end{itemize}
+\Ress
+\begin{itemize}
+\RsetR
+\item \textbf{Two facts about $\R$} (standard, from the definition of the standard topology). A set $U\subseteq\R$ is \emph{not} open as soon as some point $x\in U$ lies in no open interval $(c,d)\subseteq U$. Open rays $(0,\infty)$, $(-\infty,0)$ and their union are open (each is a union of open intervals).
+\end{itemize}}
+{Goal: the quotient topology is a topology, it is the only one making $p$ a quotient map, and one concrete example.
+\begin{enumerate}
+\item Let $X$ be a space, $A$ a set, $p\colon X\to A$ surjective, and $\cT=\{U\subseteq A: p^{-1}(U)\text{ open in }X\}$. Check the three axioms of a topology for $\cT$.
+\item Show $p\colon X\to(A,\cT)$ is a quotient map. Then let $\cT'$ be \emph{any} topology on $A$ for which $p$ is a quotient map, and show $\cT'=\cT$.
+\item (Munkres §22, Example 3.) Let $A=\{a,b,c\}$ and $p\colon\R\to A$, $p(x)=a$ for $x>0$, $p(x)=b$ for $x<0$, $p(0)=c$. For each of the $8$ subsets $U\subseteq A$ write down $p^{-1}(U)$ and decide whether it is open in $\R$. List the quotient topology.
+\item Show that $A$ with this topology is not Hausdorff.
+\end{enumerate}}
+{(a): set identities (preimages commute with unions and intersections; $p^{-1}(\emptyset)=\emptyset$, $p^{-1}(A)=X$); axioms of the topology of $X$. (b): definition of quotient map; surjectivity is a hypothesis. (c): the two facts about $\R$. (d): definition of Hausdorff.}
+{(a) $p^{-1}(\bigcup U_\alpha)=\bigcup p^{-1}(U_\alpha)$; do the same for finite intersections. (b) For uniqueness, write ``$U\in\cT'$ $\Leftrightarrow$ \dots $\Leftrightarrow U\in\cT$''. (c) Only the sets whose preimage contains $0$ need a second look: is there an interval around $0$ inside the preimage? (d) Which open sets contain $c$?}
+
+% Source: Lee Lemma 3.16 (stated, proof = Lee Exercise 3.9) and Lee Lemma 3.19, translated into
+% Munkres' setting; these are exactly the unnumbered statements of Munkres §22 (text after the
+% definition of quotient map). Step (a): equivalences in Munkres' definition of saturated / Lee's remark.
+\defprob{22}{Saturated sets and the criteria for quotient maps}{Lee, Lemma 3.16 (proof left as Lee Exercise 3.9) and Lemma 3.19, translated into Munkres' conventions; they are the unnumbered criteria in Munkres §22 (text after the definition of quotient map).}
+{\Defs
+\begin{itemize}
+\DquotR
+\Dsat
+\DopenmapR
+\DclosedR
+\DcontR
+\end{itemize}
+\Ress
+\begin{itemize}
+\RsetR
+\end{itemize}}
+{Let $p\colon X\to Y$ be a \emph{surjective} map of spaces. Goal (Munkres §22, text): (i) $p$ is a quotient map iff [$A\subseteq Y$ closed $\Leftrightarrow p^{-1}(A)$ closed]; (ii) $p$ is a quotient map iff $p$ is continuous and maps saturated open sets to open sets, iff $p$ is continuous and maps saturated closed sets to closed sets; (iii) a continuous surjective open map, or a continuous surjective closed map, is a quotient map.
+\begin{enumerate}
+\item For $C\subseteq X$ show that the following are equivalent: (1) $C$ contains every fibre $p^{-1}(\{y\})$ it intersects; (2) $C=p^{-1}(p(C))$; (3) $C=p^{-1}(V)$ for some $V\subseteq Y$.
+\item Prove (i).
+\item Assume $p$ is a quotient map. Show $p$ is continuous and that $p(W)$ is open for every saturated open $W\subseteq X$.
+\item Conversely assume $p$ is continuous and $p(W)$ is open for every saturated open $W$. Let $U\subseteq Y$ with $p^{-1}(U)$ open. Show $U$ is open, and conclude $p$ is a quotient map.
+\item State and prove the closed-set version of (c)--(d), using (b).
+\item Prove (iii).
+\end{enumerate}}
+{(a): definitions of fibre and saturated; $C\subseteq p^{-1}(p(C))$ (set identities). (b): $p^{-1}(Y-A)=X-p^{-1}(A)$ (set identities); definition of closed. (c): definition of quotient map; (a). (d): (a)(3)$\Rightarrow$(1); $p(p^{-1}(U))=U$ because $p$ is surjective (set identities). (e): (b) and the same argument as (c)--(d). (f): (d), (e).}
+{(a) For (1)$\Rightarrow$(2): if $x\in p^{-1}(p(C))$, then $p(x)=p(c)$ for some $c\in C$; which fibre does $C$ meet? (b) Pass to complements in both $Y$ and $X$. (c) Apply ``$U$ open $\Leftarrow p^{-1}(U)$ open'' to $U=p(W)$. (d) Take $W=p^{-1}(U)$; what is $p(W)$? (e) Replace ``open'' by ``closed'' and ``quotient'' by the formulation in (i). (f) An open map sends \emph{every} open set to an open set.}
+
+% Source: Munkres Ex. 22.2 (a), (b) (verbatim) and, for (c), the statement in Munkres §22 text
+% ("the composite of two quotient maps is a quotient map") = Lee Lemma 3.20 (proof derived here).
+\defprob{23}{Sections, retractions, composites}{Munkres, Ex.\ 22.2(a),(b); step (c) is the composite statement in Munkres §22 (text) = Lee, Lemma 3.20.}
+{\Defs
+\begin{itemize}
+\DquotR
+\Dretr
+\DcontR
+\DsubspaceR
+\end{itemize}
+\Ress
+\begin{itemize}
+\RsetR
+\item \textbf{Preimage of a composite; identity} (standard). $(g\circ f)^{-1}(U)=f^{-1}(g^{-1}(U))$; $\id^{-1}(U)=U$. If $p\circ f=\id_Y$ then $p$ is surjective (every $y$ equals $p(f(y))$).
+\RthmoneeighttwoR
+\end{itemize}}
+{Goal: three common ways to recognise a quotient map.
+\begin{enumerate}
+\item Let $p\colon X\to Y$ be continuous, and suppose there is a continuous $f\colon Y\to X$ with $p\circ f=\id_Y$. Show $p$ is surjective, and that $U\subseteq Y$ is open whenever $p^{-1}(U)$ is open. Conclude $p$ is a quotient map.
+\item Let $r\colon X\to A$ be a retraction. Show $r$ is a quotient map.
+\item Let $p\colon X\to Y$ and $q\colon Y\to Z$ be quotient maps. Show $q\circ p\colon X\to Z$ is a quotient map.
+\end{enumerate}}
+{(a): preimage of a composite, identity, continuity of $f$, definition of quotient map. (b): Theorem 18.2(b) (inclusion $j\colon A\to X$ continuous); definition of retraction; (a). (c): definition of quotient map applied twice; preimage of a composite; composite of surjections is surjective.}
+{(a) Compute $f^{-1}(p^{-1}(U))$ in two ways. (b) Find $f$ in (a): what map $A\to X$ composes with $r$ to give $\id_A$? (c) Write ``$U$ open in $Z$ $\Leftrightarrow$ \dots{} $\Leftrightarrow$ \dots{}'' with two equivalences, one per quotient map.}
+
+% Source: Lee Problem 3-6 (two factors), Lee Problem 3-1 (open-map half, two factors), and the
+% remark in Munkres §22 text that a product of two open quotient maps is open, hence quotient.
+% Translated into Munkres' notation; nonemptiness of Y added (Lee leaves it implicit).
+\defprob{24}{Projections and products of open quotient maps}{Lee, Problem 3-6 (for two factors; nonemptiness of $Y$ made explicit) and Problem 3-1 (open-map part, two factors), translated into Munkres' notation; step (c) is the remark in Munkres §22 (text) on products of open quotient maps.}
+{\Defs
+\begin{itemize}
+\DprodXYR
+\DopenmapR
+\DprodmapR
+\DquotR
+\end{itemize}
+\Ress
+\begin{itemize}
+\RsetR
+\RlemmaonethreeoneR
+\RthmoneeightfourR
+\RquotcritR
+\item \textbf{Projections are open maps} (Munkres Ex.\ 16.4): $\pi_1,\pi_2$ are open maps (proved in Problem 6).
+\item \textbf{Products of continuous maps} (Munkres Ex.\ 18.10): if $f,g$ are continuous then $f\times g$ is continuous (proved in Problem 16).
+\end{itemize}}
+{Goal: projections, and products of continuous open surjections, are quotient maps.
+\begin{enumerate}
+\item Let $Y\neq\emptyset$. Show $\pi_1\colon X\times Y\to X$ is a quotient map. Where is $Y\ne\emptyset$ used?
+\item Let $p\colon X\to Y$ and $q\colon X'\to Y'$ be open maps. Show $(p\times q)(U\times V)=p(U)\times q(V)$ for all $U\subseteq X$, $V\subseteq X'$, and conclude that $p\times q\colon X\times X'\to Y\times Y'$ is an open map.
+\item Let $p,q$ be continuous, open and surjective. Show $p\times q$ is a quotient map.
+\end{enumerate}}
+{(a): Theorem 18.4 (continuity of $\pi_1$), Problem 6 (open), criterion (iii) of Problem 22. (b): both inclusions by elements; Lemma 13.1 for the product basis; images commute with unions (set identities). (c): Problem 16, (b), criterion (iii) of Problem 22.}
+{(a) Surjectivity: given $x$, you must \emph{produce} a point $(x,y)$. (b) For ``$\supseteq$'': a point of $p(U)\times q(V)$ is $(p(u),q(v))$. Then write an open $W$ as $\bigcup(U_\alpha\times V_\alpha)$. (c) Surjectivity of $p\times q$ from that of $p$ and $q$; then quote.}
+
+% Source: Munkres Ex. 22.3 (verbatim). Scaffold (a)-(d) and the choice of U, C, s derived here
+% (C is the hyperbola of Munkres §22 Example 2).
+\defprob{25}{A quotient map that is neither open nor closed}{Munkres, Ex.\ 22.3. Choice of the sets in (b), (c) and the section in (d) \emph{derived here} (the hyperbola is from Munkres §22, Example 2).}
+{\Defs
+\begin{itemize}
+\DbasisR
+\DstdRR
+\DprodXYR
+\DsubspaceR
+\DclosedR
+\DclosureR
+\DopenmapR
+\DquotR
+\end{itemize}
+\Ress
+\begin{itemize}
+\RthmoneeighttwoR
+\RthmoneeightfourR
+\RthmoneeightoneR
+\RthmoneseventwoR
+\RthmonesevenfiveR
+\Rarith
+\item \textbf{Sections give quotient maps} (Munkres Ex.\ 22.2(a)): if $p\colon X\to Y$ is continuous and there is a continuous $f\colon Y\to X$ with $p\circ f=\id_Y$, then $p$ is a quotient map (proved in Problem 23(a)).
+\item \textbf{Facts about $\R$} (standard). Open intervals and products of open intervals are open in $\R$, $\R^2$; the identity of $\R$ is continuous; $\R-\{1\}=(-\infty,1)\cup(1,\infty)$ is open, so $\{1\}$ is closed.
+\end{itemize}}
+{Let $A=\{(x,y)\in\R^2: x\ge0\text{ or }y=0\}$ (subspace of $\R^2$) and $q=\pi_1|_A\colon A\to\R$, $q(x,y)=x$. Goal: $q$ is a quotient map but neither open nor closed.
+\begin{enumerate}
+\item Show $q$ is continuous and surjective.
+\item Let $U=A\cap\bigl((-1,1)\times(0,1)\bigr)$. Show $U$ is open in $A$, compute $U$ and $q(U)$, and show $q(U)$ is not open. So $q$ is not an open map.
+\item Let $F(x,y)=xy$ and $C=A\cap F^{-1}(\{1\})$. Show $C$ is closed in $A$, compute $C$ and $q(C)$, and show $q(C)$ is not closed in $\R$. So $q$ is not a closed map.
+\item Let $s\colon\R\to A$, $s(x)=(x,0)$. Show $s$ is well defined and continuous as a map into $A$, and $q\circ s=\id_\R$. Conclude $q$ is a quotient map.
+\end{enumerate}}
+{(a): Theorem 18.4 ($\pi_1$ continuous), Theorem 18.2(d). (b): Theorem 17.5(b) (to see $[0,1)$ is not open: every interval around $0$ meets the complement, i.e.\ $0$ is in the closure of $(-\infty,0)$); definition of subspace topology; facts about $\R$. (c): Lemma 21.4/Theorem 21.5 and Theorem 18.4 for $F$; Theorem 18.1(3); Theorem 17.2; Theorem 17.5. (d): Theorem 18.4, Theorem 18.2(a),(e); Problem 23(a).}
+{(a) For surjectivity, which point of $A$ lies over $x$? (b) In $U$, $y>0$, so which condition defining $A$ must hold? (c) $F=\pi_1\cdot\pi_2$; if $xy=1$ then $y\neq0$ and $x\ne0$. Is $0$ in the closure of $q(C)$? (d) Check $s(x)\in A$ first; then continuity into $\R^2$, then restrict the range.}

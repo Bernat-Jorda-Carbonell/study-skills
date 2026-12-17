@@ -1,0 +1,49 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{tikz-cd}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlist[enumerate]{label=(\alph*),leftmargin=*,itemsep=1pt,topsep=2pt}
+\setlist[itemize]{leftmargin=*,itemsep=1pt,topsep=2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\emergencystretch=2em
+
+\theoremstyle{definition}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Bb}{\bar B}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\Int}{\mathrm{Int}\,}
+\newcommand{\sm}{\smallsetminus}
+\newcommand{\Pn}{\mathbb{P}}
+\newcommand{\cls}[1]{[#1]}
+
+\newcommand{\why}[1]{\ \textsf{\small[#1]}}
+\newcommand{\care}[1]{\par\smallskip\noindent\fbox{\parbox{0.97\linewidth}{\small\textbf{Rigour note.} #1}}\par\smallskip}
+\newcommand{\block}[1]{\par\medskip\noindent\textbf{#1.}\ }
+\newcommand{\Defs}{\par\noindent\textit{Definitions.}}
+\newcommand{\Ress}{\par\noindent\textit{Results.}}
+
+% storage for problem parts: \setP{n}{field}{content}, \getP{n}{field}
+\makeatletter
+\newcommand{\setP}[3]{\expandafter\gdef\csname P@#1@#2\endcsname{#3}}
+\newcommand{\getP}[2]{\csname P@#1@#2\endcsname}
+\makeatother
+
+\newcommand{\showP}[1]{%
+  \section*{Problem #1: \getP{#1}{title}}%
+  \addcontentsline{toc}{subsection}{Problem #1: \getP{#1}{title}}%
+  \noindent{\small\textit{Source:} \getP{#1}{source}}%
+  \block{Before you start}\getP{#1}{before}%
+  \block{Problem #1}\getP{#1}{statement}%
+  \block{Use}\getP{#1}{use}%
+  \block{Hints}\getP{#1}{hints}\par}

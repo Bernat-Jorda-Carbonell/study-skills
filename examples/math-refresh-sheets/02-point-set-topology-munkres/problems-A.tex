@@ -1,0 +1,99 @@
+% ============================ PART A: topologies and bases (Problems 1-4)
+
+% Source: Munkres Ex. 13.1 (verbatim, Munkres conventions).
+\defprob{1}{Open = locally open}{Munkres, Ex.\ 13.1.}
+{\Defs
+\begin{itemize}
+\Dtop
+\Dnbhd
+\end{itemize}
+\Ress
+\begin{itemize}
+\item No theorem is needed: only axioms (1) and (2) of a topology. Note that axiom (2) allows a union over \emph{any} index set, including an uncountable one and the empty one (the empty union is $\emptyset$).
+\end{itemize}}
+{Let $X$ be a topological space and $A\subseteq X$. Goal: $A$ is open if and only if every point of $A$ has a neighbourhood contained in $A$.
+\begin{enumerate}
+\item Assume: for each $x\in A$ there is an open $U$ with $x\in U\subseteq A$. For each $x\in A$ fix one such set and call it $U_x$. Show $\bigcup_{x\in A}U_x\subseteq A$.
+\item Show $A\subseteq\bigcup_{x\in A}U_x$, and conclude $A=\bigcup_{x\in A}U_x$.
+\item Conclude that $A$ is open. Check separately that nothing goes wrong when $A=\emptyset$.
+\item Prove the converse: if $A$ is open, every $x\in A$ has a neighbourhood contained in $A$.
+\end{enumerate}}
+{(a), (b): only the definition of union. (c): axiom (2) of a topology; for $A=\emptyset$ axiom (1) or the empty union. (d): definition of neighbourhood.}
+{(a) An element of the union lies in some $U_x$; where does $U_x$ sit? (b) Given $x\in A$, which $U_y$ contains it? (c) Name the axiom, and name the index set of the union. (d) Try $U=A$.}
+
+% Source: Munkres Ex. 13.3. Translation/specialisation: the second question is answered for X = R
+% (the statement in Munkres is for an arbitrary set X; part (e) records the finite case). derived here: (e).
+\defprob{2}{Checking the axioms: the countable-complement topology}{Munkres, Ex.\ 13.3 (the collection $\cT_c$ is Munkres' §12 Example 4). The second question is done for $X=\R$; part (e) is \emph{derived here}.}
+{\Defs
+\begin{itemize}
+\DtopR
+\item \textbf{$\cT_c$} (Munkres §12, Example 4). For a set $X$, $\cT_c$ is the collection of all $U\subseteq X$ such that $X-U$ is countable or is all of $X$. (``Countable'' = finite or countably infinite.)
+\item \textbf{$\cT_\infty$} (Ex.\ 13.3). $\cT_\infty$ is the collection of all $U\subseteq X$ such that $X-U$ is infinite or empty or all of $X$.
+\end{itemize}
+\Ress
+\begin{itemize}
+\Rset
+\item \textbf{Countable sets} (standard). A subset of a countable set is countable; a finite union of countable sets is countable.
+\end{itemize}}
+{Goal: $\cT_c$ is a topology on any set $X$; $\cT_\infty$ is in general not.
+\begin{enumerate}
+\item Show $\emptyset\in\cT_c$ and $X\in\cT_c$.
+\item Let $\{U_\alpha\}_{\alpha\in J}$ be any family of elements of $\cT_c$. Show $\bigcup_\alpha U_\alpha\in\cT_c$. (Treat separately the case where every $U_\alpha$ is empty.)
+\item Let $U_1,\dots,U_n\in\cT_c$. Show $U_1\cap\dots\cap U_n\in\cT_c$. (Treat separately the case where some $U_i$ is empty.)
+\item Take $X=\R$. Exhibit $U_1,U_2\in\cT_\infty$ with $U_1\cup U_2\notin\cT_\infty$. Conclude $\cT_\infty$ is not a topology on $\R$.
+\item If $X$ is finite, determine $\cT_\infty$ and decide whether it is a topology.
+\end{enumerate}}
+{(a): definition of $\cT_c$. (b): De Morgan from the set identities; ``subset of countable is countable''. (c): De Morgan; ``finite union of countable is countable''. (d), (e): definition of $\cT_\infty$ and of topology.}
+{(a) Compute $X-\emptyset$ and $X-X$. (b) If $U_\beta\ne\emptyset$, then $X-\bigcup U_\alpha\subseteq X-U_\beta$. (c) If all $U_i\neq\emptyset$, write $X-\bigcap U_i$ as a finite union. (d) Remove one point from $\R$ and split what is left into two halves. (e) On a finite set no complement is infinite.}
+
+% Source: Munkres Ex. 13.8 (a), (b) (verbatim). The split of (b) into steps (b)-(d) is the scaffold.
+\defprob{3}{Rational endpoints: same topology, and a different one}{Munkres, Ex.\ 13.8(a),(b).}
+{\Defs
+\begin{itemize}
+\DtopR
+\Dfiner
+\Dbasis
+\DstdR
+\end{itemize}
+\Ress
+\begin{itemize}
+\Rlemmaonethreeone
+\Rlemmaonethreetwo
+\item \textbf{Density of $\Q$} (standard). Between two real numbers $c<d$ there is a rational number $q$ with $c<q<d$.
+\item \textbf{$\sqrt2$ is irrational} (standard).
+\item \textbf{Integer part} (standard). Every $x\in\R$ satisfies $\lfloor x\rfloor\le x<\lfloor x\rfloor+1$ with $\lfloor x\rfloor\in\Z\subseteq\Q$.
+\end{itemize}}
+{Goal: (i) intervals with rational endpoints generate the standard topology of $\R$; (ii) half-open intervals with rational endpoints form a basis that generates a topology \emph{different} from that of $\Rl$.
+\begin{enumerate}
+\item Let $\cB=\{(a,b): a<b,\ a,b\in\Q\}$. Apply Lemma 13.2 to show that $\cB$ is a basis generating the standard topology: check that the elements of $\cB$ are open, and that every open $U\ni x$ contains some element of $\cB$ containing $x$.
+\item Let $\cC=\{[a,b): a<b,\ a,b\in\Q\}$. Check directly the two conditions in the definition of a basis.
+\item Let $\cT_\cC$ be the topology generated by $\cC$ and $\cT_\ell$ that of $\Rl$. Show $\cT_\cC\subseteq\cT_\ell$.
+\item Show $[\sqrt2,3)\in\cT_\ell$ but $[\sqrt2,3)\notin\cT_\cC$. Conclude $\cT_\cC\ne\cT_\ell$ ($\cT_\ell$ is strictly finer).
+\end{enumerate}}
+{(a): Lemma 13.2, definition of the standard topology, density of $\Q$. (b): definition of basis; integer part. (c): Lemma 13.1 for $\cT_\cC$; basis elements of $\Rl$ are open in $\Rl$; axiom (2). (d): definition of the topology generated by a basis; irrationality of $\sqrt2$.}
+{(a) Given $x\in(c,d)\subseteq U$, pick rationals on either side of $x$ inside $(c,d)$. (b) $[a,b)\cap[c,d)=[\max(a,c),\min(b,d))$ when nonempty. (c) Write a $\cT_\cC$-open set as a union of elements of $\cC$. (d) If $\sqrt2\in[a,b)\subseteq[\sqrt2,3)$, what is $a$?}
+
+% Source: Munkres §13 Example 4 (text proof is by picture, Figure 13.4; formal proof deferred to §20).
+% Pool analogue: Lee Exercise 2.16(a) (open cubes vs Euclidean topology on R^n), specialised to n=2.
+% The scaffold (a)-(d) is derived here.
+\defprob{4}{Discs and rectangles generate the same topology}{Munkres §13, Example 4 (the text argues by a picture and postpones the formal proof); same idea as Lee, Exercise 2.16(a) for $n=2$. Steps \emph{derived here}.}
+{\Defs
+\begin{itemize}
+\DfinerR
+\DbasisR
+\item \textbf{Euclidean distance and discs.} For $p=(p_1,p_2)$, $q=(q_1,q_2)$ in $\R^2$, \[d(p,q)=\sqrt{(p_1-q_1)^2+(p_2-q_2)^2}.\] The \emph{circular region} (open disc) is $B(p,r)=\{q: d(p,q)<r\}$, $r>0$. Munkres §13 Examples 1--2: $\cB=\{B(p,r)\}$ and $\cB'=\{(a_1,b_1)\times(a_2,b_2): a_1<b_1,\ a_2<b_2\}$ (open rectangles with sides parallel to the axes) are both bases for topologies on $\R^2$ (take this as given).
+\end{itemize}
+\Ress
+\begin{itemize}
+\Rlemmaonethreethree
+\item \textbf{Facts about $d$} (standard). Triangle inequality $d(u,w)\le d(u,v)+d(v,w)$; and $|p_i-q_i|\le d(p,q)$ for $i=1,2$.
+\end{itemize}}
+{Goal: the topology $\cT$ generated by discs equals the topology $\cT'$ generated by open rectangles.
+\begin{enumerate}
+\item Let $x\in B(p,r)$ and put $s=r-d(x,p)$. Show $s>0$ and $B(x,s)\subseteq B(p,r)$.
+\item With $s$ as in (a), show $x\in(x_1-\tfrac s2,x_1+\tfrac s2)\times(x_2-\tfrac s2,x_2+\tfrac s2)\subseteq B(x,s)$. Conclude with Lemma 13.3 that $\cT'\supseteq\cT$.
+\item Let $x\in R=(a_1,b_1)\times(a_2,b_2)$ and $s=\min(x_1-a_1,\,b_1-x_1,\,x_2-a_2,\,b_2-x_2)$. Show $s>0$ and $B(x,s)\subseteq R$. Conclude $\cT\supseteq\cT'$.
+\item Conclude $\cT=\cT'$. Say in one sentence why you needed Lemma 13.3 in \emph{both} directions.
+\end{enumerate}}
+{(a): triangle inequality. (b): coordinate estimate for $d$; Lemma 13.3 with $\cB$ in the role of ``$\cB$'' and $\cB'$ in the role of ``$\cB'$''. (c): $|q_i-x_i|\le d(q,x)$; Lemma 13.3 with roles swapped. (d): definition of equality of collections.}
+{(a) For $q\in B(x,s)$ estimate $d(q,p)\le d(q,x)+d(x,p)$. (b) For $q$ in the square, $d(q,x)^2<2(s/2)^2$. (c) If $d(q,x)<s$ then $|q_1-x_1|<s\le x_1-a_1$, so $q_1>a_1$; do the other three sides the same way. (d) Lemma 13.3 gives one inclusion per application.}

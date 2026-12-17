@@ -1,0 +1,872 @@
+%% problems.tex -- statements, Before-you-start blocks, Use, Hints for Unit 05.
+%% Primary source: Lee, Introduction to Topological Manifolds, 2nd ed. Pool: Hatcher, Algebraic Topology, Ch. 0.
+%% Provenance of each problem is recorded in a comment above it.
+%% ================= PART A: QUOTIENT MAPS =================
+
+%% ---------- Problem 1 ----------
+% provenance: Lee 2nd ed., Exercise 3.59 (verbatim content), part (e) derived here.
+\setP{1}{title}{Saturated sets}
+\setP{1}{source}{Lee, Exercise 3.59 (parts (a)--(d)); part (e) uses Lee's Example 3.66 map (derived here).}
+\setP{1}{before}{%
+\Defs
+\begin{itemize}
+\item \emph{Image and preimage.} For a map of sets $q\colon X\to Y$, $U\subseteq X$, $V\subseteq Y$: $q(U)=\{q(x):x\in U\}$, $q^{-1}(V)=\{x\in X:q(x)\in V\}$.
+\item \emph{Fiber} (Lee p.~69): a subset of $X$ of the form $q^{-1}(y)=q^{-1}(\{y\})$ for some $y\in Y$.
+\item \emph{Saturated} (Lee p.~69): $U\subseteq X$ is saturated with respect to $q$ if $U=q^{-1}(V)$ for \emph{some} $V\subseteq Y$.
+\item $I=[0,1]$; \emph{the map} $\omega\colon I\to S^1\subseteq\C$, $\omega(s)=e^{2\pi i s}$ (Lee Example 3.66).
+\end{itemize}
+\Ress
+\begin{itemize}
+\item \emph{Standard set facts:} $U\subseteq q^{-1}(q(U))$ always; $q(q^{-1}(V))\subseteq V$, with equality if $q$ is surjective.
+\item \emph{Standard fact about $\exp$:} for real $s,s'$, $e^{2\pi is}=e^{2\pi is'}$ iff $s-s'\in\Z$. Hence for $s,s'\in I$: $\omega(s)=\omega(s')$ iff $s=s'$ or $\{s,s'\}=\{0,1\}$.
+\end{itemize}}
+\setP{1}{statement}{%
+Let $q\colon X\to Y$ be any map of sets and $U\subseteq X$. Goal: the four conditions
+(i) $U$ is saturated; (ii) $U=q^{-1}(q(U))$; (iii) $U$ is a union of fibers; (iv) if $x\in U$ and $q(x')=q(x)$ then $x'\in U$
+are equivalent.
+\begin{enumerate}
+\item Show (i)$\Rightarrow$(iv).
+\item Show (iv)$\Rightarrow$(ii). (Only one inclusion needs work.)
+\item Show (ii)$\Rightarrow$(i), and (ii)$\Leftrightarrow$(iii).
+\item Show that if $U$ is saturated, then so is $X\sm U$, and that if moreover $q$ is surjective then $q(X\sm U)=Y\sm q(U)$.
+\item For $\omega\colon I\to S^1$, list the fibers of $\omega$ and decide which of $[0,\tfrac12)$, $\{0,1\}$, $(0,1)$ are saturated.
+\end{enumerate}}
+\setP{1}{use}{%
+(a)--(c): the definitions of fiber and saturated; the standard set facts. (d): (i) with $V$ replaced by $Y\sm V$; surjectivity for the image statement. (e): the standard $\exp$ fact.}
+\setP{1}{hints}{%
+(a) If $U=q^{-1}(V)$ and $x\in U$, where does $q(x')=q(x)$ lie? (b) For $x'\in q^{-1}(q(U))$ there is $x\in U$ with $q(x')=q(x)$. (c) Take $V=q(U)$; a union of fibers is $\bigcup_{y\in S}q^{-1}(y)=q^{-1}(S)$. (d) $X\sm q^{-1}(V)=q^{-1}(Y\sm V)$; for the image, use (ii) to show $q(X\sm U)\cap q(U)=\emptyset$. (e) Fibers are $\{0,1\}$ and singletons $\{s\}$, $0<s<1$; use criterion (iv).}
+
+%% ---------- Problem 2 ----------
+% provenance: Lee 2nd ed., Exercise 3.61 = proof of Proposition 3.60.
+\setP{2}{title}{Quotient maps via saturated sets}
+\setP{2}{source}{Lee, Exercise 3.61 (prove Proposition 3.60).}
+\setP{2}{before}{%
+\Defs
+\begin{itemize}
+\item \emph{Saturated, fiber} (full statements: Problem 1).
+\item \emph{Quotient topology / quotient map} (Lee p.~65): for a surjective $q\colon X\to Y$ from a space to a set, the quotient topology declares $V\subseteq Y$ open iff $q^{-1}(V)$ is open in $X$. A map $q\colon X\to Y$ of spaces is a \emph{quotient map} if it is surjective and $V\subseteq Y$ is open $\iff$ $q^{-1}(V)$ is open in $X$. Every quotient map is continuous.
+\item \emph{Continuous:} preimages of open sets are open (equivalently, of closed sets are closed).
+\end{itemize}
+\Ress
+\begin{itemize}
+\item \textbf{Lee Exercise 3.59} (Problem 1): $U$ saturated $\iff$ $U=q^{-1}(q(U))$ $\iff$ union of fibers $\iff$ closed under ``$q(x')=q(x)$''; complements of saturated sets are saturated; for surjective $q$ and saturated $U$, $q(X\sm U)=Y\sm q(U)$ (full statement: Problem 1).
+\item \emph{Set fact:} $q(q^{-1}(V))=V$ for surjective $q$ (Problem 1).
+\end{itemize}}
+\setP{2}{statement}{%
+Let $q\colon X\to Y$ be a continuous surjective map. Goal (\textbf{Lee Prop 3.60}): $q$ is a quotient map iff it takes saturated open subsets to open subsets, iff it takes saturated closed subsets to closed subsets.
+\begin{enumerate}
+\item Suppose $q$ is a quotient map and $U\subseteq X$ is saturated and open. Show $q(U)$ is open.
+\item Conversely suppose $q$ takes saturated open sets to open sets. Let $V\subseteq Y$ with $q^{-1}(V)$ open. Show $V$ is open. Conclude $q$ is a quotient map.
+\item Prove the closed-set version: $q$ is a quotient map iff $q$ takes saturated closed subsets to closed subsets. (Translate with complements, using Problem 1(d).)
+\end{enumerate}}
+\setP{2}{use}{%
+(a): Ex 3.59 (ii); definition of quotient map. (b): $q^{-1}(V)$ is saturated by definition; $q(q^{-1}(V))=V$ by surjectivity; continuity for the other implication. (c): Problem 1(d) and the fact that a quotient map also detects closed sets: $K$ closed iff $q^{-1}(K)$ closed (take complements in the definition).}
+\setP{2}{hints}{%
+(a) Write $q^{-1}(q(U))$ and use saturation. (b) The point is that $V=q(q^{-1}(V))$ is the image of a saturated open set. (c) If $C$ is saturated closed then $U=X\sm C$ is saturated open and $q(C)=Y\sm q(U)$.}
+
+%% ---------- Problem 3 ----------
+% provenance: Lee 2nd ed., Exercise 3.63 = proof of Proposition 3.62 (a),(b),(c),(d) [open case].
+\setP{3}{title}{Properties of quotient maps}
+\setP{3}{source}{Lee, Exercise 3.63 (prove Proposition 3.62(a)--(d); part (e) is used later, not proved).}
+\setP{3}{before}{%
+\Defs
+\begin{itemize}
+\item \emph{Quotient map, saturated} (full statements: Problems 2, 1).
+\item \emph{Subspace topology:} for $S\subseteq X$, $W\subseteq S$ is open in $S$ iff $W=S\cap O$ for some open $O\subseteq X$.
+\item \emph{Homeomorphism:} a continuous bijection whose inverse is continuous.
+\end{itemize}
+\Ress
+\begin{itemize}
+\item \textbf{Lee Prop 3.60} (Problem 2): continuous surjection is a quotient map iff saturated open $\mapsto$ open (iff saturated closed $\mapsto$ closed).
+\item \textbf{Lee Cor 3.10}: restricting the domain of a continuous map to a subspace, or restricting its codomain to a subspace containing the image, gives a continuous map.
+\item \emph{Standard:} if $S$ is open in $X$ and $W$ is open in $S$, then $W$ is open in $X$ ($W=S\cap O$).
+\item \textbf{Lee Prop 3.62} is the goal: (a) a composition of quotient maps is a quotient map; (b) an injective quotient map is a homeomorphism; (c) if $q$ is a quotient map, $K\subseteq Y$ is closed iff $q^{-1}(K)$ is closed; (d) if $q\colon X\to Y$ is a quotient map and $U\subseteq X$ is saturated and open (or closed), then $q|_U\colon U\to q(U)$ is a quotient map; (e) a disjoint union of quotient maps $\coprod X_\alpha\to\coprod Y_\alpha$ is a quotient map.
+\end{itemize}}
+\setP{3}{statement}{%
+Prove Lee Prop 3.62(a)--(d), with (d) only for $U$ saturated \emph{open}.
+\begin{enumerate}
+\item Let $p\colon X\to Y$, $q\colon Y\to Z$ be quotient maps. Show $q\circ p$ is surjective, continuous, and that $(q\circ p)^{-1}(V)$ open implies $V$ open.
+\item Let $q\colon X\to Y$ be an injective quotient map. Show it is bijective and that $(q^{-1})^{-1}(U)=q(U)$ is open for every open $U\subseteq X$.
+\item Prove Prop 3.62(c) by taking complements.
+\item Prove Prop 3.62(d): let $U$ be saturated and open, $V\subseteq q(U)$, and suppose $(q|_U)^{-1}(V)$ is open in $U$. Show $(q|_U)^{-1}(V)=q^{-1}(V)$, deduce that $V$ is open in $Y$ and hence in $q(U)$. Also check that $q|_U\colon U\to q(U)$ is continuous and surjective.
+\end{enumerate}}
+\setP{3}{use}{%
+(a): definition of quotient map twice. (b): injectivity gives $q^{-1}(q(U))=U$. (c): $q^{-1}(Y\sm K)=X\sm q^{-1}(K)$. (d): saturation in the form $U=q^{-1}(q(U))$; ``open in an open subspace is open''; Lee Cor 3.10 for continuity.}
+\setP{3}{hints}{%
+(a) $(q\circ p)^{-1}(V)=p^{-1}(q^{-1}(V))$. (b) For injective $q$, the fiber of $q(x)$ is $\{x\}$, so every subset is saturated. (d) $V\subseteq q(U)$ gives $q^{-1}(V)\subseteq q^{-1}(q(U))=U$, so intersecting with $U$ changes nothing.}
+
+%% ---------- Problem 4 ----------
+% provenance: Lee 2nd ed., Problem 3-11; the example is Lee Example 3.66.
+\setP{4}{title}{The saturation hypothesis cannot be dropped}
+\setP{4}{source}{Lee, Problem 3-11; the example uses Lee Example 3.66.}
+\setP{4}{before}{%
+\Defs
+\begin{itemize}
+\item \emph{Saturated, quotient map, subspace topology} (full statements: Problems 1, 2, 3).
+\item $\omega\colon I\to S^1$, $\omega(s)=e^{2\pi is}$ (full statement: Problem 1).
+\end{itemize}
+\Ress
+\begin{itemize}
+\item \textbf{Lee Example 3.66}: $\omega$ is a quotient map. (Proved there directly; Problem 6 gives a second proof.)
+\item \textbf{Lee Prop 3.60} (full statement: Problem 2). \textbf{Lee Prop 3.62(d)} (full statement: Problem 3).
+\item \emph{Standard $\exp$ fact} (full statement: Problem 1): $\omega$ is injective on $[0,1)$.
+\item \emph{Standard:} $S^1\subseteq\R^2$ has the subspace topology, so every open subset of $S^1$ containing $1$ contains $S^1\cap B_\varepsilon(1)$ for some $\varepsilon>0$.
+\end{itemize}}
+\setP{4}{statement}{%
+Lee Prop 3.62(d) restricts a quotient map to a \emph{saturated} open set. Goal: an example of a quotient map $f\colon X\to Y$ and an open $U\subseteq X$ with $f|_U\colon U\to Y$ surjective but not a quotient map. Take $f=\omega$, $U=[0,1)$.
+\begin{enumerate}
+\item Show $U$ is open in $I$, $\omega|_U$ is surjective onto $S^1$, and $U$ is \emph{not} saturated for $\omega$.
+\item Show that $W=[0,\tfrac12)$ is open in $U$ and saturated with respect to $\omega|_U$.
+\item Show $\omega(W)$ is not open in $S^1$: exhibit points of $S^1\sm\omega(W)$ arbitrarily close to $1=\omega(0)$.
+\item Conclude with Prop 3.60.
+\end{enumerate}}
+\setP{4}{use}{%
+(a): subspace topology ($U=I\cap(-1,1)$); Problem 1(e) criterion (iv). (b): $\omega|_U$ injective $\Rightarrow$ every subset of $U$ is saturated for it. (c): $\omega(W)=\{e^{2\pi is}:0\le s<\tfrac12\}$; the standard fact about neighbourhoods of $1$. (d): Prop 3.60.}
+\setP{4}{hints}{%
+(c) $\omega(W)$ lies in the closed upper half plane; the points $e^{-2\pi i\delta}$, $\delta\in(0,\tfrac12)$, lie in the open lower half plane, hence not in $\omega(W)$, and tend to $1$ as $\delta\to0$.}
+
+%% ---------- Problem 5 ----------
+% provenance: Lee 2nd ed., Problem 3-13(b) and the "quotient map with no continuous right inverse" half of 3-13(c).
+\setP{5}{title}{Right inverses, and a quotient map without one}
+\setP{5}{source}{Lee, Problem 3-13(b) and the second half of 3-13(c).}
+\setP{5}{before}{%
+\Defs
+\begin{itemize}
+\item \emph{Quotient map} (full statement: Problem 2). \emph{Right inverse:} $s\colon Y\to X$ with $f\circ s=\Id_Y$.
+\item \emph{Hausdorff:} distinct points have disjoint neighbourhoods. (In Lee a \emph{neighbourhood} of $p$ is an \emph{open} set containing $p$.)
+\end{itemize}
+\Ress
+\begin{itemize}
+\item \textbf{Lee Thm 3.70} (characteristic property): if $q\colon X\to Y$ is a quotient map, a map $g\colon Y\to Z$ is continuous iff $g\circ q$ is continuous.
+\item \textbf{Lee Thm 3.71}: the quotient topology is the only topology on $Y$ for which the characteristic property holds. (Not needed for the steps; for orientation.)
+\item \textbf{Lee Prop 2.38(b)}: in a Hausdorff space limits of sequences are unique. \textbf{Lee Problem 2-15(a)}: continuous maps send convergent sequences to convergent sequences ($p_n\to p\Rightarrow f(p_n)\to f(p)$).
+\item $\omega\colon I\to S^1$ is a quotient map (Lee Ex 3.66), and $\omega(s)=\omega(s')$ iff $s=s'$ or $\{s,s'\}=\{0,1\}$ (full statement: Problem 1).
+\end{itemize}}
+\setP{5}{statement}{%
+\begin{enumerate}
+\item Let $f\colon X\to Y$ be continuous with a continuous right inverse $s$. Show $f$ is surjective and that $f^{-1}(V)$ open implies $V$ open. Conclude $f$ is a quotient map.
+\item Now suppose $s\colon S^1\to I$ is continuous with $\omega\circ s=\Id_{S^1}$. Put $h=s\circ\omega\colon I\to I$. Show $\omega\circ h=\omega$, and deduce $h(t)=t$ for $0<t<1$.
+\item Show $h(0)=0$ and $h(1)=1$, using sequences.
+\item Show $h(0)=h(1)$ and derive a contradiction. Conclude that the quotient map $\omega$ has no continuous right inverse.
+\end{enumerate}}
+\setP{5}{use}{%
+(a): $s^{-1}(f^{-1}(V))=(f\circ s)^{-1}(V)$; continuity of $s$. (b): the description of the fibers of $\omega$. (c): $t_n=\tfrac1n\to0$, $t_n=1-\tfrac1n\to1$; Problem 2-15(a) and Prop 2.38(b) in $I$. (d): $\omega(0)=\omega(1)$.}
+\setP{5}{hints}{%
+(a) Surjectivity: $y=f(s(y))$. (b) $\omega(h(t))=\omega(s(\omega(t)))=\omega(t)$, so $h(t)$ lies in the fiber of $\omega$ through $t$. (c) $h(1/n)=1/n$ for $n\ge2$; take limits. (d) $h(0)=s(\omega(0))$.}
+%% ================= PART B: STANDARD QUOTIENTS =================
+
+%% ---------- Problem 6 ----------
+% provenance: Lee Lemma 4.50 (proof recast as exercise) + Example 4.51 / 3.76.
+\setP{6}{title}{The closed map lemma, and $I/(0\sim1)\cong S^1$}
+\setP{6}{source}{Lee, Lemma 4.50 (the text's proof, recast as steps) and Examples 3.47, 3.76, 4.51.}
+\setP{6}{before}{%
+\Defs
+\begin{itemize}
+\item \emph{Compact:} every open cover has a finite subcover. \emph{Closed map / open map:} images of closed / open sets are closed / open.
+\item \emph{Topological embedding:} an injective continuous map that is a homeomorphism onto its image (with the subspace topology).
+\item \emph{Quotient space by an equivalence relation} (Lee p.~65): $X/{\sim}$ is the set of classes with the quotient topology of the projection $x\mapsto[x]$.
+\item \textbf{Lee Example 3.47}: on $I$, $\sim$ is generated by $0\sim1$: $x\sim y$ iff $x=y$ or $\{x,y\}=\{0,1\}$.
+\item $\omega(s)=e^{2\pi is}$ (full statement: Problem 1).
+\end{itemize}
+\Ress
+\begin{itemize}
+\item \textbf{Lee Prop 4.36}: (a) closed subsets of compact spaces are compact; (b) compact subsets of Hausdorff spaces are closed.
+\item \textbf{Lee Thm 4.32}: continuous images of compact spaces are compact. \textbf{Lee Thm 4.40 (Heine--Borel)}: compact subsets of $\R^n$ are exactly the closed bounded ones.
+\item \textbf{Lee Prop 3.69}: a continuous map that is open or closed is (a) a topological embedding if injective, (b) a quotient map if surjective, (c) a homeomorphism if bijective.
+\item \textbf{Lee Thm 3.73} (passing to the quotient): $q\colon X\to Y$ quotient, $f\colon X\to Z$ continuous and constant on fibers of $q$ $\Rightarrow$ there is a unique continuous $\tilde f\colon Y\to Z$ with $\tilde f\circ q=f$.
+\item \textbf{Lee Thm 3.75} (uniqueness of quotient spaces): if $q_1\colon X\to Y_1$, $q_2\colon X\to Y_2$ are quotient maps making the same identifications ($q_1(x)=q_1(x')\iff q_2(x)=q_2(x')$), there is a unique homeomorphism $\varphi\colon Y_1\to Y_2$ with $\varphi\circ q_1=q_2$.
+\item Fibers of $\omega$ (full statement: Problem 1).
+\end{itemize}}
+\setP{6}{statement}{%
+Let $F\colon X\to Y$ be continuous, $X$ compact, $Y$ Hausdorff. Goal: \textbf{Lee Lemma 4.50} (closed map lemma) and its first application.
+\begin{enumerate}
+\item Show $F$ is a closed map.
+\item Deduce: if $F$ is surjective it is a quotient map; if injective, an embedding; if bijective, a homeomorphism.
+\item Show that $\omega\colon I\to S^1$ is a quotient map.
+\item Show that $\omega$ makes exactly the identifications of Example 3.47, and conclude $I/{\sim}\cong S^1$ via $[s]\mapsto e^{2\pi is}$.
+\end{enumerate}}
+\setP{6}{use}{%
+(a): Prop 4.36(a), Thm 4.32, Prop 4.36(b). (b): Prop 3.69. (c): Heine--Borel for $I$; $S^1\subseteq\R^2$ Hausdorff (subspaces of Hausdorff spaces are Hausdorff); (b). (d): fibers of $\omega$; Thm 3.75 with $q_1$ the projection $I\to I/{\sim}$, $q_2=\omega$.}
+\setP{6}{hints}{%
+(a) Start with a closed $A\subseteq X$ and push it through three results. (d) ``Same identifications'' is a statement about pairs: check that $\omega(s)=\omega(s')$ iff $s\sim s'$. The homeomorphism $\varphi$ satisfies $\varphi([s])=\varphi(q_1(s))=\omega(s)$.}
+
+%% ---------- Problem 7 ----------
+% provenance: Lee Example 3.50 (claim "we will show below"); proof route via Problem 6 derived here.
+\setP{7}{title}{$\R/(x\sim x+n)\cong S^1$}
+\setP{7}{source}{Lee, Example 3.50 (the claim); the proof route through $\omega$ is derived here.}
+\setP{7}{before}{%
+\Defs
+\begin{itemize}
+\item \textbf{Lee Example 3.50}: on $\R$, $x\sim y$ iff $x-y\in\Z$. Quotient space $\R/{\sim}$.
+\item $\varepsilon\colon\R\to S^1$, $\varepsilon(x)=e^{2\pi ix}$; note $\varepsilon|_I=\omega$.
+\item Subspace topology, quotient map (full statements: Problems 3, 2).
+\end{itemize}
+\Ress
+\begin{itemize}
+\item $\omega$ is a quotient map (Problem 6(c)). \textbf{Lee Thm 3.75} (full statement: Problem 6).
+\item \emph{Standard $\exp$ fact} (full statement: Problem 1): $\varepsilon(x)=\varepsilon(y)\iff x-y\in\Z$.\par\noindent\textbf{Lee Thm 3.27}: a map into a finite product (e.g.\ $\R^2=\R\times\R$) is continuous iff its components are.
+\end{itemize}}
+\setP{7}{statement}{%
+Goal: $\varepsilon$ is a quotient map, hence $\R/{\sim}\cong S^1$. ($\R$ is not compact, so the closed map lemma does not apply directly.)
+\begin{enumerate}
+\item Show $\varepsilon$ is continuous and surjective.
+\item Let $U\subseteq S^1$ with $\varepsilon^{-1}(U)$ open in $\R$. Show $\omega^{-1}(U)=\varepsilon^{-1}(U)\cap I$, conclude $\omega^{-1}(U)$ is open in $I$, and hence $U$ is open. So $\varepsilon$ is a quotient map.
+\item Show $\varepsilon$ makes the identifications of $\sim$ and conclude.
+\end{enumerate}}
+\setP{7}{use}{%
+(a): continuity of $\exp$, $\varepsilon(I)=S^1$. (b): subspace topology on $I$; $\omega$ quotient. (c): $\exp$ fact; Thm 3.75.}
+\setP{7}{hints}{%
+(b) This is the trick: test openness of $U$ through the \emph{compact} piece $I$, where Problem 6 applies.}
+
+%% ---------- Problem 8 ----------
+% provenance: Lee Example 4.55 (details left to the reader); also Hatcher Ex 0.3.
+\setP{8}{title}{$\Bb^n/S^{n-1}\cong S^n$}
+\setP{8}{source}{Lee, Examples 3.52 and 4.55 (the formula is Lee's; the verifications are left to the reader there). Hatcher, Example 0.3, states the same with $D^n$ for $\Bb^n$.}
+\setP{8}{before}{%
+\Defs
+\begin{itemize}
+\item $\Bb^n=\{x\in\R^n:|x|\le1\}$, $B^n=\{|x|<1\}$, $S^{n-1}=\{|x|=1\}\subseteq\R^n$, $S^n\subseteq\R^{n+1}$; north pole $N=(0,\dots,0,1)$. ($n\ge1$.)
+\item \textbf{Lee Example 3.52} (collapsing): for $A\subseteq X$, $X/A$ is the quotient by the partition consisting of $A$ and the singletons $\{x\}$, $x\notin A$.
+\item $q\colon\Bb^n\to S^n$, $q(x)=\bigl(2\sqrt{1-|x|^2}\,x,\ 2|x|^2-1\bigr)$ (Lee Example 4.55).
+\end{itemize}
+\Ress
+\begin{itemize}
+\item \textbf{Lee Lemma 4.50} (closed map lemma; Problem 6): continuous, compact $\to$ Hausdorff, surjective $\Rightarrow$ quotient map.
+\item \textbf{Lee Thm 3.75} (full statement: Problem 6). \textbf{Heine--Borel} (Problem 6).
+\item \textbf{Lee Thm 3.27} (full statement: Problem 7): continuity into $\R^{n+1}=\R^n\times\R$ is tested on components.
+\end{itemize}}
+\setP{8}{statement}{%
+Goal: $q$ is a quotient map making exactly the identifications of $\Bb^n/S^{n-1}$, so $\Bb^n/S^{n-1}\cong S^n$.
+\begin{enumerate}
+\item Show $q$ is continuous and $|q(x)|=1$ for all $x$.
+\item Show $q(x)=N$ iff $|x|=1$.
+\item Show $q$ is injective on $B^n$.
+\item Show $q(B^n)=S^n\sm\{N\}$: given $(z,w)\in S^n$ with $w<1$, find $x\in B^n$ with $q(x)=(z,w)$.
+\item Conclude.
+\end{enumerate}}
+\setP{8}{use}{%
+(a): Thm 3.27; algebra. (b), (c): look at the last coordinate first. (d): solve $2|x|^2-1=w$ for $|x|$, then the first $n$ coordinates for $x$. (e): Heine--Borel, Lemma 4.50, Thm 3.75; (b)--(c) say $q(x)=q(y)$ iff $x=y$ or $x,y\in S^{n-1}$.}
+\setP{8}{hints}{%
+(a) Expand $4(1-|x|^2)|x|^2+(2|x|^2-1)^2$. (c) Equal last coordinates force $|x|=|y|$; then cancel $2\sqrt{1-|x|^2}\neq0$. (d) Try $x=z/\sqrt{2(1-w)}$ and use $|z|^2=1-w^2$.}
+
+%% ---------- Problem 9 ----------
+% provenance: Lee Example 4.56 + 3.65.
+\setP{9}{title}{The cone on $S^n$ is $\Bb^{n+1}$}
+\setP{9}{source}{Lee, Examples 3.53, 3.65, 4.56 (Lee: ``it is easy to check that the homeomorphism restricts to the identity'').}
+\setP{9}{before}{%
+\Defs
+\begin{itemize}
+\item \textbf{Lee Example 3.53} (cone): $CX=(X\times I)/(X\times\{0\})$, the collapse of $X\times\{0\}$ (Lee Example 3.52, Problem 8). Write $\pi\colon X\times I\to CX$.
+\item \textbf{Lee Example 3.65}: $X\times\{1\}$ is saturated and closed, so $\pi$ restricts to a homeomorphism $X\times\{1\}\to X^*:=\pi(X\times\{1\})$; one identifies $X$ with $X^*\subseteq CX$ via $j(x)=\pi(x,1)$.
+\end{itemize}
+\Ress
+\begin{itemize}
+\item \textbf{Lee Lemma 4.50}, \textbf{Thm 3.75} (full statements: Problem 6).
+\item \textbf{Lee Prop 4.36(d)}: finite products of compact spaces are compact. \textbf{Heine--Borel} (Problem 6).
+\end{itemize}}
+\setP{9}{statement}{%
+Let $F\colon S^n\times I\to\Bb^{n+1}$, $F(x,s)=sx$. Goal: $CS^n\cong\Bb^{n+1}$ by a homeomorphism that is the identity on $S^n$.
+\begin{enumerate}
+\item Show $F$ is continuous, lands in $\Bb^{n+1}$, and is surjective.
+\item Show $F$ is a quotient map.
+\item Show $F(x,s)=F(x',s')$ iff $s=s'=0$ or $(x,s)=(x',s')$. Conclude there is a homeomorphism $\varphi\colon CS^n\to\Bb^{n+1}$ with $\varphi\circ\pi=F$.
+\item Show $\varphi\circ j$ is the inclusion $S^n\hookrightarrow\Bb^{n+1}$.
+\end{enumerate}}
+\setP{9}{use}{%
+(a): $|sx|=s$. (b): Prop 4.36(d), Heine--Borel, Lemma 4.50. (c): take norms; Thm 3.75. (d): evaluate at $s=1$.}
+\setP{9}{hints}{%
+(a) For $y\neq0$ use $(y/|y|,|y|)$. (c) $|sx|=s|x|=s$.}
+
+%% ---------- Problem 10 ----------
+% provenance: Hatcher Ch 0 p.8 (claim "motivating example SS^n = S^{n+1}"), translated to Lee's conventions; map derived here.
+\setP{10}{title}{The suspension of $S^n$ is $S^{n+1}$}
+\setP{10}{source}{Hatcher, Ch.~0, p.~8 (``Suspension'': $SS^n=S^{n+1}$ is asserted). Lee has no suspension; the definition is translated into Lee's quotient-by-partition language, and the map $G$ is derived here.}
+\setP{10}{before}{%
+\Defs
+\begin{itemize}
+\item \emph{Suspension} (Hatcher p.~8, translated): for a nonempty space $X$, $SX=(X\times I)/{\sim}$, the quotient by the partition consisting of $X\times\{0\}$, $X\times\{1\}$ and the singletons $\{(x,t)\}$, $0<t<1$. (Two separate points, not one.)
+\item $S^{n+1}\subseteq\R^{n+1}\times\R$; poles $N=(0,1)$, $S=(0,-1)$.
+\end{itemize}
+\Ress
+\begin{itemize}
+\item \textbf{Lee Lemma 4.50}, \textbf{Thm 3.75}, \textbf{Prop 4.36(d)}, \textbf{Heine--Borel} (full statements: Problems 6, 9). \textbf{Thm 3.27} (components; Problem 7).
+\item \emph{Standard:} $\cos$ is a strictly decreasing bijection $[0,\pi]\to[-1,1]$, and $\sin>0$ on $(0,\pi)$.
+\end{itemize}}
+\setP{10}{statement}{%
+Let $G\colon S^n\times I\to S^{n+1}$, $G(x,t)=\bigl(\sin(\pi t)\,x,\ -\cos(\pi t)\bigr)$. Goal: $SS^n\cong S^{n+1}$.
+\begin{enumerate}
+\item Show $G$ is continuous and lands in $S^{n+1}$.
+\item Compute $G(S^n\times\{0\})$ and $G(S^n\times\{1\})$.
+\item Show $G$ maps $S^n\times(0,1)$ bijectively onto $S^{n+1}\sm\{N,S\}$.
+\item Conclude.
+\end{enumerate}}
+\setP{10}{use}{%
+(a): $\sin^2+\cos^2=1$. (c): the standard $\cos$ fact recovers $t$ from the last coordinate; then $x$ from the first ones. (d): (b)--(c) say $G$ makes the identifications of $SX$; compactness; Lemma 4.50; Thm 3.75.}
+\setP{10}{hints}{%
+(c) For $(z,w)\in S^{n+1}$ with $|w|<1$: $t=\tfrac1\pi\arccos(-w)$, $x=z/\sqrt{1-w^2}$.}
+
+%% ---------- Problem 11 ----------
+% provenance: Lee Exercise 3.55.
+\setP{11}{title}{Wedge sums of Hausdorff spaces are Hausdorff}
+\setP{11}{source}{Lee, Exercise 3.55.}
+\setP{11}{before}{%
+\Defs
+\begin{itemize}
+\item \emph{Disjoint union} $\coprod_\alpha X_\alpha$ (Lee p.~64): a set $U$ is open iff $U\cap X_\alpha$ is open in $X_\alpha$ for every $\alpha$ (each $X_\alpha$ is regarded as a subset via the injection $\iota_\alpha$).
+\item \textbf{Lee Example 3.54} (wedge sum): for nonempty $X_\alpha$ with base points $p_\alpha$, $\bigvee_\alpha X_\alpha$ is the quotient of $\coprod_\alpha X_\alpha$ collapsing $P=\{p_\alpha\}_\alpha$ to a point. Write $q$ for the quotient map and $*=q(P)$.
+\item Hausdorff (full statement: Problem 5).
+\end{itemize}
+\Ress
+\begin{itemize}
+\item \textbf{Lee Prop 3.42(b)}: each $\iota_\alpha\colon X_\alpha\to\coprod X_\alpha$ is an embedding and an open and closed map (so $X_\alpha$ and its open subsets are open in $\coprod X_\alpha$).
+\item \textbf{Lee Prop 2.38(a)}: in a Hausdorff space finite subsets are closed.
+\item \textbf{Lee Prop 3.60} (full statement: Problem 2) for the quotient map $q$; \textbf{Ex 3.59} (Problem 1).
+\end{itemize}}
+\setP{11}{statement}{%
+Let all $X_\alpha$ be Hausdorff. Goal: $W=\bigvee_\alpha X_\alpha$ is Hausdorff.
+\begin{enumerate}
+\item Show $U\subseteq\coprod X_\alpha$ is saturated iff $U\cap P=\emptyset$ or $P\subseteq U$. Show that disjoint saturated sets have disjoint images under $q$.
+\item Separate $q(x)$, $q(y)$ for $x\in X_\alpha\sm\{p_\alpha\}$, $y\in X_\beta\sm\{p_\beta\}$, $x\neq y$ (two sub-cases: $\alpha\neq\beta$, $\alpha=\beta$).
+\item Separate $q(x)$ from $*$ for $x\in X_\alpha\sm\{p_\alpha\}$.
+\item Explain why every pair of distinct points of $W$ is of type (b) or (c).
+\end{enumerate}}
+\setP{11}{use}{%
+(a): criterion (iv) of Ex 3.59; if $q(u)=q(v)$ with $v$ in a saturated $V$ then $u\in V$. (b), (c): Hausdorffness of $X_\alpha$; Prop 2.38(a) to remove $p_\alpha$; Prop 3.42(b) for openness in the disjoint union; Prop 3.60 for openness of images.}
+\setP{11}{hints}{%
+(b) Sets avoiding $P$ are saturated. If $\alpha=\beta$, take disjoint $U\ni x$, $V\ni y$ in $X_\alpha$ and replace them by $U\sm\{p_\alpha\}$, $V\sm\{p_\alpha\}$. (c) Take disjoint $U\ni x$, $V\ni p_\alpha$ in $X_\alpha$; enlarge $V$ to $V\cup\bigcup_{\beta\ne\alpha}X_\beta$.}
+
+%% ---------- Problem 12 ----------
+% provenance: Lee Example 3.54 (claim: S^1 v S^1 homeomorphic to figure eight); maps derived here.
+\setP{12}{title}{$S^1\vee S^1$ is the figure eight}
+\setP{12}{source}{Lee, Example 3.54 (the claim); Hatcher p.~10 states the same. The explicit maps are derived here.}
+\setP{12}{before}{%
+\Defs
+\begin{itemize}
+\item Wedge sum (full statement: Problem 11), here $S^1\vee S^1$ with base point $1\in S^1$ in both copies.
+\item \emph{Figure eight} (Lee Example 3.54): $E=C_+\cup C_-\subseteq\C$, $C_\pm=\{p:|p\mp i|=1\}$.
+\item $f_+(z)=i-iz$, $f_-(z)=-i+iz$ for $z\in S^1$.
+\end{itemize}
+\Ress
+\begin{itemize}
+\item \textbf{Lee Thm 3.41}: a map out of $\coprod X_\alpha$ is continuous iff each restriction to $X_\alpha$ is.
+\item \textbf{Lee Exercise 4.29}: a finite union of compact subsets is compact (so a finite disjoint union of compact spaces is compact).
+\item \textbf{Lee Prop 3.62(a)} (composition; Problem 3); \textbf{Lemma 4.50}, \textbf{Thm 3.75} (Problem 6).
+\end{itemize}}
+\setP{12}{statement}{%
+Goal: $S^1\vee S^1\cong E$.
+\begin{enumerate}
+\item Show $f_\pm$ is a bijection $S^1\to C_\pm$ with $f_\pm(1)=0$.
+\item Show $C_+\cap C_-=\{0\}$.
+\item Let $\Phi\colon S^1\amalg S^1\to E$ be $f_+$ on the first copy and $f_-$ on the second. Show $\Phi$ is a continuous surjection that identifies exactly the two base points with each other.
+\item Conclude.
+\end{enumerate}}
+\setP{12}{use}{%
+(a): $|f_+(z)-i|=|z|$; inverse $p\mapsto 1+ip$. (b): subtract the two equations $|p\mp i|^2=1$. (c): Thm 3.41; (a), (b). (d): Ex 4.29, Lemma 4.50, Thm 3.75 (compare with the quotient map defining the wedge).}
+\setP{12}{hints}{%
+(b) $|p-i|^2-|p+i|^2=-4\operatorname{Im}p$. (c) If $\Phi(u)=\Phi(v)$ with $u\neq v$, injectivity of $f_\pm$ forces $u,v$ into different copies, and then $\Phi(u)\in C_+\cap C_-$.}
+
+%% ---------- Problem 13 ----------
+% provenance: Lee Problem 3-18(a) (with Lee's hint).
+\setP{13}{title}{$\R$ with $\Z$ collapsed is a wedge of countably many circles}
+\setP{13}{source}{Lee, Problem 3-18(a), following Lee's hint (``express both spaces as quotients of a disjoint union of intervals'').}
+\setP{13}{before}{%
+\Defs
+\begin{itemize}
+\item $X=\R/\Z$ in the sense of \emph{collapsing} $A=\Z$ to a point (Lee Example 3.52, Problem 8); $\pi\colon\R\to X$.
+\item $W=\bigvee_{n\in\Z}S^1_n$, copies of $S^1$ with base point $1$ (Problem 11); $c\colon\coprod_nS^1_n\to W$.
+\item $D=\coprod_{n\in\Z}I_n$ with $I_n=[n,n+1]$ (a separate copy for each $n$).
+\end{itemize}
+\Ress
+\begin{itemize}
+\item \textbf{Lee Prop 3.67} (restated as Prop 3.69(b), Problem 6): a continuous surjective map that is open or closed is a quotient map.
+\item \textbf{Lee Prop 3.62} (a) composition, (e) disjoint union of quotient maps is a quotient map (full statement: Problem 3). \textbf{Thm 3.41} (Problem 12). \textbf{Prop 3.42(a)}: $C\subseteq\coprod X_\alpha$ is closed iff each $C\cap X_\alpha$ is closed in $X_\alpha$.
+\item \textbf{Lemma 4.50}, \textbf{Thm 3.75} (Problem 6). A closed subset of a closed subspace is closed.
+\end{itemize}}
+\setP{13}{statement}{%
+Goal: $X\cong W$.
+\begin{enumerate}
+\item Let $p\colon D\to\R$ be the inclusion on each $I_n$. Show $p$ is continuous, surjective and closed, hence a quotient map. (For closedness: $C\subseteq D$ closed $\Rightarrow$ $p(C)=\bigcup_nC_n$ with $C_n=C\cap I_n$ closed in $I_n$, hence in $\R$; show the complement of $\bigcup_nC_n$ is open by looking at an interval $(y-1,y+1)$.)
+\item Describe the fibers of $\pi\circ p\colon D\to X$, and say why $\pi\circ p$ is a quotient map.
+\item Let $\omega_n\colon I_n\to S^1_n$, $\omega_n(t)=e^{2\pi i(t-n)}$, and $\Omega=c\circ\coprod_n\omega_n\colon D\to W$. Show $\Omega$ is a quotient map and describe its fibers.
+\item Conclude.
+\end{enumerate}}
+\setP{13}{use}{%
+(a): Thm 3.41; Prop 3.42(a); $I_n$ closed in $\R$; Prop 3.67. (b): Prop 3.62(a). (c): Lemma 4.50 for each $\omega_n$; Prop 3.62(e), (a). (d): Thm 3.75.}
+\setP{13}{hints}{%
+(a) $(y-1,y+1)$ meets at most three of the intervals $[n,n+1]$. (b), (c) In both cases the only non-trivial fiber is the set $\partial D$ of all endpoints $\{n,n+1\}\subseteq I_n$, $n\in\Z$.}
+
+%% ---------- Problem 14 ----------
+% provenance: Hatcher Ch 0 p.10 ("X^n/X^{n-1} is a wedge of n-spheres"), specialised to one cell (derived here); uses Lee Thm 4.57.
+\setP{14}{title}{Collapsing the base of a one-cell attachment gives $S^n$}
+\setP{14}{source}{Hatcher, Ch.~0, p.~10 (``$X^n/X^{n-1}$ is a wedge of $n$-spheres''), specialised here to a single cell (derived here), in Lee's adjunction-space language; uses Lee Thm 4.57.}
+\setP{14}{before}{%
+\Defs
+\begin{itemize}
+\item \emph{Adjunction space} (Lee p.~73): $X,Y$ spaces, $A\subseteq Y$ \emph{closed}, $f\colon A\to X$ continuous; $X\cup_fY=(X\amalg Y)/{\sim}$, with $\sim$ generated by $a\sim f(a)$ ($a\in A$).
+\item Collapsing $A$ to a point, $X/A$ (full statement: Problem 8).
+\end{itemize}
+\Ress
+\begin{itemize}
+\item \textbf{Lee Thm 4.57}: if $X$ is compact Hausdorff and $q\colon X\to Y$ is a quotient map, then $Y$ is Hausdorff $\iff$ $q$ is closed $\iff$ $\{(x,x'):q(x)=q(x')\}$ is closed in $X\times X$.
+\item \textbf{Lee Prop 3.77}: for $Q\colon X\amalg Y\to X\cup_fY$, (a) $Q|_X$ is an embedding with closed image; (b) $Q|_{Y\sm A}$ is an embedding with open image; (c) $X\cup_fY$ is the disjoint union of $Q(X)$ and $Q(Y\sm A)$.
+\item \textbf{Lee Prop 3.62(c)} (Problem 3); \textbf{Ex 4.29} (finite unions of compact sets; Problem 12); \textbf{Heine--Borel} (Problem 6); \textbf{Prop 4.36(e)}: quotients of compact spaces are compact; \textbf{Lemma 4.50}, \textbf{Thm 3.75} (Problem 6); Problem 8: $\Bb^n/S^{n-1}\cong S^n$.
+\end{itemize}}
+\setP{14}{statement}{%
+\begin{enumerate}
+\item Let $Z$ be a space, $A\subseteq Z$ closed and nonempty, $q\colon Z\to Z/A$. For $C\subseteq Z$ closed, compute $q^{-1}(q(C))$ and show $q$ is a closed map.
+\item Deduce: if $Z$ is compact Hausdorff and $A$ closed, then $Z/A$ is Hausdorff.
+\item Now let $A$ be a nonempty compact space, $n\ge1$, $\varphi\colon S^{n-1}\to A$ continuous, $Z=A\cup_\varphi\Bb^n$ with quotient map $Q$, and assume $Z$ is Hausdorff. Identify $A$ with $Q(A)$ (closed, by Prop 3.77). Show $Z$ is compact and $Z/A$ is Hausdorff.
+\item Let $g\colon\Bb^n\to Z/A$ be $b\mapsto q(Q(b))$. Show $g$ is a continuous surjection with $g(b)=g(b')$ iff $b=b'$ or $b,b'\in S^{n-1}$. Conclude $Z/A\cong S^n$.
+\end{enumerate}}
+\setP{14}{use}{%
+(a): the only non-singleton fiber of $q$ is $A$; Prop 3.62(c). (b): Thm 4.57. (c): Prop 4.36(e) ($Z$ is a quotient of the compact $A\amalg\Bb^n$, Ex 4.29), Prop 3.77(a), (b). (d): Prop 3.77(b), (c); Lemma 4.50; Thm 3.75; Problem 8.}
+\setP{14}{hints}{%
+(a) Two cases: $C\cap A=\emptyset$ and $C\cap A\ne\emptyset$. (d) $Q(b)\in Q(A)$ iff $b\in S^{n-1}$, by Prop 3.77(c); and $Q$ is injective on $B^n$ by 3.77(b).}
+%% ================= PART C: ADJUNCTION SPACES =================
+
+%% ---------- Problem 15 ----------
+% provenance: Lee Prop 3.77(a),(c) (proof recast) + Example 3.78(a).
+\setP{15}{title}{Adjunction spaces: the classes, the embedding of $X$, wedges}
+\setP{15}{source}{Lee, Proposition 3.77(a),(c) (the text's proof, recast as steps) and Example 3.78(a).}
+\setP{15}{before}{%
+\Defs
+\begin{itemize}
+\item \emph{Adjunction space} $X\cup_fY$ (full statement: Problem 14); $Q\colon X\amalg Y\to X\cup_fY$.
+\item \emph{Equivalence relation generated by} a set of pairs $R$: the smallest equivalence relation containing $R$, i.e.\ the intersection of all equivalence relations containing $R$.
+\item Wedge sum (full statement: Problem 11).
+\end{itemize}
+\Ress
+\begin{itemize}
+\item \textbf{Lee Prop 3.42(a)} (closed sets in $\coprod$; Problem 13). \textbf{Prop 3.62(c)} (Problem 3).
+\item \textbf{Lee Prop 3.69} (Problem 6): continuous, closed, injective $\Rightarrow$ embedding.
+\item \emph{Standard:} if a partition of $X$ is the set of classes of an equivalence relation containing $R$, and each block is forced by $R$ (every two elements of a block are linked by a finite chain of pairs from $R$ and their reverses), then it is the partition of the relation generated by $R$.
+\end{itemize}}
+\setP{15}{statement}{%
+Let $A\subseteq Y$ be closed and $f\colon A\to X$ continuous.
+\begin{enumerate}
+\item Show that the classes of $\sim$ are $\{x\}\cup f^{-1}(x)$ for $x\in X$, and $\{y\}$ for $y\in Y\sm A$.
+\item For $B\subseteq X$, show $Q^{-1}(Q(B))\cap X=B$ and $Q^{-1}(Q(B))\cap Y=f^{-1}(B)$.
+\item Let $B\subseteq X$ be closed. Show $Q^{-1}(Q(B))$ is closed in $X\amalg Y$. Conclude $Q|_X$ is a closed map, and an embedding with closed image.
+\item Show $X\cup_fY$ is the disjoint union of $Q(X)$ and $Q(Y\sm A)$ (Prop 3.77(c)).
+\item (Ex 3.78(a)) For base points $x_0\in X$, $y_0\in Y$ with $\{y_0\}$ closed in $Y$ (needed for $X\cup_fY$ to be defined; e.g.\ $Y$ Hausdorff), $A=\{y_0\}$, $f(y_0)=x_0$: show $X\cup_fY$ and $X\vee Y$ are the same quotient of $X\amalg Y$.
+\end{enumerate}}
+\setP{15}{use}{%
+(a): the standard fact on generated relations. (b): (a). (c): Prop 3.42(a); $f^{-1}(B)$ closed in $A$ and $A$ closed in $Y$; Prop 3.62(c); Prop 3.69. (d): (a). (e): (a). Closedness of $\{y_0\}$ is needed only for $X\cup_fY$ to be defined (and for Prop 3.77(a),(b)); the comparison of partitions does not use it.}
+\setP{15}{hints}{%
+(a) The proposed blocks form a partition; the pairs $a\sim f(a)$ link $x$ to each $a\in f^{-1}(x)$, and two points $a,a'\in f^{-1}(x)$ are linked through $x$. (c) ``Closed in $A$, $A$ closed in $Y$'' $\Rightarrow$ closed in $Y$.}
+
+%% ---------- Problem 16 ----------
+% provenance: Lee Example 3.78(b) ("as you can check").
+\setP{16}{title}{Two discs glued along their boundary give $S^2$}
+\setP{16}{source}{Lee, Example 3.78(b) (``as you can check using the techniques of the previous section'').}
+\setP{16}{before}{%
+\Defs
+\begin{itemize}
+\item Adjunction space (Problem 14). Here $X=\Bb^2$, $Y=\Bb^2$ (a second copy), $A=S^1\subseteq Y$, $f\colon A\hookrightarrow X$ the inclusion. Write $x_X$, $y_Y$ for points of the two copies.
+\end{itemize}
+\Ress
+\begin{itemize}
+\item The classes of $X\cup_fY$ (Problem 15(a)).
+\item \textbf{Lemma 4.50}, \textbf{Thm 3.75} (Problem 6); \textbf{Thm 3.41}, \textbf{Ex 4.29} (Problem 12).
+\item \emph{Also used:} \textbf{Thm 3.27} (Problem 7); \textbf{Heine--Borel} (Problem 6).
+\end{itemize}}
+\setP{16}{statement}{%
+Let $\Gamma\colon X\amalg Y\to S^2$ be $\Gamma(x_X)=(x,\sqrt{1-|x|^2})$, $\Gamma(y_Y)=(y,-\sqrt{1-|y|^2})$.
+\begin{enumerate}
+\item Show $\Gamma$ is continuous, lands in $S^2$, and is surjective.
+\item Show $\Gamma(u)=\Gamma(v)$ with $u\neq v$ iff $\{u,v\}=\{x_X,x_Y\}$ for some $x\in S^1$.
+\item Conclude $\Bb^2\cup_f\Bb^2\cong S^2$.
+\end{enumerate}}
+\setP{16}{use}{%
+(a): Thm 3.41; for $(a,b,c)\in S^2$ use the sign of $c$. (b): first two coordinates determine the point of the disc; the third coordinate's sign. (c): Problem 15(a) gives the classes $\{x_X,x_Y\}$ ($x\in S^1$) and singletons; Ex 4.29, Lemma 4.50, Thm 3.75.}
+\setP{16}{hints}{%
+(b) $\sqrt{1-|x|^2}=-\sqrt{1-|x|^2}$ forces $|x|=1$.}
+
+%% ================= PART D: CW COMPLEXES =================
+
+%% ---------- Problem 17 ----------
+% provenance: Lee Exercise 5.3 (prove Prop 5.2) + Problem 5-7; part (d) derived here.
+\setP{17}{title}{Coherent topologies}
+\setP{17}{source}{Lee, Exercise 5.3 (prove Proposition 5.2) and Problem 5-7; part (d) (finite closed covers) derived here.}
+\setP{17}{before}{%
+\Defs
+\begin{itemize}
+\item \emph{Coherent topology} (Lee p.~131): $X$ a space, $\mathcal B$ a family of subspaces with $\bigcup\mathcal B=X$. The topology of $X$ is coherent with $\mathcal B$ if $U\subseteq X$ is open iff $U\cap B$ is open in $B$ for every $B\in\mathcal B$ (equivalently, with ``closed'').
+\item Disjoint union, quotient map (full statements: Problems 11, 2).
+\end{itemize}
+\Ress
+\begin{itemize}
+\item \textbf{Lee Prop 5.2} (goal): if $X$ is coherent with $\mathcal B$, then (a) $f\colon X\to Y$ is continuous iff each $f|_B$ is; (b) the map $\coprod_{B\in\mathcal B}B\to X$ induced by the inclusions is a quotient map.
+\item \textbf{Lee Lemma 3.23} (gluing lemma): if $\{A_i\}$ is an arbitrary open cover or a \emph{finite} closed cover of $X$ and $f_i\colon A_i\to Y$ are continuous with $f_i=f_j$ on $A_i\cap A_j$, there is a unique continuous $f\colon X\to Y$ with $f|_{A_i}=f_i$.
+\item \textbf{Thm 3.41} (Problem 12); \textbf{Cor 3.10} (Problem 3).
+\end{itemize}}
+\setP{17}{statement}{%
+Let $X$ be coherent with $\mathcal B$.
+\begin{enumerate}
+\item Prove Prop 5.2(a).
+\item Prove Prop 5.2(b).
+\item (Problem 5-7) Given continuous $f_B\colon B\to Y$ with $f_B=f_{B'}$ on $B\cap B'$, show there is a unique continuous $f\colon X\to Y$ with $f|_B=f_B$.
+\item Show that $X$ is coherent with every finite closed cover $\{A_1,\dots,A_k\}$. Explain how (c) then contains the closed half of the gluing lemma.
+\end{enumerate}}
+\setP{17}{use}{%
+(a): $f^{-1}(U)\cap B=(f|_B)^{-1}(U)$; coherence. (b): Thm 3.41 for continuity; for $V\subseteq X$, the preimage in the copy of $B$ is $V\cap B$. (c): set theory for existence/uniqueness; (a) for continuity. (d): closed in a closed subspace is closed in $X$; finite unions of closed sets are closed.}
+\setP{17}{hints}{%
+(d) Work with closed sets: if $C\cap A_i$ is closed in $A_i$ for all $i$, then $C=\bigcup_i(C\cap A_i)$.}
+
+%% ---------- Problem 18 ----------
+% provenance: Lee Example 5.9 (claims "easily seen"), details derived here.
+\setP{18}{title}{A cell decomposition that fails condition (W)}
+\setP{18}{source}{Lee, Example 5.9 (the text asserts the claims; the verifications are derived here).}
+\setP{18}{before}{%
+\Defs
+\begin{itemize}
+\item \emph{Open / closed $n$-cell} (Lee p.~127): a space homeomorphic to $B^n$ / $\Bb^n$; a point is a $0$-cell.
+\item \emph{Cell decomposition} (Lee p.~130): a partition $\mathcal E$ of $X$ into open cells such that each $n$-cell $e$ ($n\ge1$) has a \emph{characteristic map} $\Phi\colon D\to X$ ($D$ a closed $n$-cell) restricting to a homeomorphism $\Int D\to e$ and with $\Phi(\partial D)$ contained in the union of the cells of dimension $<n$. A \emph{cell complex} is a Hausdorff space with a cell decomposition.
+\item \emph{CW complex} (Lee p.~132): a cell complex with (C) each $\bar e$ is contained in a union of finitely many cells, and (W) the topology of $X$ is coherent with $\{\bar e:e\in\mathcal E\}$ (Problem 17).
+\item \textbf{Lee Example 5.9}: $X\subseteq\R^2$ is the union of the closed segments $L_0$ from $(0,0)$ to $(1,0)$ and $L_n$ from $(0,0)$ to $(1,1/n)$, $n\in\N$; $0$-cells $(0,0)$, $(1,0)$, $(1,1/n)$; $1$-cells the segments minus endpoints.
+\end{itemize}
+\Ress
+\begin{itemize}
+\item \textbf{Lee Prop 2.38(a)} (Problem 11). \textbf{Lee Lemma 2.48} (sequence lemma, first countable spaces, e.g.\ subspaces of $\R^2$): $x\in\bar S$ iff $x$ is a limit of a sequence in $S$.
+\end{itemize}}
+\setP{18}{statement}{%
+Let $S=\{(1/n,1/n^2):n\in\N\}\subseteq X$. (Take the cell decomposition as given.)
+\begin{enumerate}
+\item Show $(1/n,1/n^2)\in L_n$, and that $(1/m,1/m^2)\in L_n$ iff $m=n$; also $S\cap L_0=\emptyset$.
+\item Deduce that $S\cap\bar e$ is closed in $\bar e$ for every cell $e$.
+\item Show $S$ is not closed in $X$.
+\item Conclude that (W) fails, and check that (C) holds.
+\end{enumerate}}
+\setP{18}{use}{%
+(a): $L_n=\{t(1,1/n):t\in I\}$. (b): closures of the $1$-cells are the $L_n$ and $L_0$; Prop 2.38(a). (c): sequence lemma. (d): definitions of (W), (C).}
+\setP{18}{hints}{%
+(a) A point $(a,b)$ with $0\le a\le1$ is on $L_n$ iff $b=a/n$. (c) Which point of $X$ is the limit of $(1/n,1/n^2)$?}
+
+%% ---------- Problem 19 ----------
+% provenance: Lee Example 5.8(e); Hatcher Example 0.3. Part (d) derived here.
+\setP{19}{title}{$S^n=e^0\cup e^n$ is a CW decomposition}
+\setP{19}{source}{Lee, Example 5.8(e); Hatcher, Example 0.3 (``the $n$-cell attached by the constant map''); part (d) translates Hatcher's phrasing into Lee's adjunction spaces (derived here).}
+\setP{19}{before}{%
+\Defs
+\begin{itemize}
+\item Cell decomposition, characteristic map, cell complex, CW complex (full statements: Problem 18). \emph{Finite} complex: finitely many cells.
+\item $q\colon\Bb^n\to S^n$ of Problem 8; $N$ the north pole; $n\ge1$.
+\end{itemize}
+\Ress
+\begin{itemize}
+\item Problem 8: $q$ is a quotient map, $q^{-1}(N)=S^{n-1}$, $q$ is injective on $B^n$ with $q(B^n)=S^n\sm\{N\}$.
+\item \textbf{Lee Prop 3.62(b),(d)} (Problem 3). \textbf{Lee Prop 5.4}: a cell decomposition of a Hausdorff space that is locally finite (in particular finite) is a CW decomposition.
+\item Adjunction spaces and their classes (Problems 14, 15). \textbf{Lemma 4.50}, \textbf{Thm 3.75} (Problem 6).
+\item \emph{Also used:} \textbf{Thm 3.41}, \textbf{Ex 4.29} (Problem 12).
+\end{itemize}}
+\setP{19}{statement}{%
+Let $e^0=\{N\}$, $e^n=S^n\sm\{N\}$.
+\begin{enumerate}
+\item Show $q|_{B^n}\colon B^n\to e^n$ is a homeomorphism, so $e^n$ is an open $n$-cell.
+\item Show $q$ is a characteristic map for $e^n$, and $\{e^0,e^n\}$ is a cell decomposition.
+\item Conclude $S^n$ is a CW complex.
+\item (Hatcher's phrasing.) Let $c\colon S^{n-1}\to\{N\}$ be constant. Show $\{N\}\cup_c\Bb^n\cong S^n$.
+\end{enumerate}}
+\setP{19}{use}{%
+(a): $B^n=q^{-1}(e^n)$ is saturated open; Prop 3.62(d), (b). (b): definition; $q(\partial\Bb^n)=\{N\}$. (c): Prop 5.4 ($S^n$ Hausdorff, finite). (d): Problem 15(a) for the classes; the map $\{N\}\amalg\Bb^n\to S^n$; Ex 4.29, Lemma 4.50, Thm 3.75.}
+\setP{19}{hints}{%
+(a) Saturated because it is a preimage. (d) Map $N\mapsto N$ and $b\mapsto q(b)$; compare fibers with the classes $\{N\}\cup S^{n-1}$ and $\{b\}$, $b\in B^n$.}
+
+%% ---------- Problem 20 ----------
+% provenance: Lee Prop 5.5 (proof recast as steps).
+\setP{20}{title}{Top-dimensional cells are open}
+\setP{20}{source}{Lee, Proposition 5.5 (the text's proof, recast as steps).}
+\setP{20}{before}{%
+\Defs
+\begin{itemize}
+\item CW complex, cell decomposition, characteristic map, (C), (W) (full statements: Problem 18). \emph{$n$-dimensional}: all cells have dimension $\le n$, and some has dimension $n$.
+\end{itemize}
+\Ress
+\begin{itemize}
+\item \emph{Lee p.~131:} the image of a characteristic map $\Phi\colon D\to X$ of $e$ is $\bar e$ (closed map lemma).
+\item \textbf{Lemma 4.50} (Problem 6); \textbf{Prop 3.62(c)} or the definition of quotient map (Problem 3).
+\item The cells of a cell decomposition are pairwise disjoint (it is a partition).
+\end{itemize}}
+\setP{20}{statement}{%
+Let $X$ be an $n$-dimensional CW complex, $e_0$ an $n$-cell, $\Phi\colon D\to X$ a characteristic map for $e_0$. Goal (\textbf{Lee Prop 5.5}): $e_0$ is open in $X$.
+\begin{enumerate}
+\item Show $\Phi\colon D\to\bar e_0$ is a quotient map.
+\item Show $\Phi^{-1}(e_0)=\Int D$, and deduce $e_0$ is open in $\bar e_0$.
+\item Let $e\neq e_0$ be another cell. If $\dim e=0$, show $\bar e=e$. If $\dim e\ge1$, with characteristic map $\Phi_e\colon D_e\to X$, show $\bar e\sm e\subseteq\Phi_e(\partial D_e)$. In both cases deduce $e_0\cap\bar e=\emptyset$.
+\item Conclude with (W).
+\end{enumerate}}
+\setP{20}{use}{%
+(a): Lemma 4.50 ($D$ compact, $\bar e_0$ Hausdorff as a subspace of $X$). (b): $\Phi(\Int D)=e_0$, $\Phi(\partial D)\subseteq$ lower cells, disjointness. (c): for a $0$-cell, points are closed (Prop 2.38(a)); otherwise $\bar e=\Phi_e(D_e)$, $\Phi_e(\Int D_e)=e$; $\Phi_e(\partial D_e)$ lies in cells of dimension $<\dim e\le n$. (d): (W) for the set $e_0$.}
+\setP{20}{hints}{%
+(c) Any point of $\bar e\sm e$ has the form $\Phi_e(d)$ with $d\notin\Int D_e$. (d) You need $e_0\cap\bar e$ open in $\bar e$ for \emph{every} cell $e$, including $e_0$ itself.}
+
+%% ---------- Problem 21 ----------
+% provenance: Lee Problem 5-12 (with Lee's hint); Hatcher Example 0.4. Inductive step only.
+\setP{21}{title}{One cell in each dimension: real projective space}
+\setP{21}{source}{Lee, Problem 5-12 (with Lee's hint); Hatcher, Example 0.4. Only the inductive step is asked.}
+\setP{21}{before}{%
+\Defs
+\begin{itemize}
+\item \textbf{Lee Example 3.51}: $\Pn^n=(\R^{n+1}\sm\{0\})/{\sim}$, $v\sim\lambda v$ ($\lambda\in\R\sm\{0\}$), with $q\colon\R^{n+1}\sm\{0\}\to\Pn^n$. For $v\in\R^{n+1}$ write $v=(v',v_{n+1})$, $v'\in\R^n$.
+\item $\Pn^{n-1}\subseteq\Pn^n$: the image of $\{v:v_{n+1}=0\}$; the inclusion is $\iota[v']=[(v',0)]$.
+\item $F\colon\Bb^n\to\R^{n+1}\sm\{0\}$, $F(x)=(x,\sqrt{1-|x|^2})$ (Lee's hint); $\Phi=q\circ F$.
+\item Cell decomposition, CW complex (Problem 18).
+\end{itemize}
+\Ress
+\begin{itemize}
+\item \textbf{Lee Example 4.54}: $\Pn^n\cong S^n/(x\sim-x)$; in particular $\Pn^n$ is compact. \textbf{Lee Problem 3-14}: $\Pn^n$ is an $n$-manifold, in particular Hausdorff (take as given).
+\item \textbf{Lee Prop 3.62(d)} (Problem 3); \textbf{Thm 3.73} (Problem 6); \textbf{Lemma 4.50} (Problem 6); \textbf{Prop 5.4} (Problem 19).
+\item \emph{Also used:} \textbf{Thm 3.27} (Problem 7); \textbf{Lemma 3.23} for open covers (Problem 17).
+\end{itemize}}
+\setP{21}{statement}{%
+Assume $\Pn^{n-1}$ has a CW decomposition with one cell in each dimension $0,\dots,n-1$ ($k$-skeleton $\Pn^k$). Goal: adding $e^n=\Pn^n\sm\Pn^{n-1}$ with characteristic map $\Phi$ gives such a decomposition of $\Pn^n$.
+\begin{enumerate}
+\item Show $\iota\colon\Pn^{n-1}\to\Pn^n$ is well defined, and a topological embedding. (So the cells of $\Pn^{n-1}$ remain cells as subspaces of $\Pn^n$.)
+\item Show $[v]\in\Pn^{n-1}$ iff $v_{n+1}=0$ (independent of the representative), $\Phi$ is continuous, and $\Phi(\partial\Bb^n)\subseteq\Pn^{n-1}$.
+\item Show $\Phi$ maps $B^n$ bijectively onto $e^n$.
+\item Define $G\colon e^n\to B^n$, $G[v]=\operatorname{sgn}(v_{n+1})\,v'/|v|$. Show $G$ is well defined and continuous, and $G=(\Phi|_{B^n})^{-1}$.
+\item Conclude.
+\end{enumerate}}
+\setP{21}{use}{%
+(a): Thm 3.73 (descend $v'\mapsto q(v',0)$), injectivity by hand, Lemma 4.50 (injective case). (b): scaling does not change whether a coordinate vanishes; Thm 3.27. (c): normalise representatives so that $|v|=1$, $v_{n+1}>0$. (d): $\tilde U=\{v_{n+1}\neq0\}$ is saturated and open; Prop 3.62(d); Thm 3.73. (e): Prop 5.4.}
+\setP{21}{hints}{%
+(c) $|F(x)|=1$ and $F(x)_{n+1}>0$ for $x\in B^n$; if $F(x)=\lambda F(y)$, compare norms and signs. (d) Check $G[\lambda v]=G[v]$ using $\operatorname{sgn}(\lambda)\lambda=|\lambda|$; $\operatorname{sgn}(v_{n+1})$ is locally constant on $\tilde U$.}
+%% ================= PART E: HOMOTOPIES ON QUOTIENTS =================
+
+%% ---------- Problem 22 ----------
+% provenance: Hatcher Ch 0 Exercise 2, translated (Hatcher "deformation retraction" = Lee "strong deformation retraction"); Lee Prop 7.37.
+\setP{22}{title}{$\R^n\sm\{0\}$ onto $S^{n-1}$; the two vocabularies}
+\setP{22}{source}{Hatcher, Ch.~0, Exercise 2, translated into Lee's conventions. Hatcher's ``deformation retraction'' is Lee's ``\emph{strong} deformation retraction''. The homotopy is Lee's Prop 7.37.}
+\setP{22}{before}{%
+\Defs
+\begin{itemize}
+\item \emph{Homotopy} (Lee p.~184): a continuous $H\colon X\times I\to Y$ with $H(\cdot,0)=f$, $H(\cdot,1)=g$; write $H\colon f\simeq g$. \emph{Relative to $A$}: $H(a,t)=f(a)$ for all $a\in A$, $t\in I$.
+\item \emph{Retraction} (Lee p.~195): continuous $r\colon X\to A$ with $r|_A=\Id_A$.
+\item \emph{Lee, deformation retraction} (p.~200): a retraction $r$ with $\iota_A\circ r\simeq\Id_X$. \emph{Lee, strong deformation retraction}: a retraction $r$ with $\Id_X\simeq\iota_A\circ r$ rel $A$. Unwound (Lee (7.3)): $A$ is a strong deformation retract iff there is a homotopy $H\colon X\times I\to X$ with $H(x,0)=x$, $H(x,1)\in A$, and $H(a,t)=a$ for all $a\in A$, $t\in I$. (For the non-strong version only $H(a,1)=a$ is required.)
+\item \emph{Hatcher, deformation retraction} (p.~2): a family $f_t\colon X\to X$ with $(x,t)\mapsto f_t(x)$ continuous, $f_0=\Id$, $f_1(X)=A$, $f_t|_A=\Id$ for all $t$. \textbf{This is Lee's strong deformation retraction.}
+\item \emph{Homotopy equivalence}: $\varphi\colon X\to Y$ with some $\psi\colon Y\to X$, $\psi\circ\varphi\simeq\Id_X$, $\varphi\circ\psi\simeq\Id_Y$.
+\end{itemize}
+\Ress
+\begin{itemize}
+\item \textbf{Lee Thm 3.27} (Problem 8). \textbf{Lee p.~200}: if $r$ is a deformation retraction, $\iota_A$ and $r$ are homotopy equivalences.
+\item \emph{Standard:} $x\mapsto|x|$ is continuous on $\R^n$; sums, products and quotients (by nonvanishing functions) of continuous real functions are continuous.
+\end{itemize}}
+\setP{22}{statement}{%
+Let $H\colon(\R^n\sm\{0\})\times I\to\R^n\sm\{0\}$, $H(x,t)=(1-t)x+t\,x/|x|$ ($n\ge1$).
+\begin{enumerate}
+\item Show $H$ is well defined (never $0$) and continuous.
+\item Check the three conditions of a strong deformation retraction onto $S^{n-1}$.
+\item State in one sentence what you have shown, once in Lee's words and once in Hatcher's. Conclude that $\iota\colon S^{n-1}\hookrightarrow\R^n\sm\{0\}$ is a homotopy equivalence.
+\item Show the same formula gives a strong deformation retraction of $\Bb^n\sm\{0\}$ onto $S^{n-1}$ (what must you check about the codomain?).
+\end{enumerate}}
+\setP{22}{use}{%
+(a): $H(x,t)=\bigl((1-t)+t/|x|\bigr)x$ with a positive scalar; standard facts; Thm 3.27. (b): definitions. (c): the translation table above; Lee p.~200. (d): $|H(x,t)|$ lies between $|x|$ and $1$.}
+\setP{22}{hints}{%
+(d) $|H(x,t)|=(1-t)|x|+t$ is a convex combination of $|x|$ and $1$.}
+
+%% ---------- Problem 23 ----------
+% provenance: Hatcher Ch 0 Exercise 4 and Exercise 9, translated.
+\setP{23}{title}{Weak-sense deformation retractions; retracts of contractible spaces}
+\setP{23}{source}{Hatcher, Ch.~0, Exercises 4 and 9, translated into Lee's conventions.}
+\setP{23}{before}{%
+\Defs
+\begin{itemize}
+\item Homotopy, retraction, homotopy equivalence (full statements: Problem 22).
+\item \emph{Hatcher, deformation retraction in the weak sense} (Ex 4): a homotopy $F\colon X\times I\to X$, $f_t=F(\cdot,t)$, with $f_0=\Id_X$, $f_1(X)\subseteq A$, and $f_t(A)\subseteq A$ for all $t$. (Neither Lee's nor Hatcher's ``deformation retraction'': $f_1$ need not fix $A$.)
+\item \emph{Contractible} (Lee Ex 7.41): $\Id_X$ is homotopic to a constant map.
+\end{itemize}
+\Ress
+\begin{itemize}
+\item \textbf{Lee Cor 3.10} (restricting domain/codomain; Problem 3). \textbf{Lee Prop 3.31(e)}: for subspaces $S_i\subseteq X_i$, the product topology on $S_1\times S_2$ equals the subspace topology from $X_1\times X_2$.
+\item \emph{Also used:} \textbf{Lee Prop 7.1}: homotopy is an equivalence relation (in particular symmetric).
+\end{itemize}}
+\setP{23}{statement}{%
+\begin{enumerate}
+\item (Ex 4) Let $F$ be a weak-sense deformation retraction of $X$ to $A$, $\iota\colon A\hookrightarrow X$. Define $r\colon X\to A$ by $r(x)=f_1(x)$. Show $r$ is continuous and $\iota\circ r\simeq\Id_X$.
+\item Show $r\circ\iota\simeq\Id_A$ by restricting $F$ to $A\times I$ (check continuity \emph{as a map into $A$}). Conclude $\iota$ is a homotopy equivalence.
+\item (Ex 9) Let $X$ be contractible via $H\colon\Id_X\simeq c_{x_0}$ and $r\colon X\to A$ a retraction. Show $G(a,t)=r(H(a,t))$ is a homotopy $\Id_A\simeq$ constant. Conclude $A$ is contractible.
+\end{enumerate}}
+\setP{23}{use}{%
+(a): Cor 3.10(b) (codomain $A$, since $f_1(X)\subseteq A$); $F$ itself. (b): Prop 3.31(e) ($A\times I\subseteq X\times I$); Cor 3.10(a), (b) with $f_t(A)\subseteq A$. (c): composition of continuous maps; $r|_A=\Id_A$.}
+\setP{23}{hints}{%
+(b) $F|_{A\times I}$ is continuous into $X$ and takes values in $A$. (c) Evaluate $G$ at $t=0$ and $t=1$.}
+
+%% ---------- Problem 24 ----------
+% provenance: Lee Prop 7.46, homotopy H_1 (Lee proves it in two lines, citing Lemma 4.72); Fact D derived here.
+\setP{24}{title}{The mapping cylinder retracts onto its base}
+\setP{24}{source}{Lee, Proposition 7.46, the homotopy $H_1$ (Lee gives a two-line proof citing Lemma 4.72); part (a) (``Fact D'') derived here. Hatcher p.~2 states the same for his $M_f$, which glues the \emph{top} $X\times\{1\}$; Lee glues the \emph{bottom}.}
+\setP{24}{before}{%
+\Defs
+\begin{itemize}
+\item \emph{Mapping cylinder} (Lee p.~206): for continuous $f\colon X\to Y$, $Z_f=Y\cup_\varphi(X\times I)$, adjunction along the closed set $X\times\{0\}$ with $\varphi(x,0)=f(x)$. Let $q\colon Y\amalg(X\times I)\to Z_f$; write $[y]=q(y)$, $[x,s]=q(x,s)$. By Problem 15(a) the classes are $\{y\}\cup(f^{-1}(y)\times\{0\})$ ($y\in Y$) and $\{(x,s)\}$ ($s>0$). $\tilde Y=q(Y)$.
+\item \emph{Locally compact} (Lee p.~104): every point has a neighbourhood contained in a compact set.
+\item Strong deformation retraction (Problem 22).
+\end{itemize}
+\Ress
+\begin{itemize}
+\item \textbf{Lee Lemma 4.72}: if $q\colon X\to Y$ is a quotient map and $K$ is a locally compact Hausdorff space, then $q\times\Id_K\colon X\times K\to Y\times K$ is a quotient map.
+\item \textbf{Thm 3.73} (passing to the quotient; Problem 6). \textbf{Lemma 3.23} (gluing lemma, open covers; Problem 17).
+\item \textbf{Prop 3.42(b)} (injections are embeddings with open image; Problem 11). \textbf{Prop 3.31(e)} (Problem 23). \textbf{Prop 3.33}: products of continuous maps are continuous; products of homeomorphisms are homeomorphisms.
+\item \emph{Also used:} \textbf{Thm 3.27} (Problem 7).
+\end{itemize}}
+\setP{24}{statement}{%
+\begin{enumerate}
+\item (\emph{Fact D}, derived here) For spaces $P_1,P_2,K$ and any space $Z$, show that $G\colon(P_1\amalg P_2)\times K\to Z$ is continuous iff $G\circ(\iota_{P_j}\times\Id_K)\colon P_j\times K\to Z$ is continuous for $j=1,2$.
+\item Show $q\times\Id_I\colon(Y\amalg X\times I)\times I\to Z_f\times I$ is a quotient map.
+\item Define $\tilde H(y,t)=[y]$, $\tilde H((x,s),t)=[x,s(1-t)]$. Show $\tilde H$ is continuous.
+\item Show $\tilde H$ is constant on the fibers of $q\times\Id_I$. Conclude that $H_1([y],t)=[y]$, $H_1([x,s],t)=[x,s(1-t)]$ is a well-defined continuous map $Z_f\times I\to Z_f$.
+\item Show $R[x,s]=[x,0]$, $R[y]=[y]$ is a strong deformation retraction of $Z_f$ onto $\tilde Y$, via the homotopy $H_1$ ($\Id\simeq\iota\circ R$ rel $\tilde Y$).
+\end{enumerate}}
+\setP{24}{use}{%
+(a): $\iota_{P_j}\times\Id_K$ is a homeomorphism onto the open set $\iota_{P_j}(P_j)\times K$ (Prop 3.42(b), 3.33, 3.31(e)); gluing lemma for the open cover by these two sets. (b): $I$ is compact Hausdorff, hence locally compact Hausdorff; Lemma 4.72. (c): (a) and Thm 3.27. (d): the class description; Thm 3.73 with (b). (e): evaluate at $t=0,1$ and on $\tilde Y$.}
+\setP{24}{hints}{%
+(c) On $X\times I\times I$, $\tilde H=q\circ\iota_{X\times I}\circ m$ with $m(x,s,t)=(x,s(1-t))$. (d) The only non-trivial fibers of $q\times\Id_I$ are $\bigl(\{y\}\cup f^{-1}(y)\times\{0\}\bigr)\times\{t\}$; on such a set $\tilde H$ takes the value $[y]$, since $[x,0]=[f(x)]$.}
+
+%% ---------- Problem 25 ----------
+% provenance: Lee Prop 7.46, homotopies H_2, H_3 ("the straightforward verification ... is left to the reader").
+\setP{25}{title}{The mapping cylinder also deformation retracts onto its top}
+\setP{25}{source}{Lee, Proposition 7.46, homotopies $H_2,H_3$ (``the straightforward verification that $H_2$ and $H_3$ are well defined and continuous is left to the reader''). Compare Hatcher Cor 0.21 (his conventions and stronger conclusion; see the Remark).}
+\setP{25}{before}{%
+\Defs
+\begin{itemize}
+\item $Z_f$, $q$, $[y]$, $[x,s]$, its classes (full statement: Problem 24). $\tilde X=q(X\times\{1\})$.
+\item Homotopy equivalence, deformation retraction in Lee's (non-strong) sense (Problem 22).
+\end{itemize}
+\Ress
+\begin{itemize}
+\item \textbf{Problem 24}: Fact D; $q\times\Id_I$ is a quotient map (Lemma 4.72); $H_1\colon\Id_{Z_f}\simeq R$.
+\item \textbf{Thm 3.73} (Problem 6). \textbf{Prop 3.62(b),(d)} (Problem 3; (d) also holds for saturated \emph{closed} sets).
+\item \textbf{Lee Prop 7.1}: homotopy is an equivalence relation (transitivity by concatenation and the gluing lemma).
+\item \emph{Also used:} \textbf{Cor 3.10} (Problem 3); \textbf{Lee Prop 3.31(b)}: $x\mapsto(x,1)$ is an embedding $X\to X\times I$, here a homeomorphism onto $X\times\{1\}$.
+\end{itemize}}
+\setP{25}{statement}{%
+Let $g\colon Y\to X$ be a homotopy inverse of $f$, with $F\colon Y\times I\to Y$, $F(\cdot,0)=f\circ g$, $F(\cdot,1)=\Id_Y$, and $G\colon X\times I\to X$, $G(\cdot,0)=g\circ f$, $G(\cdot,1)=\Id_X$. Lee defines
+\begin{align*}H_2([x,s],t)&=[F(f(x),1-t)], & H_2([y],t)&=[F(y,1-t)];\\ H_3([x,s],t)&=[G(x,st),t], & H_3([y],t)&=[g(y),t].\end{align*}
+\begin{enumerate}
+\item Show $X\times\{1\}$ is saturated and closed, and $x\mapsto[x,1]$ is a homeomorphism $X\to\tilde X$.
+\item Show $H_2$ is well defined and continuous.
+\item Show $H_2(\cdot,0)=R$ and $H_2(\cdot,1)=B$, where $B[x,s]=[g(f(x)),0]$, $B[y]=[g(y),0]$.
+\item Show $H_3$ is well defined and continuous, with $H_3(\cdot,0)=B$ and $H_3(\cdot,1)=C$, $C[x,s]=[G(x,s),1]$, $C[y]=[g(y),1]$.
+\item Show $C$ is a retraction of $Z_f$ onto $\tilde X$, and conclude that $\tilde X$ is a deformation retract of $Z_f$ (Lee's sense).
+\end{enumerate}}
+\setP{25}{use}{%
+(a): classes of $Z_f$; Prop 3.62(d) (closed version), (b). (b), (d): define the lifts on $Y\amalg X\times I$, check continuity by Fact D, constancy on fibers of $q\times\Id_I$ at $(x,0)\sim f(x)$, then Thm 3.73. (c): $F(\cdot,1)=\Id$, $F(\cdot,0)=fg$, and $[g(y),0]=[f(g(y))]$. (e): $G(x,1)=x$; Prop 7.1.}
+\setP{25}{hints}{%
+(b) The lift of $H_2$ on $X\times I\times I$ is $((x,s),t)\mapsto q(F(f(x),1-t))$: it ignores $s$. At $(x,0)\sim f(x)$ compare with the $Y$-formula at $y=f(x)$. (d) At $(x,0)$: $[G(x,0),t]=[g(f(x)),t]$.}
+
+%% ---------- Problem 26 ----------
+% provenance: Hatcher Prop 0.16 proof ("radial projection from (0,2)"); explicit formula derived here.
+\setP{26}{title}{The radial retraction $\Bb^n\times I\to\Bb^n\times\{0\}\cup S^{n-1}\times I$}
+\setP{26}{source}{Hatcher, proof of Proposition 0.16 (``radial projection from the point $(0,2)$''; $D^n$ there is $\Bb^n$ here). The explicit formula is derived here.}
+\setP{26}{before}{%
+\Defs
+\begin{itemize}
+\item $T=\Bb^n\times\{0\}\cup S^{n-1}\times I\subseteq\Bb^n\times I$ ($n\ge1$). Strong deformation retract (Problem 22).
+\item $P_1=\{(x,t):|x|\le1-t/2\}$, $P_2=\{(x,t):|x|\ge1-t/2\}$ in $\Bb^n\times I$, and
+\[r(x,t)=\Bigl(\tfrac{2x}{2-t},0\Bigr)\ \text{on }P_1,\qquad r(x,t)=\Bigl(\tfrac{x}{|x|},\,2-\tfrac{2-t}{|x|}\Bigr)\ \text{on }P_2.\]
+\end{itemize}
+\Ress
+\begin{itemize}
+\item \textbf{Lemma 3.23} (gluing lemma, finite closed covers; Problem 17).
+\item \textbf{Lee Ex 7.4} (straight-line homotopy): if $f,g\colon Z\to B\subseteq\R^m$ are continuous and the segment from $f(z)$ to $g(z)$ lies in $B$ for each $z$, then $H(z,s)=f(z)+s(g(z)-f(z))$ is a homotopy $f\simeq g$; this holds if $B$ is convex.
+\item Standard continuity facts (Problem 22).
+\end{itemize}}
+\setP{26}{statement}{%
+\begin{enumerate}
+\item Show $P_1,P_2$ are closed and cover $\Bb^n\times I$, and that each formula is continuous on its piece (no division by $0$).
+\item Show the two formulas agree on $P_1\cap P_2$, so $r$ is continuous on $\Bb^n\times I$.
+\item Show $r$ takes values in $T$: on $P_1$ in $\Bb^n\times\{0\}$, on $P_2$ in $S^{n-1}\times I$.
+\item Show $r|_T=\Id_T$.
+\item Show that $(z,s)\mapsto r_s(z)=(1-s)z+s\,r(z)$ is a homotopy $\Id\simeq\iota\circ r$ rel $T$, so $r$ is a strong deformation retraction onto $T$.
+\end{enumerate}}
+\setP{26}{use}{%
+(a): preimages of $[0,\infty)$ under continuous functions; $2-t\ge1$; $|x|\ge\tfrac12$ on $P_2$. (b): on $P_1\cap P_2$, $|x|=1-t/2$. (c): bound $|2x/(2-t)|$ and $2-(2-t)/|x|$. (d): $(x,0)\in P_1$; $(x,t)$ with $|x|=1$ lies in $P_2$. (e): Ex 7.4 with $B=\Bb^n\times I$ convex; (d).}
+\setP{26}{hints}{%
+(c) On $P_2$: $1-t/2\le|x|\le1$ gives $0\le2-(2-t)/|x|\le t$. (Geometrically: $r(x,t)$ is where the ray from $(0,2)$ through $(x,t)$ leaves $\Bb^n\times I$ through $T$.)}
+
+%% ---------- Problem 27 ----------
+% provenance: Hatcher Ch 0 p.14 (HEP iff retract, A closed case), translated; part (c) derived here from Problem 26.
+\setP{27}{title}{The homotopy extension property is a retraction problem}
+\setP{27}{source}{Hatcher, Ch.~0, p.~14 (the case $A$ closed), translated; part (c) derived here from Problem 26. Lee does not define the HEP.}
+\setP{27}{before}{%
+\Defs
+\begin{itemize}
+\item \emph{Homotopy extension property} (Hatcher p.~14, translated): $(X,A)$, $A\subseteq X$, has the HEP if for every space $Y$, every continuous $f_0\colon X\to Y$ and every homotopy $h\colon A\times I\to Y$ with $h(a,0)=f_0(a)$, there is a homotopy $H\colon X\times I\to Y$ with $H(x,0)=f_0(x)$ and $H|_{A\times I}=h$.
+\item $T_{X,A}=X\times\{0\}\cup A\times I\subseteq X\times I$. Retraction (Problem 22).
+\end{itemize}
+\Ress
+\begin{itemize}
+\item \textbf{Lemma 3.23} (finite closed covers; Problem 17). \textbf{Cor 3.10} (Problem 3). \textbf{Prop 3.31(e)} (Problem 23).
+\item Problem 26: $T_{\Bb^n,S^{n-1}}$ is a retract of $\Bb^n\times I$.
+\end{itemize}}
+\setP{27}{statement}{%
+Let $A\subseteq X$ be closed.
+\begin{enumerate}
+\item Suppose $(X,A)$ has the HEP. Apply it with $Y=T_{X,A}$, $f_0(x)=(x,0)$, $h$ the inclusion $A\times I\hookrightarrow T_{X,A}$. Show the extension is a retraction $X\times I\to T_{X,A}$.
+\item Conversely let $\rho\colon X\times I\to T_{X,A}$ be a retraction. Given $f_0,h$ as in the definition, define $k\colon T_{X,A}\to Y$ by $k(x,0)=f_0(x)$, $k(a,t)=h(a,t)$. Show $k$ is well defined and continuous, and that $H=k\circ\rho$ solves the extension problem.
+\item Conclude that $(\Bb^n,S^{n-1})$ has the HEP.
+\end{enumerate}}
+\setP{27}{use}{%
+(a): Cor 3.10(b) for $f_0$ into $T$; definition of retraction. (b): $X\times\{0\}$ and $A\times I$ are closed in $X\times I$ (hence in $T$) because $A$ is closed; Lemma 3.23 on the cover $\{X\times\{0\},A\times I\}$ of $T$; $h(a,0)=f_0(a)$ on the overlap. (c): Problem 26 and (b).}
+\setP{27}{hints}{%
+(b) $(X\times I)\sm(A\times I)=(X\sm A)\times I$ is open. On $X\times\{0\}$, $k$ is $f_0\circ\mathrm{pr}_X$.}
+
+%% ---------- Problem 28 ----------
+% provenance: Hatcher Prop 0.17 (proof recast as steps; continuity of \bar f_t via Lee Lemma 4.72 made explicit, derived here).
+\setP{28}{title}{Collapsing a contractible subspace with the HEP}
+\setP{28}{source}{Hatcher, Proposition 0.17 (the text's proof, recast as steps). Hatcher does not justify the continuity of the induced homotopy $\bar f_t$; here it is supplied by Lee Lemma 4.72 (derived here).}
+\setP{28}{before}{%
+\Defs
+\begin{itemize}
+\item HEP (full statement: Problem 27). Contractible (Problem 23). Collapse $X/A$, $q\colon X\to X/A$ (Problem 8).
+\item Homotopy equivalence (Problem 22).
+\end{itemize}
+\Ress
+\begin{itemize}
+\item \textbf{Lee Lemma 4.72} (full statement: Problem 24); $I$ is locally compact Hausdorff (Problem 24(b)).
+\item \textbf{Thm 3.73} (Problem 6).
+\end{itemize}}
+\setP{28}{statement}{%
+Let $(X,A)$ have the HEP, $A\neq\emptyset$ contractible: $c\colon A\times I\to A$ with $c(a,0)=a$, $c(a,1)=a_0$. Goal (\textbf{Hatcher Prop 0.17}): $q\colon X\to X/A$ is a homotopy equivalence.
+\begin{enumerate}
+\item Use the HEP (with $Y=X$, $f_0=\Id_X$, $h=\iota_A\circ c$) to get $F\colon X\times I\to X$ with $F(x,0)=x$ and $F(a,t)=c(a,t)$. Note $F(A\times\{t\})\subseteq A$ and $F(A\times\{1\})=\{a_0\}$.
+\item Show $q\circ F$ is constant on the fibers of $q\times\Id_I$, and conclude there is a continuous $\bar F\colon(X/A)\times I\to X/A$ with $\bar F(q(x),t)=q(F(x,t))$.
+\item Show there is a continuous $g\colon X/A\to X$ with $g\circ q=F(\cdot,1)$.
+\item Show $g\circ q\simeq\Id_X$ and $q\circ g\simeq\Id_{X/A}$.
+\end{enumerate}}
+\setP{28}{use}{%
+(a): definition of HEP. (b): fibers of $q\times\Id_I$ are $A\times\{t\}$ and points; Lemma 4.72; Thm 3.73. (c): $F(\cdot,1)$ is constant on $A$; Thm 3.73 for $q$. (d): $F$, and $\bar F$ with $\bar F(\cdot,0)=\Id$, $\bar F(\cdot,1)=q\circ g$.}
+\setP{28}{hints}{%
+(d) Check $q\circ g=\bar F(\cdot,1)$ on points $q(x)$: $q(g(q(x)))=q(F(x,1))$.}
+
+%% ---------- Problem 29 ----------
+% provenance: Lee Problem 7-13 (with Lee's hint "consider an adjunction space of X with Bbar^n x I"); Hatcher Prop 0.18 (one-cell case, without "rel X").
+\setP{29}{title}{Attaching a cell along homotopic maps}
+\setP{29}{source}{Lee, Problem 7-13, with Lee's hint (``consider an adjunction space of $X$ with $\Bb^n\times I$''); this is Hatcher Prop 0.18 for $(X_1,A)=(\Bb^n,S^{n-1})$, without the ``rel $X_0$''.}
+\setP{29}{before}{%
+\Defs
+\begin{itemize}
+\item Adjunction spaces and their classes (Problems 14, 15). Homotopy, homotopy equivalence (Problem 22).
+\item Data: $X$ a space, $f,g\colon S^{n-1}\to X$, $F\colon S^{n-1}\times I\to X$ with $F(\cdot,0)=f$, $F(\cdot,1)=g$. $Y_f=X\cup_f\Bb^n$ with quotient map $p$; $W=X\cup_F(\Bb^n\times I)$, attached along the closed set $S^{n-1}\times I$, with quotient map $Q$.
+\item $T=\Bb^n\times\{0\}\cup S^{n-1}\times I$; $R_s=r_s$ ($s\in I$) the homotopy from Problem 26 showing that $R=R_1$ is a strong deformation retraction of $\Bb^n\times I$ onto $T$.
+\end{itemize}
+\Ress
+\begin{itemize}
+\item Problem 24: Fact D, and $Q\times\Id_I$ is a quotient map (Lemma 4.72).
+\item \textbf{Thm 3.73} (Problem 6). \textbf{Lemma 3.23} (Problem 17). \textbf{Lee Prop 7.35}: homotopy equivalence is an equivalence relation on spaces.
+\item \emph{Also used:} \textbf{Thm 3.41} (Problem 12).
+\end{itemize}}
+\setP{29}{statement}{%
+Goal (\textbf{Lee Problem 7-13}): $Y_f\simeq Y_g$. Strategy: show $Y_f\simeq W$, and by symmetry $Y_g\simeq W$.
+\begin{enumerate}
+\item Define $\tilde H$ on $(X\amalg\Bb^n\times I)\times I$ by $\tilde H(x,s)=Q(x)$, $\tilde H((b,t),s)=Q(R_s(b,t))$. Show it descends to a continuous $H\colon W\times I\to W$ with $H(\cdot,0)=\Id_W$.
+\item Show $x\mapsto Q(x)$, $b\mapsto Q(b,0)$ descends to a continuous $j\colon Y_f\to W$.
+\item Define $\kappa_0\colon T\to Y_f$ by $\kappa_0(b,0)=p(b)$, $\kappa_0(b,t)=p(F(b,t))$ for $(b,t)\in S^{n-1}\times I$. Show $\kappa_0$ is well defined and continuous.
+\item Show $x\mapsto p(x)$, $(b,t)\mapsto\kappa_0(R(b,t))$ descends to a continuous $k\colon W\to Y_f$.
+\item Show $k\circ j=\Id_{Y_f}$ and $j\circ k=H(\cdot,1)$. Conclude $Y_f\simeq W$.
+\item Explain why the same steps with $\tau(b,t)=(b,1-t)$ (use $\tau\circ R_s\circ\tau$ and $Q(b,1)$) give $Y_g\simeq W$. Conclude.
+\end{enumerate}}
+\setP{29}{use}{%
+(a): Fact D; $R_s$ fixes $S^{n-1}\times I$; Lemma 4.72; Thm 3.73. (b): classes of $Y_f$; $Q(b,0)=Q(F(b,0))=Q(f(b))$; Thm 3.73. (c): $T$ is covered by the closed sets $\Bb^n\times\{0\}$ and $S^{n-1}\times I$, overlap $S^{n-1}\times\{0\}$; Lemma 3.23. (d): $R$ is the identity on $S^{n-1}\times I$; Thm 3.41, Thm 3.73. (e): compute on $Q(x)$ and on $Q(b,t)$, splitting by where $R(b,t)$ lies. (f): Prop 7.35.}
+\setP{29}{hints}{%
+(a) The non-trivial identifications in $W$ are $(b,t)\sim F(b,t)$ for $(b,t)\in S^{n-1}\times I$. (c) On the overlap: $p(b)=p(f(b))=p(F(b,0))$. (e) If $R(b,t)=(b',0)$ then $j(k(Q(b,t)))=Q(b',0)=Q(R(b,t))$. If $R(b,t)=(b',t')\in S^{n-1}\times I$ then $j(p(F(b',t')))=Q(F(b',t'))=Q(b',t')$.}

@@ -1,0 +1,20 @@
+\input{preamble}
+\input{problems}
+\begin{document}
+\begin{center}
+{\LARGE Groups, quotients, free groups, abelianization}\\[4pt]
+{\large Refresh sheet 01 \textemdash{} exercises}\\[2pt]
+Primary source: P.~Aluffi, \emph{Algebra: Chapter 0}, Ch.~II (with Ch.~I and \S IV.3.3). Problem pool: Dummit \& Foote, \emph{Abstract Algebra}, Part I.
+\end{center}
+
+\section*{How to use}
+29 problems in five parts, each about 5--10 minutes with the scaffolding (every lettered step $\le5$ minutes). For each problem: read the \emph{Before you start} block first (that is the refresh), then do the steps on paper, then compare with \texttt{solutions.pdf}, paying most attention to the boxed rigour notes. All numbering (Def.~II.7.1, Thm.~II.7.12, \dots) is Aluffi's. Problems from Dummit \& Foote are translated into Aluffi's conventions; the source line says so. One problem (27) and one sub-part (29(d)) are invented and labelled.
+
+Recurring theme: a map defined on a quotient by a formula in a representative is not yet a map. Either check well-definedness by hand, or (better) get it from Thm.~II.7.12 by checking one inclusion $N\subseteq\ker\varphi$.
+
+\newcount\pn \pn=1
+\loop
+  \BYS{\the\pn}\Statement{\the\pn}\UseHints{\the\pn}
+  \advance\pn by 1
+\ifnum\pn<30 \repeat
+\end{document}

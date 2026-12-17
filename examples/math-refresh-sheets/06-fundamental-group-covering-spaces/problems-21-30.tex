@@ -1,0 +1,232 @@
+% ---------- Problem 21 ----------
+\probdef{21}{Surfaces: presentations and abelianizations}
+{Hatcher \S1.2: computation of $\pione(M_g)$ and Cor.~1.27; the paragraph on $N_g$ (abelianization $\Z^{g-1}\oplus\Z_2$, basis change stated without detail; the detail is derived here).}
+{\defs
+\begin{itemize}
+\item $M_g$: closed orientable surface of genus $g\ge1$; $N_g$: nonorientable surface obtained by attaching a 2-cell to $\bigvee_g S^1$ along $a_1^2\cdots a_g^2$ (Hatcher \S1.2). Presentation, abelianization (full: Problems 19, 16). Homotopy equivalence (Hatcher Ch.~0): $f:X\to Y$ with some $g:Y\to X$, $fg\simeq\id$, $gf\simeq\id$.
+\end{itemize}
+\ress
+\begin{itemize}
+\item \textbf{Given (Hatcher Ch.~0, \S1.2).} $M_g$ has a cell structure with one 0-cell, 1-cells $a_1,b_1,\dots,a_g,b_g$, one 2-cell attached along $[a_1,b_1]\cdots[a_g,b_g]$.
+\item Prop.~1.26(a) (full: Problem 19); Ex.~1.21 (full: Problem 18); presentations (i),(ii) (full: Problem 20).
+\item Prop.~1.18: a homotopy equivalence induces isomorphisms on $\pione$ at every basepoint (full statement: Problem 9).
+\item Prop.~1.5 (full: Problem 5). $M_g$ and $N_g$ are path-connected (cell complexes with one 0-cell).
+\item \textbf{Linear algebra over $\Z$} (standard). If $e_1,\dots,e_g$ is a basis of $\Z^g$ and $f_1,\dots,f_g$ are given by an integer matrix of determinant $\pm1$ in the $e_i$, then the $f_i$ form a basis. A finitely generated abelian group $\cong\Z^r\oplus T$ ($T$ finite) determines $r$ and $T$ up to isomorphism.
+\end{itemize}}
+{\begin{enumerate}[label=(\alph*)]
+\item Write the presentation of $\pione(M_g)$ given by Prop.~1.26(a), and compute $\pione(M_g)\ab$.
+\item Prove Cor.~1.27: $M_g\not\simeq M_h$ for $g\neq h$.
+\item For $N_g$ ($g\ge1$): write $\pione(N_g)$, and write its abelianization as $\Z^g/\langle 2(a_1+\dots+a_g)\rangle$. Show $a_1,\dots,a_{g-1},s=a_1+\dots+a_g$ is a basis of $\Z^g$.
+\item Deduce $\pione(N_g)\ab\cong\Z^{g-1}\oplus\Z_2$, and that no $N_g$ is homotopy equivalent to $N_h$ ($h\neq g$) or to any $M_h$.
+\end{enumerate}}
+{(a): Prop.~1.26(a), Ex.~1.21, presentations (ii). (b): Prop.~1.18, Prop.~1.5, abelianization is functorial on isomorphisms, rank. (c): presentations (ii), determinant. (d): uniqueness of $\Z^r\oplus T$.}
+{(a) $[a_i,b_i]$ abelianizes to $a_i+b_i-a_i-b_i=0$. (c) The matrix expressing $(a_1,\dots,a_{g-1},s)$ in $(a_1,\dots,a_g)$ is lower triangular with $1$'s on the diagonal. (d) In the new basis the subgroup is $\langle 2s\rangle$.}
+
+% ---------- Problem 22 ----------
+\probdef{22}{Two presentations of the Klein bottle group}
+{Lee (2nd ed.) Problem 10-12, translated: Lee's $\prs{\alpha,\beta}{\alpha\beta\alpha\beta^{-1}}$ becomes Hatcher's $\prs{a,b}{aba^{-1}b}$ after renaming $\alpha\to b$, $\beta\to a$ and cyclically permuting the relator (a cyclic permutation of a relator is a conjugate of it, so the normal subgroup it generates is unchanged). Hatcher \S1.2 states both words for the Klein bottle.}
+{\defs
+\begin{itemize}
+\item Presentation (full: Problem 19). $G_1=\prs{a,b}{aba^{-1}b}$, $G_2=\prs{a,c}{a^2c^2}$. Abelianization (full: Problem 16).
+\end{itemize}
+\ress
+\begin{itemize}
+\item Presentations (i) and (ii) (full: Problem 20). Homomorphisms agreeing on generators are equal (full: Problem 16).
+\end{itemize}}
+{\begin{enumerate}[label=(\alph*)]
+\item Show there is a homomorphism $\phi:G_2\to G_1$ with $a\mapsto a$, $c\mapsto a^{-1}b$.
+\item Show there is a homomorphism $\psi:G_1\to G_2$ with $a\mapsto a$, $b\mapsto ac$.
+\item Show $\psi\phi=\id_{G_2}$ and $\phi\psi=\id_{G_1}$.
+\item Compute $G_1\ab$ and $G_2\ab$ directly from each presentation and check they agree ($\Z\oplus\Z_2$).
+\end{enumerate}}
+{(a),(b): presentations (i). (c): generators. (d): presentations (ii), basis change as in Problem 21(c).}
+{(a) Compute $a^2(a^{-1}b)^2=aba^{-1}b$ in $G_1$. (b) $\psi(aba^{-1}b)=a\,ac\,a^{-1}\,ac=a^2c^2$. (d) $G_1\ab=\Z^2/\langle 2b\rangle$; $G_2\ab=\Z^2/\langle 2a+2c\rangle$.}
+
+% ================= Part D: covering spaces (Hatcher 1.3) =================
+
+% ---------- Problem 23 ----------
+\probdef{23}{Restrictions and products of covering spaces}
+{Hatcher Exercises 1.3.1 and 1.3.2.}
+{\defs
+\begin{itemize}
+\item Covering space, evenly covered, sheets (full: Problem 11; Hatcher allows $p^{-1}(U)=\varnothing$, so $p$ need not be surjective).
+\item Subspace topology; product topology (basis: products of open sets).
+\end{itemize}
+\ress
+\begin{itemize}
+\item If $h:V\to W$ is a homeomorphism and $W'\subset W$, then $h$ restricts to a homeomorphism $h^{-1}(W')\to W'$ (subspace topologies).
+\item If $h_i:V_i\to W_i$ are homeomorphisms, then $h_1\times h_2:V_1\times V_2\to W_1\times W_2$ is a homeomorphism.
+\item If $V$ is open in $\Xt$ then $V\cap S$ is open in the subspace $S$; products of open sets are open.
+\end{itemize}}
+{\begin{enumerate}[label=(\alph*)]
+\item (Ex.~1.3.1) Let $p:\Xt\to X$ be a covering, $A\subset X$, $\lift A=p^{-1}(A)$. For $x\in A$ with evenly covered $U\ni x$, show $U\cap A$ is evenly covered for $p|:\lift A\to A$, with sheets $\lift U_i\cap\lift A$.
+\item In (a), check the three things: the sheets are open in $\lift A$, pairwise disjoint, and each maps homeomorphically onto $U\cap A$.
+\item (Ex.~1.3.2) For coverings $p_i:\Xt_i\to X_i$, show $p_1\times p_2$ is a covering: for evenly covered $U_1,U_2$, describe the sheets over $U_1\times U_2$.
+\item Example: describe the sheets of $p\times p:\R^2\to S^1\times S^1$ over a product of two open arcs.
+\end{enumerate}}
+{(a),(b): restriction of homeomorphisms, subspace topology. (c): products of homeomorphisms, product topology. (d): Problem 11 (given fact).}
+{(a) $p^{-1}(U\cap A)=p^{-1}(U)\cap p^{-1}(A)$. (b) $\lift U_i\cap\lift A=(p|_{\lift U_i})^{-1}(U\cap A)$. (c) Sheets $\lift U_{1,i}\times\lift U_{2,j}$; disjoint because two products are disjoint if one factor pair is. (d) Open squares of side $1$ translated by $\Z^2$.}
+
+% ---------- Problem 24 ----------
+\probdef{24}{The unique lifting property, in full}
+{Hatcher Prop.~1.34 (proof written out step by step).}
+{\defs
+\begin{itemize}
+\item Covering space, sheets (full: Problem 11). A lift of $f:Y\to X$ is $\lift f:Y\to\Xt$ with $p\lift f=f$. Connected (full: Problem 11). \emph{Deck transformation}: homeomorphism $\tau:\Xt\to\Xt$ with $p\tau=p$ (Hatcher \S1.3).
+\end{itemize}
+\ress
+\begin{itemize}
+\item \textbf{Prop.\ 1.34.} If two lifts $\lift f_1,\lift f_2:Y\to\Xt$ of $f$ agree at one point and $Y$ is connected, they agree everywhere.
+\item $Y$ connected iff its only subsets that are both open and closed are $\varnothing$ and $Y$.
+\end{itemize}}
+{Let $\lift f_1,\lift f_2$ be lifts of $f:Y\to X$ and $E=\{y:\lift f_1(y)=\lift f_2(y)\}$. Fix $y\in Y$ and an evenly covered $U\ni f(y)$.
+\begin{enumerate}[label=(\alph*)]
+\item Explain why $\lift f_1(y)$ and $\lift f_2(y)$ both lie in sheets over this same $U$.
+\item If $y\in E$: with $\lift U$ the sheet containing $\lift f_1(y)$, show $N=\lift f_1^{-1}(\lift U)\cap\lift f_2^{-1}(\lift U)$ is an open neighbourhood of $y$ contained in $E$.
+\item If $y\notin E$: show the sheets $\lift U_1\ni\lift f_1(y)$, $\lift U_2\ni\lift f_2(y)$ are different, and find an open neighbourhood of $y$ disjoint from $E$.
+\item Conclude Prop.~1.34. Deduce: for path-connected $\Xt$, a deck transformation is determined by the image of one point, and only $\id$ has a fixed point.
+\item Show by an example that ``$Y$ connected'' cannot be dropped.
+\end{enumerate}}
+{(a): $p\lift f_i(y)=f(y)$. (b),(c): continuity of $\lift f_i$, injectivity of $p$ on a sheet, disjointness of sheets. (d): clopen criterion; apply to $f=p$, lifts $\tau,\id$.}
+{(b) On $N$, $p\lift f_1=p\lift f_2$ and both values are in $\lift U$. (c) If $\lift U_1=\lift U_2$ then $p$ injective on it forces $\lift f_1(y)=\lift f_2(y)$. (e) $Y$ = two points, $X$ = a point, $\Xt$ = two points (discrete).}
+
+% ---------- Problem 25 ----------
+\probdef{25}{$p_*$ is injective, and sheets = index}
+{Hatcher Prop.~1.31 and Prop.~1.32 (proofs written out); step (e) applies them to $z\mapsto z^n$ (Hatcher \S1.3 example; Lee (2nd ed.) Example 11.4 is the same map).}
+{\defs
+\begin{itemize}
+\item Covering space (full: Problem 11). $H=p_*\pione(\Xt,\xt_0)\subset\pione(X,x_0)$. Right cosets $H[g]$; the \emph{index} is their number. The \emph{number of sheets} over $x$ is $|p^{-1}(x)|$; it is locally constant in $x$, hence constant if $X$ is connected (Hatcher \S1.3).
+\end{itemize}
+\ress
+\begin{itemize}
+\item \textbf{Prop.\ 1.30 (homotopy lifting) and consequences} (Hatcher \S1.3). Paths lift uniquely from any point over the start. A homotopy of paths $f_t$ lifts to a homotopy of paths $\lift f_t$ (endpoints fixed) starting at any lift of $f_0$; lifts of constant paths are constant.
+\item \textbf{Prop.\ 1.31.} $p_*$ is injective; $H$ consists of the classes of loops at $x_0$ whose lifts starting at $\xt_0$ are loops.
+\item \textbf{Prop.\ 1.32.} If $X,\Xt$ are path-connected, the number of sheets equals the index of $H$.
+\item $p_*$ is a homomorphism (Problem 7). Thm 1.7 (full: Problem 8).
+\item $p_n(z)=z^n$ is a covering space of $S^1$ (Hatcher \S1.3). $k\mapsto[\omega_k]$ is an isomorphism $\Z\to\pione(S^1,1)$, i.e.\ $[\omega_k]=[\omega]^k$ (Problem 12).
+\end{itemize}}
+{\begin{enumerate}[label=(\alph*)]
+\item Prove injectivity in Prop.~1.31: given a loop $\lift f_0$ at $\xt_0$ and a nullhomotopy $f_t$ of $p\lift f_0$, lift it.
+\item Prove the description of $H$ in Prop.~1.31.
+\item Define $\Phi(H[g])=\lift g(1)$ ($\lift g$ the lift of $g$ from $\xt_0$). Show $\Phi$ is well defined.
+\item Show $\Phi$ is a bijection onto $p^{-1}(x_0)$ when $\Xt$ is path-connected.
+\item For $p_n(z)=z^n$ on $S^1$: show the lift of $\omega_k$ from $1$ is $s\mapsto e^{2\pi iks/n}$, find $H$, and check index $=n=|p_n^{-1}(1)|$.
+\end{enumerate}}
+{(a),(b): Prop.~1.30 and consequences. (c): (b), lifting of $h\cdot g$, endpoints fixed under lifted homotopies. (d): path-connectedness; (b) applied to $g_1\cdot\inv{g_2}$. (e): uniqueness of lifts, Thm 1.7.}
+{(a) The lifted homotopy is of loops (endpoints fixed) and ends at a lift of a constant path. (c) $H[g]=H[g']$ means $[g']=[h][g]$ with $[h]\in H$; the lift of $h\cdot g$ is $\lift h$ (a loop) followed by $\lift g$. (e) Endpoint $e^{2\pi ik/n}$; loop iff $n\mid k$; $H=n\Z$.}
+
+% ---------- Problem 26 ----------
+\probdef{26}{If $\pione(X)$ is finite, every map $X\to S^1$ is nullhomotopic}
+{Hatcher Exercise 1.3.9.}
+{\defs
+\begin{itemize}
+\item \emph{Locally path-connected} (Hatcher \S1.3): every neighbourhood of every point contains a path-connected open neighbourhood. \emph{Nullhomotopic}: homotopic to a constant map.
+\end{itemize}
+\ress
+\begin{itemize}
+\item \textbf{Prop.\ 1.33 (lifting criterion).} Let $p:(\Xt,\xt_0)\to(X,x_0)$ be a covering and $f:(Y,y_0)\to(X,x_0)$ with $Y$ path-connected and locally path-connected. A lift $\lift f:(Y,y_0)\to(\Xt,\xt_0)$ exists iff $f_*\pione(Y,y_0)\subset p_*\pione(\Xt,\xt_0)$.
+\item $p:\R\to S^1$ is a covering (Problem 11). Thm 1.7 (full: Problem 8). Prop.~1.5 (full: Problem 5). The image of a homomorphism is a subgroup; the only finite subgroup of $\Z$ is $\{0\}$.
+\end{itemize}}
+{Let $X$ be path-connected, locally path-connected, with $\pione(X,x_0)$ finite, and $f:X\to S^1$.
+\begin{enumerate}[label=(\alph*)]
+\item Show $f_*:\pione(X,x_0)\to\pione(S^1,f(x_0))$ is trivial.
+\item Show $f$ lifts to $\lift f:X\to\R$. Check every hypothesis of Prop.~1.33.
+\item Write a homotopy from $f$ to a constant map and check its continuity.
+\item Which hypothesis fails for Hatcher's quasi-circle (Ex.~1.3.7; Lee (2nd ed.) Problem 11-16 is the same example)? You do not need to prove anything there.
+\end{enumerate}}
+{(a): Thm 1.7, finite subgroups of $\Z$. (b): Prop.~1.33 with $p_*\pione(\R)=0$. (c): linear homotopy in $\R$, compositions.}
+{(a) $\pione(S^1,f(x_0))\cong\Z$ for every basepoint (Prop.~1.5). (b) Choose $\xt_0\in p^{-1}(f(x_0))$. (c) $F(x,t)=p((1-t)\lift f(x))$.}
+
+% ---------- Problem 27 ----------
+\probdef{27}{Coverings with the same subgroup are isomorphic}
+{Hatcher Prop.~1.37 (proof written out step by step).}
+{\defs
+\begin{itemize}
+\item An \emph{isomorphism} of coverings $p_1:\Xt_1\to X$, $p_2:\Xt_2\to X$ is a homeomorphism $f:\Xt_1\to\Xt_2$ with $p_1=p_2f$ (Hatcher \S1.3).
+\end{itemize}
+\ress
+\begin{itemize}
+\item \textbf{Prop.\ 1.37.} If $X$ is path-connected and locally path-connected, path-connected coverings $p_1,p_2$ (with $p_1(\xt_1)=p_2(\xt_2)=x_0$) are isomorphic via $f$ with $f(\xt_1)=\xt_2$ iff $p_{1*}\pione(\Xt_1,\xt_1)=p_{2*}\pione(\Xt_2,\xt_2)$.
+\item Prop.~1.33 (full: Problem 26). Prop.~1.34 (full: Problem 24). Functoriality (Problem 7).
+\item Local path-connectedness passes from $X$ to any covering space of $X$ (Hatcher \S1.3, start of ``Classification''). $z\mapsto z^n$ is a covering of $S^1$ (Hatcher \S1.3).
+\end{itemize}}
+{Let $H_i=p_{i*}\pione(\Xt_i,\xt_i)$.
+\begin{enumerate}[label=(\alph*)]
+\item ($\Rightarrow$) Given $f$, show $H_1\subset H_2$ and $H_2\subset H_1$.
+\item ($\Leftarrow$) Assume $H_1=H_2$. Produce $\lift p_1:(\Xt_1,\xt_1)\to(\Xt_2,\xt_2)$ with $p_2\lift p_1=p_1$; check all hypotheses of Prop.~1.33.
+\item Produce $\lift p_2$ likewise and show $\lift p_2\lift p_1=\id$ and $\lift p_1\lift p_2=\id$.
+\item Conclude $\lift p_1$ is an isomorphism of coverings.
+\item Apply: $z\mapsto z^n$ and $z\mapsto z^m$ on $S^1$ are isomorphic coverings iff $n=m$ ($n,m\ge1$).
+\end{enumerate}}
+{(a): functoriality with $p_1=p_2f$, $p_2=p_1f^{-1}$. (b): Prop.~1.33. (c): Prop.~1.34 with $Y=\Xt_1$, $f=p_1$. (d): definitions. (e): count the fibre over $1$; or Problem 25(e) and Prop.~1.37 with basepoints $1$ and $f(1)$.}
+{(c) $\lift p_2\lift p_1$ and $\id$ are both lifts of $p_1$ through $p_1$ agreeing at $\xt_1$. (e) $n\Z=m\Z$ iff $n=m$.}
+
+% ---------- Problem 28 ----------
+\probdef{28}{$\RP^n$ as an orbit space}
+{Hatcher Example 1.43 (with Prop.~1.40); Lee (2nd ed.) Problem 11-2 ($S^n\to\RP^n$ is a covering), in Hatcher's notation.}
+{\defs
+\begin{itemize}
+\item An \emph{action} of $G$ on $Y$ is a homomorphism $G\to\Homeo(Y)$. Condition $(\ast)$ (Hatcher \S1.3): each $y$ has a neighbourhood $U$ with $g_1(U)\cap g_2(U)\neq\varnothing\Rightarrow g_1=g_2$ (equivalently $U\cap g(U)\neq\varnothing\Rightarrow g=1$). Orbit space $Y/G$ (quotient topology). $\RP^n=S^n/(x\sim -x)$.
+\end{itemize}
+\ress
+\begin{itemize}
+\item \textbf{Prop.\ 1.40.} If an action of $G$ on $Y$ satisfies $(\ast)$, then (a) $Y\to Y/G$ is a normal covering space; (b) $G$ is its deck group if $Y$ is path-connected; (c) $G\cong\pione(Y/G)/p_*\pione(Y)$ if $Y$ is path-connected and locally path-connected.
+\item \textbf{Prop.\ 1.14.} $\pione(S^n)=0$ for $n\ge2$. \textbf{Prop.\ 1.6.} $X$ is simply-connected iff there is a unique homotopy class of paths between any two points.
+\item Prop.~1.31 (full: Problem 25). A continuous bijection from a compact space to a Hausdorff space is a homeomorphism (standard). Quotient property (full: Problem 14). Thm 1.7 (full: Problem 8); homeomorphisms induce isomorphisms (Problem 7(c)).
+\end{itemize}}
+{\begin{enumerate}[label=(\alph*)]
+\item Show $\{\id,x\mapsto-x\}$ is an action of $\Z_2$ on $S^n$.
+\item Verify $(\ast)$ with $U=\{x\in S^n:\langle x,y\rangle>0\}$.
+\item Conclude $\pione(\RP^n)\cong\Z_2$ for $n\ge2$.
+\item For $n\ge2$ let $\lift\gamma$ be a path in $S^n$ from $y$ to $-y$ and $\gamma$ its image. Show $[\gamma]$ does not depend on $\lift\gamma$, and $[\gamma]\neq1$.
+\item For $n=1$: show $[z]\mapsto z^2$ is a homeomorphism $\RP^1\to S^1$, so $\pione(\RP^1)\cong\Z$. Which hypothesis of (c) fails?
+\end{enumerate}}
+{(a): $(-1)(-1)=1$. (b): $\langle -x,y\rangle=-\langle x,y\rangle$. (c): Prop.~1.40(c), Prop.~1.14, $S^n$ locally path-connected. (d): Prop.~1.6, Prop.~1.31. (e): compact-to-Hausdorff fact, quotient property.}
+{(d) Two choices of $\lift\gamma$ are homotopic in $S^n$ (Prop.~1.6); push the homotopy down. The lift of $\gamma$ at $y$ ends at $-y\neq y$. (e) $z^2=w^2$ iff $w=\pm z$; $\pione(S^1)\neq0$.}
+
+% ---------- Problem 29 ----------
+\probdef{29}{The torus double-covers the Klein bottle}
+{Hatcher Example 1.42 (second decorated grid); Lee (2nd ed.) Problems 11-4 and 12-9, in Hatcher's notation. The explicit group formula is derived here.}
+{\defs
+\begin{itemize}
+\item Action, $(\ast)$, orbit space (full: Problem 28). For $m,n\in\Z$ put $g_{m,n}(x,y)=((-1)^nx+m,\ y+n)$ on $\R^2$; $G=\{g_{m,n}\}$, $H=\{g_{m,n}:n\text{ even}\}$.
+\end{itemize}
+\ress
+\begin{itemize}
+\item Prop.~1.40 (full: Problem 28); Prop.~1.32 (full: Problem 25). Quotient property (full: Problem 14). $\R^2$ is path-connected, locally path-connected and, being convex, has $\pione=0$ (Hatcher Ex.~1.4).
+\item \textbf{Given (Hatcher Ex.~1.42).} $\R^2/G$ is the Klein bottle and $\R^2/H$ is a torus.
+\item If $q:Z\to W$ and $q':W\to V$ are quotient maps, so is $q'q$; two quotient maps out of $Z$ with the same fibres give homeomorphic quotients (standard).
+\end{itemize}}
+{\begin{enumerate}[label=(\alph*)]
+\item Compute $g_{m,n}\circ g_{m',n'}$ and show $G$ is a group of homeomorphisms; show $H$ is a subgroup of index 2 and normal.
+\item Verify $(\ast)$ for $G$ on $\R^2$ with $U$ an open disk of radius $\frac12$.
+\item Conclude $\pione(\text{Klein bottle})\cong G$, and that $G$ is nonabelian.
+\item Show $gH\cdot(Hx):=H(gx)$ is a well-defined action of $G/H$ on $\R^2/H$ satisfying $(\ast)$, with orbit space $\R^2/G$.
+\item Conclude: the torus is a 2-sheeted normal covering of the Klein bottle with deck group $\Z_2$.
+\end{enumerate}}
+{(a): composition formula. (b): compare $y$-coordinates, then $x$. (c): Prop.~1.40(c). (d): normality of $H$; $(\ast)$ for $G$; quotient facts. (e): Prop.~1.40(a),(b); Prop.~1.32 or count the fibre.}
+{(a) $g_{m,n}g_{m',n'}=g_{m+(-1)^nm',\,n+n'}$. (b) If $g_{m,n}(u)=v$ with $u,v\in U$ then $|n|=|v_y-u_y|<1$. (c) $g_{1,0}g_{0,1}\neq g_{0,1}g_{1,0}$. (d) If $gh\,u=h'\,u'$ with $u,u'\in U$ then $h'^{-1}gh\in G$ moves a point of $U$ into $U$.}
+
+% ---------- Problem 30 ----------
+\probdef{30}{The connected 2-sheeted coverings of $S^1\vee S^1$}
+{Hatcher Exercise 1.3.10 (the 2-sheeted part only).}
+{\defs
+\begin{itemize}
+\item $X=S^1\vee S^1$, $\pione(X)=F(a,b)$ free on the two circle loops (Ex.~1.21). Normal subgroup, index (full: Problem 25). Normal covering (Hatcher \S1.3): for each $x$ and lifts $\xt,\xt'$ there is a deck transformation $\xt\mapsto\xt'$.
+\end{itemize}
+\ress
+\begin{itemize}
+\item \textbf{Thm 1.38.} For $X$ path-connected, locally path-connected, semilocally simply-connected: path-connected coverings up to isomorphism (no basepoints) correspond bijectively to conjugacy classes of subgroups of $\pione(X,x_0)$ via $p_*\pione$. (Graphs, in particular $X$, satisfy the hypotheses.)
+\item A connected covering space of a locally path-connected space is locally path-connected, hence path-connected (Hatcher \S1.3). Prop.~1.31 (full: Problem 25).
+\item Prop.~1.32 (full: Problem 25). \textbf{Prop.\ 1.39.} For a path-connected covering with subgroup $H$: normal iff $H$ normal; deck group $\cong N(H)/H$.
+\item \textbf{Group facts} (standard). A subgroup of index 2 is normal and the quotient is $\Z_2$. A homomorphism $F(a,b)\to K$ is determined by the images of $a,b$, and these can be chosen freely.
+\item \textbf{Given (Hatcher \S1.3, 2-oriented graphs).} For $\phi:F(a,b)\to\Z_2$, the graph $\Xt_\phi$ with vertices $\Z_2$, an $a$-edge from $v$ to $v+\phi(a)$ and a $b$-edge from $v$ to $v+\phi(b)$ (oriented, labelled) covers $X$; a path labelled by a word $w$ starting at $v$ ends at $v+\phi(w)$.
+\end{itemize}}
+{\begin{enumerate}[label=(\alph*)]
+\item Show connected 2-sheeted coverings of $X$ (up to isomorphism, no basepoints) correspond bijectively to index-2 subgroups of $F(a,b)$.
+\item Show index-2 subgroups correspond bijectively to surjections $F(a,b)\to\Z_2$, and count them.
+\item For each surjection $\phi$, show $p_*\pione(\Xt_\phi,0)=\ker\phi$ using the lifting description, and draw $\Xt_\phi$.
+\item Show each of the three coverings is normal with deck group $\Z_2$, and describe the nontrivial deck transformation.
+\end{enumerate}}
+{(a): Thm 1.38, Prop.~1.32, index-2 subgroups are normal. (b): group facts; $\mathrm{Aut}(\Z_2)$ is trivial. (c): Prop.~1.31 (full: Problem 25), given lifting description. (d): Prop.~1.39.}
+{(b) $(\phi(a),\phi(b))\in\{(1,0),(0,1),(1,1)\}$. (c) A loop $w$ at $x_0$ lifts to a loop at $0$ iff $\phi(w)=0$. (d) $v\mapsto v+1$ on vertices, edges to edges.}

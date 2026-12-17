@@ -1,0 +1,830 @@
+% problems.tex -- statements, Before-you-start blocks, Use, Hints (Aluffi, Algebra: Chapter 0, Ch. II)
+% Provenance per problem is in the comment above each block.
+%% ================= PART I: groups, homomorphisms, products =================
+
+%% ---------- Problem 1 ----------
+% Provenance: Aluffi Exercise II.4.7 (= D&F 1.6 Exercises 17, 18)
+\setpart{1}{part}{Part I. Groups, homomorphisms, products (Aluffi Ch.~I, \S\S II.1--II.4)}
+\setpart{1}{title}{Inversion and squaring}
+\setpart{1}{source}{Aluffi, Exercise II.4.7 (also D\&F \S1.6, Exercises 17--18).}
+\setpart{1}{bys}{%
+\Defs
+\begin{itemize}
+\item \emph{Group} (Def.~II.1.2): a set $G$ with an associative operation $G\times G\to G$, $(a,b)\mapsto ab$, an identity $e_G$ ($e_Ga=a=ae_G$ for all $a$), and for every $g$ an inverse $g^{-1}$ ($gg^{-1}=e_G=g^{-1}g$). $G$ is \emph{commutative} (= abelian) if $ab=ba$ for all $a,b\in G$.
+\item \emph{Homomorphism} (Def.~II.3.1): a set-function $\varphi\colon G\to H$ between groups with $\varphi(ab)=\varphi(a)\varphi(b)$ for all $a,b\in G$.
+\end{itemize}
+\Res
+\begin{itemize}
+\item \textbf{Prop.~II.1.8} (cancellation): for all $a,g,h\in G$, $ga=ha\Rightarrow g=h$ and $ag=ah\Rightarrow g=h$.
+\item \textbf{Inverse of a product} (Aluffi Ex.~II.1.3; standard): $(gh)^{-1}=h^{-1}g^{-1}$, because $(gh)(h^{-1}g^{-1})=e_G$ and inverses are unique (Prop.~II.1.7).
+\item \textbf{Inversion is a bijection} (standard): $g\mapsto g^{-1}$ is its own inverse, since $(g^{-1})^{-1}=g$.
+\end{itemize}}
+\setpart{1}{stmt}{%
+Let $G$ be a group. Show that $\iota\colon G\to G$, $\iota(g)=g^{-1}$, is a homomorphism iff $G$ is commutative, and the same for $s\colon G\to G$, $s(g)=g^2$.
+\begin{enumerate}
+\item Write out, as a statement quantified over all $g,h\in G$, what ``$\iota$ is a homomorphism'' means, and rewrite its right-hand side using the inverse-of-a-product rule.
+\item Show: if $G$ is commutative then $\iota$ is a homomorphism.
+\item Show: if $\iota$ is a homomorphism then $G$ is commutative. (Given $a,b\in G$, choose $g,h$ cleverly.)
+\item Show that $s$ is a homomorphism iff $G$ is commutative.
+\end{enumerate}}
+\setpart{1}{use}{(a): Def.~II.3.1, inverse of a product. (b): commutativity. (c): inversion is a bijection. (d): Prop.~II.1.8.}
+\setpart{1}{hints}{(a) The condition is $(gh)^{-1}=g^{-1}h^{-1}$ for all $g,h$. (c) Put $g=a^{-1}$, $h=b^{-1}$. (d) Expand $(gh)^2=ghgh$ and $g^2h^2=gghh$; cancel one $g$ on the left and one $h$ on the right.}
+
+%% ---------- Problem 2 ----------
+% Provenance: Aluffi Exercise II.4.1; part (e) derived here from Thm II.7.12 / §II.7.5
+\setpart{2}{title}{Reduction maps $\Z/n\Z\to\Z/m\Z$}
+\setpart{2}{source}{Aluffi, Exercise II.4.1; part (e) derived here (same map via Thm.~II.7.12).}
+\setpart{2}{bys}{%
+\Defs
+\begin{itemize}
+\item \emph{Equivalence relation, quotient set} (Def.~I.1.1, I.1.2): $\sim$ reflexive, symmetric, transitive on $S$; $S/{\sim}$ is the set of equivalence classes $[s]_\sim$; the \emph{canonical projection} $\pi\colon S\to S/{\sim}$, $s\mapsto[s]_\sim$, is surjective (Example I.2.6).
+\item \emph{$\Z/n\Z$} (\S II.2.3): for $n>0$, the quotient of $\Z$ by $a\equiv b\iff n\mid b-a$; classes $[a]_n$; addition $[a]_n+[b]_n:=[a+b]_n$, well defined by Lemma~II.2.2. $\pi_n\colon\Z\to\Z/n\Z$, $a\mapsto[a]_n$.
+\item \emph{Well-defined function on a quotient}: a rule ``$[s]\mapsto f(s)$'' defines a function $S/{\sim}\to T$ only if $s\sim s'\Rightarrow f(s)=f(s')$.
+\item Homomorphism: Def.~II.3.1 (full statement: Problem 1), written additively: $\varphi(a+b)=\varphi(a)+\varphi(b)$.
+\item \emph{Normal subgroup} (Def.~II.7.1): a subgroup $N\subseteq G$ with $gng^{-1}\in N$ for all $g\in G,n\in N$. In a commutative group every subgroup is normal. \emph{Kernel} (Def.~II.6.5): $\ker\varphi=\{g:\varphi(g)=e\}$. \emph{Quotient group} $G/N$ (Def.~II.7.11): cosets $gN$ with $(aN)(bN)=(ab)N$; projection $\pi\colon G\to G/N$, $g\mapsto gN$, a surjective homomorphism.
+\end{itemize}
+\Res
+\begin{itemize}
+\item \textbf{Claim I.5.5} (universal property of the quotient set): if $f\colon S\to T$ satisfies $s\sim s'\Rightarrow f(s)=f(s')$, there is a unique function $\bar f\colon S/{\sim}\to T$ with $\bar f\circ\pi=f$, namely $\bar f([s])=f(s)$.
+\item \textbf{Thm.~II.7.12} (universal property of the quotient group): let $N$ be normal in $G$. For every homomorphism $\varphi\colon G\to G'$ with $N\subseteq\ker\varphi$ there is a unique homomorphism $\tilde\varphi\colon G/N\to G'$ with $\tilde\varphi\circ\pi=\varphi$.
+\item \textbf{\S II.7.5}: $\Z/n\Z$ is the quotient group of $\Z$ by the subgroup $n\Z$, with $[a]_n=a+n\Z$, and $\ker\pi_n=n\Z$.
+\end{itemize}}
+\setpart{2}{stmt}{%
+Let $m,n>0$ with $m\mid n$. Show that $\pi^n_m\colon\Z/n\Z\to\Z/m\Z$, $\pi^n_m([a]_n)=[a]_m$, is a well-defined homomorphism with $\pi^n_m\circ\pi_n=\pi_m$, and that $m\mid n$ is needed.
+\begin{enumerate}
+\item Well defined: assume $[a]_n=[a']_n$ and show $[a]_m=[a']_m$.
+\item Show $\pi^n_m\circ\pi_n=\pi_m$.
+\item Show $\pi^n_m$ is a homomorphism.
+\item Necessity: if $m\nmid n$, find two representatives of the \emph{same} class in $\Z/n\Z$ that the rule sends to \emph{different} classes in $\Z/m\Z$.
+\item Redo (a)--(c) in one line with Thm.~II.7.12 applied to $\pi_m\colon\Z\to\Z/m\Z$: which inclusion of subgroups must you check?
+\end{enumerate}}
+\setpart{2}{use}{(a): definition of $[a]_n$, well-definedness. (b): definitions of $\pi_n,\pi_m$. (c): definition of $+$ in $\Z/n\Z$, $\Z/m\Z$. (d): definition of well-defined. (e): Thm.~II.7.12, \S II.7.5.}
+\setpart{2}{hints}{(a) $n\mid a'-a$ and $m\mid n$. (d) Take $0$ and $n$. (e) You need $n\Z\subseteq\ker\pi_m=m\Z$.}
+
+%% ---------- Problem 3 ----------
+% Provenance: Aluffi Exercise II.4.9 (+ Exercise II.4.2 for part (f))
+\setpart{3}{title}{$\Z/mn\Z\cong\Z/m\Z\times\Z/n\Z$ when $\gcd(m,n)=1$}
+\setpart{3}{source}{Aluffi, Exercise II.4.9 (written additively: $C_{mn}\cong C_m\times C_n$); (f) is Exercise II.4.2.}
+\setpart{3}{bys}{%
+\Defs
+\begin{itemize}
+\item $\Z/n\Z$, $[a]_n$, $\pi^n_m$ \emph{(full statement: Problem 2)}.
+\item \emph{Product} (\S I.5.4): a product of $G_1,G_2$ in a category is an object $P$ with morphisms $p_i\colon P\to G_i$ such that for every object $A$ and morphisms $\varphi_i\colon A\to G_i$ there is a unique $\varphi\colon A\to P$ with $p_i\circ\varphi=\varphi_i$ ($i=1,2$).
+\item \emph{Isomorphism} (Def.~I.4.1): a morphism with a two-sided inverse morphism. \emph{Order} of an element (Def.~II.1.9): the least $k>0$ with $g^k=e$ (additively $kg=0$), or $\infty$.
+\end{itemize}
+\Res
+\begin{itemize}
+\item \textbf{Prop.~II.3.4}: $G_1\times G_2$ with componentwise operation and the two projections is a product in Grp; the induced map is $a\mapsto(\varphi_1(a),\varphi_2(a))$.
+\item \textbf{Prop.~II.6.12} (part): a homomorphism is injective iff its kernel is $\{e\}$.
+\item \textbf{Prop.~II.4.3}: a bijective homomorphism is an isomorphism (its inverse function is a homomorphism).
+\item \textbf{Prop.~II.4.8}: an isomorphism preserves orders of elements: $|\varphi(g)|=|g|$.
+\item \textbf{Divisibility} (standard; uses Bézout, Aluffi Ex.~II.2.13): if $\gcd(m,n)=1$, $m\mid a$ and $n\mid a$, then $mn\mid a$.
+\item \textbf{Finite sets} (standard): an injective function between finite sets with the same number of elements is bijective; $|\Z/n\Z|=n$ (classes $[0]_n,\dots,[n-1]_n$, division with remainder).
+\end{itemize}}
+\setpart{3}{stmt}{%
+Let $m,n>0$ with $\gcd(m,n)=1$.
+\begin{enumerate}
+\item Use Prop.~II.3.4 to get a homomorphism $\varphi\colon\Z/mn\Z\to\Z/m\Z\times\Z/n\Z$ with components $\pi^{mn}_m,\pi^{mn}_n$. Write $\varphi([a]_{mn})$.
+\item Compute $\ker\varphi$.
+\item Conclude that $\varphi$ is injective, then bijective.
+\item Conclude that $\varphi$ is an isomorphism.
+\item Write $\varphi^{-1}([1]_2,[0]_3)$ for $m=2,n=3$ by checking the six elements of $\Z/6\Z$.
+\item Show that $\Z/4\Z\not\cong\Z/2\Z\times\Z/2\Z$, so the hypothesis $\gcd(m,n)=1$ cannot be dropped.
+\end{enumerate}}
+\setpart{3}{use}{(a): Prop.~II.3.4, Problem 2. (b): divisibility fact. (c): Prop.~II.6.12, finite sets. (d): Prop.~II.4.3. (f): Prop.~II.4.8.}
+\setpart{3}{hints}{(b) $[a]_{mn}\in\ker\varphi$ means $m\mid a$ and $n\mid a$. (c) Count: both sides have $mn$ elements. (f) Find an element of order 4 in $\Z/4\Z$ and show every element $u$ of $\Z/2\Z\times\Z/2\Z$ has $2u=0$.}
+
+%% ---------- Problem 4 ----------
+% Provenance: Aluffi Exercise II.3.3
+\setpart{4}{title}{$G\times H$ is a coproduct in Ab}
+\setpart{4}{source}{Aluffi, Exercise II.3.3.}
+\setpart{4}{bys}{%
+\Defs
+\begin{itemize}
+\item \emph{Coproduct} (\S I.5.5): a coproduct of $G,H$ in a category is an object $C$ with morphisms $i_G\colon G\to C$, $i_H\colon H\to C$ such that for every object $K$ and morphisms $f\colon G\to K$, $g\colon H\to K$ there is a \emph{unique} morphism $\sigma\colon C\to K$ with $\sigma\circ i_G=f$ and $\sigma\circ i_H=g$.
+\item \emph{Ab}: the category of commutative groups with homomorphisms. Abelian groups are written additively, identity $0$ (\S II.1.5).
+\item $G\times H$: pairs, componentwise operation $(a,b)+(a',b')=(a+a',b+b')$ (Prop.~II.3.4); in Ab it is also written $G\oplus H$ (\S II.3.5).
+\item Homomorphism: Def.~II.3.1 \emph{(full statement: Problem 1)}.
+\end{itemize}
+\Res
+\begin{itemize}
+\item \textbf{Prop.~II.3.2}: a homomorphism sends $0$ to $0$ (and inverses to inverses).
+\end{itemize}}
+\setpart{4}{stmt}{%
+Let $G,H$ be abelian groups and $i_G(a)=(a,0)$, $i_H(b)=(0,b)$.
+\begin{enumerate}
+\item Check that $i_G,i_H$ are homomorphisms into $G\times H$.
+\item Let $K$ be abelian and $f\colon G\to K$, $g\colon H\to K$ homomorphisms. Define $\sigma(a,b)=f(a)+g(b)$. Show $\sigma$ is a homomorphism, and point to the exact place where commutativity of $K$ is used.
+\item Check $\sigma\circ i_G=f$ and $\sigma\circ i_H=g$.
+\item Uniqueness: let $\tau\colon G\times H\to K$ be any homomorphism with $\tau\circ i_G=f$, $\tau\circ i_H=g$. Show $\tau=\sigma$.
+\end{enumerate}}
+\setpart{4}{use}{(a): componentwise operation. (b): $f,g$ homomorphisms, commutativity of $K$. (c): Prop.~II.3.2. (d): $(a,b)=i_G(a)+i_H(b)$.}
+\setpart{4}{hints}{(b) Expand $\sigma((a,b)+(a',b'))$ and you must swap $f(a')$ and $g(b)$. (d) Apply $\tau$ to $(a,b)=(a,0)+(0,b)$.}
+
+%% ---------- Problem 5 ----------
+% Provenance: Aluffi Exercise II.3.6 (scaffold follows the exercise's own bullet points)
+\setpart{5}{title}{$C_2\times C_3$ is not a coproduct in Grp}
+\setpart{5}{source}{Aluffi, Exercise II.3.6.}
+\setpart{5}{bys}{%
+\Defs
+\begin{itemize}
+\item Coproduct in a category \emph{(full statement: Problem 4)}; here the category is Grp (all groups).
+\item \emph{$C_n$} (\S II.2.3): $\Z/n\Z$ written multiplicatively; $C_2=\{e,c\}$ with $c^2=e$, $C_3=\{e,d,d^2\}$ with $d^3=e$.
+\item \emph{$S_3$} (\S II.2.1): the group of permutations of $\{1,2,3\}$. It has elements $x$ (order 2) and $y$ (order 3) with $x^2=e$, $y^3=e$, $yx=xy^2$, and $S_3=\{e,x,y,xy,y^2,xy^2\}$, six distinct elements.
+\item Homomorphism (full statement: Problem 1). A function is \emph{injective} if $f(s)=f(s')\Rightarrow s=s'$ (\S I.2.4).
+\end{itemize}
+\Res
+\begin{itemize}
+\item \textbf{Prop.~II.3.4}: the product $C_2\times C_3$ has componentwise operation; it is commutative because $C_2,C_3$ are.
+\item Cancellation, Prop.~II.1.8 \emph{(full statement: Problem 1)}.
+\end{itemize}}
+\setpart{5}{stmt}{%
+\begin{enumerate}
+\item Show that $u\colon C_2\to S_3$, $e\mapsto e$, $c\mapsto x$ and $v\colon C_3\to S_3$, $d^k\mapsto y^k$ ($k=0,1,2$) are injective homomorphisms.
+\item Assume, for contradiction, that $C_2\times C_3$ together with \emph{some} homomorphisms $i_2\colon C_2\to C_2\times C_3$, $i_3\colon C_3\to C_2\times C_3$ is a coproduct of $C_2,C_3$ in Grp. What homomorphism $\sigma$ does the coproduct property give you for $(u,v)$?
+\item Show $xy\ne yx$ in $S_3$.
+\item Use that $C_2\times C_3$ is commutative to show $\sigma$ cannot exist. Conclude.
+\end{enumerate}}
+\setpart{5}{use}{(a): definition of homomorphism; $x^2=e$, $y^3=e$. (b): coproduct definition. (c): $yx=xy^2$ and Prop.~II.1.8. (d): Prop.~II.3.4 (commutativity of the product).}
+\setpart{5}{hints}{(a) For $v$: $d^ad^b=d^{a+b}$ and exponents of $y$ can be reduced mod 3. (c) If $xy=yx=xy^2$, cancel $x$. (d) $\sigma(i_2(c))\sigma(i_3(d))=\sigma(i_2(c)i_3(d))$; swap the factors inside.}
+
+%% ---------- Problem 6 ----------
+% Provenance: Aluffi Exercise II.4.8; part (e) derived here (kernel = centre)
+\setpart{6}{title}{Inner automorphisms}
+\setpart{6}{source}{Aluffi, Exercise II.4.8; (e) derived here.}
+\setpart{6}{bys}{%
+\Defs
+\begin{itemize}
+\item Group, commutative, homomorphism \emph{(full statements: Problem 1)}.
+\item \emph{Automorphism}: an isomorphism $G\to G$. $\Aut(G)$ is the set of automorphisms; it is a group under composition $\circ$, identity $\id_G$ (\S II.4.1--II.4.3).
+\item $\gamma_g\colon G\to G$, $\gamma_g(a)=gag^{-1}$ (\emph{conjugation by $g$}).
+\item \emph{Centre} $Z(G)=\{z\in G: zg=gz\text{ for all }g\in G\}$. Kernel: Def.~II.6.5 \emph{(full statement: Problem 2)}.
+\end{itemize}
+\Res
+\begin{itemize}
+\item Prop.~II.4.3: a bijective homomorphism is an isomorphism \emph{(full statement: Problem 3)}.
+\item \textbf{Two maps are equal} iff they agree at every element (definition of equality of functions).
+\end{itemize}}
+\setpart{6}{stmt}{%
+Let $G$ be a group.
+\begin{enumerate}
+\item Show $\gamma_g$ is a homomorphism.
+\item Show $\gamma_{g}\circ\gamma_{h}=\gamma_{gh}$ and $\gamma_{e}=\id_G$; deduce that $\gamma_g$ is bijective, hence $\gamma_g\in\Aut(G)$.
+\item Show $\gamma\colon G\to\Aut(G)$, $g\mapsto\gamma_g$, is a homomorphism.
+\item Show $\gamma$ is trivial (every $\gamma_g=\id_G$) iff $G$ is commutative.
+\item Show $\ker\gamma=Z(G)$.
+\end{enumerate}}
+\setpart{6}{use}{(a): Def.~II.3.1. (b): associativity; a function with a two-sided inverse is bijective; Prop.~II.4.3. (c): (b) and the operation $\circ$ in $\Aut(G)$. (d), (e): equality of functions.}
+\setpart{6}{hints}{(a) Insert $g^{-1}g$ between $a$ and $b$. (b) The inverse of $\gamma_g$ is $\gamma_{g^{-1}}$. (d) $\gamma_g=\id_G$ means $gag^{-1}=a$ for all $a$. (e) Same computation for a single $g$.}
+%% ================= PART II: free groups and free abelian groups =================
+
+%% ---------- Problem 7 ----------
+% Provenance: Aluffi Exercise II.5.3
+\setpart{7}{part}{Part II. Free groups and free abelian groups (Aluffi \S II.5)}
+\setpart{7}{title}{$j\colon A\to F(A)$ is injective}
+\setpart{7}{source}{Aluffi, Exercise II.5.3 (the scaffold follows the exercise's hint).}
+\setpart{7}{bys}{%
+\Defs
+\begin{itemize}
+\item \emph{Free group} (\S II.5.2): a free group on a set $A$ is a group $F(A)$ with a set-function $j\colon A\to F(A)$ such that for every group $G$ and every set-function $f\colon A\to G$ there is a \emph{unique} homomorphism $\varphi\colon F(A)\to G$ with $\varphi\circ j=f$.
+\[\begin{tikzcd}[ampersand replacement=\&] F(A)\ar[r,dashed,"\exists!\varphi"] \& G\\ A\ar[u,"j"]\ar[ur,"f"'] \end{tikzcd}\]
+\item Injective function (\S I.2.4): $j(a)=j(b)\Rightarrow a=b$.
+\item $\Z/2\Z=\{[0]_2,[1]_2\}$ \emph{(full statement: Problem 2)}.
+\end{itemize}
+\Res
+\begin{itemize}
+\item \textbf{Prop.~II.5.2}: for every set $A$ a free group $(j,F(A))$ exists (reduced words). You will not need the construction.
+\end{itemize}}
+\setpart{7}{stmt}{%
+Let $A$ be a set. Show that $j\colon A\to F(A)$ is injective, using only the universal property.
+\begin{enumerate}
+\item Show: if for all $a\ne b$ in $A$ there are a group $G$ and a function $f\colon A\to G$ with $f(a)\ne f(b)$, then $j$ is injective.
+\item Given $a\ne b$ in $A$, construct such $G$ and $f$.
+\item Conclude.
+\end{enumerate}}
+\setpart{7}{use}{(a): the universal property (existence part only). (b): $\Z/2\Z$.}
+\setpart{7}{hints}{(a) Contrapositive: if $j(a)=j(b)$, apply $\varphi$. (b) Send $a$ to $[1]_2$ and everything else to $[0]_2$.}
+
+%% ---------- Problem 8 ----------
+% Provenance: Aluffi Exercise II.5.6
+\setpart{8}{title}{$F(\{x,y\})$ is the coproduct $\Z*\Z$ in Grp}
+\setpart{8}{source}{Aluffi, Exercise II.5.6.}
+\setpart{8}{bys}{%
+\Defs
+\begin{itemize}
+\item Free group $(j,F(A))$ and its universal property \emph{(full statement: Problem 7)}.
+\item Coproduct in a category \emph{(full statement: Problem 4)}. In Grp the coproduct of $G,H$ is denoted $G*H$ (\S II.3.4).
+\item \emph{Exponential map} (\S II.4.1): for $g\in G$, $\epsilon_g\colon\Z\to G$, $\epsilon_g(n)=g^n$; it is a homomorphism.
+\end{itemize}
+\Res
+\begin{itemize}
+\item \textbf{Homomorphisms out of $\Z$} (standard; from Prop.~II.3.2 and induction): a homomorphism $\psi\colon\Z\to G$ satisfies $\psi(n)=\psi(1)^n$ for all $n\in\Z$. So $\psi=\epsilon_{\psi(1)}$, and two homomorphisms $\Z\to G$ agreeing at $1$ are equal.
+\end{itemize}}
+\setpart{8}{stmt}{%
+Write $F=F(\{x,y\})$ and, abusing notation, $x=j(x)$, $y=j(y)$. Let $i_1=\epsilon_x\colon\Z\to F$ and $i_2=\epsilon_y\colon\Z\to F$. Show that $(F,i_1,i_2)$ is a coproduct of $\Z$ and $\Z$ in Grp.
+\begin{enumerate}
+\item Let $G$ be a group and $\varphi_1,\varphi_2\colon\Z\to G$ homomorphisms. Define a set-function $f\colon\{x,y\}\to G$ and get $\sigma\colon F\to G$ from the universal property of $F$.
+\item Check $\sigma\circ i_1=\varphi_1$ and $\sigma\circ i_2=\varphi_2$.
+\item Uniqueness: let $\sigma'\colon F\to G$ be a homomorphism with $\sigma'\circ i_k=\varphi_k$ ($k=1,2$). Show $\sigma'\circ j=f$ and conclude $\sigma'=\sigma$.
+\end{enumerate}}
+\setpart{8}{use}{(a): universal property of $F$ (existence). (b): homomorphisms out of $\Z$. (c): universal property of $F$ (uniqueness).}
+\setpart{8}{hints}{(a) $f(x)=\varphi_1(1)$, $f(y)=\varphi_2(1)$. (b) Both sides are homomorphisms $\Z\to G$; compare them at $1$. (c) $\sigma'(x)=\sigma'(i_1(1))$.}
+
+%% ---------- Problem 9 ----------
+% Provenance: D&F §6.3 Exercise 2, translated (D&F's F(S) = Aluffi's F(A), same universal property)
+\setpart{9}{title}{$F(A)$ is not commutative if $|A|\ge2$}
+\setpart{9}{source}{D\&F \S6.3, Exercise 2 (translated: D\&F's $F(S)$ is Aluffi's $(j,F(A))$; the proof here uses only Aluffi's universal property).}
+\setpart{9}{bys}{%
+\Defs
+\begin{itemize}
+\item Free group $(j,F(A))$ and its universal property \emph{(full statement: Problem 7)}.
+\item $S_3=\{e,x,y,xy,y^2,xy^2\}$ with $x^2=e$, $y^3=e$, $yx=xy^2$ \emph{(full statement: Problem 5)}.
+\end{itemize}
+\Res
+\begin{itemize}
+\item In $S_3$, $xy\ne yx$ \emph{(proved in Problem 5(c))}.
+\end{itemize}}
+\setpart{9}{stmt}{%
+Let $A$ be a set with at least two elements $a\ne b$.
+\begin{enumerate}
+\item Define $f\colon A\to S_3$ by $f(a)=x$, $f(b)=y$, $f(c)=e$ otherwise, and let $\varphi\colon F(A)\to S_3$ be the homomorphism from the universal property. What are $\varphi(j(a))$, $\varphi(j(b))$?
+\item Show $j(a)j(b)\ne j(b)j(a)$ in $F(A)$. Conclude.
+\end{enumerate}}
+\setpart{9}{use}{(a): universal property. (b): $\varphi$ is a homomorphism; $xy\ne yx$.}
+\setpart{9}{hints}{(b) Apply $\varphi$ to both products.}
+
+%% ---------- Problem 10 ----------
+% Provenance: Aluffi Claim II.5.4 (proof done as exercise); also last part of D&F §6.3 Exercise 11
+\setpart{10}{title}{$\Z^{\oplus n}$ is free abelian on $\{1,\dots,n\}$}
+\setpart{10}{source}{Aluffi, Claim II.5.4 (prove it); cf.\ D\&F \S6.3, Exercise 11.}
+\setpart{10}{bys}{%
+\Defs
+\begin{itemize}
+\item \emph{Free abelian group} (\S II.5.4): a free abelian group on a set $A$ is an \emph{abelian} group $F^{ab}(A)$ with a set-function $j\colon A\to F^{ab}(A)$ such that for every abelian group $G$ and every set-function $f\colon A\to G$ there is a unique homomorphism $\varphi\colon F^{ab}(A)\to G$ with $\varphi\circ j=f$.
+\item $\Z^{\oplus n}=\Z\oplus\dots\oplus\Z$ ($n$ factors), componentwise addition; $e_i=(0,\dots,0,1,0,\dots,0)$ ($1$ in place $i$); $j(i)=e_i$. More generally $\Z^{\oplus A}$ = functions $A\to\Z$ that are $0$ at all but finitely many $a$ (\S II.5.4).
+\item \emph{Integer multiples} (\S II.1.5): in an abelian group, $mg=g+\dots+g$ ($m$ terms) for $m>0$, $0g=0$, $(-m)g=-(mg)$.
+\end{itemize}
+\Res
+\begin{itemize}
+\item \textbf{Homomorphisms preserve multiples} (standard; Prop.~II.3.2 and induction): $\psi(mg)=m\,\psi(g)$ for $m\in\Z$.
+\item \textbf{Multiples in an abelian group} (standard): $(m+m')g=mg+m'g$ and $m(g+g')=mg+mg'$.
+\item \textbf{Prop.~II.5.6}: for every set $A$, $F^{ab}(A)\cong\Z^{\oplus A}$, with $j(a)$ = the function that is $1$ at $a$ and $0$ elsewhere. (Not needed for the proof; it is the general version.)
+\end{itemize}}
+\setpart{10}{stmt}{%
+Let $A=\{1,\dots,n\}$, $G$ an abelian group, $f\colon A\to G$ a function.
+\begin{enumerate}
+\item Show every $(m_1,\dots,m_n)\in\Z^{\oplus n}$ equals $\sum_i m_ie_i$, and that the coefficients $m_i$ are determined by the element.
+\item Define $\varphi(m_1,\dots,m_n)=\sum_i m_if(i)$. Show $\varphi$ is a homomorphism with $\varphi\circ j=f$.
+\item Show uniqueness.
+\item Where did you use that $G$ is abelian? Give the reason the same formula cannot work for $G=S_3$, $n=2$, $f(1)=x$, $f(2)=y$ (compare Problem 9).
+\end{enumerate}}
+\setpart{10}{use}{(a): componentwise addition. (b): multiples in an abelian group. (c): homomorphisms preserve multiples. (d): Problem 9 / Problem 5(c).}
+\setpart{10}{hints}{(b) $\varphi(m+m')=\sum(m_i+m'_i)f(i)$; split and regroup. (c) Apply $\psi$ to $\sum m_ie_i$. (d) In $S_3$, compare the images of $e_1+e_2=e_2+e_1$.}
+
+%% ---------- Problem 11 ----------
+% Provenance: Aluffi Exercise II.5.10 (first bullet, finite case) + Exercise II.7.4; (d) = Ex II.5.10 second bullet with both sets finite
+\setpart{11}{title}{Rank of $\Z^{\oplus n}$ via reduction mod 2}
+\setpart{11}{source}{Aluffi, Exercises II.5.10 and II.7.4 (restricted to finite sets).}
+\setpart{11}{bys}{%
+\Defs
+\begin{itemize}
+\item $\Z^{\oplus n}$, $e_i$ \emph{(full statement: Problem 10)}. $2F:=\{2g: g\in F\}$ for an abelian group $F$.
+\item Equivalence relation, quotient set \emph{(full statement: Problem 2)}. Kernel, normal subgroup, quotient group $G/N$ \emph{(full statements: Problem 2)}.
+\item \emph{Compatible relation} (\S II.7.2): an equivalence relation $\sim$ on a group $G$ with $a\sim a'\Rightarrow ga\sim ga'$ and $ag\sim a'g$ for all $g$.
+\item \emph{Subgroup} (Def.~II.6.1): a subset $H\subseteq G$ that is a group with the induced operation.
+\end{itemize}
+\Res
+\begin{itemize}
+\item \textbf{Prop.~II.6.2} (subgroup criterion): a nonempty $H\subseteq G$ is a subgroup iff $ab^{-1}\in H$ for all $a,b\in H$ (additively: $a-b\in H$).
+\item \textbf{Image of a homomorphism is a subgroup} (\S II.6.2; proved in Problem 12).
+\item \textbf{Cor.~II.8.2} (first isomorphism theorem): if $\varphi\colon G\to G'$ is a surjective homomorphism, then $\ker\varphi$ is normal and $\tilde\varphi\colon G/\ker\varphi\to G'$, $g\ker\varphi\mapsto\varphi(g)$, is an isomorphism.
+\item Thm.~II.7.12, universal property of $G/N$ \emph{(full statement: Problem 2)}.
+\item Products of $\Z/2\Z$: $(\Z/2\Z)^{\oplus n}$ has $2^n$ elements (count).
+\end{itemize}}
+\setpart{11}{stmt}{%
+Let $F=\Z^{\oplus n}$ and define $f\sim f'\iff f-f'\in 2F$.
+\begin{enumerate}
+\item Show $2F$ is a subgroup of $F$, and that $\sim$ is an equivalence relation compatible with the group structure.
+\item Let $\rho\colon F\to(\Z/2\Z)^{\oplus n}$, $\rho(m_1,\dots,m_n)=([m_1]_2,\dots,[m_n]_2)$. Show $\rho$ is a surjective homomorphism with $\ker\rho=2F$.
+\item Conclude $F/{\sim}=F/2F\cong(\Z/2\Z)^{\oplus n}$ and $|F/{\sim}|=2^n$.
+\item Let $\alpha\colon\Z^{\oplus n}\to\Z^{\oplus m}$ be an isomorphism. Show $\alpha(2\Z^{\oplus n})\subseteq2\Z^{\oplus m}$, and use Thm.~II.7.12 to get a homomorphism $\bar\alpha\colon\Z^{\oplus n}/2\Z^{\oplus n}\to\Z^{\oplus m}/2\Z^{\oplus m}$. Do the same for $\alpha^{-1}$ and show the two induced maps are mutually inverse. Conclude $n=m$.
+\end{enumerate}}
+\setpart{11}{use}{(a): $g\mapsto2g$ is a homomorphism (Problem 10's ``multiples''), image is a subgroup; compatibility = definition. (b): Problem 2 componentwise. (c): Cor.~II.8.2, count. (d): homomorphisms preserve multiples; Thm.~II.7.12 twice.}
+\setpart{11}{hints}{(a) $f\sim f'$ means $f$ and $f'$ lie in the same coset of $2F$; in an abelian group every subgroup is normal. (b) A vector is in $\ker\rho$ iff all coordinates are even. (d) $\alpha(2g)=2\alpha(g)$. For the inverse: $\bar\alpha\circ\overline{\alpha^{-1}}$ sends $h+2F'$ to $\alpha(\alpha^{-1}(h))+2F'$.}
+%% ================= PART III: subgroups, cosets, Lagrange =================
+
+%% ---------- Problem 12 ----------
+% Provenance: Aluffi Lemma II.6.4 and Prop II.6.12 (proofs as exercises; image left to reader in §II.6.2); D&F §3.1 Ex 1, §1.6 Ex 13
+\setpart{12}{part}{Part III. Subgroups, cosets, Lagrange (Aluffi \S II.6, \S II.7.3, \S II.8.5)}
+\setpart{12}{title}{Preimages, images, kernels}
+\setpart{12}{source}{Aluffi, Lemma II.6.4, the image statement left to the reader in \S II.6.2, and Prop.~II.6.12 (re-prove them); also D\&F \S3.1 Ex.~1 and \S1.6 Ex.~13.}
+\setpart{12}{bys}{%
+\Defs
+\begin{itemize}
+\item Subgroup (Def.~II.6.1) \emph{(full statement: Problem 11)}. Kernel (Def.~II.6.5) \emph{(full statement: Problem 2)}. \emph{Image} $\im\varphi=\{\varphi(g):g\in G\}$.
+\item Homomorphism (Def.~II.3.1) \emph{(full statement: Problem 1)}; injective \emph{(full statement: Problem 5)}.
+\end{itemize}
+\Res
+\begin{itemize}
+\item Prop.~II.6.2, subgroup criterion \emph{(full statement: Problem 11)}: nonempty and $ab^{-1}\in H$ for $a,b\in H$.
+\item \textbf{Prop.~II.3.2}: a homomorphism satisfies $\varphi(e_G)=e_{G'}$ and $\varphi(g^{-1})=\varphi(g)^{-1}$.
+\end{itemize}}
+\setpart{12}{stmt}{%
+Let $\varphi\colon G\to G'$ be a homomorphism.
+\begin{enumerate}
+\item Let $H'\subseteq G'$ be a subgroup. Show $\varphi^{-1}(H')=\{g\in G:\varphi(g)\in H'\}$ is a subgroup of $G$.
+\item Deduce that $\ker\varphi$ is a subgroup of $G$.
+\item Show $\im\varphi$ is a subgroup of $G'$.
+\item Show $\varphi$ is injective iff $\ker\varphi=\{e_G\}$.
+\end{enumerate}}
+\setpart{12}{use}{(a), (c): Prop.~II.6.2, Prop.~II.3.2. (b): (a) with $H'=\{e_{G'}\}$. (d): Prop.~II.3.2.}
+\setpart{12}{hints}{(a) Nonempty because of $e_G$; compute $\varphi(ab^{-1})$. (c) Write two elements of the image as $\varphi(a),\varphi(b)$. (d) $\Leftarrow$: if $\varphi(a)=\varphi(b)$, look at $\varphi(a^{-1}b)$.}
+
+%% ---------- Problem 13 ----------
+% Provenance: Aluffi Exercise II.7.8 (= proof of Prop II.7.6) + D&F §3.2 Exercise 12
+\setpart{13}{title}{Left cosets, and left versus right}
+\setpart{13}{source}{Aluffi, Exercise II.7.8 (prove Prop.~II.7.6) for (a)--(c); D\&F \S3.2, Exercise 12 for (d)--(e) (D\&F's cosets are Aluffi's, no translation needed).}
+\setpart{13}{bys}{%
+\Defs
+\begin{itemize}
+\item Equivalence relation, quotient set \emph{(full statement: Problem 2)}. Subgroup \emph{(full statement: Problem 11)}.
+\item \emph{Left cosets} (Def.~II.7.5): $aH=\{ah:h\in H\}$; \emph{right cosets} $Ha=\{ha:h\in H\}$. $G/H$ denotes the set of left cosets (\S II.8.5), even if $H$ is not normal.
+\item $a\sim_Lb\iff a^{-1}b\in H$ (Prop.~II.7.6). Condition $(\dagger)$ (\S II.7.3): $a\sim b\Rightarrow ga\sim gb$ for all $g\in G$.
+\end{itemize}
+\Res
+\begin{itemize}
+\item Inverse of a product, $(z^{-1})^{-1}=z$ \emph{(full statements: Problem 1)}.
+\item \textbf{Equal sets}: $X=Y$ iff $X\subseteq Y$ and $Y\subseteq X$.
+\item \textbf{Mirror statements} (Aluffi Ex.~II.7.9): $a\sim_Rb\iff ab^{-1}\in H$ is an equivalence relation whose classes are the right cosets; so right cosets partition $G$, and two right cosets that meet are equal.
+\end{itemize}}
+\setpart{13}{stmt}{%
+Let $H$ be a subgroup of $G$.
+\begin{enumerate}
+\item Show $\sim_L$ is an equivalence relation.
+\item Show $\sim_L$ satisfies $(\dagger)$.
+\item Show the equivalence class of $a$ is $aH$; deduce $aH=bH\iff a^{-1}b\in H$.
+\item Let $\iota(g)=g^{-1}$. Show $\iota(aH)=Ha^{-1}$ (as sets).
+\item Show that $L\colon\{\text{left cosets}\}\to\{\text{right cosets}\}$, $X\mapsto\iota(X)$, is a well-defined bijection. If you instead define $L(aH)=Ha^{-1}$, what must you check?
+\end{enumerate}}
+\setpart{13}{use}{(a): subgroup axioms. (b): $(ga)^{-1}(gb)=a^{-1}b$. (c): definitions. (d): inverse of a product; equal sets. (e): (d), $\iota\circ\iota=\id$; (c).}
+\setpart{13}{hints}{(a) Transitivity: $a^{-1}c=(a^{-1}b)(b^{-1}c)$. (c) $b\in aH\iff b=ah$ for some $h\in H$. (d) Both inclusions; for $\supseteq$, write $ha^{-1}=(ah^{-1})^{-1}$. (e) The inverse map is $Y\mapsto\iota(Y)$ again.}
+
+%% ---------- Problem 14 ----------
+% Provenance: D&F §3.2 Exercise 8 (a); Aluffi Exercise II.8.14 (b)-(c), with II.8.13 as (d)
+\setpart{14}{title}{Two consequences of Lagrange}
+\setpart{14}{source}{(a) D\&F \S3.2, Exercise 8; (b)--(d) Aluffi, Exercises II.8.14 and II.8.13.}
+\setpart{14}{bys}{%
+\Defs
+\begin{itemize}
+\item Order $|G|$ of a finite group (Def.~II.1.12): its number of elements. Order $|g|$ of an element \emph{(full statement: Problem 3)}. Subgroup \emph{(full statement: Problem 11)}.
+\end{itemize}
+\Res
+\begin{itemize}
+\item \textbf{Lemma II.6.3}: an intersection of subgroups is a subgroup.
+\item \textbf{Cor.~II.8.14} (Lagrange): if $G$ is finite and $H\subseteq G$ a subgroup, then $|G|=[G:H]\cdot|H|$; in particular $|H|$ divides $|G|$.
+\item \textbf{Example II.8.15}: in a finite group, $|g|$ divides $|G|$, hence $g^{|G|}=e$.
+\item Bézout (Aluffi Ex.~II.2.13): if $\gcd(k,n)=1$ there are $u,v\in\Z$ with $uk+vn=1$.
+\item Laws of exponents (standard): $g^{a+b}=g^ag^b$, $(g^a)^b=g^{ab}$ for $a,b\in\Z$.
+\item Finite sets: a surjective function from a finite set to itself is bijective (standard).
+\end{itemize}}
+\setpart{14}{stmt}{%
+\begin{enumerate}
+\item Let $H,K$ be finite subgroups of $G$ with $\gcd(|H|,|K|)=1$. Show $H\cap K=\{e\}$.
+\item Let $|G|=n$ and $\gcd(k,n)=1$. Show that $p_k\colon G\to G$, $g\mapsto g^k$, is surjective: given $h\in G$, find $g$ with $g^k=h$.
+\item Deduce $p_k$ is a bijection. Is $p_k$ a homomorphism in general?
+\item Deduce: in a group of odd order every element is a square.
+\end{enumerate}}
+\setpart{14}{use}{(a): Lemma II.6.3, Cor.~II.8.14. (b): Bézout, Example II.8.15, exponents. (c): finite sets; Example II.8.15; Problem 1(c). (d): (b) with $k=2$.}
+\setpart{14}{hints}{(a) $|H\cap K|$ divides both $|H|$ and $|K|$. (b) Try $g=h^u$. (c) Try $G=S_3$, $k=5$: since $g^6=e$, $g^5=g^{-1}$; now use Problem 1. (For $k=2$ a counterexample would need a non-commutative group of odd order; the sheet has none.)}
+
+%% ---------- Problem 15 ----------
+% Provenance: Aluffi Exercise II.8.2
+\setpart{15}{title}{Index 2 implies normal}
+\setpart{15}{source}{Aluffi, Exercise II.8.2.}
+\setpart{15}{bys}{%
+\Defs
+\begin{itemize}
+\item Left and right cosets \emph{(full statement: Problem 13)}. \emph{Index} (Def.~II.8.12): $[G:H]=|G/H|$, the number of left cosets (or $\infty$).
+\item Normal subgroup (Def.~II.7.1) \emph{(full statement: Problem 2)}.
+\end{itemize}
+\Res
+\begin{itemize}
+\item \textbf{Cosets partition $G$}: left cosets are the classes of $\sim_L$ (Problem 13(c)), so any two are equal or disjoint, and their union is $G$; the same holds for right cosets (mirror statement, Aluffi Ex.~II.7.9).
+\item \textbf{Number of left cosets = number of right cosets} (Problem 13(e)).
+\item \textbf{Prop.~II.7.10} (with \S II.7.1): $H$ is normal iff $gH=Hg$ for all $g\in G$.
+\end{itemize}}
+\setpart{15}{stmt}{%
+Let $H\subseteq G$ be a subgroup with $[G:H]=2$.
+\begin{enumerate}
+\item Show the left cosets of $H$ are exactly $H$ and $G\smallsetminus H$.
+\item Show the right cosets of $H$ are exactly $H$ and $G\smallsetminus H$.
+\item Deduce $gH=Hg$ for all $g\in G$, and conclude that $H$ is normal.
+\item Prove normality also directly from (c): for $n\in H$, why is $gng^{-1}\in H$?
+\end{enumerate}}
+\setpart{15}{use}{(a): cosets partition $G$; $H=eH$. (b): same for right cosets plus the count from Problem 13. (c): Prop.~II.7.10. (d): $gn\in gH=Hg$.}
+\setpart{15}{hints}{(a) One coset is $eH=H$; the other is disjoint from $H$ and together they cover $G$. (b) Exactly two right cosets, one of them $He=H$. (c) Split into $g\in H$ and $g\notin H$. (d) Write $gn=n'g$.}
+%% ================= PART IV: normal subgroups, quotients, isomorphism theorems =================
+
+%% ---------- Problem 16 ----------
+% Provenance: Aluffi Exercises II.7.1 and II.7.2
+\setpart{16}{part}{Part IV. Normal subgroups, quotients, isomorphism theorems (Aluffi \S II.7, \S II.8.1--II.8.4)}
+\setpart{16}{title}{Subgroups of $S_3$ and which are normal}
+\setpart{16}{source}{Aluffi, Exercises II.7.1 and II.7.2.}
+\setpart{16}{bys}{%
+\Defs
+\begin{itemize}
+\item $S_3=\{e,x,y,xy,y^2,xy^2\}$, $x^2=e$, $y^3=e$, $yx=xy^2$ \emph{(full statement: Problem 5)}. Note $y^{-1}=y^2$.
+\item Normal subgroup (Def.~II.7.1) \emph{(full statement: Problem 2)}. Order of an element \emph{(full statement: Problem 3)}; $\gen g=\{g^k:k\in\Z\}$, the subgroup generated by $g$ (\S II.6.3); if $|g|=k<\infty$ then $|\gen g|=k$.
+\end{itemize}
+\Res
+\begin{itemize}
+\item Lagrange, Cor.~II.8.14 \emph{(full statement: Problem 14)}.
+\item \textbf{Example II.8.16}: a group of prime order $p$ is cyclic, generated by any of its elements $\ne e$.
+\item Index 2 $\Rightarrow$ normal \emph{(full statement: Problem 15)}.
+\item \textbf{Lemma II.7.2}: the kernel of a homomorphism is a normal subgroup.
+\end{itemize}}
+\setpart{16}{stmt}{%
+\begin{enumerate}
+\item Compute the orders of the six elements of $S_3$. (Show $(xy)^2=e$ and $(xy^2)^2=e$.)
+\item List all subgroups of $S_3$. (Possible orders by Lagrange: $1,2,3,6$.)
+\item Decide which are normal. For the non-normal ones exhibit $g,n$ with $gng^{-1}\notin H$.
+\item Give a homomorphism whose image is not normal in the target, and deduce a subgroup of $S_3$ that is not the kernel of any homomorphism out of $S_3$.
+\end{enumerate}}
+\setpart{16}{use}{(a): relations. (b): Lagrange; Example II.8.16; subgroup of order 2 = $\{e,g\}$ with $|g|=2$. (c): Problem 15; conjugation by $y$. (d): Lemma II.7.2.}
+\setpart{16}{hints}{(a) $(xy)^2=x(yx)y$; substitute $yx=xy^2$. (b) A subgroup of order 3 contains an element of order 3. (c) Compute $y\,n\,y^{2}$ for $n=x,xy,xy^2$. (d) Inclusions are homomorphisms.}
+
+%% ---------- Problem 17 ----------
+% Provenance: Aluffi Exercise II.7.6 (commutative part) + Prop II.7.3/II.7.4 in action; (e) derived here
+\setpart{17}{title}{A compatible relation: ``differ by an $n$-th power''}
+\setpart{17}{source}{Aluffi, Exercise II.7.6, second bullet (commutative case); (e) derived here.}
+\setpart{17}{bys}{%
+\Defs
+\begin{itemize}
+\item Equivalence relation \emph{(full statement: Problem 2)}; compatible relation \emph{(full statement: Problem 11)}.
+\item $G^n:=\{g^n:g\in G\}$ for a group $G$ and integer $n>0$.
+\end{itemize}
+\Res
+\begin{itemize}
+\item \textbf{Prop.~II.7.3}: for an equivalence relation $\sim$ on a group $G$, the rule $[a][b]:=[ab]$ defines a group structure on $G/{\sim}$ iff $\sim$ is compatible; then $\pi\colon G\to G/{\sim}$ is a homomorphism, universal for homomorphisms $\varphi$ with $a\sim a'\Rightarrow\varphi(a)=\varphi(a')$.
+\item \textbf{Prop.~II.7.4}: if $\sim$ satisfies $(\dagger)$ ($a\sim b\Rightarrow ga\sim gb$), the class $H$ of $e_G$ is a subgroup and $a\sim b\iff a^{-1}b\in H\iff aH=bH$.
+\item Image of a homomorphism is a subgroup \emph{(full statement: Problem 12)}. Problem 1(d)-type fact: in a commutative group $(gh)^n=g^nh^n$ (standard; induction).
+\end{itemize}}
+\setpart{17}{stmt}{%
+Let $G$ be a \emph{commutative} group (written multiplicatively), $n>0$, and $a\sim b\iff ab^{-1}=g^n$ for some $g\in G$.
+\begin{enumerate}
+\item Show $G^n$ is a subgroup of $G$.
+\item Show $\sim$ is an equivalence relation. (Note $a\sim b\iff ab^{-1}\in G^n$.)
+\item Show $\sim$ is compatible, so $G/{\sim}$ is a group.
+\item Show the class of $e$ is $G^n$, so that $G/{\sim}=G/G^n$.
+\item For $G=(\Z,+)$ identify the relation and the quotient.
+\end{enumerate}}
+\setpart{17}{use}{(a): $g\mapsto g^n$ is a homomorphism (commutativity), image is a subgroup. (b): $G^n$ subgroup. (c): commutativity. (d): Prop.~II.7.4 (in a commutative group $ab^{-1}\in H\iff a^{-1}b\in H$). (e): additive notation.}
+\setpart{17}{hints}{(b) Transitivity: $ac^{-1}=(ab^{-1})(bc^{-1})$. (c) $(ga)(ga')^{-1}=gaa'^{-1}g^{-1}$; now use commutativity. (e) Additively, $g^n$ becomes $ng$.}
+
+%% ---------- Problem 18 ----------
+% Provenance: D&F §3.1 Exercise 36 (translated: D&F writes Z(G) and cosets xZ(G), same as Aluffi's left cosets)
+\setpart{18}{title}{If $G/Z(G)$ is cyclic, $G$ is commutative}
+\setpart{18}{source}{D\&F \S3.1, Exercise 36 (translated: notation as in Aluffi; the scaffold follows D\&F's hint).}
+\setpart{18}{bys}{%
+\Defs
+\begin{itemize}
+\item Centre $Z(G)$ \emph{(full statement: Problem 6)}. Quotient group $G/N$, $(aN)(bN)=(ab)N$ \emph{(full statement: Problem 2)}.
+\item \emph{Cyclic group} (Def.~II.4.7): a group isomorphic to $\Z$ or to some $\Z/n\Z$; equivalently, a group $Q$ with an element $q$ such that every element is $q^a$ for some $a\in\Z$.
+\end{itemize}
+\Res
+\begin{itemize}
+\item $Z(G)=\ker(\gamma\colon G\to\Aut(G))$ \emph{(Problem 6(e))}, hence normal by Lemma~II.7.2 \emph{(full statement: Problem 16)}.
+\item Cosets: $aN=bN\iff a^{-1}b\in N$ \emph{(Problem 13(c))}.
+\item \textbf{Powers in the quotient}: $(xN)^a=x^aN$ for all $a\in\Z$ (the projection $G\to G/N$ is a homomorphism, and homomorphisms preserve powers).
+\end{itemize}}
+\setpart{18}{stmt}{%
+Write $Z=Z(G)$ and assume $G/Z$ is cyclic, generated by $xZ$.
+\begin{enumerate}
+\item Explain why $G/Z$ is a group at all.
+\item Show every $g\in G$ can be written $g=x^az$ with $a\in\Z$, $z\in Z$.
+\item Show any two elements $g=x^az$, $h=x^bw$ commute.
+\item Deduce that if $G/Z(G)$ is cyclic then $Z(G)=G$ (so $G/Z(G)$ is trivial).
+\end{enumerate}}
+\setpart{18}{use}{(a): $Z$ is normal. (b): powers in the quotient; cosets. (c): $z,w$ central; powers of $x$ commute with each other. (d): definition of $Z(G)$.}
+\setpart{18}{hints}{(b) $gZ=(xZ)^a=x^aZ$ for some $a$; then $x^{-a}g\in Z$. (c) Move $z$ and $w$ to the right.}
+
+%% ---------- Problem 19 ----------
+% Provenance: D&F §3.1 Exercises 37, 38 (translated: abelian groups written additively as in Aluffi), and 39
+\setpart{19}{title}{Quotients of products by $A\times\{e\}$ and by the diagonal}
+\setpart{19}{source}{D\&F \S3.1, Exercises 37, 38 and 39 (translated: in (b) $A$ is written additively as Aluffi does for abelian groups; D\&F writes it multiplicatively, $(a,b)\mapsto ab^{-1}$).}
+\setpart{19}{bys}{%
+\Defs
+\begin{itemize}
+\item Product $G\times H$ with projections (Prop.~II.3.4) \emph{(full statement: Problem 3)}.
+\item Normal subgroup, kernel, quotient group \emph{(full statements: Problem 2)}.
+\item Diagonal $\Delta=\{(a,a):a\in A\}\subseteq A\times A$.
+\end{itemize}
+\Res
+\begin{itemize}
+\item Lemma II.7.2 (kernels are normal) \emph{(full statement: Problem 16)}.
+\item Cor.~II.8.2 (first isomorphism theorem) \emph{(full statement: Problem 11)}.
+\item $S_3$ relations \emph{(full statement: Problem 5)}.
+\end{itemize}}
+\setpart{19}{stmt}{%
+\begin{enumerate}
+\item Let $A,B$ be groups and $p_B\colon A\times B\to B$ the projection. Show $A\times\{e_B\}=\ker p_B$ and deduce $A\times\{e_B\}$ is normal and $(A\times B)/(A\times\{e_B\})\cong B$.
+\item Let $A$ be abelian (additive). Show $\delta\colon A\times A\to A$, $\delta(a,b)=a-b$, is a surjective homomorphism with kernel $\Delta$; deduce $\Delta$ is normal and $(A\times A)/\Delta\cong A$.
+\item Let $A=S_3$. Show the diagonal $\Delta$ is not normal in $S_3\times S_3$, by conjugating $(y,y)$ with $(x,e)$.
+\item In (c), which step of (b) breaks?
+\end{enumerate}}
+\setpart{19}{use}{(a), (b): Lemma II.7.2, Cor.~II.8.2. (c): relations of $S_3$. (d): Problem 1.}
+\setpart{19}{hints}{(a) $p_B$ is surjective. (b) Homomorphism: needs $(a+a')-(b+b')=(a-b)+(a'-b')$. (c) $x\,y\,x^{-1}=xyx$; use $yx=xy^2$. (d) What is $(a,b)\mapsto ab^{-1}$ in a non-commutative group?}
+
+%% ---------- Problem 20 ----------
+% Provenance: Aluffi Claim II.8.4 (= D&F §3.3 Exercise 4) for (a)-(c); D&F §3.3 Exercise 7 (translated) for (d)-(e)
+\setpart{20}{title}{Products of quotients, and $G/(M\cap N)\cong G/M\times G/N$}
+\setpart{20}{source}{(a)--(c) Aluffi, Claim II.8.4 (prove it; = D\&F \S3.3, Ex.~4); (d)--(e) D\&F \S3.3, Exercise 7 (translated into Aluffi's notation); the example in (e) is derived here.}
+\setpart{20}{bys}{%
+\Defs
+\begin{itemize}
+\item Product and its universal property (\S I.5.4, Prop.~II.3.4) \emph{(full statement: Problem 3)}.
+\item Normal subgroup, quotient group, projection \emph{(full statements: Problem 2)}. $MN=\{mn:m\in M,n\in N\}$.
+\end{itemize}
+\Res
+\begin{itemize}
+\item Cor.~II.8.2 (first isomorphism theorem) \emph{(full statement: Problem 11)}.
+\item Cosets: $gN=g'N\iff g^{-1}g'\in N$ \emph{(Problem 13(c))}; $gNg'N=gg'N$.
+\item Intersection of subgroups is a subgroup (Lemma~II.6.3) \emph{(full statement: Problem 14)}.
+\end{itemize}}
+\setpart{20}{stmt}{%
+\begin{enumerate}
+\item Let $H_i\subseteq G_i$ be normal ($i=1,2$). Use the product property to get a homomorphism $\pi\colon G_1\times G_2\to G_1/H_1\times G_2/H_2$ with $\pi(g_1,g_2)=(g_1H_1,g_2H_2)$.
+\item Show $\pi$ is surjective with $\ker\pi=H_1\times H_2$.
+\item Conclude $H_1\times H_2$ is normal and $(G_1\times G_2)/(H_1\times H_2)\cong G_1/H_1\times G_2/H_2$ (Claim II.8.4).
+\item Now let $M,N$ be normal in $G$ with $G=MN$, and $\psi\colon G\to G/M\times G/N$, $\psi(g)=(gM,gN)$. Show $\psi$ is a homomorphism with $\ker\psi=M\cap N$, and that it is surjective: given $a,b\in G$ find $g$ with $gM=aM$, $gN=bN$.
+\item Conclude $G/(M\cap N)\cong G/M\times G/N$. Apply this to $G=\Z$, $M=2\Z$, $N=3\Z$ (use $2\Z+3\Z=\Z$ and $2\Z\cap3\Z=6\Z$).
+\end{enumerate}}
+\setpart{20}{use}{(a), (d): product property. (b): definition of $\pi$; cosets. (c), (e): Cor.~II.8.2. (d) surjectivity: $G=MN$.}
+\setpart{20}{hints}{(a) Compose the projections $G_1\times G_2\to G_i$ with $G_i\to G_i/H_i$. (d) Write $a^{-1}b=mn$ with $m\in M$, $n\in N$ and try $g=am$. (e) $2\Z\cap3\Z=6\Z$: a multiple of 2 and 3 is a multiple of 6 (Problem 3).}
+
+%% ---------- Problem 21 ----------
+% Provenance: Aluffi Prop II.8.10 (proof as exercise) + Exercise II.8.11; (f) derived here (cf. Example II.8.8)
+\setpart{21}{title}{The third isomorphism theorem via the universal property}
+\setpart{21}{source}{Aluffi, Prop.~II.8.10 (re-prove it) and Exercise II.8.11; (f) derived here (cf.\ Example II.8.8).}
+\setpart{21}{bys}{%
+\Defs
+\begin{itemize}
+\item Normal subgroup, quotient, projection, kernel \emph{(full statements: Problem 2)}.
+\item For $H\subseteq N\subseteq G$ with $H$ normal in $G$: $N/H=\{nH:n\in N\}\subseteq G/H$ (Prop.~II.8.9: this is a subgroup of $G/H$, and it is the quotient group of $N$ by $H$).
+\end{itemize}
+\Res
+\begin{itemize}
+\item Thm.~II.7.12 (universal property of $G/H$) \emph{(full statement: Problem 2)}.
+\item Cor.~II.8.2 (first isomorphism theorem) \emph{(full statement: Problem 11)}.
+\item Cosets: $gH=g'H\iff g^{-1}g'\in H$ \emph{(Problem 13(c))}.
+\item \textbf{Prop.~II.8.10}: if $H$ is normal in $G$ and $H\subseteq N\subseteq G$ is a subgroup, then $N/H$ is normal in $G/H$ iff $N$ is normal in $G$, and then $(G/H)/(N/H)\cong G/N$. (This is what you prove.)
+\end{itemize}}
+\setpart{21}{stmt}{%
+Let $H$ be a normal subgroup of $G$, $N$ a subgroup with $H\subseteq N$, and $\pi_H\colon G\to G/H$. In (a)--(d) assume moreover that $N$ is normal, and let $\pi_N\colon G\to G/N$.
+\begin{enumerate}
+\item Apply Thm.~II.7.12 to $\pi_N$ to get a homomorphism $\varphi\colon G/H\to G/N$ with $\varphi(gH)=gN$. Then check by hand that $gH=g'H\Rightarrow gN=g'N$: this is the well-definedness that the theorem provides.
+\item Show $\varphi$ is surjective and $\ker\varphi=N/H$.
+\item Conclude $N/H$ is normal in $G/H$ and $(G/H)/(N/H)\cong G/N$.
+\item By hand: if $N$ is normal in $G$, show $(gH)(nH)(gH)^{-1}\in N/H$.
+\item By hand, converse (now $N$ is \emph{not} assumed normal): if $N/H$ is normal in $G/H$, show $gng^{-1}\in N$ for all $g\in G$, $n\in N$.
+\item Example: $G=\Z$, $H=12\Z$, $N=4\Z$. List $N/H\subseteq\Z/12\Z$ and identify $(\Z/12\Z)/(4\Z/12\Z)$.
+\end{enumerate}}
+\setpart{21}{use}{(a): Thm.~II.7.12 (hypothesis: $H\subseteq\ker\pi_N=N$); cosets. (b): kernel computation. (c): Lemma II.7.2, Cor.~II.8.2. (d), (e): operation in $G/H$; $H\subseteq N$. (f): (c).}
+\setpart{21}{hints}{(b) $gH\in\ker\varphi\iff gN=N\iff g\in N$. (d) It equals $(gng^{-1})H$. (e) $(gng^{-1})H=n'H$ for some $n'\in N$; so $gng^{-1}\in n'H$, and $n'H\subseteq N$ because $H\subseteq N$.}
+
+%% ---------- Problem 22 ----------
+% Provenance: Aluffi Exercise II.8.12 + Prop II.8.11 (proof as exercise); (e) derived here
+\setpart{22}{title}{The second isomorphism theorem, and $\gcd\cdot\mathrm{lcm}$}
+\setpart{22}{source}{Aluffi, Exercise II.8.12 and Prop.~II.8.11 (re-prove it); (e) derived here.}
+\setpart{22}{bys}{%
+\Defs
+\begin{itemize}
+\item Normal subgroup, quotient \emph{(full statements: Problem 2)}. $HK=\{hk:h\in H,k\in K\}$.
+\end{itemize}
+\Res
+\begin{itemize}
+\item Prop.~II.6.2 (subgroup criterion) \emph{(full statement: Problem 11)}.
+\item Cor.~II.8.2 (first isomorphism theorem) \emph{(full statement: Problem 11)}.
+\item \textbf{Prop.~II.8.11}: if $H$ is normal in $G$ and $K$ is a subgroup, then $HK$ is a subgroup, $H$ is normal in $HK$, $H\cap K$ is normal in $K$, and $HK/H\cong K/(H\cap K)$. (This is what you prove.)
+\item \textbf{Prop.~II.6.9}: every subgroup of $\Z$ is $d\Z$ for a unique $d\ge0$.
+\item Cosets: $aH=bH\iff a^{-1}b\in H$; in particular $gH=H\iff g\in H$ \emph{(Problem 13(c))}.
+\item \textbf{Index in $\Z$} (standard): if $d\mid a$, $d,a>0$, then $d\Z/a\Z$ has exactly $a/d$ elements, namely $kd+a\Z$, $0\le k<a/d$.
+\end{itemize}}
+\setpart{22}{stmt}{%
+Let $H$ be normal in $G$ and $K$ a subgroup.
+\begin{enumerate}
+\item Show by hand that $HK$ is a subgroup of $G$, and that $H$ is normal in $HK$.
+\item Let $\varphi\colon K\to HK/H$, $\varphi(k)=kH$. Show $\varphi$ is a homomorphism and is surjective.
+\item Show $\ker\varphi=H\cap K$.
+\item Conclude $H\cap K$ is normal in $K$ and $K/(H\cap K)\cong HK/H$.
+\item Example: in $G=\Z$, let $a,b>0$, $H=a\Z$, $K=b\Z$; write $a\Z+b\Z=d\Z$, $a\Z\cap b\Z=l\Z$ with $d,l>0$. Use (d) and counting to show $ab=dl$.
+\end{enumerate}}
+\setpart{22}{use}{(a): Prop.~II.6.2; normality of $H$. (b): $\varphi$ = inclusion followed by projection. (c): cosets. (d): Cor.~II.8.2. (e): Prop.~II.6.9, index in $\Z$.}
+\setpart{22}{hints}{(a) $(h_1k_1)(h_2k_2)^{-1}=h_1\,(kh_2^{-1}k^{-1})\,k$ with $k=k_1k_2^{-1}$. (b) $(hk)H=kH$ because $(hk)^{-1}k=k^{-1}h^{-1}k\in H$. (e) $d\Z/a\Z$ has $a/d$ elements and $b\Z/l\Z$ has $l/b$ elements; $d\mid a$ since $a\Z\subseteq d\Z$, and $b\mid l$ since $l\Z\subseteq b\Z$.}
+
+%% ---------- Problem 23 ----------
+% Provenance: Aluffi Exercise II.8.8
+\setpart{23}{title}{$\GL_n(\R)/\SL_n(\R)\cong\R^\times$}
+\setpart{23}{source}{Aluffi, Exercise II.8.8.}
+\setpart{23}{bys}{%
+\Defs
+\begin{itemize}
+\item $\GL_n(\R)$: invertible real $n\times n$ matrices under multiplication (Example II.1.5). $\SL_n(\R)=\{M:\det M=1\}$ (Ex.~II.6.1). $\R^\times=(\R\smallsetminus\{0\},\cdot)$.
+\item Kernel, normal subgroup, quotient \emph{(full statements: Problem 2)}.
+\end{itemize}
+\Res
+\begin{itemize}
+\item \textbf{Linear algebra} (standard): $\det(MN)=\det M\det N$; $M$ is invertible iff $\det M\ne0$.
+\item Lemma II.7.2 \emph{(full statement: Problem 16)}; Cor.~II.8.2 \emph{(full statement: Problem 11)}.
+\item Cosets: $aH=bH\iff a^{-1}b\in H$ \emph{(Problem 13(c))}.
+\end{itemize}}
+\setpart{23}{stmt}{%
+\begin{enumerate}
+\item Show $\det\colon\GL_n(\R)\to\R^\times$ is a well-defined homomorphism (check the target!).
+\item Show it is surjective.
+\item Show $\ker\det=\SL_n(\R)$; conclude $\SL_n(\R)$ is normal and $\GL_n(\R)/\SL_n(\R)\cong\R^\times$.
+\item Describe the coset $M\,\SL_n(\R)$ in words.
+\end{enumerate}}
+\setpart{23}{use}{(a): linear algebra facts. (b): diagonal matrices. (c): Lemma II.7.2, Cor.~II.8.2. (d): Problem 13(c).}
+\setpart{23}{hints}{(b) $\mathrm{diag}(t,1,\dots,1)$. (d) $M\SL_n=M'\SL_n\iff\det(M^{-1}M')=1$.}
+%% ================= PART V: presentations, commutators, abelianization =================
+
+%% ---------- Problem 24 ----------
+% Provenance: Aluffi Exercise II.3.8 (via the method of Exercise II.8.7)
+\setpart{24}{part}{Part V. Presentations, commutator subgroup, abelianization (Aluffi \S II.8.2, Ex.~II.7.11--12, \S IV.3.3)}
+\setpart{24}{title}{$(x,y\mid x^2,y^3)$ is the coproduct $C_2*C_3$}
+\setpart{24}{source}{Aluffi, Exercise II.3.8, done with the method of Exercise II.8.7 (universal properties of free groups and quotients).}
+\setpart{24}{bys}{%
+\Defs
+\begin{itemize}
+\item Free group $(j,F(A))$ and its universal property \emph{(full statement: Problem 7)}. Coproduct in Grp \emph{(full statement: Problem 4)}.
+\item \emph{Normal closure}: for a subset $\cR\subseteq F$, the smallest normal subgroup of $F$ containing $\cR$, i.e.\ the intersection of all normal subgroups containing $\cR$ (an intersection of normal subgroups is normal; Aluffi \S II.8.2, footnote).
+\item \emph{Presentation} (\S II.8.2): $(A\mid\cR)$ with $\cR\subseteq F(A)$ a set of words denotes the group $F(A)/R$, $R$ the normal closure of $\cR$. Write $\bar w=wR$.
+\item Here $C_2=\Z/2\Z$, $C_3=\Z/3\Z$ (written additively).
+\end{itemize}
+\Res
+\begin{itemize}
+\item Thm.~II.7.12 \emph{(full statement: Problem 2)}. Lemma II.7.2 \emph{(full statement: Problem 16)}.
+\item \textbf{\S II.7.6}: the kernel of the projection $G\to G/N$ is $N$ (since $gN=N\iff g\in N$).
+\item Homomorphisms out of $\Z$ are determined by the image of $1$ \emph{(full statement: Problem 8)}; hence homomorphisms out of $\Z/n\Z$ are determined by the image of $[1]_n$ (every element is a multiple of $[1]_n$).
+\item \textbf{Equal after a surjection} (standard): if $\pi$ is surjective and $\alpha\circ\pi=\beta\circ\pi$ then $\alpha=\beta$.
+\end{itemize}}
+\setpart{24}{stmt}{%
+Let $F=F(\{x,y\})$, $R$ the normal closure of $\{x^2,y^3\}$, $G=F/R$, $\pi\colon F\to G$.
+\begin{enumerate}
+\item Construct homomorphisms $i_2\colon\Z/2\Z\to G$ with $i_2([1]_2)=\bar x$ and $i_3\colon\Z/3\Z\to G$ with $i_3([1]_3)=\bar y$, using Thm.~II.7.12.
+\item Let $K$ be a group and $\varphi_2\colon\Z/2\Z\to K$, $\varphi_3\colon\Z/3\Z\to K$ homomorphisms. Get $\Phi\colon F\to K$ with $\Phi(x)=\varphi_2([1]_2)$, $\Phi(y)=\varphi_3([1]_3)$.
+\item Show $R\subseteq\ker\Phi$, and get $\sigma\colon G\to K$ with $\sigma\circ\pi=\Phi$.
+\item Show $\sigma\circ i_2=\varphi_2$ and $\sigma\circ i_3=\varphi_3$.
+\item Show $\sigma$ is unique.
+\end{enumerate}}
+\setpart{24}{use}{(a): exponential maps $\Z\to G$, Thm.~II.7.12 with $2\Z\subseteq\ker$. (b): universal property of $F$. (c): Lemma II.7.2, definition of normal closure, Thm.~II.7.12. (d): determined by $[1]$. (e): uniqueness in the universal property of $F$; equal after a surjection.}
+\setpart{24}{hints}{(a) $k\mapsto\bar x^k$ kills $2\Z$ because $\bar x^2=\overline{x^2}=e$. (c) $\ker\Phi$ is \emph{a} normal subgroup containing $x^2,y^3$. (e) If $\sigma'$ also works, compare $\sigma'\circ\pi\circ j$ and $\sigma\circ\pi\circ j$.}
+
+%% ---------- Problem 25 ----------
+% Provenance: Aluffi Exercise II.7.11 = D&F §3.1 Ex 41 (translated commutator convention); Prop IV.3.8; (f) D&F §5.4 Ex 15
+\setpart{25}{title}{The commutator subgroup and its universal property}
+\setpart{25}{source}{Aluffi, Exercise II.7.11 and Prop.~IV.3.8 (re-prove it); also D\&F \S3.1, Ex.~41; (f) is D\&F \S5.4, Exercise 15. \emph{Translation:} D\&F's commutator is $x^{-1}y^{-1}xy$; Aluffi's is $[g,h]=ghg^{-1}h^{-1}$. Since $x^{-1}y^{-1}xy=[x^{-1},y^{-1}]$, both generate the same subgroup.}
+\setpart{25}{bys}{%
+\Defs
+\begin{itemize}
+\item \emph{Commutator} (Def.~IV.3.6): $[g,h]=ghg^{-1}h^{-1}$; $g,h$ commute iff $[g,h]=e$. \emph{Commutator subgroup} $[G,G]$: the subgroup generated by all $[g,h]$.
+\item \emph{Subgroup generated by $S$} (\S II.6.3): the smallest subgroup containing $S$; its elements are the finite products $s_1^{\pm1}\cdots s_k^{\pm1}$ with $s_i\in S$ (and $e$ for $k=0$).
+\item Normal subgroup, quotient \emph{(full statements: Problem 2)}; $\gamma_g$ \emph{(full statement: Problem 6)}.
+\end{itemize}
+\Res
+\begin{itemize}
+\item \textbf{Lemma IV.3.7}: for a homomorphism $\varphi$, $\varphi([g,h])=[\varphi(g),\varphi(h)]$ and $\varphi([G_1,G_1])\subseteq[G_2,G_2]$.
+\item \textbf{Prop.~IV.3.8}: $[G,G]$ is normal; $G/[G,G]$ is commutative; every homomorphism $\alpha$ from $G$ to a commutative group has $[G,G]\subseteq\ker\alpha$; and $G\to G/[G,G]$ is universal among homomorphisms to commutative groups. (You prove these.)
+\item Thm.~II.7.12 \emph{(full statement: Problem 2)}. $\gamma_g$ is a homomorphism \emph{(Problem 6(a))}.
+\item Prop.~II.3.2: $\varphi(e)=e$, $\varphi(g^{-1})=\varphi(g)^{-1}$ \emph{(full statement: Problem 12)}.
+\end{itemize}}
+\setpart{25}{stmt}{%
+Let $G$ be a group, $N=[G,G]$.
+\begin{enumerate}
+\item Prove Lemma IV.3.7.
+\item Show $N$ is normal. (Apply (a) to $\gamma_g$.)
+\item Show $G/N$ is commutative.
+\item Let $\alpha\colon G\to A$ be a homomorphism to a commutative group. Show $N\subseteq\ker\alpha$, and that there is a unique homomorphism $\bar\alpha\colon G/N\to A$ with $\bar\alpha(gN)=\alpha(g)$.
+\item Show: for a normal $M$, $G/M$ is commutative iff $N\subseteq M$.
+\item Let $A,B$ be normal in $G$ with $G/A$, $G/B$ commutative. Show $G/(A\cap B)$ is commutative.
+\end{enumerate}}
+\setpart{25}{use}{(a): homomorphism property; description of $\gen S$. (b): $\gamma_g(N)\subseteq N$ for all $g$. (c): $[gN,hN]=[g,h]N$. (d): (a) with target commutative; Thm.~II.7.12. (e): ``$\Rightarrow$'' (d) applied to $G\to G/M$; ``$\Leftarrow$'' as in (c). (f): (e) twice.}
+\setpart{25}{hints}{(a) For the second part, apply $\varphi$ to a product $c_1^{\pm1}\cdots c_k^{\pm1}$ of commutators. (b) $g[a,b]g^{-1}=\gamma_g([a,b])=[\gamma_g(a),\gamma_g(b)]$. (c) $[gN,hN]=N$ means $gN$, $hN$ commute. (f) $N\subseteq A$ and $N\subseteq B$; $A\cap B$ is normal (intersection of normal subgroups).}
+
+%% ---------- Problem 26 ----------
+% Provenance: Aluffi Exercise II.7.12
+\setpart{26}{title}{$F(A)/[F(A),F(A)]\cong F^{ab}(A)$}
+\setpart{26}{source}{Aluffi, Exercise II.7.12.}
+\setpart{26}{bys}{%
+\Defs
+\begin{itemize}
+\item Free group $(j,F(A))$ \emph{(full statement: Problem 7)}; free abelian group $(j^{ab},F^{ab}(A))$ \emph{(full statement: Problem 10)}.
+\item The category $\mathsf{F}^{ab}_A$ (\S II.5.4): objects are pairs $(f,G)$ with $G$ abelian and $f\colon A\to G$ a function; a morphism $(f,G)\to(f',G')$ is a homomorphism $\varphi\colon G\to G'$ with $\varphi\circ f=f'$. A free abelian group on $A$ is an initial object of $\mathsf F^{ab}_A$. \emph{Initial object} (Def.~I.5.1): an object with exactly one morphism to every object.
+\item $[F,F]$, abelianization $G^{ab}:=G/[G,G]$ \emph{(full statement: Problem 25)}.
+\end{itemize}
+\Res
+\begin{itemize}
+\item Prop.~IV.3.8 / Problem 25(c),(d) \emph{(full statement: Problem 25)}.
+\item Thm.~II.7.12 \emph{(full statement: Problem 2)}; equal after a surjection \emph{(full statement: Problem 24)}.
+\item \textbf{Prop.~I.5.4}: two initial objects of a category are isomorphic, by a unique isomorphism.
+\end{itemize}}
+\setpart{26}{stmt}{%
+Let $F=F(A)$, $N=[F,F]$, $p\colon F\to F/N$, and $k=p\circ j\colon A\to F/N$.
+\begin{enumerate}
+\item Let $G$ be abelian and $f\colon A\to G$ a function. Construct a homomorphism $\bar\varphi\colon F/N\to G$ with $\bar\varphi\circ k=f$.
+\item Show $\bar\varphi$ is unique.
+\item Conclude that $(k,F/N)$ is an initial object of $\mathsf F^{ab}_A$.
+\item Conclude $F/N\cong F^{ab}(A)\cong\Z^{\oplus A}$, with $k(a)$ corresponding to $j^{ab}(a)$.
+\end{enumerate}}
+\setpart{26}{use}{(a): universal property of $F$, Problem 25(d). (b): uniqueness in the universal property of $F$; equal after a surjection. (c): Problem 25(c) ($F/N$ is abelian). (d): Prop.~I.5.4, Prop.~II.5.6.}
+\setpart{26}{hints}{(a) First $\varphi\colon F\to G$ with $\varphi\circ j=f$, then factor through $p$. (b) If $\bar\psi\circ k=f$ then $(\bar\psi\circ p)\circ j=f$.}
+
+%% ---------- Problem 27 ----------
+% Provenance: invented (generalizes Aluffi Exercise II.7.12 to presentations); derived here
+\setpart{27}{title}{Abelianization of a presentation}
+\setpart{27}{source}{\textbf{(invented)}: a generalization of Aluffi Exercise II.7.12 to presentations, derived here. It is the tool for Problems 28--29.}
+\setpart{27}{bys}{%
+\Defs
+\begin{itemize}
+\item Presentation $(A\mid\cR)$, $G=F(A)/R$, $R$ the normal closure of $\cR$ \emph{(full statement: Problem 24)}.
+\item Abelianization $G^{ab}=G/[G,G]$ with projection $q\colon G\to G^{ab}$ \emph{(full statement: Problem 25)}.
+\item $\Z^{\oplus A}$ with basis $e_a$ ($a\in A$) \emph{(full statement: Problem 10)}. \emph{Exponent-sum map}: the homomorphism $\epsilon\colon F(A)\to\Z^{\oplus A}$ with $\epsilon(j(a))=e_a$; so $\epsilon(a_1^{n_1}\cdots a_k^{n_k})=\sum_in_ie_{a_i}$.
+\item $L\subseteq\Z^{\oplus A}$: the subgroup generated by $\epsilon(\cR)=\{\epsilon(r):r\in\cR\}$.
+\end{itemize}
+\Res
+\begin{itemize}
+\item Universal properties of $F(A)$ \emph{(Problem 7)} and of $\Z^{\oplus A}=F^{ab}(A)$ \emph{(Problem 10; Prop.~II.5.6)}.
+\item Thm.~II.7.12 \emph{(Problem 2)}; Problem 25(d); normal closure \emph{(Problem 24)}; $\ker(F(A)\to F(A)/R)=R$ (\S II.7.6).
+\item Lemma II.7.2: the kernel of a homomorphism is a normal subgroup.
+\item \textbf{Homomorphisms agreeing on generators} (standard, from the description of $\gen S$ in \S II.6.3): if two homomorphisms agree on a set $S$ with $\gen S$ the whole group, they are equal.
+\item In an abelian group every subgroup is normal.
+\end{itemize}}
+\setpart{27}{stmt}{%
+Show $G^{ab}\cong\Z^{\oplus A}/L$, with $q(\bar a)\leftrightarrow e_a+L$.
+\begin{enumerate}
+\item Let $\rho\colon\Z^{\oplus A}\to\Z^{\oplus A}/L$. Show $R\subseteq\ker(\rho\circ\epsilon)$ and get $\Psi\colon G\to\Z^{\oplus A}/L$ with $\Psi(\bar w)=\epsilon(w)+L$.
+\item Get $\bar\Psi\colon G^{ab}\to\Z^{\oplus A}/L$ with $\bar\Psi(q(\bar w))=\epsilon(w)+L$.
+\item Let $\Theta\colon\Z^{\oplus A}\to G^{ab}$ be the homomorphism with $\Theta(e_a)=q(\bar a)$. Show $\Theta\circ\epsilon=q\circ\pi$ (where $\pi\colon F(A)\to G$).
+\item Show $L\subseteq\ker\Theta$, and get $\bar\Theta\colon\Z^{\oplus A}/L\to G^{ab}$.
+\item Show $\bar\Psi\circ\bar\Theta$ and $\bar\Theta\circ\bar\Psi$ are identities. Conclude.
+\end{enumerate}}
+\setpart{27}{use}{(a): $\rho\epsilon(r)=0$ for $r\in\cR$; normal closure; Thm.~II.7.12. (b): Problem 25(d). (c): universal property of $F(A)$ (uniqueness). (d): (c) and $r\in R$. (e): uniqueness in the universal properties of $\Z^{\oplus A}$ and of $F(A)$; equal after a surjection (Problem 24).}
+\setpart{27}{hints}{(a) $\ker(\rho\circ\epsilon)$ is a normal subgroup containing $\cR$. (c) Both sides are homomorphisms $F(A)\to G^{ab}$; compare them on $j(a)$. (d) $\Theta(\epsilon(r))=q(\pi(r))=q(e)$. (e) Show $\bar\Psi\bar\Theta\rho=\rho$ by comparing both on the $e_a$ (universal property of $\Z^{\oplus A}$), then cancel the surjection $\rho$. Likewise $\bar\Theta\bar\Psi q\pi=q\pi$ by comparing on $j(a)$, then cancel $q\pi$.}
+
+%% ---------- Problem 28 ----------
+% Provenance: D&F §3.1 Exercise 21 (translated: written additively, Z_4 = Z/4Z)
+\setpart{28}{title}{A quotient of $\Z/4\Z\times\Z/4\Z$}
+\setpart{28}{source}{D\&F \S3.1, Exercise 21 (translated: D\&F writes $\Z_4\times\Z_4=\gen{x,y\mid x^4=y^4=1,\,xy=yx}$ multiplicatively and quotients by $\gen{x^2y^2}$; here everything is additive in $\Z/4\Z\oplus\Z/4\Z$, and part (c) is shortened).}
+\setpart{28}{bys}{%
+\Defs
+\begin{itemize}
+\item $\Z/n\Z$, $[a]_n$, reduction $\pi^n_m$ \emph{(full statement: Problem 2)}. $G\oplus H$ \emph{(full statement: Problem 4)}. Order of an element \emph{(full statement: Problem 3)}.
+\item Quotient $G/N$, cosets \emph{(full statements: Problem 2, Problem 13)}.
+\end{itemize}
+\Res
+\begin{itemize}
+\item Lagrange, Cor.~II.8.14 \emph{(full statement: Problem 14)}.
+\item Cor.~II.8.2 \emph{(full statement: Problem 11)}; Problem 2 (well-definedness of $\pi^4_2$).
+\item Prop.~II.4.8, isomorphisms preserve orders \emph{(full statement: Problem 3)}.
+\item \textbf{Order in a quotient} (standard): $k(g+N)=0$ in $G/N$ iff $kg\in N$.
+\end{itemize}}
+\setpart{28}{stmt}{%
+Let $P=\Z/4\Z\oplus\Z/4\Z$, $u=([2]_4,[2]_4)$, $N=\gen u$, $Q=P/N$. Write $\bar x=([1],[0])+N$, $\bar y=([0],[1])+N$.
+\begin{enumerate}
+\item Show $N=\{0,u\}$ and $|Q|=8$.
+\item Show every element of $Q$ is $a\bar x+b\bar y$ with $0\le a\le3$, $0\le b\le1$, and that these 8 are distinct.
+\item Compute the orders of $\bar x$, $\bar y$, $\bar x+\bar y$. Show every element $\xi\in Q$ has $4\xi=0$; deduce $Q\not\cong\Z/8\Z$.
+\item Let $\psi\colon P\to\Z/4\Z\oplus\Z/2\Z$, $\psi([a]_4,[b]_4)=([a-b]_4,[b]_2)$. Show $\psi$ is a well-defined homomorphism with $\ker\psi=N$.
+\item Conclude $Q\cong\Z/4\Z\oplus\Z/2\Z$.
+\end{enumerate}}
+\setpart{28}{use}{(a): $2u=0$; Lagrange. (b): $(a,b)\equiv(a-2,b-2)$ mod $N$. (c): order in a quotient. (d): Problem 2 for $[b]_4\mapsto[b]_2$. (e): an explicit preimage; Cor.~II.8.2.}
+\setpart{28}{hints}{(b) If $b\in\{2,3\}$ subtract $u$. Distinctness: a difference of two such representatives with second coordinates in $\{0,1\}$ cannot be $u$. (c) $2\bar y=([0],[2])+N$; is $([0],[2])\in N$? (d) $\psi(a,b)=0\iff a\equiv b\pmod4$ and $b$ even. (e) A preimage of $([c]_4,[d]_2)$: try $([c+d]_4,[d]_4)$.}
+
+%% ---------- Problem 29 ----------
+% Provenance: (a) Aluffi §II.8.2 presentation of S3; (b) Aluffi Exercise II.8.4 presentation of D_2n; (c) D&F §6.3 Exercise 7 presentation of Q8 (translated to relator words); (d) invented
+\setpart{29}{title}{Computing abelianizations from presentations}
+\setpart{29}{source}{Presentations from: (a) Aluffi \S II.8.2 ($S_3$); (b) Aluffi Exercise II.8.4 ($D_{2n}$); (c) D\&F \S6.3, Exercise 7 ($Q_8$; translated: D\&F's relations $a^2=b^2$, $a^{-1}ba=b^{-1}$ become the relator words $a^2b^{-2}$, $a^{-1}bab$); (d) \textbf{(invented)}. Take the presentations as given; only the abelianizations are asked.}
+\setpart{29}{bys}{%
+\Defs
+\begin{itemize}
+\item Presentation $(A\mid\cR)$ \emph{(full statement: Problem 24)}; abelianization $G^{ab}$ \emph{(full statement: Problem 25)}; exponent-sum map $\epsilon$ and $L=\gen{\epsilon(\cR)}$ \emph{(full statement: Problem 27)}.
+\end{itemize}
+\Res
+\begin{itemize}
+\item \textbf{Problem 27}: $(F(A)/R)^{ab}\cong\Z^{\oplus A}/L$.
+\item Cor.~II.8.2 \emph{(full statement: Problem 11)}; Claim II.8.4 \emph{(full statement: Problem 20)}.
+\item Commutator subgroup facts \emph{(Problem 25)}; subgroups of $S_3$ \emph{(Problem 16)}; Lagrange \emph{(Problem 14)}.
+\item \textbf{Euclid's lemma} (standard): if $\gcd(a,b)=1$ and $a\mid bc$ then $a\mid c$.
+\item \textbf{Same subgroup} (standard): if $v_1,\dots,v_k\in\gen{w_1,\dots,w_l}$ and $w_1,\dots,w_l\in\gen{v_1,\dots,v_k}$ then the two subgroups are equal.
+\end{itemize}}
+\setpart{29}{stmt}{%
+Use Problem 27 in each case: compute $L\subseteq\Z^2$ (with $e_1,e_2$ the two generators), simplify it, and identify $\Z^2/L$.
+\begin{enumerate}
+\item $S_3=(x,y\mid x^2,y^3,xyxy)$. Then show $[S_3,S_3]=\gen y$.
+\item $D_{2n}=(a,b\mid a^2,b^2,(ab)^n)$, $n\ge2$; separate $n$ even and $n$ odd. (For $n$ odd use $\theta(u,v)=[u-v]_2$ and Cor.~II.8.2.)
+\item $Q_8=(a,b\mid a^2b^{-2},\ a^{-1}bab)$.
+\item $G=(x,y\mid x^2y^{-3})$. Use $\theta\colon\Z^2\to\Z$, $\theta(u,v)=3u+2v$: show it is surjective with kernel $\gen{(2,-3)}$, and conclude $G^{ab}\cong\Z$.
+\end{enumerate}}
+\setpart{29}{use}{All parts: Problem 27, exponent sums. (a): same subgroup; Claim II.8.4; Lagrange and Problem 16. (b): Claim II.8.4 ($n$ even), Cor.~II.8.2 ($n$ odd). (c): same subgroup, Claim II.8.4. (d): Cor.~II.8.2, Euclid's lemma.}
+\setpart{29}{hints}{(a) $\epsilon$-vectors $(2,0),(0,3),(2,2)$; get $(0,1)\in L$. For $[S_3,S_3]$: its index is $|S_3^{ab}|$. (b) $n$ even: $(n,n)\in\gen{(2,0),(0,2)}$. $n$ odd: show $L=\gen{(2,0),(1,1)}=\ker\theta$. (c) Exponent sum of $a^{-1}bab$ in $a$ is $0$. (d) $3u+2v=0\Rightarrow2\mid u$; write $u=2t$.}

@@ -1,0 +1,688 @@
+\input{preamble}
+\input{problems}
+\title{Unit 04 --- Modules, exact sequences,\\ f.g.\ abelian groups, complexes\\[2pt]\large Solutions}
+\author{Primary source: Aluffi, \emph{Algebra: Chapter 0}.\\ Problem pool: Dummit \& Foote, \emph{Abstract Algebra}, 3rd ed.}
+\date{}
+\newcommand{\solhead}{\block{Solution}}
+\newcommand{\complete}{\block{What counts as complete}}
+\begin{document}
+\maketitle
+\section*{How to use}
+Do \texttt{sheet.pdf} first. Each problem below repeats the \emph{Before you start} block and the statement, then gives a step-by-step solution. Every non-trivial inference carries its justification in brackets \why{like this}. Boxed \textbf{rigour notes} mark the steps where a short answer is commonly not a proof (well-definedness on quotients, injectivity/surjectivity, exactness at a spot). \emph{What counts as complete} lists what a full answer must contain and the usual gaps. Conventions as on the sheet (Aluffi's; Part F in Chapter IX's cochain convention).
+
+\tableofcontents
+
+%======================================================================
+\partsec{Part A. Modules, submodules, quotients, Hom}
+%======================================================================
+
+%---------------------------------------------------------------------- 1
+\showprob{1}
+\solhead
+\textbf{(a)} In $R$, $0+0=0$, so $0m=(0+0)m=0m+0m$\why{axiom $(r+s)m=rm+sm$}. Hence $0m=0$\why{cancellation in the abelian group $M$}.
+
+\textbf{(b)} $m+(-1)m=1m+(-1)m=(1+(-1))m=0m=0$\why{axiom $1m=m$; axiom $(r+s)m=rm+sm$; (a)}. So $(-1)m$ is an additive inverse of $m$; inverses in a group are unique, hence $(-1)m=-m$. Then $(-r)m=((-1)r)m=(-1)(rm)=-(rm)$\why{$(-1)r=-r$ in $R$; axiom $(rs)m=r(sm)$; first part applied to $rm$}.
+
+\textbf{(c)} $0\in\ker\varphi$\why{additive maps send $0\mapsto0$}, so $\ker\varphi\neq\emptyset$. For $x,y\in\ker\varphi$: $\varphi(x-y)=\varphi(x)-\varphi(y)=0$\why{additivity}, so $x-y\in\ker\varphi$ and $\ker\varphi$ is a subgroup\why{subgroup criterion}. For $r\in R$: $\varphi(rx)=r\varphi(x)=r0=0$\why{$R$-linearity; $r0=0$, which follows from $r0=r(0+0)=r0+r0$ and cancellation}. So $\ker\varphi$ is a submodule.
+
+\textbf{(d)} $0=\varphi(0)\in\im\varphi$. For $\varphi(x),\varphi(y)\in\im\varphi$: $\varphi(x)-\varphi(y)=\varphi(x-y)\in\im\varphi$ and $r\varphi(x)=\varphi(rx)\in\im\varphi$\why{additivity; $R$-linearity}. So $\im\varphi$ is a submodule of $N$\why{subgroup criterion + closure under $R$}.
+
+\textbf{(e)} $\Rightarrow$: if $\varphi$ is injective and $\varphi(x)=0=\varphi(0)$ then $x=0$. $\Leftarrow$: if $\ker\varphi=0$ and $\varphi(x)=\varphi(y)$ then $\varphi(x-y)=0$, so $x-y\in\ker\varphi=\{0\}$, $x=y$.
+\care{Closure under the $R$-action is the half that distinguishes ``submodule'' from ``subgroup''. An answer that only checks closure under $+$ and $-$ has proved that $\ker\varphi$ is a subgroup, not a submodule. In (d), the point is to \emph{exhibit} a preimage: $r\varphi(x)$ is in the image because it equals $\varphi(rx)$.}
+
+\complete
+(a) and (b) must name the axiom used at each equality; ``$0m=0$ is obvious'' is not an answer, since the axioms do not contain it. (b) must say why being \emph{an} inverse means being \emph{the} inverse (uniqueness of inverses). (c), (d) need nonemptiness, closure under subtraction, and closure under $R$. (e) needs both directions; the common gap is proving only ``injective $\Rightarrow$ kernel $0$''.
+
+\begin{remark}
+(e) is the first bullet of Prop.~III.6.2 (mono $\iff$ injective $\iff$ trivial kernel) and is used in essentially every later problem.
+\end{remark}
+\hrule
+
+%---------------------------------------------------------------------- 2
+\showprob{2}
+\solhead
+\textbf{(a)} Let $m+N=m'+N$, i.e.\ $n:=m-m'\in N$\why{coset criterion}. Then $rm-rm'=r(m-m')=rn\in N$\why{axiom $r(x+y)=rx+ry$ and (b) of Problem 1 give $r(m-m')=rm-rm'$; $N$ is closed under $R$}. Hence $rm+N=rm'+N$\why{coset criterion}: the class $r(m+N)$ does not depend on the representative.
+\care{This is the whole content of ``$M/N$ is a module''. The proof must start from two representatives of the \emph{same} coset and show they give the \emph{same} result. Checking that $rm+N$ ``is a coset'' proves nothing. The hypothesis that is used is that $N$ is a \emph{submodule}; for a mere subgroup the action can fail to be well defined (e.g.\ $R=\Z[x]$, $M=R$, $N=\Z\cdot1$: $1+N=0+N$ but $x\cdot1+N\neq x\cdot0+N$).}
+
+\textbf{(b)} Each axiom is computed on representatives and reduced to the axiom in $M$: $r((m+N)+(m'+N))=r(m+m')+N=(rm+rm')+N=r(m+N)+r(m'+N)$; $(r+s)(m+N)=(r+s)m+N=(rm+sm)+N=r(m+N)+s(m+N)$; $(rs)(m+N)=(rs)m+N=r(sm)+N=r(s(m+N))$; $1(m+N)=1m+N=m+N$\why{definitions of $+$ and of the action on $M/N$; axioms in $M$}.
+
+\textbf{(c)} $\pi(m+m')=\pi(m)+\pi(m')$\why{definition of $+$ in $M/N$}, $\pi(rm)=rm+N=r(m+N)=r\pi(m)$\why{definition of the action}. $\pi$ is surjective (each coset $m+N$ is $\pi(m)$), and $\pi(m)=0\iff m+N=0+N\iff m\in N$, so $\ker\pi=N$.
+
+\textbf{(d)} If $m+N=m'+N$ then $m-m'\in N\subseteq\ker\varphi$, so $\varphi(m)-\varphi(m')=\varphi(m-m')=0$\why{additivity}: $\tilde\varphi$ is well defined. It is a homomorphism: $\tilde\varphi((m+N)+(m'+N))=\tilde\varphi((m+m')+N)=\varphi(m+m')=\varphi(m)+\varphi(m')$ and $\tilde\varphi(r(m+N))=\tilde\varphi(rm+N)=\varphi(rm)=r\varphi(m)$. Finally $\tilde\varphi(\pi(m))=\tilde\varphi(m+N)=\varphi(m)$.
+\care{The hypothesis $N\subseteq\ker\varphi$ is used exactly once: in the well-definedness check. If you never used it, your ``proof'' would also show that every homomorphism factors through every quotient, which is false.}
+
+\textbf{(e)} If $\psi\colon M/N\to P$ also satisfies $\psi\circ\pi=\varphi$, then for every coset $m+N$: $\psi(m+N)=\psi(\pi(m))=\varphi(m)=\tilde\varphi(m+N)$; since $\pi$ is surjective this covers every element, so $\psi=\tilde\varphi$. For injectivity: $\ker\tilde\varphi=\{m+N:\varphi(m)=0\}=\{m+N:m\in\ker\varphi\}$. If $N=\ker\varphi$, this is $\{m+N:m\in N\}=\{0\}$, so $\tilde\varphi$ is injective\why{Problem 1(e)}. Conversely, if $\tilde\varphi$ is injective and $m\in\ker\varphi$, then $\tilde\varphi(m+N)=0$, so $m+N=0$, i.e.\ $m\in N$; with $N\subseteq\ker\varphi$ this gives $N=\ker\varphi$.
+
+\complete
+A complete answer: (a) starts from equal cosets and uses the submodule property; (b) checks the four axioms (one line each is enough, but they must be reduced to $M$'s axioms); (c) includes $R$-linearity of $\pi$, not just additivity; (d) contains an explicit well-definedness check using $N\subseteq\ker\varphi$, plus homomorphism checks; (e) uses surjectivity of $\pi$ for uniqueness. Common gaps: defining $\tilde\varphi$ by the formula and calling it ``clearly well defined''; proving uniqueness without saying why every element of $M/N$ has the form $\pi(m)$.
+
+\begin{remark}
+Thm.~III.5.14 is the tool behind every ``induced map on a quotient'' in this unit: cokernel maps in the snake lemma (Problem 16), maps on cohomology (Problem 27), row operations on presentations (Problem 24).
+\end{remark}
+\hrule
+
+%---------------------------------------------------------------------- 3
+\showprob{3}
+\solhead
+\textbf{(a)} Let $y_1,y_2\in M'$, $x_i=\varphi^{-1}(y_i)$, $r\in R$. Then $\varphi(x_1+x_2)=y_1+y_2$\why{additivity}, so $\varphi^{-1}(y_1+y_2)=x_1+x_2=\varphi^{-1}(y_1)+\varphi^{-1}(y_2)$\why{$\varphi^{-1}(y)$ is the unique preimage of $y$}. Likewise $\varphi(rx_1)=ry_1$, so $\varphi^{-1}(ry_1)=rx_1=r\varphi^{-1}(y_1)$. So $\varphi^{-1}$ is a homomorphism and $\varphi$ is an isomorphism.
+
+\textbf{(b)} $\im\varphi$ is a submodule of $M'$\why{Problem 1(d)}, hence a module, and $\varphi'\colon M\to\im\varphi$, $m\mapsto\varphi(m)$, satisfies the homomorphism identities because $\varphi$ does (the operations of $\im\varphi$ are those of $M'$). $\ker\varphi'=\ker\varphi$. By Thm.~III.5.14 with $N=\ker\varphi\subseteq\ker\varphi'$, there is a unique homomorphism $\tilde\varphi\colon M/\ker\varphi\to\im\varphi$ with $\tilde\varphi(m+\ker\varphi)=\varphi(m)$.
+
+\textbf{(c)} If $\tilde\varphi(m+\ker\varphi)=0$ then $\varphi(m)=0$, i.e.\ $m\in\ker\varphi$, i.e.\ $m+\ker\varphi$ is the zero coset. So $\ker\tilde\varphi=0$ and $\tilde\varphi$ is injective\why{Problem 1(e)} (this is Problem 2(e) with $N=\ker\varphi$).
+
+\textbf{(d)} Any $y\in\im\varphi$ is $\varphi(m)$ for some $m$, and then $y=\tilde\varphi(m+\ker\varphi)$. So $\tilde\varphi$ is bijective, hence an isomorphism\why{(a)}.
+\care{Injectivity of $\tilde\varphi$ is where the quotient does its job: $\varphi$ itself is not injective, but distinct cosets have distinct images. Do not confuse ``$\tilde\varphi(m+\ker\varphi)=0\Rightarrow m=0$'' (false in general) with ``$\Rightarrow m\in\ker\varphi$'' (what is true and needed). Surjectivity is onto $\im\varphi$, not onto $M'$.}
+
+\textbf{(e)} $(\iota\circ\tilde\varphi\circ\pi)(m)=\iota(\tilde\varphi(m+\ker\varphi))=\iota(\varphi(m))=\varphi(m)$. If $\varphi$ is surjective, $\im\varphi=M'$ and $\tilde\varphi\colon M/\ker\varphi\to M'$ is the isomorphism of Cor.~III.5.16.
+
+\complete
+(a) must produce the inverse's linearity from uniqueness of preimages; just saying ``the inverse of a linear map is linear'' assumes the result. (b) must note that $\varphi$ is a homomorphism \emph{into} $\im\varphi$ (target changed) before applying Thm.~III.5.14. (c) and (d) are separate checks. A frequent incomplete answer proves (c) and (d) but never invokes (a), so has a bijective homomorphism without knowing its inverse is a homomorphism.
+
+\begin{remark}
+In categories like $\mathsf{Top}$ a continuous bijection need not be a homeomorphism; Ex.~III.5.12 is the statement that this pathology does not happen in $R$-Mod.
+\end{remark}
+\hrule
+
+%---------------------------------------------------------------------- 4
+\showprob{4}
+\solhead
+\textbf{(a)} $0=0+0\in N+P$. For $n+p,\ n'+p'\in N+P$: $(n+p)-(n'+p')=(n-n')+(p-p')\in N+P$\why{commutativity of $+$; $N,P$ subgroups} and $r(n+p)=rn+rp\in N+P$\why{axiom; $N,P$ submodules}. So $N+P$ is a submodule\why{subgroup criterion}; it contains $N$ (take $p=0$), and $N$ is a submodule of $N+P$. $N\cap P$ is a submodule of $M$ (intersection of submodules: closure conditions hold in both) and is contained in $P$.
+
+\textbf{(b)} $f$ is the composite $P\into N+P\xrightarrow{\pi}(N+P)/N$ of the inclusion and the projection, both homomorphisms\why{Problem 2(c)}.
+
+\textbf{(c)} Let $x\in(N+P)/N$; $x=(n+p)+N$ with $n\in N$, $p\in P$. Since $(n+p)-p=n\in N$, $(n+p)+N=p+N=f(p)$\why{coset criterion}. So $f$ is surjective.
+\care{This is the step that makes the theorem work, and it is the one usually waved through. Surjectivity does \emph{not} mean every element of $N+P$ lies in $P$ (false); it means every \emph{coset} has a representative in $P$.}
+
+\textbf{(d)} $p\in\ker f\iff p+N=0+N\iff p\in N$; since $p\in P$ already, $\ker f=N\cap P$.
+
+\textbf{(e)} By Cor.~III.5.16, $f$ induces an isomorphism $P/(N\cap P)\to(N+P)/N$, $p+(N\cap P)\mapsto p+N$. Its inverse sends $(n+p)+N\mapsto p+(N\cap P)$. Direct well-definedness check of the inverse: if $(n+p)+N=(n'+p')+N$ then $p-p'=(n'-n)+((n+p)-(n'+p'))\in N$, and $p-p'\in P$, so $p-p'\in N\cap P$.
+
+\complete
+All of: $N+P$ is a submodule (with $R$-closure), $N\cap P\subseteq P$ submodule, $f$ a homomorphism, $f$ surjective with the coset argument, $\ker f=N\cap P$, then Cor.~III.5.16. The common incomplete answer writes down the map $(n+p)+N\mapsto p+(N\cap P)$ without checking it is well defined (a given element of $N+P$ has many decompositions $n+p$).
+
+\begin{remark}
+Related: when $N\cap P=0$ the theorem gives $(N+P)/N\cong P$, and in that case $N+P$ is moreover the internal direct sum $N\oplus P$ (Ex.~VI.5.1, Problem 8(a)); Lemma IV.6.1 is an instance of the latter.
+\end{remark}
+\hrule
+
+%---------------------------------------------------------------------- 5
+\showprob{5}
+\solhead
+\textbf{(a)} $P/N=\pi(P)$ is the image of the submodule $P$ under the homomorphism $\pi$, hence a submodule of $M/N$\why{Problem 1(d), applied to $\pi|_P\colon P\to M/N$}.
+
+\textbf{(b)} Let $\pi_P\colon M\to M/P$ be the projection; $\ker\pi_P=P\supseteq N$\why{Problem 2(c); hypothesis $N\subseteq P$}. By Thm.~III.5.14 there is a unique homomorphism $g\colon M/N\to M/P$ with $g(m+N)=\pi_P(m)=m+P$. Directly: $m+N=m'+N\Rightarrow m-m'\in N\subseteq P\Rightarrow m+P=m'+P$.
+\care{``$N\subseteq P$'' is used precisely here. Without it the formula $m+N\mapsto m+P$ is not well defined.}
+
+\textbf{(c)} Every $m+P$ equals $g(m+N)$.
+
+\textbf{(d)} $\supseteq$: if $x\in P/N$, then $x=p+N$ with $p\in P$, and $g(x)=p+P=0$. $\subseteq$: if $g(m+N)=0$ then $m+P=0+P$, so $m\in P$, and $m+N\in P/N$ by definition.
+\care{The subtle point flagged in the hint: an element $x\in M/N$ lies in $P/N$ iff \emph{some} representative is in $P$; then \emph{every} representative is in $P$, because two representatives differ by an element of $N\subseteq P$. In the $\subseteq$ direction we got $m\in P$ for the representative we started with, so no issue arises; but writing ``$m+N\in P/N\Rightarrow m\in P$'' needs exactly this remark.}
+
+\textbf{(e)} By Cor.~III.5.16, $(M/N)/\ker g=(M/N)/(P/N)\cong M/P$, via $(m+N)+P/N\mapsto m+P$.
+
+\complete
+Four separate checks (submodule, well-defined, surjective, kernel both ways) and the application of Cor.~III.5.16. The usual gap: computing $\ker g$ only in one direction, or not using $N\subseteq P$ anywhere.
+
+\begin{remark}
+Combined with the bijection $\{$submodules of $M$ containing $N\}\leftrightarrow\{$submodules of $M/N\}$ (\S III.5.4), this is the module version of the familiar group statement.
+\end{remark}
+\hrule
+
+%---------------------------------------------------------------------- 6
+\showprob{6}
+\solhead
+\textbf{(a)} $0\in N[I]$. If $n,n'\in N[I]$, $a\in I$: $a(n-n')=an-an'=0$\why{axiom; Problem 1(b)}. For $r\in R$: $a(rn)=(ar)n=(ra)n=r(an)=r0=0$\why{axiom $(rs)m=r(sm)$; $R$ commutative}. So $N[I]$ is a submodule.
+
+\textbf{(b)} For $a\in I$: $a\varphi(1+I)=\varphi(a(1+I))=\varphi(a+I)=\varphi(0+I)=0$\why{$R$-linearity; action on $R/I$ is $r(s+I)=rs+I$; $a\in I$}. So $\varphi(1+I)\in N[I]$.
+
+\textbf{(c)} Let $\ell_n\colon R\to N$, $r\mapsto rn$. It is a homomorphism: $\ell_n(r+s)=(r+s)n=rn+sn$, $\ell_n(sr)=(sr)n=s(rn)$\why{module axioms}. For $a\in I$, $\ell_n(a)=an=0$\why{$n\in N[I]$}, so $I\subseteq\ker\ell_n$. By Thm.~III.5.14, $\varphi_n(r+I):=rn$ is a well-defined homomorphism $R/I\to N$.
+\care{The map $r+I\mapsto rn$ is well defined \emph{exactly} because $n\in N[I]$: two representatives $r,r'$ differ by $a\in I$, and $rn-r'n=an$. For $n\notin N[I]$ the formula is not a function on $R/I$.}
+
+\textbf{(d)} $\Phi$ is additive: $(\varphi+\psi)(1+I)=\varphi(1+I)+\psi(1+I)$; $R$-linear: $(r\varphi)(1+I)=r\varphi(1+I)$\why{\S III.5.2 structure}. It lands in $N[I]$\why{(b)}. Injective: if $\varphi(1+I)=0$ then $\varphi(r+I)=\varphi(r(1+I))=r\varphi(1+I)=0$ for all $r$, so $\varphi=0$. Surjective: $\Phi(\varphi_n)=1\cdot n=n$\why{(c)}. So $\Phi$ is an isomorphism\why{Ex.~III.5.12}.
+
+\textbf{(e)} $\Z$-module homomorphisms are group homomorphisms\why{Prop.~III.5.3}. $N[a\Z]=\{\bar x\in\Z/b\Z: (ka)\bar x=0\ \forall k\}=\{\bar x: a\bar x=0\}=\{\bar x: b\mid ax\}$. With $g=\gcd(a,b)$: $b\mid ax\iff(b/g)\mid x$\why{number theory fact}. So $N[a\Z]=\{\overline{(b/g)t}:t\in\Z\}$, the subgroup generated by $\overline{b/g}$, which has $g$ elements and is $\cong\Z/g\Z$\why{cyclic groups fact}. Hence $\Hom_\Z(\Z/a\Z,\Z/b\Z)\cong\Z/g\Z$. For $a=30$, $b=21$: $g=3$; the three homomorphisms send $\bar1\mapsto\bar0,\bar7,\overline{14}$.
+
+\complete
+(a)--(d) each need their own check; in particular (c) needs well-definedness and (d) needs both injectivity and surjectivity. In (e) the computation of $N[a\Z]$ must reduce to $\{\bar x: b\mid ax\}$ and then use the gcd fact; ``it's $\Z/\gcd$'' by inspection is not a proof. Commutativity of $R$ is used in (a) and for the $R$-module structure in (d).
+
+\begin{remark}
+Aluffi's Ex.~III.7.7(ii) re-derives this from the left exactness of $\Hom(-,N)$ applied to $0\to I\to R\to R/I\to0$ (compare Problem 15).
+\end{remark}
+\hrule
+
+%======================================================================
+\partsec{Part B. Direct sums, products, free modules}
+%======================================================================
+
+%---------------------------------------------------------------------- 7
+\showprob{7}
+\solhead
+\textbf{(a)} The zero family has empty support. If $x=(m_a)$, $y=(m'_a)$ have finite supports $S,S'$, then $x-y=(m_a-m'_a)$ and $rx=(rm_a)$ vanish outside $S\cup S'$, resp.\ outside $S$\why{componentwise operations; $r0=0$}; finite. So $\bigoplus_aM_a$ is a submodule\why{subgroup criterion}. $\pi_b(x+y)=m_b+m'_b$, $\pi_b(rx)=rm_b$; $i_b(m+m')=i_b(m)+i_b(m')$, $i_b(rm)=ri_b(m)$: componentwise, so all are homomorphisms.
+
+\textbf{(b)} Given $\varphi_a\colon P\to M_a$, define $\varphi(p)=(\varphi_a(p))_{a\in A}\in\prod_aM_a$. It is a homomorphism because each component is: $\varphi(p+p')=(\varphi_a(p)+\varphi_a(p'))_a=\varphi(p)+\varphi(p')$, similarly for $r$. $\pi_a\varphi=\varphi_a$ by construction. Uniqueness: if $\pi_a\varphi'=\varphi_a$ for all $a$, then every component of $\varphi'(p)$ equals that of $\varphi(p)$, and a family is determined by its components.
+
+\textbf{(c)} For $x=(m_a)\in\bigoplus$ the support is finite, so $\psi(x)=\sum_{a\in\operatorname{supp}x}\psi_a(m_a)$ is a finite sum in $P$ (and for any finite $S\supseteq\operatorname{supp}x$, $\sum_{a\in S}\psi_a(m_a)$ gives the same value, the extra terms being $\psi_a(0)=0$). Additivity: take $S=\operatorname{supp}x\cup\operatorname{supp}y$; then $\psi(x+y)=\sum_{S}\psi_a(m_a+m_a')=\sum_S\psi_a(m_a)+\sum_S\psi_a(m'_a)=\psi(x)+\psi(y)$\why{each $\psi_a$ additive; $P$ abelian}; $\psi(rx)=\sum\psi_a(rm_a)=r\psi(x)$. $\psi i_b(m)=\psi_b(m)$ since $i_b(m)$ has support $\subseteq\{b\}$. Uniqueness: if $\psi'i_a=\psi_a$ for all $a$, then $\psi'(x)=\psi'(\sum_{a\in S}i_a(m_a))=\sum_{a\in S}\psi'i_a(m_a)=\sum_S\psi_a(m_a)=\psi(x)$\why{finite support fact; additivity of $\psi'$}.
+\care{In the product the analogous formula $\sum_a\psi_a(m_a)$ is an infinite sum and means nothing; this is exactly why the coproduct is the \emph{direct sum} and not the product when $A$ is infinite. The phrase ``finite sum'' is a load-bearing part of the definition of $\psi$, and must appear. Uniqueness also uses finiteness: $\bigoplus$ is generated by the $i_a(M_a)$, the product is not.}
+
+\textbf{(d)} Let $\Theta(\psi)=(\psi i_a)_a$. Additive: $(\psi+\psi')i_a=\psi i_a+\psi'i_a$\why{pointwise addition}. Surjective: given $(\psi_a)_a\in\prod_a\Hom(M_a,N)$, (c) gives $\psi$ with $\psi i_a=\psi_a$. Injective: if $\psi i_a=0$ for all $a$, then both $\psi$ and $0$ satisfy the universal property for the family $(0)_a$, so $\psi=0$ by uniqueness in (c). Hence $\Theta$ is an isomorphism of abelian groups\why{Ex.~III.5.12 for $\Z$-modules}.
+
+\textbf{(e)} Same argument with (b): $\varphi\mapsto(\pi_a\varphi)_a$ is additive, surjective by existence in (b), injective by uniqueness in (b).
+
+\complete
+(a) with the support argument; (b) and (c) each with existence, homomorphism check and uniqueness; in (c) an explicit remark that the sum is finite and a convention making additivity rigorous (common supports). (d), (e): ``existence $\Rightarrow$ surjective, uniqueness $\Rightarrow$ injective'' must be said, not assumed. Gap to avoid: proving (d) only for finite $A$ by appeal to Prop.~III.6.1.
+
+\begin{remark}
+For $A$ finite, $\prod=\bigoplus$ (Prop.~III.6.1); for infinite $A$ they differ, e.g.\ $\Z^{\mathbb N}\not\cong\Z^{\oplus\mathbb N}$ (Ex.~III.6.7, by cardinality), and $\Hom(\Z^{\oplus\mathbb N},\Z)\cong\Z^{\mathbb N}$ (Ex.~III.6.8) by (d).
+\end{remark}
+\hrule
+
+%---------------------------------------------------------------------- 8
+\showprob{8}
+\solhead
+\textbf{(a)} $\sigma((k,l)+(k',l'))=k+k'+l+l'=\sigma(k,l)+\sigma(k',l')$ and $\sigma(r(k,l))=rk+rl=r\sigma(k,l)$\why{componentwise operations; axiom}. Surjective: $M=K+L$. Injective: if $k+l=0$ then $k=-l\in K\cap L=\{0\}$, so $k=0=l$\why{Problem 1(e)}. So $\sigma$ is an isomorphism\why{Ex.~III.5.12}.
+
+\textbf{(b)} $p(m-p(m))=p(m)-p^2(m)=p(m)-p(m)=0$\why{additivity; $p^2=p$}. So $m=(m-p(m))+p(m)\in\ker p+\im p$; hence $M=\ker p+\im p$.
+
+\textbf{(c)} If $x=p(y)$ then $p(x)=p^2(y)=p(y)=x$. If moreover $x\in\ker p$, then $x=p(x)=0$. So $\ker p\cap\im p=0$.
+\care{(c) is where idempotence is used a second time; the intersection is \emph{not} zero for a general endomorphism (e.g.\ $p(x,y)=(0,x)$ on $R^2$ has $\ker p=\im p=0\oplus R$). Do not drop the check.}
+
+\textbf{(d)} By (a)--(c), $\sigma\colon\ker p\oplus\im p\to M$, $(k,l)\mapsto k+l$, is an isomorphism. Its inverse is $m\mapsto(m-p(m),\,p(m))$: indeed $\sigma(m-p(m),p(m))=m$, and $(k,l)\mapsto k+l\mapsto(k+l-p(k+l),\,p(k+l))=(k+l-l,\,l)=(k,l)$\why{$p(k)=0$; $p(l)=l$ by (c)}.
+
+\textbf{(e)} $(1-p)^2=1-2p+p^2=1-p$\why{composition distributes over sums; $p^2=p$}. $\im(1-p)\subseteq\ker p$ by (b); conversely $k\in\ker p\Rightarrow k=(1-p)(k)$. $\ker(1-p)=\{m:m=p(m)\}$, which is $\im p$ by (c) (and $m=p(m)\Rightarrow m\in\im p$).
+
+\complete
+(a) needs homomorphism, surjectivity and injectivity; (b) and (c) are the two conditions of Ex.~VI.5.1 and each must be proved from $p^2=p$; (d) should identify the isomorphism. The common gap is proving only $M=\ker p+\im p$ and calling the sum direct.
+
+\begin{remark}
+This is the module-theoretic content of Prop.~III.7.5: a left inverse $\psi$ of $\varphi$ gives the idempotent $p=\varphi\psi$ on $N$, and $N\cong\im p\oplus\ker p=\im\varphi\oplus\ker\psi$ (Problem 13).
+\end{remark}
+\hrule
+
+%---------------------------------------------------------------------- 9
+\showprob{9}
+\solhead
+\textbf{(a)} Componentwise: $(b_1,b_2)-(b_1',b_2')=(b_1-b_1',b_2-b_2')\in B_1\oplus B_2$, $r(b_1,b_2)=(rb_1,rb_2)\in B_1\oplus B_2$, and $0\in B_1\oplus B_2$.
+
+\textbf{(b)} $f=(\pi_1\circ\mathrm{pr}_1)\times(\pi_2\circ\mathrm{pr}_2)$, a homomorphism\why{Prop.~III.6.1, product half}. Surjective: $(a_1+B_1,a_2+B_2)=f(a_1,a_2)$.
+
+\textbf{(c)} $f(a_1,a_2)=0\iff a_1+B_1=0$ and $a_2+B_2=0\iff a_1\in B_1$ and $a_2\in B_2$.
+
+\textbf{(d)} By Cor.~III.5.16, $\bar f\colon(A_1\oplus A_2)/(B_1\oplus B_2)\to A_1/B_1\oplus A_2/B_2$, $(a_1,a_2)+(B_1\oplus B_2)\mapsto(a_1+B_1,a_2+B_2)$, is an isomorphism. Direct check of well-definedness: if $(a_1,a_2)-(a_1',a_2')\in B_1\oplus B_2$ then $a_i-a_i'\in B_i$, so $a_i+B_i=a_i'+B_i$.
+
+\textbf{(e)} With $A_1=A_2=\Z$, $B_1=2\Z$, $B_2=3\Z$: $(\Z\oplus\Z)/(2\Z\oplus3\Z)\cong\Z/2\Z\oplus\Z/3\Z$. With $r$ summands $A_i=\Z$, $B_i=2\Z$: $2\Z^r=2\Z\oplus\dots\oplus2\Z$ (since $2(x_1,\dots,x_r)=(2x_1,\dots,2x_r)$), so $\Z^r/2\Z^r\cong(\Z/2\Z)^r$, a group with $2^r$ elements.
+\care{In (e), the identification $2\Z^r=(2\Z)^{\oplus r}$ is a small but real step: $2\Z^r$ means $\{2x:x\in\Z^r\}$, and one has to see it is the product of the $2\Z$'s.}
+
+\complete
+(a), the three properties of $f$, and the conclusion. If you skip (b)--(c) and define the map on cosets directly, you must check well-definedness, injectivity and surjectivity yourself.
+
+\begin{remark}
+Used in Problems 24 and 25. Note $(\Z\oplus\Z)/(2\Z\oplus3\Z)\cong\Z/6\Z$ by Problem 22.
+\end{remark}
+\hrule
+
+%---------------------------------------------------------------------- 10
+\showprob{10}
+\solhead
+\textbf{(a)} $\sum_ir_ie_i=(r_1,\dots,r_n)$ coordinatewise\why{componentwise operations}. If $\sum r_ie_i=\sum s_ie_i$, comparing the $i$-th coordinate gives $r_i=s_i$.
+
+\textbf{(b)} $\varphi$ is well defined by (a) (it is a formula in the coordinates). Additivity: $\varphi((r_i)+(s_i))=\sum(r_i+s_i)f(i)=\sum r_if(i)+\sum s_if(i)$. Linearity: $\varphi(r(r_i))=\sum(rr_i)f(i)=\sum r(r_if(i))=r\sum r_if(i)$\why{axioms $(rs)m=r(sm)$, $r(m+n)=rm+rn$}. $\varphi(e_i)=1\cdot f(i)=f(i)$, so $\varphi\circ j=f$.
+
+\textbf{(c)} If $\psi$ is a homomorphism with $\psi(e_i)=f(i)$ for all $i$, then $\psi(\sum r_ie_i)=\sum r_i\psi(e_i)=\sum r_if(i)=\varphi(\sum r_ie_i)$; by (a) every element has this form.
+
+\textbf{(d)} $\Phi$ is additive (pointwise addition). By (b), for any $(m_1,\dots,m_n)$ there is $\varphi$ with $\varphi(e_i)=m_i$: surjective. By (c) a homomorphism is determined by the $\varphi(e_i)$: injective. If $R$ is commutative, $\Phi(r\varphi)=((r\varphi)(e_i))_i=(r\varphi(e_i))_i=r\Phi(\varphi)$. Ex.~III.5.12 gives the isomorphism.
+
+\textbf{(e)} $\im\varphi=\{\sum r_if(i)\}$, which is the set of finite linear combinations of $f(1),\dots,f(n)$, the submodule generated by them\why{\S III.6.4}. So $M=\langle m_1,\dots,m_n\rangle$ iff $\varphi\colon e_i\mapsto m_i$ is onto.
+\care{In (b) the source of the map is a set, not a module: $f$ need not be anything but a function, and the content is that a homomorphism out of $R^{\oplus n}$ can be prescribed arbitrarily on the $e_i$. The uniqueness in (c) relies on the $e_i$ generating; existence relies on the coordinates being unique (a).}
+
+\complete
+Unique coordinates (a); homomorphism check including $R$-linearity (b); uniqueness (c); $\Phi$ additive, injective, surjective (d). The common gap is to prove existence of $\varphi$ and forget uniqueness, which is half of the universal property.
+
+\begin{remark}
+For infinite $A$ the same proof works with $R^{\oplus A}$ and finite sums (Claim III.6.3). The product $R^A$ is not free on $A$ in general: the $e_a$ do not generate it, so (c) fails. Dually, (d) becomes $\Hom(R^{\oplus A},M)\cong M^A$, a product (Ex.~III.6.8 for $M=R$).
+\end{remark}
+\hrule
+
+%======================================================================
+\partsec{Part C. Exact sequences and splitting}
+%======================================================================
+
+%---------------------------------------------------------------------- 11
+\showprob{11}
+\solhead
+\textbf{(a)} Example III.7.1: exactness at $L$ means $\im(0\to L)=\ker\alpha$, i.e.\ $\ker\alpha=0$, i.e.\ $\alpha$ injective\why{Problem 1(e)}. Example III.7.2: exactness at $N$ means $\im\beta=\ker(N\to0)=N$, i.e.\ $\beta$ surjective.
+
+\textbf{(b)} Exactness at $M$: $\im(0\to M)=\ker(M\to0)$, i.e.\ $0=M$.
+
+\textbf{(c)} Exactness at $M$: $f$ injective; at $M'$: $f$ surjective\why{(a)}. So $f$ is a bijective homomorphism, hence an isomorphism\why{Ex.~III.5.12}.
+
+\textbf{(d)} Exactness at $L$: $\alpha$ injective\why{(a)}. Exactness at $M$: $\im\alpha=\ker\varphi$. So $\alpha$, viewed as a map $L\to\ker\varphi$, is injective and surjective, an isomorphism\why{Ex.~III.5.12}.
+
+\textbf{(e)} Exactness at $N$: $\beta$ surjective\why{(a)}. Exactness at $M'$: $\ker\beta=\im\varphi$. So $\beta$ induces $\coker\varphi=M'/\im\varphi=M'/\ker\beta\xrightarrow{\cong}N$, $x+\im\varphi\mapsto\beta(x)$\why{Cor.~III.5.16}.
+\care{Each exactness hypothesis is a statement at \emph{one} spot, and each conclusion uses one or two of them. A complete answer names the spot each time; ``by exactness'' is not a justification when there are four different spots.}
+
+\complete
+(a) both examples; (b) the single equation; (c) both injectivity and surjectivity, then Ex.~III.5.12; (d), (e) state which spot gives which property. ``Up to natural identification'' in (d)--(e) means: name the isomorphism ($\alpha$, resp.\ the map induced by $\beta$).
+
+\begin{remark}
+Aluffi's slogan after Def.~III.7.3: at the sight of $0\to L\to M\to N\to0$ identify $L$ with a submodule of $M$ and $N$ with $M/L$. (d)--(e) are the four-term version.
+\end{remark}
+\hrule
+
+%---------------------------------------------------------------------- 12
+\showprob{12}
+\solhead
+\textbf{(a)} Complex: $\varphi'\iota=0$ since $\iota(k)=k\in\ker\varphi$. Spot $\ker\varphi$: $\iota$ is injective (an inclusion)\why{Example III.7.1}. Spot $M$: $\im\iota=\ker\varphi$ and $\ker\varphi'=\{m:\varphi(m)=0\}=\ker\varphi$, so $\im\iota=\ker\varphi'$. Spot $\im\varphi$: $\varphi'$ is surjective by definition of $\im\varphi$\why{Example III.7.2}.
+
+\textbf{(b)} Spot left $\Z$: $2x=0\Rightarrow x=0$, so $\cdot2$ is injective. Spot middle $\Z$: $\im(\cdot2)=2\Z$ and $\ker\pi=\{x:x+2\Z=2\Z\}=2\Z$. Spot $\Z/2\Z$: $\pi$ is surjective.
+
+\textbf{(c)} Let $s\colon\Z/2\Z\to\Z$ be a homomorphism and $y=s(\bar1)$. Then $2y=s(\bar1)+s(\bar1)=s(\bar1+\bar1)=s(\bar0)=0$, so $y=0$ ($\Z$ has no elements of order $2$), and $s=0$.
+
+\textbf{(d)} $(0,\bar1)\in\Z\oplus\Z/2\Z$ is nonzero with $2(0,\bar1)=0$: order $2$. In $\Z$, $2x=0\Rightarrow x=0$.
+
+\textbf{(e)} If the sequence split, there would be isomorphisms $f\colon\Z\to L'$, $g\colon\Z\to L'\oplus N'$, $h\colon\Z/2\Z\to N'$. The element $y=(0,h(\bar1))\in L'\oplus N'$ is nonzero ($h$ injective, $\bar1\ne0$) and $2y=(0,h(2\cdot\bar1))=0$: it has order $2$. Then $g^{-1}(y)\in\Z$ has order $2$\why{isomorphisms preserve order}, contradicting (d). (Alternatively, with Prop.~III.7.5 from Problem 13: a splitting gives a right inverse $s$ of $\pi$; by (c) $s=0$, but $\pi s=\id\neq0$.)
+\care{``The sequence does not split because $\Z\not\cong\Z\oplus\Z/2\Z$'' is the right idea, but you must say why the definition of ``split'' forces such an isomorphism (the middle vertical map), and why it cannot exist (an invariant: elements of order $2$). ``They look different'' is not an argument.}
+
+\complete
+Three spots in (a) and in (b), each named; (c) with the computation $2s(\bar1)=0$; (e) with the invariant. Common gap: checking only $\im=\ker$ in the middle and forgetting injectivity on the left / surjectivity on the right.
+
+\begin{remark}
+Example III.7.4 is the standard example that ``$M/L\cong N$'' does not imply ``$M\cong L\oplus N$''.
+\end{remark}
+\hrule
+
+%---------------------------------------------------------------------- 13
+\showprob{13}
+\solhead
+\textbf{(a)} The left square says $g\varphi=i_{L'}f$. Then $\psi\varphi=f^{-1}\pi_{L'}g\varphi=f^{-1}\pi_{L'}i_{L'}f=f^{-1}f=\id_M$\why{$\pi_{L'}i_{L'}=\id_{L'}$}.
+
+\textbf{(b)} $\theta$ is a homomorphism (sum of the homomorphisms $\varphi\circ\mathrm{pr}_1$ and $\iota\circ\mathrm{pr}_2$, with $\iota\colon\ker\psi\into N$, i.e.\ $\varphi\oplus\iota$ of Prop.~III.6.1). Let $\eta(n)=(\psi(n),n-\varphi\psi(n))$. The second component lies in $\ker\psi$: $\psi(n-\varphi\psi(n))=\psi(n)-(\psi\varphi)\psi(n)=0$. $\eta$ is a homomorphism (components are). $\theta\eta(n)=\varphi\psi(n)+n-\varphi\psi(n)=n$. $\eta\theta(m,k)=(\psi(\varphi(m)+k),\ \varphi(m)+k-\varphi\psi(\varphi(m)+k))=(m+0,\ \varphi(m)+k-\varphi(m))=(m,k)$\why{$\psi\varphi=\id$, $\psi(k)=0$}. So $\theta$ is an isomorphism with inverse $\eta$.
+\care{Checking only one composite proves only that $\theta$ is surjective (or injective). Both composites, or ``$\theta$ bijective'' via separate injectivity and surjectivity, are needed.}
+
+\textbf{(c)} $\kappa(k)=k+\im\varphi$ is a homomorphism (inclusion followed by projection). Injective: if $k\in\ker\psi$ and $k\in\im\varphi$, $k=\varphi(m)$, then $m=\psi\varphi(m)=\psi(k)=0$, so $k=0$. Surjective: $n+\im\varphi=(n-\varphi\psi(n))+\im\varphi=\kappa(n-\varphi\psi(n))$, since $\varphi\psi(n)\in\im\varphi$.
+
+\textbf{(d)} Top row $0\to M\xrightarrow{\varphi}N\xrightarrow{\pi}\coker\varphi\to0$ (exact: $\varphi$ injective since it has a left inverse; $\pi$ surjective; $\ker\pi=\im\varphi$), bottom row $0\to M\to M\oplus\ker\psi\to\ker\psi\to0$. Left square: $\theta^{-1}\varphi(m)=\eta(\varphi(m))=(m,\varphi(m)-\varphi(m))=(m,0)=i_M(\id_M(m))$. Right square: $\mathrm{pr}_2\theta^{-1}(n)=n-\varphi\psi(n)$, and $\kappa(n-\varphi\psi(n))=n+\im\varphi=\pi(n)$, i.e.\ $\mathrm{pr}_2\theta^{-1}=\kappa^{-1}\pi$. So the sequence splits.
+
+\textbf{(e)} $\varphi(m-s\varphi(m))=\varphi(m)-(\varphi s)\varphi(m)=0$, so $m\mapsto(m-s\varphi(m),\varphi(m))$ lands in $\ker\varphi\oplus N$; it is a homomorphism. Composites: $(k,n)\mapsto k+s(n)\mapsto(k+s(n)-s\varphi(k+s(n)),\ \varphi(k+s(n)))=(k+s(n)-s(n),\ n)=(k,n)$\why{$\varphi(k)=0$, $\varphi s=\id$}; and $m\mapsto(m-s\varphi(m),\varphi(m))\mapsto m-s\varphi(m)+s\varphi(m)=m$. Squares (with $f=\id_{\ker\varphi}$, $h=\id_N$): for $k\in\ker\varphi$, $k\mapsto(k-s\varphi(k),\varphi(k))=(k,0)$, and the second component of the image of $m$ is $\varphi(m)$. So $0\to\ker\varphi\to M\to N\to0$ splits. Conversely, if the sequence splits, $s:=g^{-1}i_{N'}h$ (with $g\colon M\to L'\oplus N'$, $h\colon N\to N'$) satisfies $\varphi s=h^{-1}\pi_{N'}gg^{-1}i_{N'}h=\id_N$\why{right square $\pi_{N'}g=h\varphi$}.
+
+\complete
+Both directions of both bullets of Prop.~III.7.5; in each, the elementwise checks that the proposed maps land where they should ($\ker\psi$, $\ker\varphi$) and that both composites are identities; for ``split'' the two squares. Aluffi says ``all necessary verifications are immediate'': immediate, but they are the proof.
+
+\begin{remark}
+Consequently ``split mono'' = ``has a left inverse'' and ``split epi'' = ``has a right inverse''; the injective map $\cdot2\colon\Z\to\Z$ and the surjection $\Z\to\Z/2\Z$ have neither (Problem 12).
+\end{remark}
+\hrule
+
+%---------------------------------------------------------------------- 14
+\showprob{14}
+\solhead
+\textbf{(a)} For each $a\in A$, $\alpha(j(a))\in N$ and $\varphi$ is onto, so we may choose $m_a\in M$ with $\varphi(m_a)=\alpha(j(a))$\why{axiom of choice}. Let $\beta\colon F\to M$ be the homomorphism with $\beta(j(a))=m_a$\why{universal property, existence}. Then $\varphi\beta$ and $\alpha$ are homomorphisms $F\to N$ with $\varphi\beta(j(a))=\varphi(m_a)=\alpha(j(a))$ for all $a$, hence equal\why{universal property, uniqueness}.
+\care{The lift $\beta$ is not unique and not canonical: it depends on the choices $m_a$. What is unique is the homomorphism with \emph{prescribed} values on the basis; that is what makes ``$\varphi\beta=\alpha$'' follow from checking it on basis elements only.}
+
+\textbf{(b)} $F\neq0$ forces $A\neq\emptyset$: if $A=\emptyset$, both $0$ and $\id_F$ are homomorphisms $F\to F$ extending the empty function, so $\id_F=0$ by uniqueness, i.e.\ $F=0$. Fix $a_0\in A$ and $n\in N$; let $\alpha$ be the homomorphism with $\alpha(j(a_0))=n$ and $\alpha(j(a))=0$ for $a\ne a_0$\why{universal property}. A lift $\beta$ gives $n=\alpha(j(a_0))=\varphi(\beta(j(a_0)))\in\im\varphi$.
+
+\textbf{(c)} $\varphi$ is onto\why{exactness at $F$}; apply (a) with $N=F$, $\alpha=\id_F$: there is $s\colon F\to M$ with $\varphi s=\id_F$.
+
+\textbf{(d)} Let $\iota\colon M'\to M$ be the given injection, so $\iota\colon M'\to\ker\varphi$ is an isomorphism (exactness at $M'$ and at $M$; Problem 11(d)). Put $f=\iota\colon M'\to\ker\varphi=:L'$, $g\colon M\to\ker\varphi\oplus F$, $g(m)=(m-s\varphi(m),\varphi(m))$ (an isomorphism, inverse $(k,x)\mapsto k+s(x)$, as in Problem 13(e)), and $h=\id_F$. Squares: $g\iota(m')=(\iota m'-s\varphi\iota m',\varphi\iota m')=(\iota m',0)=i_{L'}f(m')$\why{$\varphi\iota=0$}; $\pi_Fg(m)=\varphi(m)=h\varphi(m)$. So the given sequence splits\why{definition of split; Prop.~III.7.5 is exactly this construction}.
+
+\textbf{(e)} Suppose $\Z/2\Z$ were free on a set $A$ with $j\colon A\to\Z/2\Z$. Then $A\neq\emptyset$ (otherwise the zero homomorphism and $\id$ of $\Z/2\Z$ both extend the empty function, contradicting uniqueness, as $\Z/2\Z\ne0$). Fix $a_0\in A$ and the function $f\colon A\to\Z$, $f(a_0)=1$, $f(a)=0$ otherwise. The universal property gives a homomorphism $\varphi\colon\Z/2\Z\to\Z$ with $\varphi(j(a_0))=1\neq0$, contradicting Problem 12(c) (every homomorphism $\Z/2\Z\to\Z$ is $0$). So $\Z/2\Z$ is not free, consistent with (d) and Problem 12.
+
+\complete
+(a) must mention the choice and must deduce $\varphi\beta=\alpha$ from the uniqueness part of the universal property (checking on basis elements is enough \emph{because} of uniqueness). (b) needs $F\neq0$. (d) must quote Prop.~III.7.5 and handle the identification $M'\cong\ker\varphi$.
+
+\begin{remark}
+(a) says free modules are projective (Chapter VIII). Over a PID every submodule of a f.g.\ free module is free (Prop.~VI.5.1), which is what makes resolutions of length $1$ possible over $\Z$.
+\end{remark}
+\hrule
+
+%---------------------------------------------------------------------- 15
+\showprob{15}
+\solhead
+\textbf{(a)} $\alpha^*(f+f')=(f+f')\alpha=f\alpha+f'\alpha$\why{pointwise addition: $(f+f')(\alpha(m))=f(\alpha(m))+f'(\alpha(m))$}; likewise for $\beta^*$.
+
+\textbf{(b)} If $\beta^*(g)=g\beta=0$, then for $p\in P$ choose $n$ with $\beta(n)=p$\why{$\beta$ onto}: $g(p)=g\beta(n)=0$. So $g=0$ and $\beta^*$ is injective.
+
+\textbf{(c)} $\alpha^*\beta^*(g)=g\beta\alpha=g\circ0=0$\why{$\beta\alpha=0$ by exactness at $N$}.
+
+\textbf{(d)} Let $f\alpha=0$. Define $g(p):=f(n)$ for any $n$ with $\beta(n)=p$. Well defined: if $\beta(n)=\beta(n')=p$ then $n-n'\in\ker\beta=\im\alpha$\why{exactness at $N$}, say $n-n'=\alpha(m)$, so $f(n)-f(n')=f\alpha(m)=0$. Homomorphism: if $\beta(n)=p$, $\beta(n')=p'$, then $\beta(n+n')=p+p'$ and $\beta(rn)=rp$, so $g(p+p')=f(n+n')=g(p)+g(p')$, $g(rp)=f(rn)=rg(p)$. By construction $g\beta=f$, i.e.\ $f=\beta^*(g)$.
+\care{Two hypotheses are used and both must appear: $\beta$ surjective (so every $p$ has some $n$) and $\ker\beta\subseteq\im\alpha$ (so the choice of $n$ does not matter). Equivalently: $f$ kills $\ker\beta$, so $f$ factors through $N/\ker\beta\cong P$ by Thm.~III.5.14 and Cor.~III.5.16. ``$f$ factors through $P$'' without one of these is a gap.}
+
+\textbf{(e)} $\Hom_\Z(\Z,\Z/2\Z)\cong\Z/2\Z$ via $f\mapsto f(1)$\why{Problem 10(d)}. For any $f$, $\alpha^*(f)(1)=f(\alpha(1))=f(2)=2f(1)=0$ in $\Z/2\Z$. So $\alpha^*=0$, while the target is $\Z/2\Z\neq0$: not onto. (Concretely: the projection $\pi\colon\Z\to\Z/2\Z$, $1\mapsto\bar1$, is not of the form $f\circ(\cdot2)$.)
+
+\textbf{(f)} If the sequence splits via $f,g,h$, then $\rho:=f^{-1}\pi_{L'}g$ is a left inverse of $\alpha$\why{the computation of Problem 13(a), valid for any split short exact sequence}. For $u\in\Hom(M,L)$, $\alpha^*(u\rho)=u\rho\alpha=u$. So $\alpha^*$ is onto.
+
+\complete
+(b), (c), (d) are three separate checks (injectivity; complex; $\ker\subseteq\im$). (d) needs the well-definedness argument. (e) needs an actual nonzero element of $\Hom(M,L)$ not in the image. A frequent incomplete answer proves (c) and calls the sequence exact.
+
+\begin{remark}
+Aluffi's Ex.~III.7.7(ii) applies this to $0\to I\to R\to R/I\to0$ and recovers Problem 6: $\Hom(R/I,N)=\ker(\Hom(R,N)\to\Hom(I,N))=N[I]$.
+\end{remark}
+\hrule
+
+%======================================================================
+\partsec{Part D. Snake lemma, four lemma, five lemma}
+%======================================================================
+
+%---------------------------------------------------------------------- 16
+\showprob{16}
+\solhead
+\textbf{(a)} If $\ell\in\ker\lambda$: $\mu(\alpha_1(\ell))=\alpha_0(\lambda(\ell))=\alpha_0(0)=0$\why{left square}, so $\alpha_1(\ell)\in\ker\mu$. If $m\in\ker\mu$: $\nu(\beta_1(m))=\beta_0(\mu(m))=0$\why{right square}, so $\beta_1(m)\in\ker\nu$. Restrictions of homomorphisms to submodules, with target a submodule containing the image, are homomorphisms.
+
+\textbf{(b)} Consider $L_0\xrightarrow{\alpha_0}M_0\xrightarrow{\pi}\coker\mu$. For $x\in L_1$: $\pi\alpha_0(\lambda(x))=\pi(\mu(\alpha_1(x)))=0$\why{left square; $\mu(\alpha_1 x)\in\im\mu$}. So $\im\lambda\subseteq\ker(\pi\alpha_0)$ and by Thm.~III.5.14 $\bar\alpha_0(\ell+\im\lambda)=\alpha_0(\ell)+\im\mu$ is a well-defined homomorphism. Likewise $\beta_0(\im\mu)\subseteq\im\nu$ because $\beta_0(\mu(y))=\nu(\beta_1(y))$\why{right square}, so $\bar\beta_0$ is well defined.
+\care{The definition of $\bar\alpha_0$ uses a representative $\ell$ of a coset of $\im\lambda$; the check is that changing $\ell$ by $\lambda(x)$ changes $\alpha_0(\ell)$ by an element of $\im\mu$. This is exactly what commutativity of the left square provides.}
+
+\textbf{(c)} $\alpha_1|$ is the restriction of the injective map $\alpha_1$, hence injective.
+
+\textbf{(d)} $\beta_1|\circ\alpha_1|=(\beta_1\alpha_1)|=0$\why{top row is a complex}.
+
+\textbf{(e)} Let $m\in\ker\mu$ with $\beta_1(m)=0$. By exactness of the top row at $M_1$, $m=\alpha_1(\ell)$ for some $\ell\in L_1$. Then $\alpha_0(\lambda(\ell))=\mu(\alpha_1(\ell))=\mu(m)=0$\why{left square}, and since $\alpha_0$ is injective, $\lambda(\ell)=0$. So $\ell\in\ker\lambda$ and $m=\alpha_1|(\ell)\in\im(\alpha_1|)$.
+\care{Exactness of the top row only gives $\ell\in L_1$. The element must be in the \emph{domain of the restricted map}, $\ker\lambda$; that needs the left square and injectivity of $\alpha_0$. Omitting this proves exactness of $L_1\to M_1\to N_1$, which was a hypothesis.}
+
+\complete
+(a) and (b) are four separate well-definedness/landing checks. (c)--(e) are exactness at two spots, each with ``complex'' and ``$\ker\subseteq\im$'' (at $\ker\lambda$ the latter is injectivity). Gap to avoid: in (e), stopping at $m=\alpha_1(\ell)$.
+
+\begin{remark}
+Without injectivity of $\alpha_0$, (e) fails; that is why the version in Remark III.7.11 (no $0$'s at the ends) still needs $\alpha_0$ injective for exactness at $\ker\mu$, while the left $0$ needs $\alpha_1$ injective.
+\end{remark}
+\hrule
+
+%---------------------------------------------------------------------- 17
+\showprob{17}
+\solhead
+\textbf{(a)} $a\in N_1$ and $\beta_1$ is onto, so some $c$ has $\beta_1(c)=a$. $\beta_0(d)=\beta_0\mu(c)=\nu\beta_1(c)=\nu(a)=0$\why{right square; $a\in\ker\nu$}. So $d\in\ker\beta_0=\im\alpha_0$\why{exactness at $M_0$}: $d=\alpha_0(e)$ for some $e$, unique since $\alpha_0$ is injective.
+
+\textbf{(b)} Let $c,c'$ both satisfy $\beta_1(c)=\beta_1(c')=a$, giving $d,d'$ and $e,e'$. Then $c'-c\in\ker\beta_1=\im\alpha_1$, say $c'-c=\alpha_1(g)$. So $d'-d=\mu(\alpha_1(g))=\alpha_0(\lambda(g))$\why{left square}. Also $d'-d=\alpha_0(e'-e)$. Injectivity of $\alpha_0$ gives $e'-e=\lambda(g)\in\im\lambda$, so $e'+\im\lambda=e+\im\lambda$.
+\care{This is the only choice in the construction; $e$ involves no choice because $\alpha_0$ is injective. The conclusion is that $\delta(a)$ is well defined as an element of $\coker\lambda$; $e$ itself does depend on $c$. An answer that shows ``$e$ is independent of $c$'' is proving something false.}
+
+\textbf{(c)} Let $a_1,a_2\in\ker\nu$ with choices $c_1,c_2$, $e_1,e_2$. Then $c_1+c_2$ is a valid choice for $a_1+a_2$, with $\mu(c_1+c_2)=\alpha_0(e_1+e_2)$; by (b) we may use it: $\delta(a_1+a_2)=(e_1+e_2)+\im\lambda=\delta(a_1)+\delta(a_2)$. Similarly $rc_1$ is a choice for $ra_1$ with $\mu(rc_1)=\alpha_0(re_1)$, so $\delta(ra_1)=r\delta(a_1)$.
+
+\textbf{(d)} Squares: $\mu(\cdot2)(x)=4x=(\cdot2)\lambda(x)$; $\nu\pi(x)=\bar0=\pi(2x)=\pi\mu(x)$. $\ker\nu=\Z/2\Z$ (all of it), $\coker\lambda=\Z/2\Z$. For $a=\bar1$: $c=1$, $d=\mu(1)=2$, $e=1$ (since $\alpha_0(1)=2$), $\delta(\bar1)=1+2\Z=\bar1\neq0$. So $\delta\colon\Z/2\Z\to\Z/2\Z$ is an isomorphism. (Consistently with exactness: $\ker\mu=0$ and $\coker\mu=\Z/2\Z\to\coker\nu=\Z/2\Z$ is onto.)
+
+\complete
+(a) three justified existence/uniqueness claims; (b) the independence argument ending in $\coker\lambda$; (c) additivity and $R$-linearity, using (b) to choose convenient lifts. In (d), the squares must be checked before applying the construction.
+
+\begin{remark}
+The same chase, one degree up, defines the connecting map $\delta^i\colon H^i(N^\bullet)\to H^{i+1}(L^\bullet)$ of the long exact cohomology sequence (Aluffi \S IX.3.3, D\&F \S17.1 Ex.~2).
+\end{remark}
+\hrule
+
+%---------------------------------------------------------------------- 18
+\showprob{18}
+\solhead
+\textbf{(a)} Let $a=\beta_1(c)$ with $c\in\ker\mu$. By Problem 17(b) we may use this $c$ in the definition of $\delta(a)$: $d=\mu(c)=0$, so $e=0$\why{$\alpha_0$ injective} and $\delta(a)=0$.
+
+\textbf{(b)} Let $a\in\ker\nu$ with $\delta(a)=0$; take $c$, $d$, $e$ as in the definition. $\delta(a)=0$ means $e\in\im\lambda$, say $e=\lambda(g)$. Put $c'=c-\alpha_1(g)$. Then $\mu(c')=\mu(c)-\mu\alpha_1(g)=\alpha_0(e)-\alpha_0\lambda(g)=0$\why{left square}, so $c'\in\ker\mu$, and $\beta_1(c')=\beta_1(c)-\beta_1\alpha_1(g)=a$\why{$\beta_1\alpha_1=0$}. So $a=\beta_1|(c')$.
+\care{The original $c$ is in general \emph{not} in $\ker\mu$; it has to be corrected by an element of $\im\alpha_1$, which does not change $\beta_1(c)$. Finding this correction is the content of the step.}
+
+\textbf{(c)} $\bar\alpha_0(\delta(a))=\alpha_0(e)+\im\mu=\mu(c)+\im\mu=0$.
+
+\textbf{(d)} Let $\ell+\im\lambda\in\ker\bar\alpha_0$: $\alpha_0(\ell)\in\im\mu$, say $\alpha_0(\ell)=\mu(c)$, $c\in M_1$. Put $a=\beta_1(c)$. Then $\nu(a)=\nu\beta_1(c)=\beta_0\mu(c)=\beta_0\alpha_0(\ell)=0$\why{right square; $\beta_0\alpha_0=0$}, so $a\in\ker\nu$. Computing $\delta(a)$ with this $c$: $d=\mu(c)=\alpha_0(\ell)$, so $e=\ell$ and $\delta(a)=\ell+\im\lambda$.
+\care{In (d), the element of $\ker\nu$ has to be \emph{constructed}; the chase runs backwards through the definition of $\delta$. The well-definedness of $\delta$ (Problem 17(b)) is what allows us to compute $\delta(a)$ with the particular lift $c$ we have.}
+
+\complete
+Four separate arguments; both ``$\supseteq$'' directions construct a preimage and verify it is in the right domain ($\ker\mu$, resp.\ $\ker\nu$). Both rely on the well-definedness of $\delta$ to use a convenient lift; this should be said.
+
+\begin{remark}
+These two spots are where Aluffi says ``most of the work'' is; together with Problems 16, 19 they prove Lemma III.7.8 completely.
+\end{remark}
+\hrule
+
+%---------------------------------------------------------------------- 19
+\showprob{19}
+\solhead
+\textbf{(a)} $\bar\beta_0\bar\alpha_0(\ell+\im\lambda)=\beta_0\alpha_0(\ell)+\im\nu=0$\why{$\beta_0\alpha_0=0$}. Let $m+\im\mu\in\ker\bar\beta_0$: $\beta_0(m)\in\im\nu$, say $\beta_0(m)=\nu(n)$, and $n=\beta_1(c)$\why{$\beta_1$ onto}. Then $\beta_0(m-\mu(c))=\nu(n)-\nu\beta_1(c)=0$\why{right square}, so $m-\mu(c)=\alpha_0(\ell)$\why{exactness at $M_0$}. Hence $m+\im\mu=\alpha_0(\ell)+\im\mu=\bar\alpha_0(\ell+\im\lambda)$.
+\care{The representative $m$ itself is usually not in $\im\alpha_0$; one has to change it by $\mu(c)\in\im\mu$, which does not change its class in $\coker\mu$.}
+
+\textbf{(b)} Given $n+\im\nu$, pick $m$ with $\beta_0(m)=n$\why{$\beta_0$ onto}; then $\bar\beta_0(m+\im\mu)=n+\im\nu$.
+
+\textbf{(c)} $\mu$ onto $\Rightarrow\coker\mu=0$; $\nu$ injective $\Rightarrow\ker\nu=0$\why{Prop.~III.6.2}. The snake sequence contains $\ker\nu=0\to\coker\lambda\to\coker\mu=0$, exact at $\coker\lambda$, so $\coker\lambda=0$\why{Ex.~III.7.1}, i.e.\ $\lambda$ onto; and $\coker\mu=0\to\coker\nu\to0$, so $\coker\nu=0$, i.e.\ $\nu$ onto. With $\nu$ injective, $\nu$ is bijective, an isomorphism\why{Ex.~III.5.12}.
+
+\textbf{(d)} $\lambda,\nu$ isomorphisms $\Rightarrow\ker\lambda=\ker\nu=0=\coker\lambda=\coker\nu$. The snake sequence contains $0=\ker\lambda\to\ker\mu\to\ker\nu=0$, exact at $\ker\mu$, so $\ker\mu=0$; and $0=\coker\lambda\to\coker\mu\to\coker\nu=0$, so $\coker\mu=0$\why{Ex.~III.7.1}. Hence $\mu$ is injective and surjective, an isomorphism\why{Prop.~III.6.2; Ex.~III.5.12}.
+
+\complete
+(a) both halves; (b) one line; (c), (d) must cite exactness at the specific spot and the ``$0\to X\to0$ exact $\Rightarrow X=0$'' fact. Gap: in (d), concluding $\mu$ iso from $\ker\mu=0$ alone.
+
+\begin{remark}
+Cor.~III.7.12 and the short five lemma are the typical use of the snake lemma: kernels and cokernels are compared in one stroke instead of by separate chases. The short five lemma is also Ex.~IX.2.4 in an arbitrary abelian category.
+\end{remark}
+\hrule
+
+%---------------------------------------------------------------------- 20
+\showprob{20}
+\solhead
+\textbf{(a)} $\delta(h_1(c))=h_0(\gamma(c))=h_0(0)=0$\why{third square}, and $\delta$ is injective, so $h_1(c)=0$.
+
+\textbf{(b)} $c\in\ker h_1=\im g_1$\why{top row exact at $C_1$}, so $c=g_1(b)$. Then $g_0(\beta(b))=\gamma(g_1(b))=\gamma(c)=0$\why{second square}, so $\beta(b)\in\ker g_0=\im f_0$\why{bottom row exact at $B_0$}: $\beta(b)=f_0(a_0)$.
+
+\textbf{(c)} $\alpha$ onto: $a_0=\alpha(a_1)$. Then $\beta(f_1(a_1))=f_0(\alpha(a_1))=f_0(a_0)=\beta(b)$\why{first square}, and $\beta$ injective gives $b=f_1(a_1)$.
+
+\textbf{(d)} $c=g_1(b)=g_1f_1(a_1)=0$\why{$g_1f_1=0$: top row is a complex at $B_1$}.
+
+\textbf{(e)} Used: $\delta$ injective, third square (a); top exactness at $C_1$, second square, bottom exactness at $B_0$ (b); $\alpha$ onto, first square, $\beta$ injective (c); $g_1f_1=0$ (d). Not used: the inclusion $\ker g_1\subseteq\im f_1$ (top row exact at $B_1$ beyond being a complex), and bottom exactness at $C_0$.
+\care{In (c), injectivity of $\beta$ is applied to $f_1(a_1)$ and $b$, two elements of $B_1$ with the same image. The tempting shortcut ``$\beta(b)=f_0(a_0)$, so $b$ comes from $A_1$'' skips the surjectivity of $\alpha$ and the first square.}
+
+\complete
+A chase in which each arrow is justified by one named hypothesis, as in (e). The answer must end with $c=0$, not with $c\in\im(g_1f_1)$ without saying this is $0$.
+
+\begin{remark}
+D\&F \S10.5 Ex.~1(a) is this lemma for groups. Aluffi notes (footnote to Ex.~III.7.13) that the epi version follows from this one by duality in abelian categories (Ex.~IX.2.3).
+\end{remark}
+\hrule
+
+%---------------------------------------------------------------------- 21
+\showprob{21}
+\solhead
+\textbf{(a)} $\delta$ onto: $h_0(c_0)=\delta(d_1)$. Then $\varepsilon(k_1(d_1))=k_0(\delta(d_1))=k_0h_0(c_0)=0$\why{third square; $k_0h_0=0$}, and $\varepsilon$ injective gives $k_1(d_1)=0$.
+
+\textbf{(b)} $d_1\in\ker k_1=\im h_1$\why{top row exact at $D_1$}: $d_1=h_1(c_1)$. Then $h_0(\gamma(c_1))=\delta(h_1(c_1))=\delta(d_1)=h_0(c_0)$\why{second square}, so $c_0-\gamma(c_1)\in\ker h_0$.
+
+\textbf{(c)} $\ker h_0=\im g_0$\why{bottom row exact at $C_0$}: $c_0-\gamma(c_1)=g_0(b_0)$; $\beta$ onto: $b_0=\beta(b_1)$. So $c_0-\gamma(c_1)=g_0\beta(b_1)=\gamma g_1(b_1)$\why{first square}, and $c_0=\gamma(c_1+g_1(b_1))$.
+\care{The first guess $c_1$ is wrong in general: $\gamma(c_1)$ agrees with $c_0$ only after $h_0$. The correction $g_1(b_1)$ is invisible to $h_1$ (since $h_1g_1=0$) and fixes the discrepancy in $\ker h_0$. This ``correct the lift by something in the image of the previous map'' move is the same as in Problems 18(b) and 19(a).}
+
+\textbf{(d)} (a): $\delta$ onto, $\varepsilon$ injective, third square, bottom row a complex at $D_0$. (b): top exact at $D_1$, second square. (c): bottom exact at $C_0$, $\beta$ onto, first square.
+
+\textbf{(e)} Left block $A,B,C,D$: rows exact at $B$ and $C$ (given: rows exact everywhere), $\alpha$ onto, $\beta$ and $\delta$ injective (they are isomorphisms). Problem 20 gives $\gamma$ injective. Right block $B,C,D,E$: rows exact at $C$ and $D$, $\beta,\delta$ onto, $\varepsilon$ injective. (a)--(c) give $\gamma$ onto. So $\gamma$ is bijective, an isomorphism\why{Ex.~III.5.12}.
+
+\complete
+Each step justified as in (d); in (e) the explicit check that both four lemmas' hypotheses are met, in particular that ``isomorphism'' supplies both ``injective'' and ``surjective'' for $\beta,\delta$, while $\alpha$ and $\varepsilon$ only supply one each.
+
+\begin{remark}
+The five lemma is what makes ``a morphism of long exact sequences that is an isomorphism on four out of five terms'' an isomorphism on the fifth: the standard way homology isomorphisms are propagated (e.g.\ Mayer--Vietoris arguments).
+\end{remark}
+\hrule
+
+%======================================================================
+\partsec{Part E. Finitely generated abelian groups}
+%======================================================================
+
+%---------------------------------------------------------------------- 22
+\showprob{22}
+\solhead
+\textbf{(a)} $f=\pi_m\times\pi_n$ for the projections $\pi_m\colon\Z\to\Z/m\Z$, $\pi_n$; a homomorphism\why{Prop.~III.6.1}.
+
+\textbf{(b)} $f(k)=0\iff m\mid k$ and $n\mid k\iff\operatorname{lcm}(m,n)\mid k$\why{arithmetic fact}. So $\ker f=\operatorname{lcm}(m,n)\Z$, which is $mn\Z$ when $\gcd(m,n)=1$.
+
+\textbf{(c)} By Thm.~III.5.15 (or Thm.~III.5.14 + Problem 2(e)), $f$ induces an injective homomorphism $\bar f\colon\Z/\ker f=\Z/mn\Z\to\Z/m\Z\oplus\Z/n\Z$, $k+mn\Z\mapsto(k+m\Z,k+n\Z)$. Directly: $k\equiv k'\pmod{mn}\Rightarrow k\equiv k'\pmod m$ and $\pmod n$, so well defined; injective because $\ker f=mn\Z$. Both groups have $mn$ elements, so $\bar f$ is bijective\why{finite sets fact}, hence an isomorphism\why{Ex.~III.5.12}.
+\care{Surjectivity is not checked directly (that would be the Chinese remainder theorem); it comes for free from injectivity plus counting. This only works because both sides are \emph{finite of the same size}; for infinite groups injective does not imply surjective.}
+
+\textbf{(d)} Let $L=\operatorname{lcm}(m,n)=mn/g<mn$. For $(\bar x,\bar y)$: $L(\bar x,\bar y)=(\overline{Lx},\overline{Ly})=0$ since $m\mid L$, $n\mid L$. So every element has order dividing $L<mn$, while $\bar1\in\Z/mn\Z$ has order $mn$. Isomorphisms preserve orders, so $\Z/mn\Z\not\cong\Z/m\Z\oplus\Z/n\Z$.
+
+\textbf{(e)} $\gcd(4,3)=1$: $\Z/12\Z\cong\Z/4\Z\oplus\Z/3\Z$. $\gcd(2,6)=2$: $\Z/12\Z\not\cong\Z/2\Z\oplus\Z/6\Z$ (every element of the latter is killed by $6$).
+
+\complete
+Homomorphism, kernel, well-definedness of the induced map, injectivity, the counting argument for surjectivity, and Ex.~III.5.12. In (d) the invariant (no element of order $mn$) must be stated and justified. ``By CRT'' is acceptable only if CRT is the statement being used, which here it is not.
+
+\begin{remark}
+This is the step that converts elementary divisors into invariant factors in Thm.~IV.6.6 (Aluffi uses Lemma IV.6.1 there, an equivalent formulation).
+\end{remark}
+\hrule
+
+%---------------------------------------------------------------------- 23
+\showprob{23}
+\solhead
+\textbf{(a)} By Thm.~IV.6.6(1) every $G$ of order $400$ is $\bigoplus\Z/p_i^{n_{ij}}\Z$ with $\prod p_i^{n_{ij}}=400=2^4\cdot5^2$; by unique factorisation the primes are $2$ and $5$, and the $2$-exponents (sorted decreasingly) form a partition of $4$, the $5$-exponents a partition of $2$. Two such groups are isomorphic iff the lists coincide\why{uniqueness in Thm.~IV.6.6}, and every pair of partitions occurs (take the direct sum). Partitions of $4$: $4;\ 3{+}1;\ 2{+}2;\ 2{+}1{+}1;\ 1{+}1{+}1{+}1$ (five). Of $2$: $2;\ 1{+}1$ (two). So $5\cdot2=10$ classes.
+\care{The count needs \emph{both} halves of Thm.~IV.6.6: existence (every group appears in the list) and uniqueness (different lists give non-isomorphic groups). Listing ten groups without invoking uniqueness does not show they are pairwise non-isomorphic.}
+
+\textbf{(b), (c)} Writing $\Z_k$ for $\Z/k\Z$ (the table gives all ten; (c) asks for the five rows with $5$-part $\Z_5\oplus\Z_5$):
+\begin{center}\small
+\begin{tabular}{lll}
+$2$-part & $5$-part & invariant factors \\\hline
+$\Z_{16}$ & $\Z_{25}$ & $\Z_{400}$\\
+$\Z_{16}$ & $\Z_5\oplus\Z_5$ & $\Z_5\oplus\Z_{80}$\\
+$\Z_8\oplus\Z_2$ & $\Z_{25}$ & $\Z_2\oplus\Z_{200}$\\
+$\Z_8\oplus\Z_2$ & $\Z_5\oplus\Z_5$ & $\Z_{10}\oplus\Z_{40}$\\
+$\Z_4\oplus\Z_4$ & $\Z_{25}$ & $\Z_4\oplus\Z_{100}$\\
+$\Z_4\oplus\Z_4$ & $\Z_5\oplus\Z_5$ & $\Z_{20}\oplus\Z_{20}$\\
+$\Z_4\oplus\Z_2\oplus\Z_2$ & $\Z_{25}$ & $\Z_2\oplus\Z_2\oplus\Z_{100}$\\
+$\Z_4\oplus\Z_2\oplus\Z_2$ & $\Z_5\oplus\Z_5$ & $\Z_2\oplus\Z_{10}\oplus\Z_{20}$\\
+$\Z_2^{\oplus4}$ & $\Z_{25}$ & $\Z_2\oplus\Z_2\oplus\Z_2\oplus\Z_{50}$\\
+$\Z_2^{\oplus4}$ & $\Z_5\oplus\Z_5$ & $\Z_2\oplus\Z_2\oplus\Z_{10}\oplus\Z_{10}$
+\end{tabular}\end{center}
+(Conversion: largest invariant factor = product of the largest powers of each prime, etc.\why{\S IV.6.2}; e.g.\ row 8: $2^2\cdot5=20$, $2\cdot5=10$, $2$.)
+
+\textbf{(d)} Cyclic: only $\Z_{400}$ (a group with invariant factors $d_1\mid\dots\mid d_s$, $s\ge2$, has every element killed by $d_s<400$, so no element of order $400$). Every element of order dividing $20$: exactly the groups whose largest invariant factor $d_s$ divides $20$ ($\Leftarrow$: $d_s$ kills every element; $\Rightarrow$: the element $(0,\dots,0,\bar1)$ has order $d_s$), i.e.\ $2$-exponents $\le2$ and $5$-exponents $\le1$: $\Z_{20}\oplus\Z_{20}$ and $\Z_2\oplus\Z_{10}\oplus\Z_{20}$ (and $\Z_2^{\oplus2}\oplus\Z_{10}^{\oplus2}$, whose exponent is $10$).
+
+\textbf{(e)} $\Z_{100}\cong\Z_4\oplus\Z_{25}$\why{Problem 22, $\gcd(4,25)=1$}, so $\Z_4\oplus\Z_{100}\cong\Z_4\oplus\Z_4\oplus\Z_{25}$ (direct sum with $\id_{\Z_4}$ of an isomorphism is an isomorphism).
+
+\complete
+(a) with existence and uniqueness and the partition count; all ten groups in both forms; the conversion rule applied correctly (invariant factors must divide each other). In (d), ``exponent'' reasoning should be justified as above.
+
+\begin{remark}
+Aluffi Ex.~IV.6.6 (abelian groups of order $1024=2^{10}$) is the same count: $p(10)=42$ partitions.
+\end{remark}
+\hrule
+
+%---------------------------------------------------------------------- 24
+\showprob{24}
+\solhead
+\textbf{(a)} $q$ is an automorphism, in particular surjective, so $\im(\varphi q)=\varphi(q(\Z^2))=\varphi(\Z^2)=\im\varphi$. The matrix of $\varphi q$ is $AQ$, so $\coker(AQ)=\Z^3/\im(\varphi q)=\Z^3/\im\varphi=\coker(A)$.
+
+\textbf{(b)} $p(\im\varphi)=\im(p\varphi)$. So $\Z^3\xrightarrow{p}\Z^3\to\coker(p\varphi)$ kills $\im\varphi$ and induces $\bar p\colon x+\im\varphi\mapsto p(x)+\im(p\varphi)$\why{Thm.~III.5.14}. The same construction with $p^{-1}$ (which maps $\im(p\varphi)$ onto $\im\varphi$) gives $\overline{p^{-1}}$, and $\overline{p^{-1}}\bar p$, $\bar p\overline{p^{-1}}$ are the identities on cosets. So $\bar p$ is an isomorphism $\coker(A)\cong\coker(PA)$.
+\care{Column operations do not change the cokernel at all (same submodule); row operations change the submodule and the ambient basis, and one gets an \emph{isomorphism}, which must be checked to be well defined on cosets. This difference is why only ``represent isomorphic modules'' is claimed in Prop.~VI.4.13.}
+
+\textbf{(c)} $Q=\begin{psmallmatrix}1&-3\\0&1\end{psmallmatrix}$: $AQ=\begin{psmallmatrix}1&0\\2&-3\\5&-6\end{psmallmatrix}$. $P=\begin{psmallmatrix}1&0&0\\-2&1&0\\-5&0&1\end{psmallmatrix}$ ($R_2\leftarrow R_2-2R_1$, $R_3\leftarrow R_3-5R_1$): $PAQ=\begin{psmallmatrix}1&0\\0&-3\\0&-6\end{psmallmatrix}$. Both $P,Q$ are invertible over $\Z$ (unipotent triangular, determinant $1$).
+
+\textbf{(d)} $PAQ$ is the matrix of $\id_\Z\oplus\psi\colon\Z\oplus\Z\to\Z\oplus\Z^2$ with $\psi(1)=(-3,-6)$. By Ex.~VI.4.16, $\coker(\id\oplus\psi)\cong\coker(\id_\Z)\oplus\coker\psi=0\oplus\coker\psi\cong\coker\psi$. On $\begin{psmallmatrix}-3\\-6\end{psmallmatrix}$: $R_2\leftarrow R_2-2R_1$ gives $\begin{psmallmatrix}-3\\0\end{psmallmatrix}$, then multiplying row 1 by the unit $-1$ gives: $\begin{psmallmatrix}3\\0\end{psmallmatrix}$, isomorphic cokernel by (b) (same proof, with $\Z^2$ in place of $\Z^3$).
+
+\textbf{(e)} $\im(1\mapsto(3,0))=3\Z\oplus0$, so the cokernel is $(\Z\oplus\Z)/(3\Z\oplus0)\cong\Z/3\Z\oplus\Z/0\cong\Z/3\Z\oplus\Z$\why{Problem 9; $\Z/0\cong\Z$}. Hence $G\cong\Z/3\Z\oplus\Z$.
+
+\complete
+Justify every operation: column (equality of images), row (well-defined isomorphism on quotients), deletion (Ex.~VI.4.16 and $\coker\id=0$). The final identification of $\coker$ uses Problem 9. Common gap: doing the matrix manipulations correctly but never saying why they preserve the module.
+
+\begin{remark}
+Over $\Z$ (a Euclidean domain) this algorithm always terminates in a diagonal matrix $\operatorname{diag}(a_1,\dots,a_m)$ with $a_1\mid\dots\mid a_m$ (Prop.~VI.2.11), which is the existence half of Thm.~VI.5.6 for $\Z$.
+\end{remark}
+\hrule
+
+%---------------------------------------------------------------------- 25
+\showprob{25}
+\solhead
+\textbf{(a)} $0\in\Tor(M)$ ($1\cdot0=0$, $1\ne0$). If $rm=0$, $sn=0$ with $r,s\neq0$, then $rs\neq0$\why{no zero divisors} and $rs(m-n)=s(rm)-r(sn)=0$\why{commutativity}, so $m-n\in\Tor(M)$. For $t\in R$: $r(tm)=t(rm)=0$, so $tm\in\Tor(M)$.
+
+\textbf{(b)} In $R=\Z/6\Z$: $3\cdot\bar2=\bar0$ and $2\cdot\bar3=\bar0$ with $\bar3,\bar2\neq0$, so $\bar2,\bar3\in\Tor(R)$, but $\bar2+\bar3=\bar5$ is a unit, and $r\bar5=0\Rightarrow r=0$. So $\Tor(R)$ is not closed under $+$.
+
+\textbf{(c)} $\supseteq$: if $t\in T$, $kt=0$ with $k\ne0$, then $k(0,t)=0$. $\subseteq$: if $k(x,t)=0$ with $k\ne0$, then $kx=0$ in $\Z^r$, so each coordinate $kx_i=0$ in $\Z$, so $x_i=0$\why{$\Z$ a domain}; hence $x=0$ and $(x,t)\in0\oplus T$.
+
+\textbf{(d)} $M/\Tor M=(\Z^r\oplus T)/(0\oplus T)\cong\Z^r/0\oplus T/T\cong\Z^r$\why{Problem 9}. If $f\colon M\to M'$ is an isomorphism and $km=0$, then $kf(m)=f(km)=0$, so $f(\Tor M)\subseteq\Tor M'$; applying this to $f^{-1}$ gives equality. So $f$ restricts to an isomorphism $\Tor M\to\Tor M'$, and $M\xrightarrow{f}M'\to M'/\Tor M'$ is onto with kernel $f^{-1}(\Tor M')=\Tor M$, giving $M/\Tor M\cong M'/\Tor M'$\why{Cor.~III.5.16}.
+
+\textbf{(e)} If $f\colon\Z^r\to\Z^s$ is an isomorphism: $f(2x)=2f(x)$ gives $f(2\Z^r)\subseteq2\Z^s$; surjectivity of $f$ gives $2y=2f(x)=f(2x)$, so $\supseteq$. Hence $\Z^r\xrightarrow{f}\Z^s\to\Z^s/2\Z^s$ is onto with kernel $f^{-1}(2\Z^s)=2\Z^r$, and $\Z^r/2\Z^r\cong\Z^s/2\Z^s$\why{Cor.~III.5.16}. These have $2^r$ and $2^s$ elements\why{Problem 9(e)}, so $r=s$.
+\care{(d)--(e) are the uniqueness of the free rank in the structure theorem, and the proof needs an \emph{invariant} that an isomorphism must preserve: here $\Tor$ and then $\Z^r/2\Z^r$. Saying ``$\Z^r\not\cong\Z^s$ because the dimensions differ'' assumes what is to be proved; $\Z^r$ is not a vector space. Note also that (d) uses $f(\Tor M)=\Tor M'$, an equality, not just an inclusion.}
+
+\complete
+(a) with the use of ``no zero divisors'' made explicit; (b) a concrete failure; (c) both inclusions; (d) the transport of $\Tor$ under isomorphisms; (e) the induced isomorphism on the quotient by $2$ and the count.
+
+\begin{remark}
+With Thm.~VI.5.6 this shows: a f.g.\ abelian group $M$ determines $r=\rk M$ and $\Tor(M)\cong\Z/a_1\Z\oplus\dots\oplus\Z/a_m\Z$; the uniqueness of the $a_i$ is then Thm.~IV.6.6 for the finite group $\Tor(M)$.
+\end{remark}
+\hrule
+
+%======================================================================
+\partsec{Part F. Complexes, cohomology, morphisms, homotopy (cochain convention)}
+%======================================================================
+
+%---------------------------------------------------------------------- 26
+\showprob{26}
+\solhead
+\textbf{(a)} Homologically: $d_1=\varphi$, $d_2=0\colon0\to M_1$, $d_0=0\colon M_0\to0$. $H_1=\ker d_1/\im d_2=\ker\varphi/0\cong\ker\varphi$; $H_0=\ker d_0/\im d_1=M_0/\im\varphi=\coker\varphi$; all other $H_i$ are quotients of $0$. Cohomologically, the dictionary puts $M^{-1}=M_1$, $M^0=M_0$, so $H^{-1}\cong\ker\varphi$, $H^0\cong\coker\varphi$; shifting degrees by one (place $M_1$ in degree $0$, $M_0$ in degree $1$) gives the version of \S IX.3.3: $H^0=\ker\varphi$, $H^1=\coker\varphi$.
+
+\textbf{(b)} Well defined: if $x\equiv x'\pmod2$ then $2x\equiv2x'\pmod4$. Complex: $d^0d^{-1}(\bar x)=\overline{4x}=\bar0$; $d^{i+1}d^i=\cdot4=0$ on $\Z/4\Z$; the remaining composites involve $0$.
+
+\textbf{(c)} At $C^{-1}$: $\ker d^{-1}=\{\bar x\in\Z/2\Z:4\mid2x\}=\{\bar x: 2\mid x\}=\{\bar0\}=\im(0\to C^{-1})$. At $C^0$: $\im d^{-1}=\{\bar0,\bar2\}=\ker(\cdot2)$. At $C^i$, $i\ge1$: $\im(\cdot2)=\{\bar0,\bar2\}=\ker(\cdot2)$. At $C^i$, $i<-1$: $0$. So $C^\bullet$ is exact everywhere.
+\care{``Exact'' is a statement about every spot, including the first nonzero one, where it means injectivity of $d^{-1}$. Here both inclusions $\im\subseteq\ker$ and $\ker\subseteq\im$ are equalities of explicit two-element sets; write them out.}
+
+\textbf{(d)} By (a): $H^0(D^\bullet)=\ker(\cdot2)=\{\bar0,\bar2\}\cong\Z/2\Z$, $H^1(D^\bullet)=\Z/4\Z/\{\bar0,\bar2\}\cong\Z/2\Z$; others $0$.
+
+\textbf{(e)} $H^0(E^\bullet)=\ker(\cdot2\colon\Z\to\Z)=0$, $H^1(E^\bullet)=\Z/2\Z$. Exact: only $C^\bullet$ ($D^\bullet$ and $E^\bullet$ have nonzero cohomology).
+
+\complete
+Each cohomology group as $\ker/\im$ at the right spot with the right indices; in (c), every spot including $C^{-1}$. Gap: computing $\ker$ correctly but dividing by the wrong image (off-by-one in indices).
+
+\begin{remark}
+$C^\bullet$ is an injective resolution of $\Z/2\Z$ over $\Z/4\Z$ (D\&F \S17.1 Ex.~9); truncating it ($D^\bullet$) destroys exactness at both ends: exactness is a property of the whole complex, not of its terms.
+\end{remark}
+\hrule
+
+%---------------------------------------------------------------------- 27
+\showprob{27}
+\solhead
+\textbf{(a)} If $d_L^i(z)=0$ then $d_M^i(\alpha^i(z))=\alpha^{i+1}(d_L^i(z))=0$\why{square $d_M^i\alpha^i=\alpha^{i+1}d_L^i$}.
+
+\textbf{(b)} $\alpha^i(d_L^{i-1}(y))=d_M^{i-1}(\alpha^{i-1}(y))\in\im d_M^{i-1}$\why{square in degree $i-1$}.
+
+\textbf{(c)} By (a), $\alpha^i$ restricts to $\ker d_L^i\to\ker d_M^i$; compose with the projection to $H^i(M^\bullet)$. By (b) this composite kills $\im d_L^{i-1}$, so it induces a homomorphism $H^i(L^\bullet)\to H^i(M^\bullet)$, $[z]\mapsto[\alpha^i(z)]$\why{Thm.~III.5.14}. Directly: if $z'=z+d_L^{i-1}(y)$ then $\alpha^i(z')=\alpha^i(z)+d_M^{i-1}(\alpha^{i-1}y)$, same class.
+\care{Two checks, and each uses a different square: (a) that the image of a cocycle is a cocycle (so $[\alpha^i(z)]$ is even defined), (b) that the image of a coboundary is a coboundary (so the class does not depend on the representative). Omitting (a) is the more common gap.}
+
+\textbf{(d)} $H^i(\id)[z]=[z]$. $H^i(\beta\alpha)[z]=[\beta^i\alpha^i(z)]=H^i(\beta)[\alpha^i(z)]=H^i(\beta)H^i(\alpha)[z]$. $H^i(\alpha+\alpha')[z]=[\alpha^i(z)+\alpha'^i(z)]=[\alpha^i(z)]+[\alpha'^i(z)]$.
+
+\textbf{(e)} If $\beta$ is inverse to $\alpha$, then $H^i(\beta)H^i(\alpha)=H^i(\beta\alpha)=H^i(\id)=\id$ and similarly the other way.
+
+\complete
+(a) and (b) as two separate uses of the two squares; (c) the induced map as a quotient map; (d) three identities. Most incomplete answers write ``$[z]\mapsto[\alpha(z)]$ is well defined since $\alpha$ is a chain map''.
+
+\begin{remark}
+This is why the homology of a space is functorial: continuous maps induce chain maps on singular chains, and Lemma IX.3.4 turns them into maps on homology.
+\end{remark}
+\hrule
+
+%---------------------------------------------------------------------- 28
+\showprob{28}
+\solhead
+\textbf{(a)} $\beta^i(z)-\alpha^i(z)=d_M^{i-1}(h^i(z))+h^{i+1}(d_L^i(z))=d_M^{i-1}(h^i(z))$\why{Def.~IX.4.8; $d_L^iz=0$}, which lies in $\im d_M^{i-1}$. So $[\beta^i(z)]=[\alpha^i(z)]$, i.e.\ $H^i(\beta)=H^i(\alpha)$\why{formula of Lemma IX.3.4}.
+
+\textbf{(b)} $H^i(\beta)H^i(\alpha)=H^i(\beta\alpha)=H^i(\id_L)=\id$, using functoriality and (a) for $\beta\alpha\sim\id_L$; likewise $H^i(\alpha)H^i(\beta)=\id$. So $H^i(\alpha)$ is an isomorphism with inverse $H^i(\beta)$.
+
+\textbf{(c)} $T^0=T^1=\Z$, $d^0=\id$. Take $h^1=\id\colon T^1\to T^0$, $h^i=0$ for $i\neq1$. Degree $0$: $d^{-1}h^0+h^1d^0=0+\id\circ\id=\id_{T^0}$. Degree $1$: $d^0h^1+h^2d^1=\id\circ\id+0=\id_{T^1}$. Other degrees: $T^i=0$, both sides $0$. So $\id_{T^\bullet}-0=dh+hd$: $0\sim\id$.
+\care{The homotopy identity must hold in \emph{every} degree; with $h$ concentrated in one degree it is easy to check degree $0$ and forget degree $1$, where a different pair of terms contributes.}
+
+\textbf{(d)} By (a), $\id=H^i(\id_T)=H^i(0)=0$ on $H^i(T^\bullet)$, so $H^i(T^\bullet)=0$ for all $i$. With $\alpha=0\colon T^\bullet\to0$ and $\beta=0\colon0\to T^\bullet$: $\alpha\beta=\id_0$ (so $\alpha\beta\sim\id_0$ with $h=0$), and $\beta\alpha=0\sim\id_T$ by (c); so $T^\bullet$ is homotopy equivalent to $0$\why{Def.~IX.4.9}.
+
+\complete
+(a) evaluation of the homotopy identity at a cocycle, with the vanishing term named; (b) via functoriality; (c) the identity in each degree; (d) both halves of Def.~IX.4.9.
+
+\begin{remark}
+Remark IX.4.12: homotopy equivalences are quasi-isomorphisms, but not conversely (Example IX.4.6). For TDA readers: this is the algebra behind ``homotopic maps induce the same map on persistent homology''.
+\end{remark}
+\hrule
+
+%---------------------------------------------------------------------- 29
+\showprob{29}
+\solhead
+\textbf{(a)} The defining identity for $\alpha\sim\beta$ is $\beta^i-\alpha^i=d^{i-1}h^i+h^{i+1}d^i$; the one for $0\sim\beta-\alpha$ is $(\beta^i-\alpha^i)-0=d^{i-1}h^i+h^{i+1}d^i$. They are the same equation.
+
+\textbf{(b)} Reflexive: $\alpha^i-\alpha^i=0=d0+0d$, $h=0$. Symmetric: if $h$ works for $\alpha\sim\beta$, then $\alpha^i-\beta^i=d^{i-1}(-h^i)+(-h^{i+1})d^i$, so $-h$ works for $\beta\sim\alpha$. Transitive: if $h$ works for $\alpha\sim\beta$ and $h'$ for $\beta\sim\gamma$, adding gives $\gamma^i-\alpha^i=d^{i-1}(h^i+h'^i)+(h^{i+1}+h'^{i+1})d^i$.
+
+\textbf{(c)} If $\alpha^i=d_M^{i-1}h^i+h^{i+1}d_L^i$ ($0\sim\alpha$), then $\beta^i\alpha^i=\beta^id_M^{i-1}h^i+\beta^ih^{i+1}d_L^i=d_N^{i-1}(\beta^{i-1}h^i)+(\beta^ih^{i+1})d_L^i$\why{$\beta^id_M^{i-1}=d_N^{i-1}\beta^{i-1}$; distributivity}. With $H^i:=\beta^{i-1}h^i\colon L^i\to N^{i-1}$ (so $H^{i+1}=\beta^ih^{i+1}$) this is $0\sim\beta\alpha$. If $\beta^i=d_N^{i-1}k^i+k^{i+1}d_M^i$, then $\beta^i\alpha^i=d_N^{i-1}(k^i\alpha^i)+k^{i+1}d_M^i\alpha^i=d_N^{i-1}(k^i\alpha^i)+(k^{i+1}\alpha^{i+1})d_L^i$\why{$d_M^i\alpha^i=\alpha^{i+1}d_L^i$}, so $K^i:=k^i\alpha^i$ works.
+\care{The indices must match Def.~IX.4.8: the homotopy component in degree $i$ has to be a map $L^i\to N^{i-1}$, and the second term of the identity must be $H^{i+1}d_L^i$ with $H^{i+1}$ the \emph{same family} evaluated one degree up. Check that $\beta^ih^{i+1}$ is indeed $H^{i+1}$ for $H^j=\beta^{j-1}h^j$.}
+
+\textbf{(d)} $\beta_1\alpha_1-\beta_0\alpha_0=\beta_1(\alpha_1-\alpha_0)+(\beta_1-\beta_0)\alpha_0$\why{distributivity}. By (a), $0\sim\alpha_1-\alpha_0$ and $0\sim\beta_1-\beta_0$; by (c), $0\sim\beta_1(\alpha_1-\alpha_0)$ and $0\sim(\beta_1-\beta_0)\alpha_0$; adding the two homotopies (as in transitivity, (b)) gives $0\sim\beta_1\alpha_1-\beta_0\alpha_0$. By (a) again, $\beta_0\alpha_0\sim\beta_1\alpha_1$.
+
+\textbf{(e)} Let $\alpha\colon L\to M$ with homotopy inverse $\beta$, and $\alpha'\colon M\to N$ with homotopy inverse $\beta'$. Then $(\alpha'\alpha)(\beta\beta')=\alpha'(\alpha\beta)\beta'\sim\alpha'\id\beta'=\alpha'\beta'\sim\id_N$, using (d) (composition respects $\sim$) and transitivity (b); similarly $(\beta\beta')(\alpha'\alpha)\sim\id_L$. So $\alpha'\alpha$ is a homotopy equivalence. (Reflexivity: $\id$; symmetry: the definition is symmetric.)
+
+\complete
+Explicit homotopies in (b) and (c), with indices checked against Def.~IX.4.8; (d) the algebraic identity plus (a)--(c); (e) composition with (d) applied twice.
+
+\begin{remark}
+(d) is what makes the homotopy category $K(\mathcal A)$ (\S IX.5.2) a category: composition is well defined on homotopy classes.
+\end{remark}
+\hrule
+
+\end{document}

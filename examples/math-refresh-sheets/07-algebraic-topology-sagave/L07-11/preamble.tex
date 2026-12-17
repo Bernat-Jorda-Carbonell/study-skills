@@ -1,0 +1,52 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{tikz-cd}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlist[enumerate]{label=(\alph*),leftmargin=*,itemsep=2pt}
+\setlist[itemize]{leftmargin=*,itemsep=1pt,topsep=2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+\newtheoremstyle{prob}{12pt}{6pt}{}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{prob}
+\newtheorem{problem}{Problem}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\RP}{\mathbb{R}P}
+\newcommand{\CP}{\mathbb{C}P}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\interior}{interior}
+\DeclareMathOperator{\closure}{closure}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\rank}{rank}
+\renewcommand{\deg}{\operatorname{deg}}
+\newcommand{\rH}{\widetilde{H}}
+\newcommand{\cC}{\widetilde{C}}
+\newcommand{\cd}{\widetilde{\partial}}
+\newcommand{\Dint}{\mathring{D}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\sqcupop}{\sqcup}
+
+\newcommand{\block}[1]{\par\medskip\noindent\textbf{#1.}\ }
+\newcommand{\why}[1]{\ \textsf{\small[#1]}}
+\newcommand{\care}[1]{\par\smallskip\noindent\fbox{\parbox{0.97\linewidth}{\small\textbf{Rigour note.} #1}}\par\smallskip}
+\newcommand{\src}[1]{\par\noindent{\small\textit{Source:} #1}\par}
+\newcommand{\meta}[1]{\begin{quote}\small #1\end{quote}}
+\newcommand{\bys}{\par\medskip\noindent\rule{\linewidth}{0.4pt}\par\noindent\textbf{\large Before you start}\par}
+\newcommand{\defs}{\par\noindent\textbf{Definitions.}\par}
+\newcommand{\ress}{\par\noindent\textbf{Results.}\par}
+\newcommand{\usehead}{\block{Use}}
+\newcommand{\hinthead}{\block{Hints}}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}

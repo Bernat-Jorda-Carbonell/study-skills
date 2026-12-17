@@ -1,0 +1,121 @@
+% ============================ Problem 1 ==============================
+\solhead{A}
+\textbf{(a)} $\partial(e_0,e_1)$ consists of $(e_1)$ (delete $e_0$) and $(e_0)$ (delete $e_1$), and $\beta_0$ of a point is that point. Appending the barycenter $b=b_{01}$ gives
+\[\beta_1(e_0,e_1)=\{(e_1,b),(e_0,b)\}.\]
+The faces of $(e_0,e_1,e_2)$ are $(e_1,e_2)$, $(e_0,e_2)$, $(e_0,e_1)$, with $\beta_1(e_i,e_j)=\{(e_j,b_{ij}),(e_i,b_{ij})\}$. Appending $b$:
+\[\beta_2(e_0,e_1,e_2)=\{(e_2,b_{12},b),(e_1,b_{12},b),(e_2,b_{02},b),(e_0,b_{02},b),(e_1,b_{01},b),(e_0,b_{01},b)\}.\]
+\emph{Count.} Claim: $|\beta_n(v)|=(n+1)!$ for affinely independent $v=(v_0,\dots,v_n)$. For $n=0$, $|\beta_0(v_0)|=1$. For $n\ge1$, by definition $\beta_n(v)$ is the image of $\bigcup_{k=0}^n\beta_{n-1}(v_0,\dots,\widehat{v_k},\dots,v_n)$ under $(w)\mapsto(w,b)$, which is injective. Each face has $n$ affinely independent vertices, so contributes $n!$ tuples\why{induction hypothesis}. The sets for different $k$ are disjoint. For $n-1\ge1$, the last entry of a tuple in $\beta_{n-1}$ of the $k$-th face is the barycenter $b_k$ of that face, and $b_k\ne b_{k'}$ for $k\ne k'$\why{the barycentric coordinates of $b_k$ with respect to $v$ have a $0$ exactly in position $k$; affine independence makes these coordinates unique}. For $n-1=0$ the faces are distinct vertices. Hence $|\beta_n(v)|=(n+1)\cdot n!=(n+1)!$.
+\care{``Each of the $n+1$ faces contributes $n!$ simplices, so $(n+1)!$'' is incomplete: counting a union by adding needs \emph{disjointness}. The disjointness uses affine independence. For degenerate $v$ (repeated vertices), different faces can produce the same tuple.}
+
+\textbf{(b)} Let $m\ge1$. By the boundary formula applied to the affine $(m+1)$-simplex $(w_0,\dots,w_m,b)$:
+\[\partial\beta(a(w_0,\dots,w_m))=\sum_{i=0}^{m}(-1)^ia(w_0,\dots,\widehat{w_i},\dots,w_m,b)+(-1)^{m+1}a(w_0,\dots,w_m).\]
+For $i\le m$ the term is $\beta$ applied to $a(w_0,\dots,\widehat{w_i},\dots,w_m)$. This needs $m\ge1$, so that deleting $w_i$ leaves an affine $(m-1)$-simplex with $m-1\ge0$\why{definition of $\beta$}. So the sum is $\beta\partial(a(w_0,\dots,w_m))$, and $\partial\beta=\beta\partial+(-1)^{m+1}\id$ on generators. Both sides are homomorphisms, so (7.1) holds on all of $C'_m$\why{a homomorphism on $A[S]$ is determined by its values on the $a\sigma$}.
+
+For $m=0$: $\partial\beta(a(w_0))=\partial(a(w_0,b))=a(b)-a(w_0)$\why{boundary formula: delete $w_0$, then minus delete $b$}. Formula (7.1) would give $\beta\partial(a(w_0))+(-1)^1a(w_0)=-a(w_0)$, because $\partial=0$ on $C_0$. These differ by $a(b)\ne0$ for $a\ne0$, so (7.1) is false in degree $0$. Summing over a $0$-chain $x=\sum a_j(w_j)$ gives $\partial\beta(x)=\sum a_j(b)-\sum a_j(w_j)=\varepsilon(x)(b)-x$. So (7.1) holds on a $0$-chain $x$ iff $\varepsilon(x)\cdot(b)=0$, i.e.\ iff $\varepsilon(x)=0$\why{$a\cdot(b)=0$ in $A[S(\Delta^n)_0]$ only for $a=0$}.
+\care{The ``$\beta\partial$'' term absorbs every face of $(w_0,\dots,w_m,b)$ that still contains $b$. In degree $0$ the only such face is $(b)$ itself, and there is no $\beta$ of a $(-1)$-simplex to produce it. The general lesson: a formula proved ``on generators by the same computation'' has to be checked at the smallest degree, where the computation may change shape.}
+
+\textbf{(c)} $n=m=1$, $a\cdot1=a(e_0,e_1)$. Then $\partial(a\cdot1)=a(e_1)-a(e_0)$\why{boundary formula}, and $u_0=\id$. From (7.2):
+\[u_1(a\cdot1)=(-1)^1\beta\bigl(a(e_1)-a(e_0)\bigr)=a(e_0,b)-a(e_1,b),\]
+\[D_1(a\cdot1)=(-1)^2\beta\bigl(a\cdot1-D_0\partial(a\cdot1)\bigr)=\beta(a(e_0,e_1))=a(e_0,e_1,b)\why{$D_0=0$}.\]
+\emph{Chain map check:} $\partial u_1(a\cdot1)=a\bigl((b)-(e_0)\bigr)-a\bigl((b)-(e_1)\bigr)=a(e_1)-a(e_0)=u_0\partial(a\cdot1)$.\\
+\emph{Homotopy check:} $\partial D_1(a\cdot1)=a(e_1,b)-a(e_0,b)+a(e_0,e_1)$\why{boundary formula, three faces}, and $D_0\partial(a\cdot1)=0$. So $\partial D_1+D_0\partial$ sends $a\cdot1$ to $a(e_0,e_1)-\bigl(a(e_0,b)-a(e_1,b)\bigr)=a\cdot1-u_1(a\cdot1)$.
+
+\textbf{(d)} By the construction, $u(a\sigma)=\sigma_*(u(a\cdot1))=\sigma_*\bigl(a(e_0,b)-a(e_1,b)\bigr)=a\,\sigma_{(e_0,b)}-a\,\sigma_{(e_1,b)}$\why{$\sigma_*(a\tau)=a(\sigma\circ\tau)$ and $\sigma\circ(w_0,w_1)=\sigma_{(w_0,w_1)}$}. Now $\sigma_{(e_0,b)}(t_0,t_1)=\sigma(t_0e_0+t_1b)$ runs from $\sigma(e_0)$ (at $(1,0)$) to $\sigma(b)$ (at $(0,1)$): the first half of the path. $\sigma_{(e_1,b)}$ runs from $\sigma(e_1)$ to $\sigma(b)$: the second half traversed \emph{backwards}. The minus sign corrects the orientation, so ``first half $+$ second half'' appears as $\sigma_{(e_0,b)}-\sigma_{(e_1,b)}$, and indeed $\partial u(a\sigma)=a\sigma(e_1)-a\sigma(e_0)=\partial(a\sigma)$.
+
+\textbf{(e)} With $n=1$, $x=u\partial(a\cdot1)=u_0(a(e_1)-a(e_0))=a(e_1)-a(e_0)$, and $\varepsilon(x)=a-a=0$. By (b), $\partial\beta(x)=-x+\varepsilon(x)(b)=-x$, which is what (7.1) predicts for $m=0$. So the computation $\partial u(a\cdot1)=(-1)^n\beta\partial u\partial(a\cdot1)+(-1)^n(-1)^{n}u\partial(a\cdot1)$ remains correct for $n=1$. More generally (7.1) is only applied to $x=u\partial(a\cdot1)$, and $\varepsilon(\partial y)=0$ for every $1$-chain $y$\why{$\varepsilon(\sigma(e_1)-\sigma(e_0))=0$}, while $u_0=\id$.
+\care{The proof of Lemma 7.3 is correct, but (7.1) as printed is not. When a lemma is used outside the range where it was proved, the user of the lemma has to check the extra hypothesis, here $\varepsilon(x)=0$.}
+
+\block{What counts as complete}
+(a) The two lists, and an induction that mentions why the union over faces is disjoint. (b) The split of the boundary sum, with $m\ge1$ used explicitly; the explicit counterexample in degree $0$; the corrected formula with $\varepsilon$. (c) Both formulas from (7.2) with the signs $(-1)^n$, $(-1)^{n+1}$ evaluated, and both checks written out. (d) The formula and a description of start and end points. Saying only ``the two halves of $\sigma$'' misses the orientation, which is the point of the sign. (e) The value $\varepsilon(u\partial(a\cdot1))=0$. Common incomplete answer: ``(7.1) holds in all degrees by the same computation'', which is false.
+
+\begin{remark}
+$u$ replaces each simplex by the signed sum of its subdivision pieces. Problems 3 and 5 use only two properties of $u$: it shrinks simplices (Lemma 7.4) and it is chain homotopic to $\id$ (Prop 7.1). The explicit formulas here show where the signs $\pm$ in Prop 7.1(ii) come from.
+\end{remark}
+
+% ============================ Problem 2 ==============================
+\solhead{B}
+\textbf{(a)} If $O_i=X$, then $B(x,\varepsilon)\subseteq X=O_i$ for every $x$ and every $\varepsilon>0$. Now let $C_i\ne\emptyset$, so $d_i(x)=\inf_{y\in C_i}d(x,y)$ is a real number $\ge0$. For $y\in C_i$: $d_i(x)\le d(x,y)\le d(x,x')+d(x',y)$\why{definition of $\inf$; triangle inequality}. Taking the infimum over $y\in C_i$ gives $d_i(x)\le d(x,x')+d_i(x')$\why{$d(x,x')+\inf_y d(x',y)=\inf_y(d(x,x')+d(x',y))$}. By symmetry, $|d_i(x)-d_i(x')|\le d(x,x')$.
+
+\textbf{(b)} If $x\in O_i$: $O_i$ is open, so $B(x,r)\subseteq O_i$ for some $r>0$\why{openness in a metric space}. Every $y\in C_i$ lies outside $B(x,r)$, so $d(x,y)\ge r$, hence $d_i(x)\ge r>0$. If $x\notin O_i$, then $x\in C_i$ and $d_i(x)\le d(x,x)=0$.
+\care{``$\Leftarrow$'' uses that $O_i$ is \emph{open}. For a non-open $O_i$ the function $d_i$ vanishes on $\closure(C_i)$, which can meet $O_i$. This is why (e) has to pass to interiors.}
+
+\textbf{(c)} \emph{Finite:} $X$ is bounded\why{quasi-compact metric spaces are bounded}, say $d\le R$, so $d_i(x)\le R$ for all $i$\why{$d_i(x)\le d(x,y)$ for a fixed $y\in C_i\ne\emptyset$}; hence $F(x)\le R<\infty$. \emph{Continuous:} each $d_i$ is $1$-Lipschitz by (a), so $F=\sup_id_i$ is $1$-Lipschitz, hence continuous\why{standard facts}. \emph{Positive:} $(O_i)$ covers $X$, so $x\in O_{i_0}$ for some $i_0$, and $F(x)\ge d_{i_0}(x)>0$ by (b).
+\care{The sup of infinitely many continuous functions need not be continuous (take $\sup_n\min(1,nx)$ on $[0,1]$, which is $0$ at $0$ and $1$ elsewhere). What saves us is the \emph{uniform} Lipschitz constant. Writing ``a sup of continuous functions, hence continuous'' is wrong as stated.}
+
+\textbf{(d)} $X$ is non-empty (otherwise there is nothing to prove) and quasi-compact, and $F$ is continuous, so $F$ attains its minimum $\varepsilon_0=F(x_*)>0$\why{extreme value; (c)}. Let $\varepsilon=\varepsilon_0/2$ and $x\in X$. Since $\sup_id_i(x)=F(x)\ge\varepsilon_0>\varepsilon$, some $i$ has $d_i(x)>\varepsilon$\why{definition of $\sup$}. If $d(x,y)<\varepsilon$ then $y\notin C_i$, because every $y'\in C_i$ has $d(x,y')\ge d_i(x)>\varepsilon$. So $B(x,\varepsilon)\subseteq O_i$. With $\varepsilon=\varepsilon_0$ we would need some $i$ with $d_i(x)\ge\varepsilon_0$, and a supremum over an infinite index set need not be attained.
+
+\textbf{(e)} $\cO$ is admissible, so $Y=\bigcup_i\interior O_i$, hence $\Delta^n=\bigcup_i\sigma^{-1}(\interior O_i)$, and each $\sigma^{-1}(\interior O_i)$ is open\why{continuity of $\sigma$}. So this is an open cover of the compact metric space $\Delta^n$\why{Heine--Borel}, and (a)--(d) give a Lebesgue number $\varepsilon$. Let $\emptyset\ne S\subseteq\Delta^n$ with $\diam S<\varepsilon$, and pick $x\in S$. Then $S\subseteq B(x,\varepsilon)\subseteq\sigma^{-1}(\interior O_i)$ for some $i$, so $\sigma(S)\subseteq\interior O_i\subseteq O_i$. The cover $(\sigma^{-1}(O_i))$ used in the notes consists of possibly non-open sets, and the Lebesgue lemma needs open sets (see the rigour note in (b)). It is an \emph{admissible} cover of $\Delta^n$, since $\sigma^{-1}(\interior O_i)\subseteq\interior\sigma^{-1}(O_i)$. Feeding the interiors into the lemma is what makes it work.
+\care{$\diam S<\varepsilon$ gives $S\subseteq B(x,\varepsilon)$ only because $d(x,y)\le\diam S<\varepsilon$ for $y\in S$. With $\diam S\le\varepsilon$ you would only get the \emph{closed} ball. This is the strictness issue in Problem 3(c).}
+
+\block{What counts as complete}
+The Lipschitz estimate with the infimum handled correctly; both directions of (b), with openness named; finiteness, continuity \emph{via the uniform Lipschitz bound}, and positivity of $F$; a strict choice $\varepsilon<\varepsilon_0$ with the reason; and in (e) the passage to interiors. Common gaps: ``$F$ is continuous as a sup of continuous functions''; taking $\varepsilon=\varepsilon_0$; applying the lemma to a non-open cover.
+
+\begin{remark}
+This is the only analytic input into excision. Every later use of ``small simplices'' (Mayer--Vietoris, Thm 6.18) comes down to (e).
+\end{remark}
+
+% ============================ Problem 3 ==============================
+\solhead{C}
+\textbf{(a)} Let $x=\sum t_iv_i$, $y\in\R^k$. Then $\|x-y\|=\|\sum_it_i(v_i-y)\|\le\sum_it_i\|v_i-y\|\le\max_i\|v_i-y\|$\why{$\sum t_i=1$, $t_i\ge0$; triangle inequality}. Applying this to $x,y\in(v_0,\dots,v_n)$ gives $\|x-y\|\le\max_i\|v_i-y\|=\max_i\|y-v_i\|\le\max_i\max_j\|v_j-v_i\|$ (apply the estimate again with $y$ in the role of $x$ and $v_i$ in the role of $y$). So $\diam\le\max_{i,j}\|v_i-v_j\|$. Equality holds because the $v_i$ lie in the simplex.
+
+\textbf{(b)} $\beta_1(v_0,v_1)=\{(v_1,b),(v_0,b)\}$ with $b=\frac12(v_0+v_1)$. By (a), $\diam(v_0,b)=\|v_0-b\|=\frac12\|v_0-v_1\|$, and likewise for $(v_1,b)$. Lemma 7.4 gives $\le\frac12\diam(v_0,v_1)$, so it is sharp for $n=1$.
+
+\textbf{(c)} Induction on $k$. For $k=1$, every simplex of $\beta_n(\Delta^n)$ has diameter $\le\frac n{n+1}\diam\Delta^n$\why{Lemma 7.4}, and $\diam\Delta^n=\max_{i\ne j}\|e_i-e_j\|=\sqrt2$\why{(a); $n\ge1$}. If every simplex $(v)$ of $\beta^{k-1}_n(\Delta^n)$ has diameter $\le(\frac n{n+1})^{k-1}\sqrt2$, then every simplex of $\beta_n(v)$ has diameter $\le\frac n{n+1}\diam(v)\le(\frac n{n+1})^k\sqrt2$\why{Lemma 7.4}. Since $0\le\frac n{n+1}<1$, we have $(\frac n{n+1})^k\to0$, so for $\varepsilon>0$ some $k$ has $(\frac n{n+1})^k\sqrt2<\varepsilon$. The notes require $(\frac n{n+1})^{k_j}\le\varepsilon_j$. This has two defects: it drops the factor $\diam\Delta^n=\sqrt2$, and it uses $\le$ where the open-ball argument needs $<$ (rigour note in Problem 2(e)). Both are fixed by choosing $k$ larger, so the lemma is unaffected.
+
+\textbf{(d)} \emph{$n=0$}: $\Delta^0$ is a point and $\sigma(\Delta^0)$ is a point of $X=\bigcup O_i$, so $a\sigma$ is already $\cO$-small; take $k=0$. \emph{$n\ge1$}: choose $\varepsilon$ for $\sigma$ as in Problem 2(e), and $k$ with $(\frac n{n+1})^k\sqrt2<\varepsilon$ by (c). By Fact S, $u^k(a\sigma)=\sum_{(w)\in\beta^k_n(\Delta^n)}\pm a\sigma_{(w)}$ with $\sigma_{(w)}(\Delta^n)=\sigma(\conv(w))$. Each $\conv(w)$ is non-empty with diameter $<\varepsilon$\why{(c)}, so $\sigma(\conv(w))\subseteq O_i$ for some $i$\why{Problem 2(e)}, i.e.\ every $\sigma_{(w)}$ is $\cO$-small. Hence $u^k(a\sigma)$ is $\cO$-small.
+
+\textbf{(e)} Let $c=\sum_{j=1}^la_j\sigma_j$ and $k_j$ as in (d), $k=\max_jk_j$. Then $u^k(a_j\sigma_j)=u^{k-k_j}\bigl(u^{k_j}(a_j\sigma_j)\bigr)$, which is $\cO$-small because $u$, and hence $u^{k-k_j}$, maps $\cO$-small chains to $\cO$-small chains\why{Prop 7.1(iii)}. Since $u^k$ is a homomorphism, $u^k(c)=\sum_ju^k(a_j\sigma_j)$, and a sum of $\cO$-small chains is $\cO$-small.
+\care{``Setting $k=\max_jk_j$'' (as in the notes) silently uses that further subdivision keeps small chains small. That is Prop 7.1(iii), not a triviality: without it, the choice of $k_j$ for one simplex says nothing about larger $k$.}
+
+\block{What counts as complete}
+(a) The two-step convexity estimate. (c) The induction on $k$ with the constant $\sqrt2$ and a \emph{strict} inequality. (d) The $n=0$ case, and the chain ``diameter $<\varepsilon$ $\Rightarrow$ image in some $O_i$'' using Fact S. (e) The explicit appeal to Prop 7.1(iii). Common gap: (e) without (iii).
+
+\begin{remark}
+Lemma 7.5 is where the topology of $X$ (the cover) meets the combinatorics of $\Delta^n$. After this, Thm 7.6 (Problem 5) is pure algebra.
+\end{remark}
+
+% ============================ Problem 4 ==============================
+\solhead{D}
+\textbf{(a)} \emph{Reflexive:} $P=0$ gives $\partial0+0\partial=0=f-f$. \emph{Symmetric:} if $\partial P+P\partial=f_1-f_0$ then $\partial(-P)+(-P)\partial=f_0-f_1$\why{$\partial$ is a homomorphism}. \emph{Transitive:} if $\partial P+P\partial=f_1-f_0$ and $\partial Q+Q\partial=f_2-f_1$, then $\partial(P+Q)+(P+Q)\partial=f_2-f_0$. In each case the new family consists of homomorphisms $C_n\to D_{n+1}$, as Def 5.11 requires.
+
+\textbf{(b)} $gP$ consists of homomorphisms $C_n\to E_{n+1}$, and
+\[\partial(gP)+(gP)\partial=g(\partial P)+g(P\partial)=g(f_1-f_0)=gf_1-gf_0\why{$\partial g=g\partial$; $g$ additive}.\]
+$Ph$ consists of homomorphisms $B_n\to D_{n+1}$, and $\partial(Ph)+(Ph)\partial=(\partial P)h+P(h\partial)=(\partial P)h+(P\partial)h=(f_1-f_0)h$\why{$h\partial=\partial h$}.
+\care{Each side of the identity lives in a definite degree: $\partial_{n+1}(gP)_n+(gP)_{n-1}\partial_n$ on $C_n$. Writing the computation without degrees is fine once, but check that $h\partial=\partial h$ is used in the right position: in $(Ph)\partial$, the $\partial$ is that of $B$.}
+
+\textbf{(c)} Each $u^i$ is a chain map\why{composites of chain maps; induction}, so $\partial u^iD=u^i\partial D$, and therefore
+\[\partial P_k+P_k\partial=\sum_{i=0}^{k-1}u^i(\partial D+D\partial)=\sum_{i=0}^{k-1}u^i(\id-u)=\sum_{i=0}^{k-1}(u^i-u^{i+1})=\id-u^k\]
+(telescoping). In degree $0$, the term $D\partial$ is $0$ (Def 5.11 convention), and the identity reads $\partial_1D_0=\id-u_0$, consistent with $D_0=0$, $u_0=\id$.
+
+\textbf{(d)} $\partial P_k+P_k\partial=\id-u^k$ says that, in Def 5.11 terms, $P_k$ is a chain homotopy \emph{from $u^k$ to $\id$}. Likewise $D$ goes from $u$ to $\id$, although the notes call it ``from $\id$ to $u$''; the proof of Thm 7.6 makes the same reversal when it calls $P_k$ ``a chain homotopy from $\id$ to $u^k$''. \emph{Without computing:} by (b) with $g=u^i$, $u^iD$ is a chain homotopy from $u^iu=u^{i+1}$ to $u^i$. Chaining $u^k\to u^{k-1}\to\dots\to u^0=\id$ with the transitivity construction of (a) (which adds the homotopies) gives exactly $\sum_{i<k}u^iD=P_k$.
+\care{The sign mismatch between Def 5.11 and Lecture 7 never causes an error, because by (a) the relation is symmetric and Prop 5.12 does not care about direction. But a careless reader who plugs $D$ into a formula proved for ``a homotopy from $f_0$ to $f_1$'' with the notes' words, not the identity, gets a sign wrong.}
+
+\textbf{(e)} By (c) and Prop 5.12, $(u^k)_*=\id_*=\id$ on $H_n(C)$ for $k\ge1$. For $k=0$, $u^0=\id$.
+
+\block{What counts as complete}
+All three properties in (a), with the homotopies named ($0$, $-P$, $P+Q$). Both cases in (b), with the chain-map property used. The telescoping computation, with ``$u^i$ commutes with $\partial$'' justified. The direction in (d). Common gap: in (c), writing $\partial u^iD=u^i\partial D$ without saying why.
+
+\begin{remark}
+$P_k$ is the homotopy behind ``iterated subdivision does not change homology classes'', used in both halves of Problem 5.
+\end{remark}
+
+% ============================ Problem 5 ==============================
+\solhead{E}
+\textbf{(a)} If $\sigma$ is $\cO$-small, say $\sigma(\Delta^n)\subseteq O_i$, then each face $d_k\sigma=\sigma\circ\delta_k$ has image $\sigma(\delta_k(\Delta^{n-1}))\subseteq\sigma(\Delta^n)\subseteq O_i$, so it is $\cO$-small. Hence $\partial(a\sigma)=\sum(-1)^ka\,d_k\sigma\in C^\cO_{n-1}$. By additivity, $\partial(C^\cO_n)\subseteq C^\cO_{n-1}$. So the inclusions $i_n\colon C^\cO_n\to C_n$ commute with $\partial$, i.e.\ form a chain map, and each $i_n$ is injective, being an inclusion of a subgroup.
+
+\textbf{(b)} $D$ and $u$ (hence $u^i$) map $\cO$-small chains to $\cO$-small chains\why{Prop 7.1(iii), extended additively}. So each $u^iD$ maps $C^\cO_n$ into $C^\cO_{n+1}$, and so does the sum $P_k$\why{$C^\cO_{n+1}$ is a subgroup}.
+
+\textbf{(c)} Let $c$ be a cycle in $C_n(X;A)$. By Lemma 7.5 there is $k$ with $c'=u^k(c)\in C^\cO_n$. Then $\partial c'=u^k(\partial c)=0$\why{$u^k$ chain map}, so $c'$ is a cycle of $C^\cO$ and defines $[c']\in H_n(C^\cO)$. Next, $c-c'=(\id-u^k)(c)=\partial P_k(c)+P_k(\partial c)=\partial P_k(c)$\why{Problem 4(c); $\partial c=0$}, so $[c]=[c']=i_*[c']$ in $H_n(X;A)$\why{Lemma 2.11: $i_*[c']=[i(c')]$}.
+\care{Two different homology classes are written $[c']$ here: one in $H_n(C^\cO)$ and one in $H_n(C)$. Surjectivity needs $c'$ to be a cycle \emph{of the subcomplex}, which is why ``$u^k$ is a chain map'' has to be invoked. ``$c'$ is homologous to $c$'' alone gives nothing in $H_n(C^\cO)$.}
+
+\textbf{(d)} Let $c\in C^\cO_n$ be a cycle with $c=\partial b$, $b\in C_{n+1}(X;A)$. Choose $l$ with $u^l(b)\in C^\cO_{n+1}$\why{Lemma 7.5}. Applying $\id-u^l=\partial P_l+P_l\partial$ to $b$ and then $\partial$:
+\[c-\partial u^l(b)=\partial(b-u^l(b))=\partial\partial P_l(b)+\partial P_l(\partial b)=\partial P_l(c)\why{$\partial\partial=0$; $\partial u^l=u^l\partial$; $\partial b=c$}.\]
+So $c=\partial\bigl(P_l(c)+u^l(b)\bigr)$, where $P_l(c)\in C^\cO_{n+1}$ by (b) (as $c\in C^\cO_n$) and $u^l(b)\in C^\cO_{n+1}$ by choice of $l$. Thus $c$ is a boundary \emph{in} $C^\cO$, i.e.\ $[c]=0$ in $H_n(C^\cO)$. So $\ker i_*=0$\why{$i_*$ is a homomorphism}.
+\care{Injectivity needs the bounding chain to be small. Here $b$ itself is not, and the work consists in replacing it. This is where (b), i.e.\ that $D$ preserves smallness, is essential: Lemma 7.5 alone handles $b$ but not the correction term $P_l(c)$.}
+
+\block{What counts as complete}
+(a) The face argument. (b) Smallness of $P_k$ from Prop 7.1(iii) for both $u$ and $D$. (c) $c'$ shown to be a cycle of $C^\cO$, then $[c]=i_*[c']$. (d) The displayed identity with each equality justified, and the conclusion that $c$ bounds a \emph{small} chain. Common incomplete answers: in (d), ``$c=\partial b$ and $u^l(b)$ is small, so $c$ bounds a small chain'' (wrong: $\partial u^l(b)\ne c$ in general); in (c), forgetting to check that $u^k(c)$ is a cycle.
+
+\begin{remark}
+With Thm 7.6, the excision theorem (Thm 6.18) and Mayer--Vietoris (Thm 6.15) become theorems. Everything in Lectures 4--6 that was ``stated now, proved later'' is now proved, except the continuity claim in the proof of Prop 6.4, which needs Prop 8.14 (Problem 9).
+\end{remark}
