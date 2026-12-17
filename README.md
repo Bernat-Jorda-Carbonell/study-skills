@@ -1,6 +1,15 @@
 # study-skills
 
-Two Claude skills for studying a course by doing exercises instead of rereading, each with a full worked example.
+Claude skills for studying a course by doing exercises instead of rereading.
+
+**General skills (any subject).** Each one first picks a subject profile: *proof* (maths, theoretical CS), *quantitative* (physics, engineering, statistics) or *argument* (politics, history, law, philosophy), or a mix of two. The profile sets the exercise types, the warning notes, what a complete answer is and how answers are verified. See [profiles.md](skills/study-sheets/profiles.md).
+
+| Skill | What it makes |
+|---|---|
+| [study-sheets](skills/study-sheets/) | Short, scaffolded practice problems on one unit (a chapter, a few lectures or readings). Each problem opens with the background it needs; the solutions include care notes and what counts as a complete answer; a second agent checks them blind. |
+| [exam-prep](skills/exam-prep/) | A ranked list of exam-style questions for a whole course, built from slides, readings, assignments and past exams (or the syllabus if there are none). Each question has a fold-out hint, background and solution or marking scheme. |
+
+**Original skills (with worked examples).** These are the versions the general skills grew from.
 
 | Skill | What it makes | Example |
 |---|---|---|
